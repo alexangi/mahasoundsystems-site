@@ -131,7 +131,11 @@ nav .links a:hover,nav .links a[aria-current]{opacity:1;text-decoration:underlin
 .mixer li b{display:block;font-stretch:112%;font-size:19px;color:var(--ink)}
 @media(max-width:760px){.mixer{grid-template-columns:1fr}}
 
-.plug{max-width:980px}
+.plug{max-width:1240px}.plug .road,.plug>.note{max-width:980px}
+.plugtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:clamp(28px,5vw,72px);align-items:start}
+.plugtop{margin-bottom:clamp(28px,4vw,48px)}
+@media(min-width:901px){.plugtop .get{position:sticky;top:84px}}
+@media(max-width:900px){.plugtop{grid-template-columns:1fr}.plugtop .get{order:0}}
 .plug h2{font-size:clamp(34px,4.4vw,60px);margin-bottom:16px}
 .plug p{color:var(--soft);max-width:38em}
 .plug figure{margin:26px 0 0}
@@ -145,8 +149,12 @@ nav .links a:hover,nav .links a[aria-current]{opacity:1;text-decoration:underlin
 .note{font-size:15px;color:var(--dim);margin-top:22px}
 @media(max-width:760px){.road{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}}
 
-.get{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
-.get h2{font-size:clamp(40px,6vw,88px);margin-bottom:16px}
+.get{padding:clamp(20px,2.4vw,30px);border-radius:10px;scroll-margin-top:90px}
+.get h3{font-size:clamp(24px,2.3vw,32px);font-weight:900;font-stretch:112%;line-height:1.1;margin:0 0 10px}
+.get form{display:grid;gap:12px;margin:4px 0 14px}
+.get .field input{flex:1 1 180px;min-width:0}
+.plug .get p{color:var(--birch-ink)}
+.get .beta{margin:0;font-size:15px}
 .get p{max-width:30em;margin:0 0 14px}
 form{display:grid;gap:16px;align-content:start}
 .lab{font-weight:700}
@@ -164,7 +172,6 @@ input[type=email]{flex:1 1 240px;font:inherit;font-size:17px;padding:12px 14px;b
 #msg{min-height:1.5em;margin:0;font-weight:700}
 #msg.bad{color:#8f2a10}
 .beta{border-top:2px solid var(--birch-ink);padding-top:14px}
-@media(max-width:760px){.get{grid-template-columns:1fr}}
 footer{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between;align-items:flex-start;padding-top:40px;padding-bottom:48px;color:var(--soft);font-size:14.5px}
 footer img{width:140px;height:auto}
 footer p{margin:0;max-width:52em}
@@ -377,9 +384,26 @@ footer p{margin:0;max-width:52em}
 
 <section class="band gut" aria-label="Plugin first" style="border-top:1px solid var(--line)">
  <div class="plug">
-  <h2>Plugin first. Hardware next.</h2>
-  <p>Before a single unit is built, the whole circuit runs as a plugin (VST3 and CLAP, plus AU on Mac) with one stereo channel. Put it on a channel in your DAW, play your own tracks and decide for yourself. Hover any knob and a bubble tells you what it does.</p>
+  <div class="plugtop">
+   <div>
+    <h2>Plugin first. Hardware next.</h2>
+    <p>Before a single unit is built, the whole circuit runs as a plugin (VST3 and CLAP, plus AU on Mac) with one stereo channel. Put it on a channel in your DAW, play your own tracks and decide for yourself.</p>
   <div class="ptabs"><div class="pbar" role="tablist" aria-label="Plugin screens"><button type="button" role="tab" aria-selected="true" data-t="0">Live sound</button><button type="button" role="tab" aria-selected="false" data-t="1">Presets</button><button type="button" role="tab" aria-selected="false" data-t="2">Cartridges</button><button type="button" role="tab" aria-selected="false" data-t="3">How to use</button><button type="button" role="tab" aria-selected="false" data-t="4">About</button></div><figure class="pt on" data-t="0"><img src="plugin-live.jpg" alt="The LIVE SOUND tab: a curve of what DULU changes in your track, or the spectrum in against out, the stereo picture, and what each section is doing in dB." width="950" height="840" loading="lazy"><figcaption>What DULU changes in your track, before and after: vinyl stage, top end and harmonics move as you turn the knobs.</figcaption></figure><figure class="pt" data-t="1"><img src="plugin-presets.jpg" alt="The PRESETS tab: the five starting settings, each with a LOAD button, and five slots to save your own." width="950" height="840" loading="lazy"><figcaption>The five presets from this page, one click to load, and five slots for your own.</figcaption></figure><figure class="pt" data-t="2"><img src="plugin-cartridges.jpg" alt="The CARTRIDGES tab: line drawings of the three cartridges with their figures." width="950" height="840" loading="lazy"><figcaption>The three needles each era is voiced after.</figcaption></figure><figure class="pt" data-t="3"><img src="plugin-howto.jpg" alt="The HOW TO USE tab: setup guides for a DAW, rekordbox, two decks and CDJs with a PC." width="950" height="840" loading="lazy"><figcaption>In a DAW, in rekordbox, on two decks, or with CDJs and a PC. Shown: rekordbox.</figcaption></figure><figure class="pt" data-t="4"><img src="plugin-about.jpg" alt="The ABOUT tab: what MAHA Soundsystems is, why DULU DULU DULU, and why the settings are what they are." width="950" height="840" loading="lazy"><figcaption>What MAHA is, why DULU, and why the settings are what they are.</figcaption></figure><p class="pver">The plugin, version 0.9.22. Every screen above is in the plugin.</p></div>
+   </div>
+   <div class="get birch" id="get">
+    <h3>Get the free plugin.</h3>
+    <p>Leave your email and we send the download link the day it is ready.</p>
+  <form id="signup" novalidate>
+    <label class="lab" for="email">Email</label>
+    <div class="field"><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required><button class="btn" id="send" type="submit">Send me the plugin</button></div>
+    <div class="os" role="radiogroup" aria-label="I make music on"><label><input type="radio" name="os" id="os-win" value="windows" checked>Windows</label><label><input type="radio" name="os" id="os-mac" value="mac">Mac</label></div>
+    <label class="tick" for="box"><input id="box" type="checkbox" checked><span>Keep me posted on the hardware build and listening sessions.</span></label>
+    <label class="tick" for="consent"><input id="consent" type="checkbox"><span>Email me the plugin link and news about DULU DULU DULU. I can unsubscribe at any time.</span></label>
+    <p id="msg" role="status" aria-live="polite"></p>
+   </form>
+    <p class="beta">DJ and want it before everyone else? We are picking 20 DJs for a closed beta over the holidays. <a href="https://instagram.com/mahasoundsystems"><b>DM @mahasoundsystems</b></a>.</p>
+   </div>
+  </div>
   <div class="road">
    <div class="now"><b>Plugin 0.9.22</b><span>Closed beta with 20 DJs over the holidays.</span></div>
    <div><b>Free release</b><span>Windows and Mac, by email.</span></div>
@@ -390,23 +414,6 @@ footer p{margin:0;max-width:52em}
  </div>
 </section>
 
-<section class="band birch gut" id="get" aria-label="Get the plugin">
- <div class="get">
-  <div>
-   <h2>Get the plugin.</h2>
-   <p>Free. Leave your email and we send the download link the day it is ready. Keep the box ticked to follow the hardware as it gets built.</p>
-   <p class="beta">DJ and want it before everyone else? We are picking 20 DJs for a closed beta over the holidays. <a href="https://instagram.com/mahasoundsystems"><b>DM @mahasoundsystems</b></a>.</p>
-  </div>
-  <form id="signup" novalidate>
-   <label class="lab" for="email">Email</label>
-   <div class="field"><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required><button class="btn" id="send" type="submit">Send me the plugin</button></div>
-   <div class="os" role="radiogroup" aria-label="I make music on"><label><input type="radio" name="os" id="os-win" value="windows" checked>Windows</label><label><input type="radio" name="os" id="os-mac" value="mac">Mac</label></div>
-   <label class="tick" for="box"><input id="box" type="checkbox" checked><span>Keep me posted on the hardware build and listening sessions.</span></label>
-   <label class="tick" for="consent"><input id="consent" type="checkbox"><span>Email me the plugin link and news about DULU DULU DULU. I can unsubscribe at any time.</span></label>
-   <p id="msg" role="status" aria-live="polite"></p>
-  </form>
- </div>
-</section>
 </main>
 
 <footer class="gut">
