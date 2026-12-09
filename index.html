@@ -74,10 +74,7 @@ nav .links a:hover,nav .links a[aria-current]{opacity:1;text-decoration:underlin
 .mixer li b{display:block;font-stretch:112%;font-size:19px}
 @media(max-width:760px){.mixer{grid-template-columns:1fr}}
 
-.plug{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
-.phone{background:#000;padding:10px;border-radius:30px;box-shadow:0 0 0 1px #333}
-.phone video{border-radius:22px;width:100%;aspect-ratio:9/16;object-fit:cover;background:#111}
-.sound{margin-top:10px;width:100%}
+.plug{max-width:980px}
 .plug h2{font-size:clamp(34px,4.4vw,60px);margin-bottom:16px}
 .plug p{color:var(--soft);max-width:38em}
 .plug figure{margin:26px 0 0}
@@ -119,7 +116,7 @@ footer p{margin:0;max-width:36em}
 <body>
 <nav class="gut" aria-label="Main">
  <a href="./"><img src="maha.png" alt="MAHA soundsystems" width="720" height="227"></a>
- <div class="links"><a href="./" aria-current="page">DULU DULU DULU</a><a href="deru/">DERU system</a><a class="opt" href="https://instagram.com/mahasoundsystems">Instagram</a><a href="#get"><b>Free plugin</b></a></div>
+ <div class="links"><a href="./" aria-current="page">DULU DULU DULU</a><a href="deru/">DERU Soundsystem</a><a class="opt" href="https://instagram.com/mahasoundsystems">Instagram</a><a href="#get"><b>Free plugin</b></a></div>
 </nav>
 
 <main>
@@ -181,10 +178,6 @@ footer p{margin:0;max-width:36em}
 <section class="band gut" aria-label="Plugin first">
  <div class="plug">
   <div>
-   <div class="phone"><video id="teaser" src="teaser.mp4" poster="teaser-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="35 second teaser"></video></div>
-   <button class="btn ghost sound" id="sound" type="button">Sound on</button>
-  </div>
-  <div>
    <h2>Plugin first. Hardware next.</h2>
    <p>Before a single unit is built, the whole circuit runs as a VST3 plugin with one stereo channel. Put it on a channel in your DAW, play your own tracks and decide for yourself. Hover any knob and a bubble tells you what it does.</p>
    <figure><img src="plugin-bubbles.jpg" alt="The plugin window with an info bubble open over the DYNAMICS knob" width="836" height="387" loading="lazy"><figcaption>The plugin, 0.9.9, with an info bubble open.</figcaption></figure>
@@ -192,7 +185,7 @@ footer p{margin:0;max-width:36em}
     <div class="now"><b>Plugin 0.9</b><span>Closed beta with 20 DJs over the holidays.</span></div>
     <div><b>Free release</b><span>Windows and Mac, by email.</span></div>
     <div><b>Prototype</b><span>One hand-built unit on real decks.</span></div>
-    <div><b>The box</b><span>Waitlist first.</span></div>
+    <div><b>The box</b><span>Shown in sessions, follow the project.</span></div>
    </div>
    <p class="note">Nothing here is version 1 until the prototype exists.</p>
   </div>
@@ -203,14 +196,14 @@ footer p{margin:0;max-width:36em}
  <div class="get">
   <div>
    <h2>Get the plugin.</h2>
-   <p>Free. Leave your email and we send the download link the day it is ready. Keep the waitlist box ticked to hear first when the hardware opens.</p>
+   <p>Free. Leave your email and we send the download link the day it is ready. Keep the box ticked to follow the hardware as it gets built.</p>
    <p class="beta">DJ and want it before everyone else? We are picking 20 DJs for a closed beta over the holidays. <a href="https://instagram.com/mahasoundsystems"><b>DM @mahasoundsystems</b></a>.</p>
   </div>
   <form id="signup" novalidate>
    <label class="lab" for="email">Email</label>
    <div class="field"><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required><button class="btn" id="send" type="submit">Send me the plugin</button></div>
    <div class="os" role="radiogroup" aria-label="I make music on"><label><input type="radio" name="os" id="os-win" value="windows" checked>Windows</label><label><input type="radio" name="os" id="os-mac" value="mac">Mac</label></div>
-   <label class="tick" for="box"><input id="box" type="checkbox" checked><span>Put me on the waitlist for the hardware. No payment, no commitment.</span></label>
+   <label class="tick" for="box"><input id="box" type="checkbox" checked><span>Keep me posted on the hardware build and listening sessions.</span></label>
    <label class="tick" for="consent"><input id="consent" type="checkbox"><span>Email me the plugin link and news about DULU DULU DULU. I can unsubscribe at any time.</span></label>
    <p id="msg" role="status" aria-live="polite"></p>
   </form>
@@ -220,8 +213,8 @@ footer p{margin:0;max-width:36em}
 
 <footer class="gut">
  <img src="maha.png" alt="MAHA soundsystems" width="720" height="227">
- <p>DULU DULU DULU is a design preview of a product in development. The top view is drawn from the build spec, and figures are design values from simulation. Not built yet.</p>
- <p><a href="deru/">DERU system</a> · <a href="https://instagram.com/mahasoundsystems">Instagram</a><br>Designed and built in Singapore.</p>
+ <p>DULU DULU DULU is a design preview of a hardware project in development. The unit is drawn from the build spec, and figures are design values from simulation. Not built yet. MAHA Soundsystems is an independent, non-commercial sound project for music in Singapore. Nothing on this site is for sale.</p>
+ <p><a href="deru/">DERU Soundsystem</a> · <a href="https://instagram.com/mahasoundsystems">Instagram</a><br>Designed and built in Singapore.</p>
 </footer>
 
 <script>
@@ -354,9 +347,6 @@ const ro = new ResizeObserver(() => { if (active >= 0) camera(STEPS[active].r, t
 ro.observe(U);
 apply(STEPS[0].t[0][1]); vb = fit(ALL); U.setAttribute('viewBox', vb.map(f1).join(' ')); pick();
 
-// ---------- teaser sound ----------
-const vid = $('teaser'), sb = $('sound');
-sb.addEventListener('click', () => { vid.muted = !vid.muted; if (!vid.muted) vid.play(); sb.textContent = vid.muted ? 'Sound on' : 'Sound off'; });
 
 // ---------- sign-up ----------
 // Paste the form service's address here (Formspree, Brevo...). While it is empty the form says so and sends nothing.
@@ -373,7 +363,7 @@ form.addEventListener('submit', async e => {
   try {
     const r = await fetch(SIGNUP_URL, {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify({email, os, waitlist, consent: true, source: 'dulu-page'})});
     if (!r.ok) throw new Error(r.status);
-    form.reset(); say(waitlist ? 'You are in, for the plugin and the hardware waitlist.' : 'You are in. The link comes the day the plugin is ready.');
+    form.reset(); say(waitlist ? 'You are in, for the plugin and the hardware news.' : 'You are in. The link comes the day the plugin is ready.');
   } catch (err) { say('That did not go through. Check your connection and try again.', 'bad'); }
   send.disabled = false;
 });
