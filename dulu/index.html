@@ -115,6 +115,14 @@ nav .links a:hover,nav .links a[aria-current]{opacity:1;text-decoration:underlin
 @media(max-width:860px){.cgrid{grid-template-columns:1fr;row-gap:44px}.cart{display:block}.cart svg{max-width:420px}}
 
 .mixer{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end;border-top:1px solid var(--line)}
+.setups{margin-top:clamp(40px,5vw,72px);border-top:1px solid var(--line);padding-top:28px}
+.sbar{display:flex;justify-content:space-between;align-items:center}.sbar .kick{margin:0}
+.snav{display:flex;gap:10px}.snav button{width:48px;height:48px;border:1.5px solid var(--birch);background:none;color:var(--birch);font-size:20px;cursor:pointer}.snav button:hover{background:var(--birch);color:#0c0c0d}
+.strack{display:grid;margin-top:22px}.slide{grid-area:1/1;margin:0;opacity:0;transform:translateX(30px);transition:opacity .5s,transform .6s cubic-bezier(.3,.7,.2,1);pointer-events:none}.slide.on{opacity:1;transform:none;pointer-events:auto}
+.slide svg{display:block;width:100%;height:min(40vw,60svh);min-height:150px;overflow:visible}
+.slide figcaption{margin-top:20px;font-size:17px;color:var(--soft);max-width:44em}.slide figcaption b{color:var(--ink)}
+.sdots{display:flex;gap:10px;margin-top:18px}.sdots button{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--dim);background:none;padding:0;cursor:pointer}.sdots button.on{background:var(--led);border-color:var(--led)}
+.setups .fine{font-size:14px;color:var(--dim);margin-top:18px}
 .mixer h2{font-size:clamp(40px,6.2vw,92px)}
 .mixer ul{list-style:none;margin:0;padding:0;display:grid;gap:18px}
 .mixer li{border-top:2px solid var(--birch);padding-top:12px;color:var(--soft)}
@@ -215,7 +223,7 @@ footer p{margin:0;max-width:52em}
    <h2>Plug in. Press DECK.</h2>
    <svg class="booth" viewBox="-10 -14 1090 540" role="img" aria-label="Top view of a DJ booth: a CDJ, the DULU DULU DULU strip, the mixer and a second CDJ. Both CDJs go into DULU and DULU goes into the mixer."><g fill="none" stroke="#8b8b93" stroke-width="5" font-family="Michroma,sans-serif" font-size="26" text-anchor="middle"><g transform="translate(0 0)"><rect x="0" y="0" width="329" height="453" rx="14"/><rect x="34" y="30" width="261" height="92" rx="6"/><circle cx="164.5" cy="268" r="118"/><circle cx="164.5" cy="268" r="58"/><rect x="34" y="404" width="58" height="28" rx="5"/><rect x="102" y="404" width="58" height="28" rx="5"/><text x="164.5" y="500">CDJ 1</text></g><g transform="translate(729 0)"><rect x="0" y="0" width="329" height="453" rx="14"/><rect x="34" y="30" width="261" height="92" rx="6"/><circle cx="164.5" cy="268" r="118"/><circle cx="164.5" cy="268" r="58"/><rect x="34" y="404" width="58" height="28" rx="5"/><rect x="102" y="404" width="58" height="28" rx="5"/><text x="164.5" y="500">CDJ 2</text></g><g transform="translate(379 0)"><rect x="0" y="0" width="340" height="453" rx="14"/><circle cx="60" cy="70" r="17"/><circle cx="60" cy="130" r="17"/><circle cx="60" cy="190" r="17"/><circle cx="133" cy="70" r="17"/><circle cx="133" cy="130" r="17"/><circle cx="133" cy="190" r="17"/><circle cx="206" cy="70" r="17"/><circle cx="206" cy="130" r="17"/><circle cx="206" cy="190" r="17"/><circle cx="279" cy="70" r="17"/><circle cx="279" cy="130" r="17"/><circle cx="279" cy="190" r="17"/><rect x="52" y="250" width="16" height="150" rx="3"/><rect x="125" y="250" width="16" height="150" rx="3"/><rect x="198" y="250" width="16" height="150" rx="3"/><rect x="271" y="250" width="16" height="150" rx="3"/><rect x="110" y="415" width="120" height="16" rx="3"/><text x="170.0" y="500">MIXER</text></g></g><g fill="none" stroke="#ff8a1f" stroke-width="4" stroke-dasharray="10 8"><path d="M300 30 V-6 H354 V20"/><path d="M760 30 V-6 H359 V20"/><path d="M358 440 V474 H420 V440"/></g><g><rect x="339" y="14" width="40" height="425" rx="4" fill="#ff8a1f" fill-opacity=".18" stroke="#ff8a1f" stroke-width="6"/><circle cx="351" cy="40" r="7" fill="#ff8a1f"/><circle cx="367" cy="40" r="7" fill="#ff8a1f"/><text x="359" y="500" fill="#ff8a1f" font-family="Michroma,sans-serif" font-size="26" text-anchor="middle">DULU</text></g></svg>
    <p>Each CDJ's RCA output goes into the back and comes out to your mixer. <b>DECK lit</b>: that deck runs through DULU. <b>DECK dark</b>, or the power off: a straight wire.</p>
-   <p>425 × 40 mm, as long as a CDJ-3000X base, so it fits the gap beside the mixer. <b>IN LEVEL</b> on the back matches your deck's output.</p>
+   <p>425 × 40 mm, shorter than a CDJ, so it fits the gap beside the mixer. <b>IN LEVEL</b> on the back matches your deck's output.</p>
   </article>
   <article class="card" data-step="2">
    <p class="kick">02 / 06 · CARTRIDGE</p>
@@ -353,6 +361,16 @@ footer p{margin:0;max-width:52em}
    <li><b>Built for the booth.</b>Real knobs, punch per deck, and a straight-through relay if anything fails mid-set.</li>
   </ul>
  </div>
+ <div class="setups" aria-roledescription="carousel" aria-label="Three booth setups with DULU DULU DULU">
+  <div class="sbar"><p class="kick">In your booth · <span id="sNum">1</span> / 3</p><div class="snav"><button type="button" id="sPrev" aria-label="Previous setup">←</button><button type="button" id="sNext" aria-label="Next setup">→</button></div></div>
+  <div class="strack" id="sTrack">
+   <figure class="slide on" data-k="cdjx,dulu,a9,cdjx"><svg role="img" aria-label="Top view, to scale: CDJ-3000X, DULU DULU DULU, DJM-A9, CDJ-3000X"></svg><figcaption><b>Two CDJ-3000X and a DJM-A9.</b> DULU stands between deck 1 and the mixer. Both decks run through it.</figcaption></figure>
+   <figure class="slide" data-k="cdj,dulu,xone,cdj"><svg role="img" aria-label="Top view, to scale: CDJ-3000, DULU DULU DULU, Xone:96, CDJ-3000"></svg><figcaption><b>Two CDJ-3000 and an Xone:96.</b> The same strip beside a fully analogue mixer.</figcaption></figure>
+   <figure class="slide" data-k="cdj,cdjx,dulu,v10,dulu,cdjx,cdj"><svg role="img" aria-label="Top view, to scale: CDJ-3000, CDJ-3000X, DULU DULU DULU, DJM-V10, DULU DULU DULU, CDJ-3000X, CDJ-3000"></svg><figcaption><b>Four decks, two DULU, a DJM-V10.</b> CDJ-3000X inside, CDJ-3000 outside. One DULU each side of the mixer takes the two decks on its side.</figcaption></figure>
+  </div>
+  <div class="sdots" id="sDots"></div>
+  <p class="fine">Our own outline drawings, to scale from each maker's published dimensions. Trademarks belong to their owners. MAHA is not affiliated with or endorsed by them.</p>
+ </div>
 </section>
 
 <section class="band gut" aria-label="Plugin first" style="border-top:1px solid var(--line)">
@@ -415,6 +433,7 @@ drawSyms();
 })();
 </script>
 <script src="../unit.js"></script>
+<script src="../booths.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -556,6 +575,14 @@ form.addEventListener('submit', async e => {
 document.querySelectorAll('.pbar button').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.t;
  document.querySelectorAll('.pbar button').forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));
  document.querySelectorAll('.ptabs figure').forEach(f=>f.classList.toggle('on',f.dataset.t===t));}));
+</script>
+<script>
+{const sl=[...document.querySelectorAll('.slide')],dots=document.getElementById('sDots');let i=0;
+sl.forEach((f,k)=>{BOOTHS.build(f.querySelector('svg'),f.dataset.k.split(','));const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Setup '+(k+1));b.onclick=()=>show(k);dots.appendChild(b);});
+function show(k){i=(k+sl.length)%sl.length;sl.forEach((f,n)=>{f.classList.toggle('on',n===i);f.setAttribute('aria-hidden',n!==i)});[...dots.children].forEach((d,n)=>d.classList.toggle('on',n===i));document.getElementById('sNum').textContent=i+1;}
+document.getElementById('sPrev').onclick=()=>show(i-1);document.getElementById('sNext').onclick=()=>show(i+1);
+let x0=null;const tr=document.getElementById('sTrack');tr.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});tr.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(i+(dx<0?1:-1));x0=null;});
+show(0);}
 </script>
 </body>
 </html>
