@@ -38,7 +38,12 @@
     let brush = '', s = 7;
     const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
     for (let k = 0; k < 46; k++) brush += `<rect x="${f(rnd() * 40)}" y="0" width="${f(.05 + rnd() * .16)}" height="40" fill="#fff" opacity="${(.012 + rnd() * .03).toFixed(3)}"/>`;
-    return `<defs>
+    return `<style>.cap,.rip{transform-box:fill-box;transform-origin:center}.rip{opacity:0;pointer-events:none}
+.tap .cap{animation:uPress .45s ease-out}.tap .rip{animation:uRip .8s ease-out}.tap.on>.glow{animation:uFlash .75s ease-out}
+@keyframes uPress{0%{transform:none}32%{transform:scale(.8)}100%{transform:none}}
+@keyframes uRip{0%{opacity:0;transform:scale(.7)}25%{opacity:.95}100%{opacity:0;transform:scale(2.1)}}
+@keyframes uFlash{0%,30%{opacity:0}55%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.tap .cap,.tap .rip,.tap.on>.glow{animation:none}}</style><defs>
 <filter id="uBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.1"/></filter>
 <filter id="uBlurBig" x="-50%" y="-20%" width="200%" height="140%"><feGaussianBlur stdDeviation="4"/></filter>
 <pattern id="uBrush" width="40" height="40" patternUnits="userSpaceOnUse">${brush}</pattern>
@@ -92,14 +97,14 @@
   // a push button with a lit ring, its label printed beside it
   function btn(id, x, y, label, side) {
     const r = 3.1;
-    return `<g id="${id}">${shadowOf(x, y, r, 2, .6)}<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="url(#uBezel)"/><circle cx="${f(x - .25)}" cy="${f(y - .3)}" r="${r - .75}" fill="url(#uLens)"/>${glow(x - .25, y - .3, 5.5, 'uO')}</g>` +
+    return `<g id="${id}">${shadowOf(x, y, r, 2, .6)}<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="url(#uBezel)"/><circle class="cap" cx="${f(x - .25)}" cy="${f(y - .3)}" r="${r - .75}" fill="url(#uLens)"/>${glow(x - .25, y - .3, 5.5, 'uO')}<circle class="rip" cx="${f(x - .25)}" cy="${f(y - .3)}" r="${r}" fill="none" stroke="#ff9a2e" stroke-width=".35"/></g>` +
       (label ? T(side === 'l' ? x - 4.4 : x + 4.4, y + .65, label, 1.75, {a: side === 'l' ? 'end' : 'start', ls: .12}) : '');
   }
   function led(id, x, y, g) {
     return `<g id="${id}"><circle cx="${f(x)}" cy="${f(y)}" r="2.15" fill="url(#uBezel)"/><circle cx="${f(x)}" cy="${f(y)}" r="1.6" fill="url(#uLens)"/><circle cx="${f(x - .5)}" cy="${f(y - .55)}" r=".4" fill="#fff" opacity=".25"/>${glow(x, y, 5.2, g || 'uO')}</g>`;
   }
   function deck(id, x, y, n) {
-    return `<g id="${id}">${shadowOf(x, y, 5.8, 3, .65)}<circle cx="${f(x)}" cy="${f(y)}" r="5.8" fill="url(#uBezel)"/><circle cx="${f(x - .4)}" cy="${f(y - .5)}" r="4.7" fill="url(#uCap)"/>${glow(x - .4, y - .5, 8.5, 'uW')}<circle cx="${f(x - .4)}" cy="${f(y - .5)}" r="1" fill="#d5d9e0"/></g>` +
+    return `<g id="${id}">${shadowOf(x, y, 5.8, 3, .65)}<circle cx="${f(x)}" cy="${f(y)}" r="5.8" fill="url(#uBezel)"/><circle class="cap" cx="${f(x - .4)}" cy="${f(y - .5)}" r="4.7" fill="url(#uCap)"/>${glow(x - .4, y - .5, 8.5, 'uW')}<circle cx="${f(x - .4)}" cy="${f(y - .5)}" r="1" fill="#d5d9e0"/><circle class="rip" cx="${f(x - .4)}" cy="${f(y - .5)}" r="5.8" fill="none" stroke="#f3f1ea" stroke-width=".4"/></g>` +
       T(x, y + 12.2, 'DECK ' + n, 1.9, {ls: .15});
   }
   // a 12AU7 in its 23 mm hole: glass, the two triodes, mica, the getter at the top
@@ -211,7 +216,12 @@
       const setKnob = (id, a) => { const p = $(id + 'p'); if (p) p.style.transform = `rotate(${a}deg)`; };
       const lit = (id, on, g) => { const e = $(id); if (!e) return; e.classList.toggle('on', !!on); if (g) e.querySelector('.glow').setAttribute('fill', `url(#${g})`); };
       let cur = {...base};
+      // a button that goes from dark to lit is shown being pressed: the cap dips, a ring spreads, then the light comes on
+      const KEYS = {d1: 'deck1', d2: 'deck2', worn: 'worn', hv1: 'hv1', hv2: 'hv2', sn1: 'sn1', sn2: 'sn2', hot: 'hot'};
+      const tap = id => { const e = $(id); if (!e) return; e.classList.remove('tap'); void e.getBoundingClientRect(); e.classList.add('tap'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('tap'), 900); };
       const apply = s => {
+        const pressed = Object.keys(KEYS).filter(k => k in s && s[k] && !cur[k]);
+        if (pressed.length && pressed.length <= 2) pressed.forEach(k => tap(KEYS[k]));
         const c = cur = {...cur, ...s}, on = c.d1 || c.d2;
         lit('deck1', c.d1); lit('deck2', c.d2);
         setKnob('era', EA[c.era]); lit('worn', c.worn);
