@@ -3,371 +3,147 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DULU DULU DULU by MAHA</title>
-<meta name="claude:search" content="Product page for DULU DULU DULU by MAHA Soundsystems, an analogue strip with valve warmth, vinyl cartridge colour and peak lift that sits between digital DJ decks and the mixer. The page opens on a drawn top view of the unit; scrolling zooms into each section while knobs turn and buttons light to show how it works. Visitors can sign up by email for the free plugin version and the hardware waitlist. Dark anodised look with birch-coloured bands, like a scroll-driven product tour.">
-<meta name="description" content="DULU DULU DULU: valve warmth, vinyl cartridge colour and punch for two digital decks. Free plugin first, hardware next. By MAHA Soundsystems, Singapore.">
+<title>MAHA Soundsystems</title>
+<script>if (location.hash === '#get') location.replace('dulu/#get');</script>
+<meta name="claude:search" content="Home page of MAHA Soundsystems, an independent non-commercial sound project from Singapore. The first screen is split in two: Soundsystems on birch, with the drawing of the DERU Soundsystem stack, and DJ devices on black, with the DULU DULU DULU strip standing upright with its valves lit. Below, what the project is and how to follow it.">
+<meta name="description" content="MAHA Soundsystems: soundsystems and DJ devices, designed by a DJ and built by hand in Singapore. An independent sound project.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Michroma&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Michroma&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: a product page for DJs, blunt and technical, no hype
-   IDEA the page is the unit's own top panel, read left to right along the signal path printed on the box
-   PICTURE a drawn top view of the whole strip, sticky, zooming section by section while knobs turn and lights come on
-   COLOUR anodised black ground, birch #e8e0ce from the MAHA logo, LED orange and green only where the box lights up
-   TYPE Archivo expanded 800 for headlines, Archivo for text, Michroma for the panel legends
-   LAYOUT first screen: top view across the width, headline card under it; phone: same order, the view zooms tighter */
-:root{color-scheme:dark;--bg:#0c0c0d;--ink:#f1ede4;--soft:#b8b3a8;--dim:#86817a;--birch:#e8e0ce;--birch-ink:#1e1d1b;--led:#f5820b;--line:#2b2b2e}
+/* VOICE a DJ's own sound project: short, sure, a little rough; never a shop
+   IDEA two sides of one bench: boxes you hear in the room, devices you touch in the booth
+   PICTURE the first screen split down the middle: birch with the DERU stack drawing, black with the DULU strip lit
+   COLOUR birch #e8e0ce and near-black #0c0c0d as the two halves, rust and LED orange as the only accents
+   TYPE Archivo expanded 900 for the names, Archivo for text, Michroma for small labels
+   LAYOUT first screen: one line of intro over two equal halves; phone: the halves stack */
+:root{--bg:#0c0c0d;--ink:#f1ede4;--soft:#b9b4a9;--birch:#e8e0ce;--birch-ink:#1e1d1b;--rust:#9a4a1f;--led:#ff8a10;--line:#2b2b2e}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-img,video{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--led);outline-offset:3px}
-h1,h2,h3{margin:0;font-stretch:125%;font-weight:800;letter-spacing:-.02em;line-height:1.03;text-wrap:balance}
+h1,h2,h3{margin:0;font-stretch:125%;font-weight:800;letter-spacing:-.02em;line-height:1.02;text-wrap:balance}
 .gut{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;background:var(--birch);color:var(--birch-ink);font:inherit;font-weight:800;font-stretch:112%;text-decoration:none;border:0;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;background:var(--birch);color:var(--birch-ink);font-weight:800;font-stretch:112%;text-decoration:none}
 .btn:hover{background:#fff}
 .btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
 .btn.ghost:hover{background:var(--ink);color:var(--bg)}
-nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px;background:linear-gradient(var(--bg) 65%,rgba(12,12,13,0))}
+.lbl{font:400 12px/1.3 Michroma,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:62px}
 nav img{width:118px;height:auto}
 nav .links{display:flex;gap:clamp(12px,2.4vw,28px);align-items:center;font-size:15px}
-nav .links a{text-decoration:none;opacity:.8;white-space:nowrap}
-nav .links a:hover,nav .links a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:5px}
-@media(max-width:560px){nav .links .opt,nav .links [aria-current]{display:none}nav img{width:96px}}
+nav .links a{text-decoration:none;opacity:.85;white-space:nowrap}
+nav .links a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+@media(max-width:600px){nav .links .opt{display:none}nav img{width:92px}nav .links{gap:14px;font-size:14px}}
 
-.story{position:relative}
-.stage{position:sticky;top:0;height:100svh;overflow:hidden}
-.view{position:absolute;left:0;right:0;top:70px;height:calc(48svh - 40px)}
-.view svg{width:100%;height:100%;display:block}
-.path{position:absolute;left:0;right:0;top:calc(48svh + 40px);display:flex;gap:6px 22px;flex-wrap:wrap;font-family:Michroma,sans-serif;font-size:13px;color:var(--dim)}
-.path span.on{color:var(--birch)}
-.path span.on::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--led);margin-right:8px;vertical-align:1px;box-shadow:0 0 10px var(--led)}
-.tag{position:absolute;right:max(5vw,16px);top:calc(48svh + 40px);font-size:13px;color:var(--dim)}
-.steps{position:relative;margin-top:-100svh}
-.step{min-height:100svh;display:flex;align-items:flex-end;padding-bottom:5svh;pointer-events:none}
-.card{pointer-events:auto;max-width:620px;background:rgba(12,12,13,.94);padding-top:18px}
-.card h2{font-size:clamp(28px,3.6vw,46px);margin-bottom:12px}
-.card p{margin:0 0 10px;color:var(--soft)}
-.card p b{color:var(--ink)}
-.card .why{color:var(--ink);border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
-.card .why b{color:var(--led);margin-right:8px}
-.hero .card{max-width:min(100%,940px)}
-.hero h1{font-size:clamp(34px,4.6vw,64px);margin-bottom:12px}
-.hero .lede{font-size:clamp(17px,1.5vw,19px);max-width:34em}
-.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
-@media(max-width:600px){.view{top:60px;height:30svh}.path{top:calc(30svh + 66px);font-size:11px;gap:4px 14px}.tag{display:none}.step{padding-bottom:3svh}.card h2{font-size:26px}.card p{font-size:16px}}
+.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:10px 32px;flex-wrap:wrap;padding-top:6px;padding-bottom:20px}
+.intro h1{font-size:clamp(28px,3.3vw,50px);font-weight:900}
+.intro p{margin:0;color:var(--soft);max-width:25em;font-size:16px}
 
-.glow{opacity:0;transition:opacity .45s}
-.on>.glow{opacity:1}
-.ptr{transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.split{display:grid;grid-template-columns:1fr 1fr;height:max(640px,calc(100svh - 62px - 110px))}
+.side{position:relative;display:grid;grid-template-rows:auto 1fr auto;text-decoration:none;padding:clamp(18px,2.6vw,36px) clamp(18px,3vw,44px);overflow:hidden}
+.side .lbl{display:flex;justify-content:space-between}
+.side h2{font-size:clamp(34px,3.9vw,64px);font-weight:900;line-height:.92;margin-top:12px;white-space:nowrap}
+.side h2 small{display:block;font-size:.36em;font-weight:800;letter-spacing:-.01em;margin-top:.3em}
+.side .pic{position:relative;min-height:0}
+.side .pic>img,.side .pic>svg{position:absolute;left:0;top:16px;width:100%;height:calc(100% - 32px);object-fit:contain;display:block;overflow:visible}
+.side .foot{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-top:2px solid currentColor;padding-top:14px}
+.side .foot p{margin:0;max-width:22em}
+.side .go{font-weight:800;font-stretch:112%;white-space:nowrap;display:inline-flex;align-items:center;gap:10px}
+.side .go::after{content:"→";transition:transform .25s}
+.side:hover .go::after{transform:translateX(6px)}
+.snd{background:var(--birch);color:var(--birch-ink)}
+.snd .lbl{color:var(--rust)}
+.dj{background:radial-gradient(55% 60% at 50% 55%,#222226,#0c0c0d 75%);color:var(--ink)}
+.dj .lbl{color:var(--led)}
+.dj .foot p{color:var(--soft)}
+@media(max-width:860px){.split{grid-template-columns:1fr;height:auto}.side .pic{height:62svh}.side h2{white-space:normal;font-size:clamp(34px,10vw,56px)}.side h2 small{font-size:16px}.side .foot{flex-direction:column;align-items:flex-start}.side .lbl{font-size:10.5px}}
+
+.glow{opacity:0;transition:opacity .45s}.on>.glow{opacity:1}
 .beat>.glow{animation:beat .484s infinite}
-@keyframes beat{0%{opacity:1}55%{opacity:.12}100%{opacity:.12}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ptr,.glow{transition:none}.beat>.glow{animation:none;opacity:1}}
+@keyframes beat{0%{opacity:1}55%{opacity:.1}100%{opacity:.1}}
+@media(prefers-reduced-motion:reduce){.beat>.glow{animation:none;opacity:1}}
 
-.band{padding-top:clamp(48px,7vw,104px);padding-bottom:clamp(48px,7vw,104px)}
-.birch{background:var(--birch);color:var(--birch-ink)}
-.mixer{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end}
-.mixer h2{font-size:clamp(40px,6.2vw,92px)}
-.mixer ul{list-style:none;margin:0;padding:0;display:grid;gap:18px}
-.mixer li{border-top:2px solid var(--birch-ink);padding-top:12px}
-.mixer li b{display:block;font-stretch:112%;font-size:19px}
-@media(max-width:760px){.mixer{grid-template-columns:1fr}}
+.what{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);border-top:1px solid var(--line);padding-top:clamp(52px,7vw,104px);padding-bottom:clamp(52px,7vw,104px)}
+.what h2{font-size:clamp(38px,5.4vw,84px)}
+.pts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 36px;align-content:start}
+.pts div{border-top:2px solid var(--birch);padding-top:12px}
+.pts b{display:block;font-stretch:115%;font-weight:800;font-size:clamp(19px,1.7vw,24px);margin-bottom:6px}
+.pts p{margin:0;color:var(--soft)}
+@media(max-width:860px){.what{grid-template-columns:1fr}}
+@media(max-width:520px){.pts{grid-template-columns:1fr}}
 
-.plug{max-width:980px}
-.plug h2{font-size:clamp(34px,4.4vw,60px);margin-bottom:16px}
-.plug p{color:var(--soft);max-width:38em}
-.plug figure{margin:26px 0 0}
-.plug figcaption{font-size:14px;color:var(--dim);margin-top:8px}
-.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:34px;border-top:1px solid var(--line)}
-.road div{padding:16px 16px 0 0;position:relative}
-.road div::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:#444}
-.road div.now::before{background:var(--led);box-shadow:0 0 12px var(--led)}
-.road b{display:block;font-stretch:112%}
-.road span{font-size:15px;color:var(--soft)}
-.note{font-size:15px;color:var(--dim);margin-top:22px}
-@media(max-width:760px){.plug{grid-template-columns:1fr}.phone{max-width:280px}.road{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}}
-
-.get{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
-.get h2{font-size:clamp(40px,6vw,88px);margin-bottom:16px}
-.get p{max-width:30em;margin:0 0 14px}
-form{display:grid;gap:16px;align-content:start}
-.lab{font-weight:700}
-.field{display:flex;flex-wrap:wrap;gap:10px}
-input[type=email]{flex:1 1 240px;font:inherit;font-size:17px;padding:12px 14px;border:2px solid var(--birch-ink);background:#f7f3ea;color:var(--birch-ink);border-radius:0}
-.get .btn{background:var(--birch-ink);color:var(--birch)}
-.get .btn:hover{background:#000}
-.os{display:flex;border:2px solid var(--birch-ink);width:max-content}
-.os label{padding:9px 18px;cursor:pointer;font-weight:700;position:relative}
-.os input{position:absolute;opacity:0;pointer-events:none}
-.os label:has(input:checked){background:var(--birch-ink);color:var(--birch)}
-.os label:has(input:focus-visible){outline:3px solid var(--led)}
-.tick{display:flex;gap:10px;align-items:flex-start}
-.tick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--birch-ink);flex:none}
-#msg{min-height:1.5em;margin:0;font-weight:700}
-#msg.bad{color:#8f2a10}
-.beta{border-top:2px solid var(--birch-ink);padding-top:14px}
-@media(max-width:760px){.get{grid-template-columns:1fr}}
-footer{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between;align-items:flex-start;padding-top:40px;padding-bottom:48px;color:var(--soft);font-size:15px}
+.follow{background:var(--birch);color:var(--birch-ink);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end;padding-top:clamp(52px,7vw,104px);padding-bottom:clamp(52px,7vw,104px)}
+.follow h2{font-size:clamp(46px,7vw,112px);font-weight:900}
+.follow p{margin:0 0 16px;max-width:30em}
+.follow .btn{background:var(--birch-ink);color:var(--birch)}
+.follow .btn:hover{background:#000}
+.follow .btn.ghost{background:none;color:var(--birch-ink);box-shadow:inset 0 0 0 1.5px var(--birch-ink)}
+.follow .btn.ghost:hover{background:var(--birch-ink);color:var(--birch)}
+.follow .row{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:760px){.follow{grid-template-columns:1fr}}
+footer{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between;align-items:flex-start;padding-top:40px;padding-bottom:48px;color:var(--soft);font-size:14.5px}
 footer img{width:140px;height:auto}
-footer p{margin:0;max-width:36em}
+footer p{margin:0;max-width:40em}
 </style>
 </head>
 <body>
 <nav class="gut" aria-label="Main">
- <a href="./"><img src="maha.png" alt="MAHA soundsystems" width="720" height="227"></a>
- <div class="links"><a href="./" aria-current="page">DULU DULU DULU</a><a href="deru/">DERU Soundsystem</a><a class="opt" href="https://instagram.com/mahasoundsystems">Instagram</a><a href="#get"><b>Free plugin</b></a></div>
+ <a href="./" aria-current="page"><img src="maha.png" alt="MAHA soundsystems, home" width="720" height="227"></a>
+ <div class="links"><a href="deru/">Soundsystems</a><a href="dulu/">DJ devices</a><a class="opt" href="https://instagram.com/mahasoundsystems">Instagram</a></div>
 </nav>
 
 <main>
-<section class="story" aria-label="The unit, section by section">
- <div class="stage">
-  <div class="view gut"><svg id="unit" viewBox="-24 -24 2261 288" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Top view of DULU DULU DULU: DECK buttons, CARTRIDGE, two DYNAMICS sections, WARMTH and two valves, joined by a signal path"></svg></div>
-  <div class="path gut" id="path"><span data-s="1">IN</span><span data-s="2">CARTRIDGE</span><span data-s="3">DYNAMICS</span><span data-s="4">WARMTH</span><span data-s="5">OUT</span></div>
-  <div class="tag">Design preview, drawn from the build spec. Not a photo.</div>
- </div>
- <div class="steps gut">
-  <article class="step hero"><div class="card">
-   <h1>Digital decks. Analogue soul.</h1>
-   <p class="lede">An analogue strip that sits between your CDJs and your mixer. Vinyl cartridge colour, more punch, and a real valve on every deck. Scroll and it shows you how.</p>
-   <div class="row"><a class="btn" href="#get">Get the free plugin</a><a class="btn ghost" href="#s1">How it works</a></div>
-  </div></article>
-  <article class="step" id="s1"><div class="card">
-   <h2>Plug in. Press DECK.</h2>
-   <p>Each CDJ's RCA output goes into the back of the strip and comes out to the mixer. <b>DECK lit</b>: that deck runs through DULU. <b>DECK dark</b>, or the power off: straight through on a relay, untouched.</p>
-   <p>425 mm long, the depth of a CDJ-3000X base, and 40 mm wide. It fits the gap beside the mixer.</p>
-  </div></article>
-  <article class="step"><div class="card">
-   <h2>Pick the decade of the needle.</h2>
-   <p><b>ERA</b> gives your files the colour of a vinyl cartridge from the 90s, 80s or 70s, each modelled on a classic DJ cartridge. Each one narrows the stereo a little, softens the top and adds grit. 00s is clean. <b>WORN</b> pushes it half as far again.</p>
-   <p class="why"><b>Why</b>It brings the sound of vinyl to digital files.</p>
-  </div></article>
-  <article class="step"><div class="card">
-   <h2>Punch, per deck.</h2>
-   <p><b>PEAK LIFT</b> raises the kicks by up to 4.5 dB, on each deck on its own. <b>HEAVIER</b> holds the lift longer, so kicks land with weight. <b>SNAPPIER</b> gives hats and snares the full lift. The punch light flashes on every hit it lifts.</p>
-   <p class="why"><b>Why</b>Heavy masters come back to life, on small and big systems, when you want more punch.</p>
-  </div></article>
-  <article class="step"><div class="card">
-   <h2>A real valve on every deck.</h2>
-   <p>One <b>12AU7</b> per deck, blended in from 0 to 500 % of the valve's own tone. <b>HOTTER</b> drives it 3 dB harder and takes the same off after it. The valve tone light shows how much is going in.</p>
-   <p class="why"><b>Why</b>That gooey analogue sound. It smooths everything and makes your set sound different.</p>
-  </div></article>
-  <article class="step"><div class="card">
-   <h2>Colour, not volume.</h2>
-   <p>A <b>level lock</b> holds the loudness out to the loudness in, whatever you dial, so you judge the sound and not a volume jump. The kicks keep their lift. <b>warm</b> goes green when the valves are ready, in under a minute. <b>peak</b> goes orange when the limiter rounds a peak.</p>
-  </div></article>
-  <article class="step"><div class="card">
-   <h2>Now hear it on your own tracks.</h2>
-   <p>The plugin is this panel for one deck. Free, for Windows and Mac, with an info bubble on every knob.</p>
-   <div class="row"><a class="btn" href="#get">Get the free plugin</a></div>
-  </div></article>
+<header class="intro gut">
+ <h1>Sound for the rooms Asia plays in.</h1>
+ <p>An independent sound project from Singapore. Speakers and DJ devices, designed by a DJ and built by hand.</p>
+</header>
+
+<section class="split" aria-label="The two sides of MAHA">
+ <a class="side snd" href="deru/">
+  <div><p class="lbl"><span>01 · Soundsystems</span><span>In the room</span></p>
+  <h2>DERU<small>Soundsystem</small></h2></div>
+  <div class="pic"><img src="deru/stack.svg" alt="Line drawing of the DERU stack: a coaxial top on a 12 inch sub" width="376" height="640"></div>
+  <div class="foot"><p>GREAT ROAR. Four boxes, one system. 30 Hz to 18 kHz from two coaxial tops on two 12 inch subs.</p><span class="go">See the system</span></div>
+ </a>
+ <a class="side dj" href="dulu/">
+  <div><p class="lbl"><span>02 · DJ devices</span><span>In the booth</span></p>
+  <h2>DULU DULU DULU<small>Digital decks. Analogue soul.</small></h2></div>
+  <div class="pic"><svg id="unit" role="img" aria-label="The DULU DULU DULU strip standing upright with its two valves lit"></svg></div>
+  <div class="foot"><p>A valve strip between your CDJs and your mixer: cartridge colour, punch and a real valve per deck. Plugin first, free.</p><span class="go">See how it works</span></div>
+ </a>
+</section>
+
+<section class="what gut" aria-label="What MAHA is">
+ <h2>No shop. A sound lab.</h2>
+ <div class="pts">
+  <div><b>Built by a DJ.</b><p>Every box and every knob starts from what works in a real booth and a real room, not from a catalogue.</p></div>
+  <div><b>Systems, not speakers.</b><p>Each top is voiced with its sub, each device with the decks it sits beside. They are designed as a whole.</p></div>
+  <div><b>Shown, played, shared.</b><p>The work is heard at listening sessions and in DJ sets around Singapore. Plugins are free.</p></div>
+  <div><b>For the scene here.</b><p>Indoor, compact, multi-use rooms: a café by day, a bar by night. MAHA is built for those rooms and the people who play them.</p></div>
  </div>
 </section>
 
-<section class="band birch gut" aria-label="Keep your mixer">
- <div class="mixer">
-  <h2>Keep your mixer. Add the warmth.</h2>
-  <ul>
-   <li><b>No new mixer.</b>A valve mixer replaces the one you love and only does warmth. DULU sits beside yours and does three jobs.</li>
-   <li><b>No magic.</b>Every figure here comes from the circuit model in the build spec. Nothing is claimed that the plugin won't let you hear.</li>
-   <li><b>Built for the booth.</b>Real knobs, punch per deck, and a straight-through relay if anything fails mid-set.</li>
-  </ul>
- </div>
-</section>
-
-<section class="band gut" aria-label="Plugin first">
- <div class="plug">
-  <div>
-   <h2>Plugin first. Hardware next.</h2>
-   <p>Before a single unit is built, the whole circuit runs as a VST3 plugin with one stereo channel. Put it on a channel in your DAW, play your own tracks and decide for yourself. Hover any knob and a bubble tells you what it does.</p>
-   <figure><img src="plugin-bubbles.jpg" alt="The plugin window with an info bubble open over the DYNAMICS knob" width="836" height="387" loading="lazy"><figcaption>The plugin, 0.9.9, with an info bubble open.</figcaption></figure>
-   <div class="road">
-    <div class="now"><b>Plugin 0.9</b><span>Closed beta with 20 DJs over the holidays.</span></div>
-    <div><b>Free release</b><span>Windows and Mac, by email.</span></div>
-    <div><b>Prototype</b><span>One hand-built unit on real decks.</span></div>
-    <div><b>The box</b><span>Shown in sessions, follow the project.</span></div>
-   </div>
-   <p class="note">Nothing here is version 1 until the prototype exists.</p>
-  </div>
- </div>
-</section>
-
-<section class="band birch gut" id="get" aria-label="Get the plugin">
- <div class="get">
-  <div>
-   <h2>Get the plugin.</h2>
-   <p>Free. Leave your email and we send the download link the day it is ready. Keep the box ticked to follow the hardware as it gets built.</p>
-   <p class="beta">DJ and want it before everyone else? We are picking 20 DJs for a closed beta over the holidays. <a href="https://instagram.com/mahasoundsystems"><b>DM @mahasoundsystems</b></a>.</p>
-  </div>
-  <form id="signup" novalidate>
-   <label class="lab" for="email">Email</label>
-   <div class="field"><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required><button class="btn" id="send" type="submit">Send me the plugin</button></div>
-   <div class="os" role="radiogroup" aria-label="I make music on"><label><input type="radio" name="os" id="os-win" value="windows" checked>Windows</label><label><input type="radio" name="os" id="os-mac" value="mac">Mac</label></div>
-   <label class="tick" for="box"><input id="box" type="checkbox" checked><span>Keep me posted on the hardware build and listening sessions.</span></label>
-   <label class="tick" for="consent"><input id="consent" type="checkbox"><span>Email me the plugin link and news about DULU DULU DULU. I can unsubscribe at any time.</span></label>
-   <p id="msg" role="status" aria-live="polite"></p>
-  </form>
+<section class="follow gut" aria-label="Follow the project">
+ <h2>Follow the build.</h2>
+ <div>
+  <p>New boxes, devices, sessions and the free plugin: all of it lands on Instagram first.</p>
+  <div class="row"><a class="btn" href="https://instagram.com/mahasoundsystems">@mahasoundsystems</a><a class="btn ghost" href="dulu/#get">Get the free plugin</a></div>
  </div>
 </section>
 </main>
 
 <footer class="gut">
  <img src="maha.png" alt="MAHA soundsystems" width="720" height="227">
- <p>DULU DULU DULU is a design preview of a hardware project in development. The unit is drawn from the build spec, and figures are design values from simulation. Not built yet. MAHA Soundsystems is an independent, non-commercial sound project for music in Singapore. Nothing on this site is for sale.</p>
- <p><a href="deru/">DERU Soundsystem</a> · <a href="https://instagram.com/mahasoundsystems">Instagram</a><br>Designed and built in Singapore.</p>
+ <p>MAHA Soundsystems is an independent, non-commercial sound project for music in Singapore. Nothing on this site is for sale. Drawings are design previews from the build specs.</p>
+ <p><a href="deru/">DERU Soundsystem</a> · <a href="dulu/">DULU DULU DULU</a> · <a href="https://instagram.com/mahasoundsystems">Instagram</a><br>Designed and built in Singapore.</p>
 </footer>
-
+<script src="unit.js"></script>
 <script>
-{
-// ---------- the top panel, drawn horizontally: DJ end on the left, valves on the right ----------
-const L = 2213, Wd = 240, T = "#d9d4c8";
-const ang = a => (a - 90) * Math.PI / 180;
-const pt = (x, y, r, a) => [x + r * Math.cos(ang(a)), y + r * Math.sin(ang(a))];
-const f1 = n => n.toFixed(1);
-const txt = (x, y, s, size, anchor, extra) => `<text x="${f1(x)}" y="${f1(y)}" font-size="${size}" text-anchor="${anchor || 'middle'}" ${extra || ''}>${s}</text>`;
-let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-let brush = ''; for (let k = 0; k < 70; k++) brush += `<rect x="0" y="${f1(rnd() * 60)}" width="900" height="${f1(.4 + rnd() * .9)}" fill="#fff" opacity="${(.01 + rnd() * .035).toFixed(3)}"/>`;
-let svg = `<defs>
- <pattern id="pBrush" width="900" height="60" patternUnits="userSpaceOnUse">${brush}</pattern>
- <linearGradient id="gPanel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#252528"/><stop offset=".5" stop-color="#19191b"/><stop offset="1" stop-color="#121214"/></linearGradient>
- <radialGradient id="gSh"><stop offset=".55" stop-color="#000" stop-opacity=".75"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
- <radialGradient id="gCap" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#58585d"/><stop offset=".45" stop-color="#232326"/><stop offset="1" stop-color="#0c0c0d"/></radialGradient>
- <radialGradient id="gSkirt"><stop offset=".7" stop-color="#1b1b1d"/><stop offset="1" stop-color="#050506"/></radialGradient>
- <linearGradient id="gBezel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c3c5ca"/><stop offset=".5" stop-color="#4a4b50"/><stop offset="1" stop-color="#a3a5ab"/></linearGradient>
- <radialGradient id="gLens" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#3a3a3c"/><stop offset="1" stop-color="#070707"/></radialGradient>
- <radialGradient id="gO"><stop offset="0" stop-color="#ffe0bd"/><stop offset=".33" stop-color="#f5820b"/><stop offset="1" stop-color="#f5820b" stop-opacity="0"/></radialGradient>
- <radialGradient id="gG"><stop offset="0" stop-color="#d4ffe1"/><stop offset=".33" stop-color="#1db954"/><stop offset="1" stop-color="#1db954" stop-opacity="0"/></radialGradient>
- <radialGradient id="gY"><stop offset="0" stop-color="#fff6c4"/><stop offset=".33" stop-color="#f5d10b"/><stop offset="1" stop-color="#f5d10b" stop-opacity="0"/></radialGradient>
- <radialGradient id="gW"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#e9f1ff" stop-opacity=".9"/><stop offset="1" stop-color="#e9f1ff" stop-opacity="0"/></radialGradient>
- <radialGradient id="gGlass" cx=".42" cy=".38" r=".62"><stop offset="0" stop-color="#3b3a38" stop-opacity=".45"/><stop offset=".8" stop-color="#151413" stop-opacity=".6"/><stop offset="1" stop-color="#5d5a55"/></radialGradient>
- <radialGradient id="gHeat"><stop offset=".25" stop-color="#ffc47a"/><stop offset=".62" stop-color="#e8681a" stop-opacity=".85"/><stop offset="1" stop-color="#e8681a" stop-opacity="0"/></radialGradient>
- <radialGradient id="gGetter" cx=".38" cy=".32" r=".7"><stop offset="0" stop-color="#dcdee2"/><stop offset=".5" stop-color="#7d8086"/><stop offset="1" stop-color="#2b2c2f"/></radialGradient>
- <linearGradient id="gRail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4a4e"/><stop offset=".5" stop-color="#141415"/><stop offset="1" stop-color="#2c2c2e"/></linearGradient>
- <marker id="mA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${T}"/></marker>
-</defs>`;
-// cast shadow in three soft layers, then the body, brushed face and edge light
-svg += [[14, .18], [8, .25], [3, .35]].map(([g, o]) => `<rect x="${12 - g}" y="${22 - g}" width="${L - 24 + 2 * g}" height="${Wd + 2 * g - 8}" rx="${12 + g}" fill="#000" opacity="${o}"/>`).join('');
-svg += `<rect width="${L}" height="${Wd}" rx="9" fill="url(#gPanel)"/><rect width="${L}" height="${Wd}" rx="9" fill="url(#pBrush)"/>
-<rect x="1" y="1" width="${L - 2}" height="${Wd - 2}" rx="8.5" fill="none" stroke="#46464b" stroke-width="1.5"/><path d="M10 2.5H${L - 10}" stroke="#77777d" stroke-width="1.2" opacity=".6"/>`;
-// signal path: IN low through CARTRIDGE, high through DYNAMICS, low through WARMTH, high to the valves and OUT
-const yb = 218, yt = 22;
-svg += `<g fill="none" stroke="${T}" stroke-width="2.2" opacity=".85" marker-end="url(#mA)">
-<path d="M75 170V${yb}H312"/><path d="M568 ${yb}H610V${yt}H794"/><path d="M1026 ${yt}H1290V${yb}H1379"/><path d="M1561 ${yb}H1769V${yt}H2190"/></g>`;
-svg += `<g font-family="Michroma,Archivo,sans-serif" fill="${T}">`;
-const title = (x, y, s) => `<rect x="${x - s.length * 12.5 - 10}" y="${y - 12}" width="${s.length * 25 + 20}" height="24" fill="#18181a"/>` + txt(x, y + 7, s, 19, 'middle', 'letter-spacing="2"');
-svg += title(440, yb, 'CARTRIDGE') + title(910, yt, 'DYNAMICS') + title(1470, yb, 'WARMTH') + txt(2168, 56, 'OUT', 13) + txt(96, 206, 'IN', 12, 'start');
-const shadow = (x, y, r) => `<circle cx="${x + 4}" cy="${y + 7}" r="${r * 1.35}" fill="url(#gSh)"/>`;
-const knob = (id, x, y, r, marks) => {
-  let s = `<g id="${id}">${shadow(x, y, r)}`;
-  for (const [a, lab, major] of marks) { const [x1, y1] = pt(x, y, r + 7, a), [x2, y2] = pt(x, y, r + (major ? 15 : 11), a); s += `<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="${T}" stroke-width="${major ? 2.2 : 1.3}"/>`; if (lab) { const [tx, ty] = pt(x, y, r + 29, a); s += txt(tx, ty + 5, lab, 13); } }
-  s += `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#gSkirt)"/>`;
-  for (let k = 0; k < 48; k++) { const [a1, b1] = pt(x, y, r - 1, k * 7.5), [a2, b2] = pt(x, y, r - 5, k * 7.5); s += `<line x1="${f1(a1)}" y1="${f1(b1)}" x2="${f1(a2)}" y2="${f1(b2)}" stroke="#303033" stroke-width="1.4"/>`; }
-  s += `<circle cx="${x}" cy="${y}" r="${r * .78}" fill="url(#gCap)" stroke="#000"/><ellipse cx="${f1(x - r * .25)}" cy="${f1(y - r * .32)}" rx="${f1(r * .32)}" ry="${f1(r * .14)}" fill="#fff" opacity=".08"/>`;
-  s += `<g class="ptr" id="${id}p" style="transform-origin:${x}px ${y}px"><line x1="${x}" y1="${f1(y - r * .3)}" x2="${x}" y2="${f1(y - r * .74)}" stroke="#f4f2ec" stroke-width="${r > 45 ? 4 : 3.2}" stroke-linecap="round"/></g></g>`;
-  return s; };
-const glowDisk = (x, y, r, g) => `<circle class="glow" cx="${x}" cy="${y}" r="${r}" fill="url(#${g})"/>`;
-const btn = (id, x, y, label) => `<g id="${id}">${shadow(x, y, 13.5)}<circle cx="${x}" cy="${y}" r="13.5" fill="url(#gBezel)"/><circle cx="${x}" cy="${y}" r="10" fill="url(#gLens)"/>${glowDisk(x, y, 26, 'gO')}${txt(x + 24, y + 5, label, 13, 'start')}</g>`;
-const led = (id, x, y, label, g) => `<g id="${id}"><circle cx="${x}" cy="${y}" r="10" fill="url(#gBezel)"/><circle cx="${x}" cy="${y}" r="7.5" fill="url(#gLens)"/>${glowDisk(x, y, 22, g || 'gO')}${label ? txt(x + 18, y + 5, label, 13, 'start') : ''}</g>`;
-const deck = (id, x, y, n) => `<g id="${id}">${shadow(x, y, 28)}<circle cx="${x}" cy="${y}" r="28" fill="url(#gBezel)"/><circle cx="${x}" cy="${y}" r="23" fill="url(#gCap)"/>${glowDisk(x, y, 36, 'gW')}<circle cx="${x}" cy="${y}" r="4.5" fill="#cfd3da"/>${txt(x + 44, y + 6, 'DECK ' + n, 15, 'start')}</g>`;
-svg += deck('deck1', 75, 66, 1) + deck('deck2', 75, 136, 2);
-// CARTRIDGE: ERA with four clicks, its legend, dulu level, WORN
-const EA = [45, 75, 105, 135];
-svg += knob('era', 330, 112, 48, EA.map(a => [a, '', true]));
-svg += `<g font-family="Archivo,sans-serif" font-weight="800">` + ['00s', '90s', '80s', '70s'].map((s, k) => { const [x, y] = pt(330, 112, 82, EA[k]); return txt(x + 4, y + 7, s, k === 3 ? 21 : 19, 'start', k === 3 ? 'font-style="italic"' : ''); }).join('') + `</g>`;
-svg += txt(470, 70, 'ERA', 15, 'start') + ['00s = clean', '90s = dulu', '80s = dulu-dulu', '70s = dulu-dulu-dulu'].map((s, k) => txt(470, 94 + k * 20, s, 12, 'start', 'opacity=".85"')).join('');
-svg += led('ledC', 300, 36, 'dulu level') + btn('worn', 470, 190, 'WORN');
-// DYNAMICS: per deck, 0 to +4.5 dB, HEAVIER, SNAPPIER, punch light
-const DL = [0, 1, 2, 3, 4].map(v => [-150 + 300 / 4.5 * v, String(v), true]).concat([[150, '4.5', true]]);
-for (let v = .25; v < 4.5; v += .25) if (v % 1) DL.push([-150 + 300 / 4.5 * v, '', false]);
-for (const [n, x0] of [[1, 690], [2, 1000]]) {
-  svg += knob('dyn' + n, x0 + 60, 118, 40, DL) + txt(x0 + 60, 206, 'PEAK LIFT, dB', 13) + `<g font-family="Archivo,sans-serif">${txt(x0 + 182, 78, String(n), 46)}</g>`;
-  svg += led('ledD' + n, x0 + 152, 112, 'punch') + btn('hv' + n, x0 + 152, 152, 'HEAVIER') + btn('sn' + n, x0 + 152, 190, 'SNAPPIER');
-}
-// WARMTH: off at the click, then 0 to 500 %, valve tone light, HOTTER
-const WA = v => v ? -100 + v / 2 : -150;
-const WL = [[WA(0), '0', true]]; for (let v = 20; v <= 500; v += 20) WL.push([WA(v), v % 100 ? '' : String(v), !(v % 100)]);
-svg += knob('warm', 1430, 118, 54, WL);
-const [ax, ay] = pt(1430, 118, 62, -150), [bx, by] = pt(1430, 118, 62, -100);
-svg += `<path d="M${f1(ax)} ${f1(ay)}A62 62 0 0 1 ${f1(bx)} ${f1(by)}" fill="none" stroke="${T}" stroke-width="1.4"/>`;
-svg += txt(1556, 112, 'VALVE TONE', 12, 'start') + txt(1556, 131, 'BLEND, %', 12, 'start') + led('ledW', 1560, 58, 'valve tone') + btn('hot', 1560, 176, 'HOTTER');
-// name, warm and peak lights, valves under their guard rails
-svg += `<g font-family="Archivo,sans-serif" font-weight="900" font-stretch="75%">` + txt(1724, 96, 'DULU', 30) + txt(1724, 126, 'DULU', 30) + txt(1724, 157, 'DULU', 30, 'middle', 'font-style="italic"') + `</g>`;
-svg += led('ledWarm', 1792, 92, '', 'gG') + led('ledPeak', 1792, 150, '') + txt(1792, 122, 'warm', 12) + txt(1792, 180, 'peak', 12);
-const valve = (id, x, y) => `<g id="${id}">${shadow(x, y, 62)}<circle cx="${x}" cy="${y}" r="62" fill="#0b0b0c" stroke="url(#gBezel)" stroke-width="3"/><circle class="heat" cx="${x}" cy="${y}" r="57" fill="url(#gHeat)" opacity=".25"/><circle cx="${x}" cy="${y}" r="50" fill="url(#gGlass)"/><circle cx="${x}" cy="${y}" r="29" fill="url(#gGetter)"/><circle cx="${x}" cy="${y}" r="5" fill="#e9eaee"/><path d="M${x - 40} ${y - 22}A46 46 0 0 1 ${x - 14} ${y - 44}" stroke="#fff" stroke-opacity=".25" stroke-width="3" fill="none" stroke-linecap="round"/></g>`;
-svg += valve('v1', 1905, 120) + valve('v2', 2060, 120);
-svg += [40, 191].map(y => `<rect x="1828" y="${y}" width="310" height="9" rx="4.5" fill="url(#gRail)" stroke="#000" stroke-width=".8"/>`).join('') + [[1832, 44], [2134, 44], [1832, 195], [2134, 195]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="8" fill="url(#gBezel)"/>`).join('');
-svg += `</g>`;
-const U = document.getElementById('unit');
-U.innerHTML = svg;
-
-// ---------- states ----------
-const $ = id => document.getElementById(id);
-const setKnob = (id, a) => { const p = $(id + 'p'); if (p) p.style.transform = `rotate(${a}deg)`; };
-const lit = (id, on, g) => { const e = $(id); if (!e) return; e.classList.toggle('on', !!on); if (g) e.querySelector('.glow').setAttribute('fill', `url(#${g})`); };
-const base = {d1: 0, d2: 0, era: 0, worn: 0, dyn1: 0, dyn2: 0, hv1: 0, hv2: 0, sn1: 0, sn2: 0, warm: 0, hot: 0, warmOk: 1, peak: 0, beat: 0};
-let cur = {...base};
-const apply = s => {
-  const c = cur = {...cur, ...s};
-  const on = c.d1 || c.d2;
-  lit('deck1', c.d1); lit('deck2', c.d2);
-  setKnob('era', EA[c.era]); lit('worn', c.worn);
-  lit('ledC', c.era > 0 && on, c.worn || c.era === 3 ? 'gO' : c.era === 2 ? 'gY' : 'gG');
-  for (const n of [1, 2]) { const v = c['dyn' + n], go = v > 0 && c['d' + n]; setKnob('dyn' + n, -150 + 300 / 4.5 * v); lit('hv' + n, c['hv' + n]); lit('sn' + n, c['sn' + n]); lit('ledD' + n, go, v > 3 ? 'gO' : v > 1.5 ? 'gY' : 'gG'); $('ledD' + n).classList.toggle('beat', !!(c.beat && go)); }
-  setKnob('warm', WA(c.warm)); lit('hot', c.hot);
-  lit('ledW', c.warm > 0 && on, c.warm > 300 ? 'gO' : c.warm > 150 ? 'gY' : 'gG');
-  const h = on ? Math.min(1, .25 + .75 * c.warm / 500 + (c.hot ? .1 : 0)) : .2;
-  for (const v of ['v1', 'v2']) $(v).querySelector('.heat').setAttribute('opacity', h.toFixed(2));
-  lit('ledWarm', c.warmOk); lit('ledPeak', c.peak);
-};
-// each step: a camera region [x, y, w, h] and a short timeline of control moves
-const ALL = [-24, -24, L + 48, Wd + 48], H = Wd + 20;
-const STEPS = [
-  {r: ALL, t: [[0, {...base, d1: 1, d2: 1, era: 2, dyn1: 3, dyn2: 2.5, hv1: 1, warm: 300}]]},
-  {r: [-10, -10, 300, H], t: [[0, {...base}], [700, {d1: 1}], [1300, {d2: 1}]]},
-  {r: [240, -10, 400, H], t: [[0, {...base, d1: 1, d2: 1}], [600, {era: 1}], [1400, {era: 2}], [2200, {era: 3}], [3000, {worn: 1}]]},
-  {r: [620, -10, 680, H], t: [[0, {d1: 1, d2: 1, era: 3, worn: 1, beat: 1}], [500, {dyn1: 3, dyn2: 3}], [1500, {dyn1: 4.5}], [2300, {hv1: 1}], [3000, {sn2: 1}]]},
-  {r: [1300, -10, 900, H], t: [[0, {d1: 1, d2: 1, beat: 0, hot: 0}], [500, {warm: 150}], [1200, {warm: 300}], [2200, {warm: 500}], [3000, {hot: 1}]]},
-  {r: [1660, -10, 560, H], t: [[0, {d1: 1, d2: 1, warm: 400, hot: 0}], [1200, {peak: 1}], [2000, {peak: 0}]]},
-  {r: ALL, t: [[0, {...base, d1: 1, d2: 1, era: 3, dyn1: 2, dyn2: 2, hv1: 1, hv2: 1, sn1: 1, sn2: 1, warm: 300, beat: 1}]]}
-];
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let timers = [], vb = ALL.slice(), raf = 0, active = -1;
-const fit = r => { const b = U.getBoundingClientRect(), A = b.width / Math.max(1, b.height); let [x, y, w, h] = r; if (w / h > A) { const h2 = w / A; y -= (h2 - h) * (r === ALL ? .3 : .5); h = h2; } else { const w2 = h * A; x -= (w2 - w) / 2; w = w2; } return [x, y, w, h]; };
-const camera = (r, now) => { const to = fit(r), from = vb.slice(), t0 = performance.now(), D = now || reduce ? 0 : 900; cancelAnimationFrame(raf);
-  const tick = t => { const k = D ? Math.min(1, (t - t0) / D) : 1, e = 1 - Math.pow(1 - k, 3); vb = from.map((v, i) => v + (to[i] - v) * e); U.setAttribute('viewBox', vb.map(f1).join(' ')); if (k < 1) raf = requestAnimationFrame(tick); };
-  raf = requestAnimationFrame(tick); };
-const go = i => { if (i === active) return; active = i; timers.forEach(clearTimeout); timers = [];
-  for (const [ms, s] of STEPS[i].t) timers.push(setTimeout(() => apply(s), reduce ? 0 : ms));
-  camera(STEPS[i].r);
-  document.querySelectorAll('#path span').forEach(s => s.classList.toggle('on', +s.dataset.s === i)); };
-const stepEls = [...document.querySelectorAll('.step')];
-const pick = () => { const mid = innerHeight * .6; let best = 0; stepEls.forEach((s, i) => { if (s.getBoundingClientRect().top < mid) best = i; }); go(best); };
-addEventListener('scroll', pick, {passive: true});
-const ro = new ResizeObserver(() => { if (active >= 0) camera(STEPS[active].r, true); });
-ro.observe(U);
-apply(STEPS[0].t[0][1]); vb = fit(ALL); U.setAttribute('viewBox', vb.map(f1).join(' ')); pick();
-
-
-// ---------- sign-up ----------
-// Paste the form service's address here (Formspree, Brevo...). While it is empty the form says so and sends nothing.
-const SIGNUP_URL = "https://formspree.io/f/xpprqayq";
-const form = $('signup'), msg = $('msg'), send = $('send');
-const say = (t, c) => { msg.textContent = t; msg.className = c || ''; };
-form.addEventListener('submit', async e => {
-  e.preventDefault();
-  const email = $('email').value.trim(), ok = $('consent').checked, waitlist = $('box').checked, os = form.querySelector('input[name=os]:checked').value;
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return say('That email does not look complete. Check it and try again.', 'bad');
-  if (!ok) return say('Tick the last box so we are allowed to email you the link.', 'bad');
-  if (!SIGNUP_URL) return say('Sign-up is not switched on yet, so nothing was sent. Follow @mahasoundsystems for the release.', 'bad');
-  send.disabled = true; say('Sending...');
-  try {
-    const r = await fetch(SIGNUP_URL, {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify({email, os, waitlist, consent: true, source: 'dulu-page'})});
-    if (!r.ok) throw new Error(r.status);
-    form.reset(); say(waitlist ? 'You are in, for the plugin and the hardware news.' : 'You are in. The link comes the day the plugin is ready.');
-  } catch (err) { say('That did not go through. Check your connection and try again.', 'bad'); }
-  send.disabled = false;
-});
-}
+const U = DULU.draw(document.getElementById('unit'));
+U.apply({...DULU.base, d1: 1, d2: 1, era: 2, dyn1: 3, dyn2: 2.5, hv1: 1, warm: 350, beat: 1});
 </script>
 </body>
 </html>

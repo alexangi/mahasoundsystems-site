@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DULU DULU DULU · MAHA Soundsystems</title>
+<meta name="claude:search" content="Project page for DULU DULU DULU by MAHA Soundsystems, an analogue strip with vinyl cartridge colour, peak lift and a real valve per deck that sits between two digital DJ decks and the mixer. The whole 425 mm unit stands upright and stays pinned on screen while the page scrolls; each feature lights up its section of the unit with a callout beside it, knobs turn and lights come on. Then three line drawings of the cartridges each era is voiced after, and an email sign-up for the free plugin. Dark studio look with birch bands.">
+<meta name="description" content="DULU DULU DULU: vinyl cartridge colour, punch and a real valve on every deck, for two digital decks. Free plugin first. A MAHA Soundsystems project, Singapore.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Michroma&display=swap" rel="stylesheet">
+<style>
+/* VOICE blunt and technical, for DJs; a project, never a shop
+   IDEA the real 425 mm strip stands upright and stays put; the page walks its signal path from the DJ's end to the valves
+   PICTURE the unit drawn from the build spec, lit like a studio shot; each step dims the rest and lights one section
+   COLOUR studio black, birch #e8e0ce from the MAHA logo, LED orange and green only where the box lights up
+   TYPE Archivo expanded 800 for headlines, Archivo for text, Michroma for the panel legends
+   LAYOUT desktop: unit left of centre, callout right with a leader line to the part, section names gather on the left; phone: unit at the left edge, callout beside it */
+:root{color-scheme:dark;--bg:#0c0c0d;--ink:#f1ede4;--soft:#b9b4a9;--dim:#86817a;--birch:#e8e0ce;--birch-ink:#1e1d1b;--led:#ff8a10;--line:#2b2b2e;--rust:#9a4a1f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--led);outline-offset:3px}
+h1,h2,h3{margin:0;font-stretch:125%;font-weight:800;letter-spacing:-.02em;line-height:1.03;text-wrap:balance}
+.gut{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;background:var(--birch);color:var(--birch-ink);font:inherit;font-weight:800;font-stretch:112%;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:#fff}
+.btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.kick{font:400 12px/1.3 Michroma,sans-serif;letter-spacing:.12em;color:var(--led);margin:0 0 12px;text-transform:uppercase}
+
+nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;height:62px;background:linear-gradient(var(--bg) 70%,rgba(12,12,13,0))}
+nav img{width:118px;height:auto}
+nav .links{display:flex;gap:clamp(12px,2.4vw,28px);align-items:center;font-size:15px}
+nav .links a{text-decoration:none;opacity:.8;white-space:nowrap}
+nav .links a:hover,nav .links a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:5px}
+@media(max-width:600px){nav .links .opt{display:none}nav img{width:92px}nav .links{gap:14px;font-size:14px}}
+
+/* ---------- the tour ---------- */
+.tour{position:relative;height:calc(var(--n) * 72svh + 100svh)}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(42% 60% at var(--glow,30%) 56%,#202024 0%,#141416 45%,#0c0c0d 100%)}
+.ubox{position:absolute;top:66px}
+.ubox svg{display:block;width:100%;height:100%;overflow:visible}
+.glow{opacity:0;transition:opacity .45s}
+.on>.glow{opacity:1}
+.ptr{transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.beat>.glow{animation:beat .484s infinite}
+.blink>.glow{animation:blink 1s infinite}
+@keyframes beat{0%{opacity:1}55%{opacity:.1}100%{opacity:.1}}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:.15}}
+#uDim{transition:opacity .5s}
+#uHoleR{transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.ring{stroke-opacity:.95;animation:ring 1.6s ease-in-out infinite}
+@keyframes ring{50%{stroke-opacity:.35}}
+.heat,.spill{transition:opacity .8s}
+#lead{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#lead path{fill:none;stroke:var(--birch);stroke-width:1.2;opacity:.75;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .6s .15s}
+#lead circle{fill:var(--led);opacity:0;transition:opacity .3s .5s}
+#lead.on path{stroke-dashoffset:0}
+#lead.on circle{opacity:1}
+.card{position:absolute;top:0;left:0;opacity:0;transform:translateY(18px);transition:opacity .4s,transform .5s cubic-bezier(.3,.7,.2,1);pointer-events:none}
+.card.on{opacity:1;pointer-events:auto}
+.card h1{font-size:clamp(34px,4.4vw,64px);margin-bottom:14px}
+.card h2{font-size:clamp(26px,2.9vw,42px);margin-bottom:12px}
+.card p{margin:0 0 10px;color:var(--soft)}
+.card p b{color:var(--ink);font-weight:700}
+.card .why{color:var(--ink);border-top:1px solid #34343a;padding-top:10px;margin-top:12px}
+.card .why b{color:var(--led);margin-right:8px}
+.card .now{font-size:15px;color:var(--ink);border-left:2px solid var(--led);padding-left:10px}
+.card .scrollhint{font:400 11px Michroma,sans-serif;letter-spacing:.14em;color:var(--dim);margin-top:22px}
+.eras{display:flex;gap:6px;margin:4px 0 12px}
+.eras span{font:800 14px Archivo,sans-serif;padding:3px 10px;border:1px solid #3c3c42;border-radius:99px;color:var(--soft)}
+.eras span.on{background:var(--led);border-color:var(--led);color:#160b00}
+.tag{position:absolute;font:400 11px Michroma,sans-serif;letter-spacing:.12em;color:var(--birch);white-space:nowrap;opacity:0;transform:translateX(8px);transition:opacity .5s,transform .5s;display:flex;align-items:center;gap:10px}
+.tag::after{content:"";width:var(--tl,40px);height:1px;background:var(--birch);opacity:.45}
+.tag.on{opacity:.85;transform:none}
+.dots{position:absolute;right:22px;top:50%;transform:translateY(-50%);display:grid;gap:12px}
+.dots button{width:10px;height:10px;border-radius:50%;border:1px solid #6c6a66;background:none;padding:0;cursor:pointer}
+.dots button.on{background:var(--led);border-color:var(--led)}
+.dots button:focus-visible{outline:2px solid var(--led)}
+.preview{position:absolute;right:max(5vw,16px);bottom:14px;font-size:12px;color:var(--dim)}
+@media(max-width:899px){.dots,.tag{display:none}.card h1{font-size:30px}.card h2{font-size:23px}.card p{font-size:15px;line-height:1.5}.card .kick{font-size:10px}.preview{display:none}.card .btn{min-height:44px;padding:0 16px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){.ptr,.glow,.card,#uDim,#uHoleR,#lead path,.tag{transition:none}.beat>.glow,.blink>.glow,.ring{animation:none}}
+.nojs .tour{height:auto}.nojs .stage{position:static;height:auto}.nojs .card{position:static;opacity:1;transform:none;padding:20px max(5vw,16px)}
+
+/* ---------- below the tour ---------- */
+.band{padding-top:clamp(52px,7vw,108px);padding-bottom:clamp(52px,7vw,108px)}
+.birch{background:var(--birch);color:var(--birch-ink)}
+.carts h2{font-size:clamp(40px,6vw,92px);max-width:12em}
+.carts .intro{max-width:40em;margin:18px 0 0;font-size:18px}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:40px}
+.cart{border-top:2px solid var(--birch-ink);padding-top:14px}
+.cart svg{width:100%;height:auto;display:block;margin:6px 0 10px}
+.cart .era{font:900 clamp(44px,5vw,72px)/.9 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.03em}
+.cart .era i{font-style:italic}
+.cart h3{font-size:19px;font-stretch:112%;margin:12px 0 4px}
+.cart .yr{font:400 12px Michroma,sans-serif;letter-spacing:.1em;color:var(--rust);margin:0 0 10px}
+.cart table{border-collapse:collapse;width:100%;font-size:15px}
+.cart th,.cart td{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid #c4b99f;vertical-align:top}
+.cart thead th{font-weight:700;border-bottom:1.5px solid var(--birch-ink);font-size:13px}
+.cart td:last-child{font-weight:700}
+.carts .fine{font-size:15px;color:#4a4740;max-width:46em;margin-top:30px}
+@media(max-width:860px){.cgrid{grid-template-columns:1fr}.cart svg{max-width:420px}}
+
+.mixer{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end;border-top:1px solid var(--line)}
+.mixer h2{font-size:clamp(40px,6.2vw,92px)}
+.mixer ul{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.mixer li{border-top:2px solid var(--birch);padding-top:12px;color:var(--soft)}
+.mixer li b{display:block;font-stretch:112%;font-size:19px;color:var(--ink)}
+@media(max-width:760px){.mixer{grid-template-columns:1fr}}
+
+.plug{max-width:980px}
+.plug h2{font-size:clamp(34px,4.4vw,60px);margin-bottom:16px}
+.plug p{color:var(--soft);max-width:38em}
+.plug figure{margin:26px 0 0}
+.plug figcaption{font-size:14px;color:var(--dim);margin-top:8px}
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:34px;border-top:1px solid var(--line)}
+.road div{padding:16px 16px 0 0;position:relative}
+.road div::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:#444}
+.road div.now::before{background:var(--led);box-shadow:0 0 12px var(--led)}
+.road b{display:block;font-stretch:112%}
+.road span{font-size:15px;color:var(--soft)}
+.note{font-size:15px;color:var(--dim);margin-top:22px}
+@media(max-width:760px){.road{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}}
+
+.get{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.get h2{font-size:clamp(40px,6vw,88px);margin-bottom:16px}
+.get p{max-width:30em;margin:0 0 14px}
+form{display:grid;gap:16px;align-content:start}
+.lab{font-weight:700}
+.field{display:flex;flex-wrap:wrap;gap:10px}
+input[type=email]{flex:1 1 240px;font:inherit;font-size:17px;padding:12px 14px;border:2px solid var(--birch-ink);background:#f7f3ea;color:var(--birch-ink);border-radius:0}
+.get .btn{background:var(--birch-ink);color:var(--birch)}
+.get .btn:hover{background:#000}
+.os{display:flex;border:2px solid var(--birch-ink);width:max-content}
+.os label{padding:9px 18px;cursor:pointer;font-weight:700;position:relative}
+.os input{position:absolute;opacity:0;pointer-events:none}
+.os label:has(input:checked){background:var(--birch-ink);color:var(--birch)}
+.os label:has(input:focus-visible){outline:3px solid var(--led)}
+.tick{display:flex;gap:10px;align-items:flex-start}
+.tick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--birch-ink);flex:none}
+#msg{min-height:1.5em;margin:0;font-weight:700}
+#msg.bad{color:#8f2a10}
+.beta{border-top:2px solid var(--birch-ink);padding-top:14px}
+@media(max-width:760px){.get{grid-template-columns:1fr}}
+footer{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between;align-items:flex-start;padding-top:40px;padding-bottom:48px;color:var(--soft);font-size:14.5px}
+footer img{width:140px;height:auto}
+footer p{margin:0;max-width:40em}
+</style>
+<noscript><style>.tour{height:auto}.stage{position:static;height:auto}.card{position:static;opacity:1;transform:none;padding:24px max(5vw,16px)}.ubox,.dots,#lead{display:none}</style></noscript>
+</head>
+<body>
+<nav class="gut" aria-label="Main">
+ <a href="../"><img src="../maha.png" alt="MAHA soundsystems, home" width="720" height="227"></a>
+ <div class="links"><a href="../deru/">Soundsystems</a><a href="./" aria-current="page">DJ devices</a><a class="opt" href="https://instagram.com/mahasoundsystems">Instagram</a><a href="#get"><b>Free plugin</b></a></div>
+</nav>
+
+<main>
+<section class="tour" id="tour" aria-label="DULU DULU DULU, section by section">
+ <div class="stage" id="stage">
+  <div class="ubox" id="ubox"><svg id="unit" role="img" aria-label="DULU DULU DULU standing upright: two valves under black guard rails at the far end, then the warm and peak lights, the name, WARMTH, DYNAMICS for decks 2 and 1, CARTRIDGE and the two DECK buttons at the DJ's end"></svg></div>
+  <svg id="lead" aria-hidden="true"><path pathLength="1" d=""/><circle r="4"/></svg>
+  <div id="tags" aria-hidden="true"></div>
+
+  <article class="card hero" data-step="0">
+   <p class="kick">DULU DULU DULU · design preview</p>
+   <h1>Digital decks. Analogue soul.</h1>
+   <p>An analogue strip for two digital decks. It sits between your CDJs and your mixer and gives them vinyl cartridge colour, more punch and a real valve on every deck.</p>
+   <div class="row"><a class="btn" href="#get">Get the free plugin</a><a class="btn ghost" href="#tour" data-go="1">How it works</a></div>
+   <p class="scrollhint">SCROLL ↓ THE UNIT STAYS, THE FEATURES COME TO YOU</p>
+  </article>
+  <article class="card" data-step="1">
+   <p class="kick">01 / 06 · IN</p>
+   <h2>Plug in. Press DECK.</h2>
+   <p>Each CDJ's RCA output goes into the back and comes out to your mixer. <b>DECK lit</b>: that deck runs through DULU. <b>DECK dark</b>, or the power off: a straight wire.</p>
+   <p>425 × 40 mm, as long as a CDJ-3000X base, so it fits the gap beside the mixer. <b>IN LEVEL</b> on the back matches your deck's output.</p>
+  </article>
+  <article class="card" data-step="2">
+   <p class="kick">02 / 06 · CARTRIDGE</p>
+   <h2>Pick the decade of the needle.</h2>
+   <p><b>ERA</b> gives your files the colour of a vinyl cartridge from the 90s, 80s or 70s, each voiced after a classic DJ cartridge. Older means narrower stereo, a softer top and more grit. <b>WORN</b> takes it further.</p>
+   <div class="eras" aria-hidden="true"><span data-e="1">90s</span><span data-e="2">80s</span><span data-e="3">70s</span></div>
+   <p class="now" id="eraNow">00s: clean, straight through</p>
+   <p class="why"><b>Why</b>It brings the sound of vinyl to digital files.</p>
+  </article>
+  <article class="card" data-step="3">
+   <p class="kick">03 / 06 · DYNAMICS</p>
+   <h2>Punch, per deck.</h2>
+   <p><b>PEAK LIFT</b> raises the kicks by up to 4.5 dB, on each deck on its own. <b>HEAVIER</b> makes them land with weight, <b>SNAPPIER</b> gives hats and snares the full lift. The punch light flashes on every hit it lifts.</p>
+   <p class="why"><b>Why</b>Heavy masters come back to life, on small and big systems.</p>
+  </article>
+  <article class="card" data-step="4">
+   <p class="kick">04 / 06 · WARMTH</p>
+   <h2>Blend the valve in.</h2>
+   <p><b>VALVE TONE BLEND</b> runs from off to 500 % of the valve's own tone. <b>HOTTER</b> drives the valve 3 dB harder and takes the same off after it. The valve tone light shows how much is going in.</p>
+   <p class="why"><b>Why</b>That gooey analogue sound that makes your set sound different.</p>
+  </article>
+  <article class="card" data-step="5">
+   <p class="kick">05 / 06 · VALVES</p>
+   <h2>A real valve on every deck.</h2>
+   <p>One <b>12AU7</b> per deck, the glass standing above the panel behind two black steel guard rails. A valve lifts straight out to change, and a cover drops over the rails for the flight case.</p>
+  </article>
+  <article class="card" data-step="6">
+   <p class="kick">06 / 06 · OUT</p>
+   <h2>Colour, not volume.</h2>
+   <p>A <b>level lock</b> holds the loudness out to the loudness in, whatever you dial, so you judge the sound and not a volume jump. The kicks keep their lift.</p>
+   <p><b>warm</b> flashes while the valves heat up and turns green when they are ready. <b>peak</b> lights orange when the limiter rounds off a peak.</p>
+  </article>
+  <article class="card" data-step="7">
+   <p class="kick">The whole strip</p>
+   <h2>Now hear it on your own tracks.</h2>
+   <p>The plugin is this panel for one deck: free, for Windows and Mac, with an info bubble on every knob.</p>
+   <div class="row"><a class="btn" href="#get">Get the free plugin</a><a class="btn ghost" href="#cartridges">The cartridges</a></div>
+  </article>
+
+  <div class="dots" id="dots" aria-label="Jump to a section"></div>
+  <p class="preview">Design preview, drawn from the build spec. Not a photo.</p>
+ </div>
+</section>
+
+<section class="band birch gut carts" id="cartridges" aria-label="The cartridges behind each era">
+ <p class="kick" style="color:var(--rust)">CARTRIDGE · ERA</p>
+ <h2>Three needles, three decades.</h2>
+ <p class="intro">Each ERA position is voiced after a DJ cartridge of its time, from the maker's published figures and period lab tests. Set as new, each one meets its cartridge's numbers below. As it ships, it sounds like that cartridge a few months into use; WORN takes it further.</p>
+ <div class="cgrid">
+  <article class="cart">
+   <div class="era">90s</div>
+   <svg viewBox="0 0 320 170" role="img" aria-label="Line drawing of a 1990s standard-mount DJ cartridge in profile, with a long angled stylus insert at the front">
+    <g fill="none" stroke="#1e1d1b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+     <path d="M54 34H214V44H54Z"/><path d="M70 39h14M186 39h14"/>
+     <path d="M60 44H210Q216 44 216 50V112Q216 118 210 118H66Q60 118 60 112Z"/>
+     <path d="M72 58H204M72 104H204" stroke-width=".9"/>
+     <path d="M216 74L266 112Q270 116 266 120L258 128H200V118H210Q216 118 216 112Z" fill="#e8e0ce"/>
+     <path d="M226 88L256 111" stroke-width=".9"/>
+     <path d="M258 128L284 142"/><path d="M284 142l.5 7" stroke="#9a4a1f" stroke-width="2.2"/>
+     <path d="M60 60h-12M60 74h-12M60 88h-12M60 102h-12"/>
+    </g>
+    <path d="M30 156H300" stroke="#1e1d1b" stroke-width=".8" stroke-dasharray="3 4"/>
+   </svg>
+   <h3>Voiced after the Stanton 680HP</h3>
+   <p class="yr">CLUB STANDARD · FROM 1997</p>
+   <table><thead><tr><th>Figure</th><th>Published</th><th>DULU 90s</th></tr></thead>
+   <tbody><tr><td>Separation, 1 kHz</td><td>over 30 dB</td><td>30.9 dB</td></tr><tr><td>Top end, 20 kHz</td><td>flat to 20 kHz</td><td>−0.3 dB</td></tr><tr><td>Grit, 10 kHz</td><td>not published</td><td>2.6 %</td></tr></tbody></table>
+  </article>
+  <article class="cart">
+   <div class="era">80s</div>
+   <svg viewBox="0 0 320 170" role="img" aria-label="Line drawing of a late 1980s one-piece DJ cartridge in profile: a slim body with a plug at the back and a finger lift at the front">
+    <g fill="none" stroke="#1e1d1b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+     <path d="M20 70H62V98H20Z"/><path d="M30 70V98M40 70V98" stroke-width=".9"/><path d="M14 76H20V92H14Z"/>
+     <path d="M62 72L232 62Q246 61 248 72L250 96Q251 104 242 105L62 96Z"/>
+     <path d="M80 80L230 72" stroke-width=".9"/>
+     <path d="M236 64Q262 56 292 30" /><path d="M292 30l6 -4" />
+     <path d="M196 102L238 104L236 120H204Z" fill="#e8e0ce"/>
+     <path d="M232 118L258 132"/><path d="M258 132l.5 7" stroke="#9a4a1f" stroke-width="2.2"/>
+    </g>
+    <path d="M10 156H300" stroke="#1e1d1b" stroke-width=".8" stroke-dasharray="3 4"/>
+   </svg>
+   <h3>Voiced after the Ortofon Concorde Nightclub</h3>
+   <p class="yr">ONE-PIECE CLUB CARTRIDGE · FROM 1989</p>
+   <table><thead><tr><th>Figure</th><th>Published</th><th>DULU 80s</th></tr></thead>
+   <tbody><tr><td>Separation, 1 kHz</td><td>23 dB</td><td>23.0 dB</td></tr><tr><td>Separation, 15 kHz</td><td>15 dB</td><td>15.6 dB</td></tr><tr><td>Response</td><td>±1.5 dB to 20 kHz</td><td>−0.9 dB</td></tr></tbody></table>
+  </article>
+  <article class="cart">
+   <div class="era"><i>70s</i></div>
+   <svg viewBox="0 0 320 170" role="img" aria-label="Line drawing of a 1970s standard-mount DJ cartridge in profile: a squat body, a bevelled front and a stylus guard folded down">
+    <g fill="none" stroke="#1e1d1b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+     <path d="M50 42H226V54H50Z"/><path d="M66 48h16M194 48h16"/>
+     <path d="M58 54H218L230 100Q232 108 224 110H66Q58 110 58 102Z"/>
+     <path d="M70 68H214M70 96H222" stroke-width=".9"/>
+     <path d="M150 110H226L242 116L238 132H162Z" fill="#e8e0ce"/>
+     <path d="M170 116H232M168 124H236" stroke-width=".8"/>
+     <path d="M242 116L254 112L262 140L250 146" stroke-width="1.2"/>
+     <path d="M236 130L262 146"/><path d="M262 146l.5 7" stroke="#9a4a1f" stroke-width="2.2"/>
+     <path d="M58 66h-12M58 78h-12M58 90h-12M58 102h-12"/>
+    </g>
+    <path d="M30 160H300" stroke="#1e1d1b" stroke-width=".8" stroke-dasharray="3 4"/>
+   </svg>
+   <h3>Voiced after the Shure SC35C</h3>
+   <p class="yr">LAB-TESTED IN 1979</p>
+   <table><thead><tr><th>Figure</th><th>Published</th><th>DULU 70s</th></tr></thead>
+   <tbody><tr><td>Separation, 1 kHz</td><td>20 dB</td><td>19.8 dB</td></tr><tr><td>Grit, 10 kHz</td><td>10 %, measured 1979</td><td>10.0 %</td></tr><tr><td>Top end, 20 kHz</td><td>−1 dB, measured 1979</td><td>−1.2 dB</td></tr></tbody></table>
+  </article>
+ </div>
+ <p class="fine">Drawings are our own, not the makers' products. Published figures come from each maker's specifications and from Studio Sound, May 1979; DULU figures are from the circuit model with each era set as new. 00s is clean.</p>
+</section>
+
+<section class="band gut" aria-label="Keep your mixer">
+ <div class="mixer" style="border-top:0">
+  <h2>Keep your mixer. Add the warmth.</h2>
+  <ul>
+   <li><b>No new mixer.</b>A valve mixer replaces the one you love and only does warmth. DULU sits beside yours and does three jobs.</li>
+   <li><b>No magic.</b>Every figure here comes from the circuit model in the build spec. Nothing is claimed that the plugin won't let you hear.</li>
+   <li><b>Built for the booth.</b>Real knobs, punch per deck, and a straight-through relay if anything fails mid-set.</li>
+  </ul>
+ </div>
+</section>
+
+<section class="band gut" aria-label="Plugin first" style="border-top:1px solid var(--line)">
+ <div class="plug">
+  <h2>Plugin first. Hardware next.</h2>
+  <p>Before a single unit is built, the whole circuit runs as a VST3 plugin with one stereo channel. Put it on a channel in your DAW, play your own tracks and decide for yourself. Hover any knob and a bubble tells you what it does.</p>
+  <figure><img src="../plugin-bubbles.jpg" alt="The plugin window with an info bubble open over the DYNAMICS knob" width="836" height="387" loading="lazy"><figcaption>The plugin, 0.9.9, with an info bubble open.</figcaption></figure>
+  <div class="road">
+   <div class="now"><b>Plugin 0.9</b><span>Closed beta with 20 DJs over the holidays.</span></div>
+   <div><b>Free release</b><span>Windows and Mac, by email.</span></div>
+   <div><b>Prototype</b><span>One hand-built unit on real decks.</span></div>
+   <div><b>Sessions</b><span>Shown and played at listening sessions.</span></div>
+  </div>
+  <p class="note">Nothing here is version 1 until the prototype exists.</p>
+ </div>
+</section>
+
+<section class="band birch gut" id="get" aria-label="Get the plugin">
+ <div class="get">
+  <div>
+   <h2>Get the plugin.</h2>
+   <p>Free. Leave your email and we send the download link the day it is ready. Keep the box ticked to follow the hardware as it gets built.</p>
+   <p class="beta">DJ and want it before everyone else? We are picking 20 DJs for a closed beta over the holidays. <a href="https://instagram.com/mahasoundsystems"><b>DM @mahasoundsystems</b></a>.</p>
+  </div>
+  <form id="signup" novalidate>
+   <label class="lab" for="email">Email</label>
+   <div class="field"><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required><button class="btn" id="send" type="submit">Send me the plugin</button></div>
+   <div class="os" role="radiogroup" aria-label="I make music on"><label><input type="radio" name="os" id="os-win" value="windows" checked>Windows</label><label><input type="radio" name="os" id="os-mac" value="mac">Mac</label></div>
+   <label class="tick" for="box"><input id="box" type="checkbox" checked><span>Keep me posted on the hardware build and listening sessions.</span></label>
+   <label class="tick" for="consent"><input id="consent" type="checkbox"><span>Email me the plugin link and news about DULU DULU DULU. I can unsubscribe at any time.</span></label>
+   <p id="msg" role="status" aria-live="polite"></p>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer class="gut">
+ <img src="../maha.png" alt="MAHA soundsystems" width="720" height="227">
+ <p>DULU DULU DULU is a design preview of a hardware project in development. The unit is drawn from the build spec, and figures are design values from simulation. Not built yet. Cartridge names only say what each era is voiced after: trademarks belong to their owners, and MAHA is not affiliated with or endorsed by them. MAHA Soundsystems is an independent, non-commercial sound project for music in Singapore. Nothing on this site is for sale.</p>
+ <p><a href="../">Home</a> · <a href="../deru/">DERU Soundsystem</a> · <a href="https://instagram.com/mahasoundsystems">Instagram</a><br>Designed and built in Singapore.</p>
+</footer>
+
+<script src="../unit.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const stage = $('stage'), tour = $('tour'), ubox = $('ubox'), svg = $('unit'), lead = $('lead'), tagsEl = $('tags');
+const U = DULU.draw(svg), base = DULU.base;
+const VIEW = DULU.VIEW;
+const cards = [...document.querySelectorAll('.card')];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// each step: the band of the strip it lights (mm from the far end), rings round its parts, where the leader points, and its moves
+const STEPS = [
+  {t: [[0, {...base, d1: 1, d2: 1, era: 2, dyn1: 3, dyn2: 2.5, hv1: 1, warm: 300, beat: 1}]]},
+  {band: [388, 427], rings: [[11.2, 404, 7.6], [28.8, 404, 7.6]], at: [28.8, 404, 7.6], tag: ['IN · DECK', 404],
+   t: [[0, {...base}], [650, {d1: 1}], [1300, {d2: 1}]]},
+  {band: [313, 389], rings: [[14.2, 337.4, 12.4], [9.8, 376.2, 4.6], [12.2, 323, 3.4]], at: [14.2, 337.4, 12.4], tag: ['CARTRIDGE', 345],
+   t: [[0, {...base, d1: 1, d2: 1}], [600, {era: 1}], [1500, {era: 2}], [2400, {era: 3}], [3300, {worn: 1}]]},
+  {band: [174, 313], rings: [[14.2, 265.7, 12.4], [24, 201.7, 12.4]], at: [24, 201.7, 12.4], tag: ['DYNAMICS', 240],
+   t: [[0, {d1: 1, d2: 1, era: 3, worn: 1, beat: 1}], [450, {dyn1: 3, dyn2: 3}], [1400, {dyn1: 4.5}], [2200, {hv1: 1}], [2900, {sn2: 1}]]},
+  {band: [104, 174], rings: [[19, 130.8, 15], [30.5, 162.1, 4.6], [11.2, 112.6, 3.4]], at: [19, 130.8, 15], tag: ['WARMTH', 135],
+   t: [[0, {d1: 1, d2: 1, beat: 0, hot: 0, warm: 0}], [450, {warm: 150}], [1200, {warm: 300}], [2100, {warm: 500}], [2900, {hot: 1}]]},
+  {band: [-4, 76], rings: [[16.5, 28, 15.5], [16.5, 58, 15.5]], at: [16.5, 43, 15.5], tag: ['VALVES', 45],
+   t: [[0, {d1: 1, d2: 1, warm: 350, hot: 1, beat: 0}]]},
+  {band: [74, 106], rings: [[14.1, 81.5, 3.8], [25.9, 81.5, 3.8]], at: [25.9, 81.5, 3.8], tag: ['OUT', 84],
+   t: [[0, {d1: 1, d2: 1, warm: 400, hot: 0, warmOk: 'wait', peak: 0}], [1700, {warmOk: 1}], [2500, {peak: 1}], [3300, {peak: 0}], [4100, {peak: 1}], [4500, {peak: 0}]]},
+  {t: [[0, {...base, d1: 1, d2: 1, era: 3, dyn1: 2, dyn2: 2, hv1: 1, hv2: 1, sn1: 1, sn2: 1, warm: 300, beat: 1}]]}
+];
+const N = STEPS.length;
+tour.style.setProperty('--n', N);
+
+// tags for the sections already explained (desktop)
+STEPS.forEach((s, i) => { if (s.tag) { const e = document.createElement('div'); e.className = 'tag'; e.textContent = s.tag[0]; e.dataset.i = i; tagsEl.appendChild(e); } });
+const tagEls = [...tagsEl.children];
+// jump dots
+STEPS.forEach((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', i ? (s.tag ? s.tag[0] : 'The whole strip') : 'Start'); b.onclick = () => goTo(i); $('dots').appendChild(b); });
+const dots = [...$('dots').children];
+
+let L = {}; // layout
+function layout() {
+  const vw = stage.clientWidth, vh = stage.clientHeight, desk = vw >= 900;
+  const top = desk ? 70 : 62, uh = vh - top - (desk ? 18 : 10), uw = uh * VIEW[2] / VIEW[3];
+  const ux = desk ? Math.max(170, Math.round(vw * .3 - uw / 2)) : 0;
+  const cl = desk ? ux + uw + 64 : ux + uw + 8;
+  const cw = desk ? Math.min(520, vw - cl - Math.max(vw * .05 + 30, 50)) : vw - cl - 12;
+  Object.assign(ubox.style, {left: ux + 'px', top: top + 'px', width: uw + 'px', height: uh + 'px'});
+  stage.style.setProperty('--glow', ((ux + uw * .4) / vw * 100).toFixed(1) + '%');
+  cards.forEach(c => { c.style.left = cl + 'px'; c.style.width = cw + 'px'; });
+  lead.setAttribute('viewBox', `0 0 ${vw} ${vh}`);
+  L = {vw, vh, desk, top, uh, uw, ux, cl, cw, k: uh / VIEW[3]};
+  // tags sit left of the strip at their section's height
+  tagEls.forEach(e => { const y = toScreen(0, STEPS[e.dataset.i].tag[1])[1]; e.style.top = (y - 7) + 'px'; e.style.right = (vw - toScreen(0, 0)[0] + 8) + 'px'; e.style.setProperty('--tl', '34px'); });
+  place(true);
+}
+const toScreen = (x, y) => [L.ux + (x - VIEW[0]) * L.k, L.top + (y - VIEW[1]) * L.k];
+
+let active = -1, timers = [];
+function place(now) {
+  if (active < 0) return;
+  const s = STEPS[active], c = cards[active], h = c.offsetHeight;
+  let y;
+  if (!s.at) y = L.desk ? (L.vh - h) / 2 + 10 : L.top + 8;
+  else y = toScreen(0, (s.band[0] + s.band[1]) / 2)[1] - h / 2;
+  y = Math.max(L.top + 4, Math.min(L.vh - h - 30, y));
+  c.style.top = y + 'px';
+  const p = lead.querySelector('path'), dot = lead.querySelector('circle');
+  if (s.at) {
+    const [tx, ty] = toScreen(s.at[0] + s.at[2] * .72, s.at[1] - s.at[2] * .2), sx = L.cl - 14, sy = y + (L.desk ? 30 : 22);
+    const kx = Math.max(tx + 14, sx - (L.desk ? 40 : 6));
+    p.setAttribute('d', `M${sx} ${sy}H${kx}L${tx} ${ty}`); dot.setAttribute('cx', tx); dot.setAttribute('cy', ty);
+    lead.classList.add('on');
+  } else lead.classList.remove('on');
+}
+function go(i) {
+  if (i === active) return;
+  active = i; timers.forEach(clearTimeout); timers = [];
+  const s = STEPS[i];
+  cards.forEach((c, k) => { c.classList.toggle('on', k === i); c.setAttribute('aria-hidden', k === i ? 'false' : 'true'); c.inert = k !== i; });
+  dots.forEach((d, k) => d.classList.toggle('on', k === i));
+  tagEls.forEach(e => e.classList.toggle('on', +e.dataset.i < i || i === N - 1));
+  lead.classList.remove('on');
+  U.spot(s.band || null); U.rings(s.rings);
+  for (const [ms, st] of s.t) timers.push(setTimeout(() => { const c = U.apply(st); eraLine(c); }, reduce ? 0 : ms));
+  requestAnimationFrame(() => place());
+}
+const eraNow = $('eraNow'), eraPills = [...document.querySelectorAll('.eras span')];
+function eraLine(c) {
+  eraNow.textContent = (c.era ? ['', '90s', '80s', '70s'][c.era] : '00s') + ': ' + DULU.ERA_REF[c.era] + (c.worn ? ', worn' : '');
+  eraPills.forEach(p => p.classList.toggle('on', +p.dataset.e === c.era));
+}
+function progress() {
+  const r = tour.getBoundingClientRect(), span = r.height - innerHeight;
+  const p = Math.min(1, Math.max(0, -r.top / Math.max(1, span)));
+  go(Math.min(N - 1, Math.floor(p * N * .9999)));
+}
+function goTo(i) {
+  const top = tour.getBoundingClientRect().top + scrollY, span = tour.offsetHeight - innerHeight;
+  scrollTo({top: top + span * (i + .35) / N, behavior: reduce ? 'auto' : 'smooth'});
+}
+document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); goTo(+a.dataset.go); }));
+addEventListener('scroll', progress, {passive: true});
+addEventListener('resize', layout);
+document.fonts && document.fonts.ready.then(layout);
+layout(); progress();
+
+// ---------- sign-up ----------
+const SIGNUP_URL = "https://formspree.io/f/xpprqayq";
+const form = $('signup'), msg = $('msg'), send = $('send');
+const say = (t, c) => { msg.textContent = t; msg.className = c || ''; };
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = $('email').value.trim(), ok = $('consent').checked, waitlist = $('box').checked, os = form.querySelector('input[name=os]:checked').value;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return say('That email does not look complete. Check it and try again.', 'bad');
+  if (!ok) return say('Tick the last box so we are allowed to email you the link.', 'bad');
+  send.disabled = true; say('Sending...');
+  try {
+    const r = await fetch(SIGNUP_URL, {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify({email, os, waitlist, consent: true, source: 'dulu-page'})});
+    if (!r.ok) throw new Error(r.status);
+    form.reset(); say(waitlist ? 'You are in, for the plugin and the hardware news.' : 'You are in. The link comes the day the plugin is ready.');
+  } catch (err) { say('That did not go through. Check your connection and try again.', 'bad'); }
+  send.disabled = false;
+});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+/* DULU DULU DULU, the 425 x 40 mm strip, drawn standing up from the build spec (0.3.3).
+   Units are millimetres. x runs across the 40 mm top plate (0 = left edge), y along its 425 mm
+   (0 = the far end with the valves, 425 = the DJ's end with the DECK buttons). Height above the
+   plate is drawn as a small shift up and to the left, so the body shows its right side and its
+   DJ end, and the valves, knobs and guard rails stand up off the panel. */
+(function () {
+  const KX = .17, KY = .21;            // how far a millimetre of height shifts the drawing
+  const SX = .32, SY = .40;            // how far a millimetre of height throws a shadow
+  const BODY = 85.5, W = 40, L = 425;  // body below the top plate, plate width and length
+  const INK = '#ecebe5';
+  const f = n => (+n).toFixed(2);
+  const up = (x, y, z) => [x - KX * z, y - KY * z];
+  const pt = (x, y, r, a) => [x + r * Math.sin(a * Math.PI / 180), y - r * Math.cos(a * Math.PI / 180)];
+  const T = (x, y, s, size, o) => {
+    o = o || {};
+    return `<text x="${f(x)}" y="${f(y)}" font-size="${size}" text-anchor="${o.a || 'middle'}"${o.ls ? ` letter-spacing="${o.ls}"` : ''}${o.tl ? ` textLength="${o.tl}" lengthAdjust="spacingAndGlyphs"` : ''}${o.x || ''}>${s}</text>`;
+  };
+  // a cylinder standing on (x, y), radius r, height h, seen from above: the hull of its foot and its top
+  const hull = (x, y, r, h) => {
+    const [tx, ty] = up(x, y, h), dx = tx - x, dy = ty - y, d = Math.hypot(dx, dy) || 1, nx = -dy / d * r, ny = dx / d * r;
+    return `M${f(x + nx)} ${f(y + ny)}L${f(tx + nx)} ${f(ty + ny)}A${r} ${r} 0 0 0 ${f(tx - nx)} ${f(ty - ny)}L${f(x - nx)} ${f(y - ny)}A${r} ${r} 0 0 0 ${f(x + nx)} ${f(y + ny)}Z`;
+  };
+  const shadowOf = (x, y, r, h, o) => `<circle cx="${f(x + SX * h * .55)}" cy="${f(y + SY * h * .55)}" r="${f(r * 1.08)}" fill="#000" opacity="${o || .55}" filter="url(#uBlur)"/>`;
+  const glow = (x, y, r, g, cls) => `<circle class="glow${cls ? ' ' + cls : ''}" cx="${f(x)}" cy="${f(y)}" r="${r}" fill="url(#${g})"/>`;
+
+  // DYNAMICS: 0 to 4.5 dB over 300 degrees; WARMTH: off, then 100 to 500 %; ERA: four clicks
+  const DA = v => -150 + 300 / 4.5 * v;
+  const WA = v => v ? -100 + v / 2 : -150;
+  const EA = [45, 75, 105, 135];
+  const DL = [0, 1, 2, 3, 4].map(v => [DA(v), String(v), 1]).concat([[150, '4.5', 1]]);
+  for (let v = .5; v < 3; v += 1) DL.push([DA(v), '', 0]);
+  for (let v = 3.1; v < 4.5; v += .1) if (Math.abs(v - 4) > .05) DL.push([DA(v), '', 0]);
+  const WL = [[WA(0), '0', 1]];
+  for (let v = 100; v <= 500; v += 20) WL.push([WA(v), v % 100 ? '' : String(v), v % 100 ? 0 : 1]);
+  for (let v = 120; v < 300; v += 40) WL.push([WA(v), '', 0]);
+
+  function defs() {
+    let brush = '', s = 7;
+    const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+    for (let k = 0; k < 46; k++) brush += `<rect x="${f(rnd() * 40)}" y="0" width="${f(.05 + rnd() * .16)}" height="40" fill="#fff" opacity="${(.012 + rnd() * .03).toFixed(3)}"/>`;
+    return `<defs>
+<filter id="uBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.1"/></filter>
+<filter id="uBlurBig" x="-50%" y="-20%" width="200%" height="140%"><feGaussianBlur stdDeviation="4"/></filter>
+<pattern id="uBrush" width="40" height="40" patternUnits="userSpaceOnUse">${brush}</pattern>
+<linearGradient id="uTop" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#26262a"/><stop offset=".45" stop-color="#1b1b1e"/><stop offset="1" stop-color="#141416"/></linearGradient>
+<linearGradient id="uSheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".07"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#fff" stop-opacity=".025"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="uSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#232327"/><stop offset=".25" stop-color="#18181b"/><stop offset="1" stop-color="#0e0e10"/></linearGradient>
+<linearGradient id="uEnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d1d20"/><stop offset="1" stop-color="#0d0d0e"/></linearGradient>
+<linearGradient id="uSkirt" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#3c3c41"/><stop offset=".35" stop-color="#151517"/><stop offset=".75" stop-color="#0b0b0c"/><stop offset="1" stop-color="#202023"/></linearGradient>
+<radialGradient id="uCap" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#4a4a4f"/><stop offset=".4" stop-color="#202023"/><stop offset="1" stop-color="#0c0c0d"/></radialGradient>
+<linearGradient id="uBezel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d3d5da"/><stop offset=".5" stop-color="#4a4b50"/><stop offset="1" stop-color="#9fa1a7"/></linearGradient>
+<radialGradient id="uLens" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#3d3d40"/><stop offset="1" stop-color="#060606"/></radialGradient>
+<radialGradient id="uO"><stop offset="0" stop-color="#fff1df"/><stop offset=".28" stop-color="#ff8a10"/><stop offset="1" stop-color="#ff8a10" stop-opacity="0"/></radialGradient>
+<radialGradient id="uG"><stop offset="0" stop-color="#e2ffe9"/><stop offset=".28" stop-color="#22c55e"/><stop offset="1" stop-color="#22c55e" stop-opacity="0"/></radialGradient>
+<radialGradient id="uY"><stop offset="0" stop-color="#fffbe0"/><stop offset=".28" stop-color="#f5cf0b"/><stop offset="1" stop-color="#f5cf0b" stop-opacity="0"/></radialGradient>
+<radialGradient id="uW"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#eef4ff" stop-opacity=".9"/><stop offset="1" stop-color="#eef4ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="uSpill"><stop offset="0" stop-color="#ff8a1e" stop-opacity=".55"/><stop offset=".45" stop-color="#ff6a00" stop-opacity=".16"/><stop offset="1" stop-color="#ff6a00" stop-opacity="0"/></radialGradient>
+<linearGradient id="uGlass" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#4a4540"/><stop offset=".22" stop-color="#1d1a17"/><stop offset=".6" stop-color="#110f0d"/><stop offset=".86" stop-color="#2a2622"/><stop offset="1" stop-color="#4f4a44"/></linearGradient>
+<radialGradient id="uHeat"><stop offset="0" stop-color="#fff0c9"/><stop offset=".3" stop-color="#ffad4a"/><stop offset=".7" stop-color="#ff6a00" stop-opacity=".5"/><stop offset="1" stop-color="#ff6a00" stop-opacity="0"/></radialGradient>
+<radialGradient id="uGetter" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#e4e6ea"/><stop offset=".4" stop-color="#7c8087"/><stop offset=".8" stop-color="#2c2d30"/><stop offset="1" stop-color="#2c2d30" stop-opacity="0"/></radialGradient>
+<linearGradient id="uPlate" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a5650"/><stop offset=".5" stop-color="#2f2d2a"/><stop offset="1" stop-color="#47433e"/></linearGradient>
+<linearGradient id="uHole" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".06" stop-color="#000"/><stop offset=".94" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient>
+<marker id="uArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="1.5" markerHeight="1.5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="${INK}"/></marker>
+<mask id="uSpot" maskUnits="userSpaceOnUse" x="-14" y="-10" width="86" height="470"><rect x="-14" y="-10" width="86" height="470" fill="#fff"/><rect id="uHoleR" x="-14" y="0" width="86" height="1" fill="url(#uHole)" style="transform:translate(0,0) scale(1,1)"/></mask>
+</defs>`;
+  }
+
+  // a printed scale round a knob
+  function scale(x, y, r, marks) {
+    let s = '';
+    for (const [a, lab, major] of marks) {
+      const [x1, y1] = pt(x, y, r + .9, a), [x2, y2] = pt(x, y, r + (major ? 2.5 : 1.9), a);
+      s += `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${INK}" stroke-width="${major ? .32 : .2}"/>`;
+      if (lab) { const [tx, ty] = pt(x, y, r + 4.4, a); s += T(tx, ty + .6, lab, 1.65); }
+    }
+    return s;
+  }
+  // a knob r mm in radius, h mm tall, with its pointer on the cap
+  function knob(id, x, y, r, h) {
+    const [tx, ty] = up(x, y, h), rt = r * .93;
+    let s = `<g id="${id}">${shadowOf(x, y, r, h, .7)}<path d="${hull(x, y, r, h)}" fill="url(#uSkirt)"/>`;
+    for (let k = 0; k < 36; k++) {           // grip ridges on the skirt
+      const a = k * 10, [ax, ay] = pt(x, y, r - .05, a), [bx, by] = pt(tx, ty, r - .05, a);
+      if (Math.sin((a - 140) * Math.PI / 180) > -.2) s += `<line x1="${f(ax)}" y1="${f(ay)}" x2="${f(bx)}" y2="${f(by)}" stroke="#000" stroke-opacity=".55" stroke-width=".18"/>`;
+    }
+    s += `<circle cx="${f(tx)}" cy="${f(ty)}" r="${f(rt)}" fill="url(#uCap)" stroke="#5c5c62" stroke-opacity=".55" stroke-width=".22"/>`;
+    s += `<circle cx="${f(tx)}" cy="${f(ty)}" r="${f(rt * .78)}" fill="none" stroke="#000" stroke-opacity=".45" stroke-width=".3"/>`;
+    s += `<ellipse cx="${f(tx - rt * .3)}" cy="${f(ty - rt * .36)}" rx="${f(rt * .34)}" ry="${f(rt * .14)}" transform="rotate(-38 ${f(tx - rt * .3)} ${f(ty - rt * .36)})" fill="#fff" opacity=".1"/>`;
+    s += `<g class="ptr" id="${id}p" style="transform-origin:${f(tx)}px ${f(ty)}px"><line x1="${f(tx)}" y1="${f(ty - rt * .18)}" x2="${f(tx)}" y2="${f(ty - rt * .86)}" stroke="#f6f4ee" stroke-width="${f(r > 10 ? .95 : .8)}" stroke-linecap="round"/></g></g>`;
+    return s;
+  }
+  // a push button with a lit ring, its label printed beside it
+  function btn(id, x, y, label, side) {
+    const r = 3.1;
+    return `<g id="${id}">${shadowOf(x, y, r, 2, .6)}<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="url(#uBezel)"/><circle cx="${f(x - .25)}" cy="${f(y - .3)}" r="${r - .75}" fill="url(#uLens)"/>${glow(x - .25, y - .3, 5.5, 'uO')}</g>` +
+      (label ? T(side === 'l' ? x - 4.4 : x + 4.4, y + .65, label, 1.75, {a: side === 'l' ? 'end' : 'start', ls: .12}) : '');
+  }
+  function led(id, x, y, g) {
+    return `<g id="${id}"><circle cx="${f(x)}" cy="${f(y)}" r="2.15" fill="url(#uBezel)"/><circle cx="${f(x)}" cy="${f(y)}" r="1.6" fill="url(#uLens)"/><circle cx="${f(x - .5)}" cy="${f(y - .55)}" r=".4" fill="#fff" opacity=".25"/>${glow(x, y, 5.2, g || 'uO')}</g>`;
+  }
+  function deck(id, x, y, n) {
+    return `<g id="${id}">${shadowOf(x, y, 5.8, 3, .65)}<circle cx="${f(x)}" cy="${f(y)}" r="5.8" fill="url(#uBezel)"/><circle cx="${f(x - .4)}" cy="${f(y - .5)}" r="4.7" fill="url(#uCap)"/>${glow(x - .4, y - .5, 8.5, 'uW')}<circle cx="${f(x - .4)}" cy="${f(y - .5)}" r="1" fill="#d5d9e0"/></g>` +
+      T(x, y + 12.2, 'DECK ' + n, 1.9, {ls: .15});
+  }
+  // a 12AU7 in its 23 mm hole: glass, the two triodes, mica, the getter at the top
+  function valve(id, x, y) {
+    const r = 10.3, [mx, my] = up(x, y, 11), [px, py] = up(x, y, 15), [ix, iy] = up(x, y, 20), [gx, gy] = up(x, y, 28), [cx, cy] = up(x, y, 24);
+    let s = `<g id="${id}"><circle class="spill" cx="${f(x)}" cy="${f(y)}" r="26" fill="url(#uSpill)" opacity="0"/>`;
+    s += `<circle cx="${f(x)}" cy="${f(y)}" r="13" fill="#050505" stroke="${INK}" stroke-width=".45"/><circle cx="${f(x)}" cy="${f(y)}" r="11.4" fill="#000"/>`;
+    s += `<path d="${hull(x, y, r * 1.02, 22)}" transform="translate(${f(SX * 9)} ${f(SY * 9)})" fill="#000" opacity=".5" filter="url(#uBlur)"/>`;
+    s += `<path d="${hull(x, y, r, 24)}" fill="url(#uGlass)" opacity=".93" stroke="#a49d93" stroke-opacity=".3" stroke-width=".25"/>`;
+    s += `<circle class="heat" cx="${f(mx)}" cy="${f(my)}" r="9.5" fill="url(#uHeat)" opacity=".2"/>`;
+    for (const sgn of [-1, 1]) {                       // the two plates, seen through the glass
+      const ox = sgn * 3.7;
+      s += `<path d="${hull(mx + ox, my + 1.2, 1.6, 6)}" fill="#1a1816" opacity=".9"/>`;
+      s += `<rect x="${f(px + ox - 1.8)}" y="${f(py - 4.2)}" width="3.6" height="8.4" rx=".6" fill="url(#uPlate)" stroke="#a39c91" stroke-width=".16" stroke-opacity=".75"/>`;
+      s += `<rect class="heat" x="${f(px + ox - .38)}" y="${f(py - 3.4)}" width=".76" height="6.8" rx=".38" fill="#ffc070" opacity=".2"/>`;
+    }
+    s += `<circle cx="${f(ix)}" cy="${f(iy)}" r="8.3" fill="#e8dfcb" fill-opacity=".1" stroke="#efe6d2" stroke-opacity=".32" stroke-width=".18"/>`;
+    s += `<circle cx="${f(cx)}" cy="${f(cy)}" r="${r}" fill="none" stroke="#8a857e" stroke-opacity=".55" stroke-width=".22"/>`;
+    s += `<circle cx="${f(gx)}" cy="${f(gy)}" r="4.6" fill="url(#uGetter)" opacity=".7"/>`;
+    const [a1x, a1y] = pt(cx, cy, r - 1.1, -120), [a2x, a2y] = pt(cx, cy, r - 1.1, -35);
+    s += `<path d="M${f(a1x)} ${f(a1y)}A${r - 1.1} ${r - 1.1} 0 0 1 ${f(a2x)} ${f(a2y)}" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width=".75" stroke-linecap="round"/>`;
+    const [l1x, l1y] = pt(x, y, r - .9, -125), [l2x, l2y] = pt(cx, cy, r - .9, -125);
+    s += `<line x1="${f(l1x)}" y1="${f(l1y)}" x2="${f(l2x)}" y2="${f(l2y)}" stroke="#fff" stroke-opacity=".16" stroke-width="1.1" stroke-linecap="round"/>`;
+    return s + `</g>`;
+  }
+  // a black 5 mm steel guard rail: a flat U, 32 mm high, feet 13 and 81 mm from the far end
+  function rail(x) {
+    const h = 32, [ax, ay] = up(x, 13, h), [bx, by] = up(x, 81, h), d = `M${x} 13L${f(ax)} ${f(ay)}L${f(bx)} ${f(by)}L${x} 81`;
+    const sd = `M${x} 13L${f(x + SX * h)} ${f(13 + SY * h)}L${f(x + SX * h)} ${f(81 + SY * h)}L${x} 81`;
+    return `<path d="${sd}" fill="none" stroke="#000" stroke-width="4" opacity=".5" filter="url(#uBlur)"/>` +
+      [13, 81].map(y => `<circle cx="${x}" cy="${y}" r="3.3" fill="#0d0d0e" stroke="#3a3a3e" stroke-width=".25"/>`).join('') +
+      `<path d="${d}" fill="none" stroke="#050506" stroke-width="4.6" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#1f1f22" stroke-width="2.8" stroke-linejoin="round"/>` +
+      `<path d="${d}" transform="translate(-.7 -.75)" fill="none" stroke="#9a9aa2" stroke-opacity=".45" stroke-width=".55" stroke-linejoin="round"/>`;
+  }
+
+  function build() {
+    const bx = KX * BODY, by = KY * BODY;
+    let s = defs();
+    // floor shadow, then the body's right side and DJ end, then the top plate
+    s += `<rect x="${f(bx + 4)}" y="${f(by + 6)}" width="${W}" height="${L}" rx="3" fill="#000" opacity=".75" filter="url(#uBlurBig)"/>`;
+    s += `<rect x="${f(bx + 1)}" y="${f(by + 1)}" width="${W}" height="${L}" rx="1.5" fill="#000" opacity=".8" filter="url(#uBlur)"/>`;
+    s += `<path d="M${W} 0L${W} ${L}L${f(W + bx)} ${f(L + by)}L${f(W + bx)} ${f(by)}Z" fill="url(#uSide)"/>`;
+    s += `<path d="M0 ${L}L${W} ${L}L${f(W + bx)} ${f(L + by)}L${f(bx)} ${f(L + by)}Z" fill="url(#uEnd)"/>`;
+    s += `<path d="M${W} ${L}L${f(W + bx)} ${f(L + by)}" stroke="#3a3a3f" stroke-width=".3"/>`;
+    s += `<path d="M${f(W + .9)} ${f(1)}L${f(W + .9)} ${f(L + .2)}" stroke="#2b2b2f" stroke-width=".3" transform="translate(.0 .0)"/>`;
+    s += `<rect width="${W}" height="${L}" rx="1.2" fill="url(#uTop)"/><rect width="${W}" height="${L}" rx="1.2" fill="url(#uBrush)"/><rect width="${W}" height="${L}" rx="1.2" fill="url(#uSheen)"/>`;
+    s += `<rect x=".15" y=".15" width="${W - .3}" height="${L - .3}" rx="1.1" fill="none" stroke="#55555b" stroke-width=".3" stroke-opacity=".8"/>`;
+    s += `<path d="M.4 ${L - .4}H${W - .4}V.6" fill="none" stroke="#000" stroke-width=".35" opacity=".6"/><path d="M${W} 1V${L - 1}" stroke="#6a6a72" stroke-width=".25" opacity=".7"/>`;
+
+    // the print: the signal path first
+    s += `<g fill="none" stroke="${INK}" stroke-width=".32" stroke-linejoin="round">`;
+    s += `<path d="M11.2 397.6V394.6H38.6V387.6" marker-end="url(#uArr)"/><path d="M28.8 397.6V394.6"/><path d="M38.6 388V384.5H33.4"/>`;
+    s += `<path d="M6.6 384.5H1.4V318" marker-end="url(#uArr)"/><path d="M1.4 318.5V308.4H6.8"/>`;
+    s += `<path d="M33.2 308.4H38.6V300" marker-end="url(#uArr)"/><path d="M38.6 300.5V170.2H31.6"/>`;
+    s += `<path d="M8.4 170.2H1.4V64.5Q1.4 62 3.9 62H6.4" marker-end="url(#uArr)"/><path d="M1.4 64.5V34.5Q1.4 32 3.9 32H6.4" marker-end="url(#uArr)"/>`;
+    s += `<path d="M33 62H35.9Q38.4 62 38.4 59.5V7.2" marker-end="url(#uArr)"/><path d="M33 32H38.4"/></g>`;
+    s += `<g font-family="Michroma,Archivo,sans-serif" fill="${INK}">`;
+    s += T(20, 385.5, 'CARTRIDGE', 2.4, {tl: 25.4}) + T(20, 309.4, 'DYNAMICS', 2.4, {tl: 25.2}) + T(20, 171.2, 'WARMTH', 2.4, {tl: 21.8});
+    s += T(20, 398.6, 'IN', 1.75, {ls: .2}) + T(33.4, 8.8, 'OUT', 1.75, {ls: .2});
+    // DECK
+    s += deck('deck1', 11.2, 404, 1) + deck('deck2', 28.8, 404, 2);
+    // CARTRIDGE: ERA, its legend, dulu level, WORN
+    s += scale(15.1, 338.8, 9, EA.map(a => [a, '', 1]));
+    s += `<g font-family="Archivo,sans-serif" font-weight="800">` + ['00s', '90s', '80s', '70s'].map((e, k) => { const [ex2, ey2] = pt(15.1, 338.8, 13.2, EA[k]); return T(ex2 + .2, ey2 + .9, e, k === 3 ? 2.75 : 2.5, {a: 'start', x: k === 3 ? ' font-style="italic"' : ''}); }).join('') + `</g>`;
+    s += T(5.9, 355, 'ERA', 1.9, {a: 'start', ls: .2}) + ['00s = clean', '90s = dulu', '80s = dulu-dulu', '70s = dulu-dulu-dulu'].map((e, k) => T(5.9, 358.3 + k * 3.15, e, 1.45, {a: 'start'})).join('');
+    s += led('ledC', 12.2, 323, 'uG') + T(15.6, 323.6, 'dulu level', 1.75, {a: 'start'});
+    s += btn('worn', 9.8, 376.2, 'WORN');
+    // DYNAMICS, deck 1 then deck 2
+    s += scale(15.1, 267.1, 9, DL) + T(18.4, 285.6, 'PEAK LIFT, dB', 1.85, {ls: .1});
+    s += led('ledD1', 5.7, 249, 'uG') + T(8.6, 249.6, 'punch', 1.75, {a: 'start'});
+    s += `<g font-family="Archivo,sans-serif" font-weight="300">${T(29.2, 252.8, '1', 7.2)}${T(11.2, 188.4, '2', 7.2)}</g>`;
+    s += btn('hv1', 9.5, 292.8, 'HEAVIER') + btn('sn1', 9.5, 300.1, 'SNAPPIER');
+    s += scale(24.9, 203.1, 9, DL) + T(22.4, 221.6, 'PEAK LIFT, dB', 1.85, {ls: .1});
+    s += led('ledD2', 34.1, 184.9, 'uG') + T(31.2, 185.5, 'punch', 1.75, {a: 'end'});
+    s += btn('hv2', 30.5, 228.8, 'HEAVIER', 'l') + btn('sn2', 30.5, 236.1, 'SNAPPIER', 'l');
+    // WARMTH
+    s += scale(20, 132.1, 11, WL);
+    const [o1x, o1y] = pt(20, 132.1, 12.6, -150), [o2x, o2y] = pt(20, 132.1, 12.6, -100);
+    s += `<path d="M${f(o1x)} ${f(o1y)}A12.6 12.6 0 0 1 ${f(o2x)} ${f(o2y)}" fill="none" stroke="${INK}" stroke-width=".22"/>`;
+    s += T(20, 151.2, 'VALVE TONE', 1.85, {ls: .15}) + T(20, 154.4, 'BLEND, %', 1.85, {ls: .15});
+    s += led('ledW', 11.2, 112.6, 'uO') + T(14.4, 113.2, 'valve tone', 1.75, {a: 'start'});
+    s += btn('hot', 30.5, 162.1, 'HOTTER', 'l');
+    // name, warm and peak lights
+    s += `<g font-family="Archivo,sans-serif" font-weight="900" font-stretch="75%">` + T(20, 93.8, 'DULU', 4.5, {tl: 11.6}) + T(20, 98.2, 'DULU', 4.5, {tl: 11.6}) + T(20, 102.6, 'DULU', 4.5, {tl: 11.6, x: ' font-style="italic"'}) + `</g>`;
+    s += led('ledWarm', 14.1, 81.5, 'uG') + led('ledPeak', 25.9, 81.5, 'uO') + T(14.1, 86.2, 'warm', 1.6) + T(25.9, 86.2, 'peak', 1.6);
+    s += `</g>`;
+    // the knobs stand on the print
+    s += knob('dyn2', 24.9, 203.1, 9, 11) + knob('dyn1', 15.1, 267.1, 9, 11) + knob('era', 15.1, 338.8, 9, 11) + knob('warm', 20, 132.1, 11, 12);
+    // valves behind the near rail, the far rail behind them
+    s += rail(5.5) + valve('v1', 20, 32) + valve('v2', 20, 62) + rail(34.5);
+    // spotlight: dims the strip outside the section being explained
+    s += `<clipPath id="uClip"><rect x="-3.2" y="2" width="44" height="${L - 1}" rx="1.5"/><path d="M${W - 1} 0L${f(W + bx + .4)} ${f(by)}L${f(W + bx + .4)} ${f(L + by + .4)}L${f(bx)} ${f(L + by + .4)}L0 ${L - 1}Z"/></clipPath>`;
+    s += `<rect id="uDim" x="-14" y="-10" width="86" height="470" fill="#09090a" mask="url(#uSpot)" clip-path="url(#uClip)" opacity="0"/>`;
+    s += `<g id="uRings" fill="none" stroke="#ff8a10" stroke-width=".55"></g>`;
+    return s;
+  }
+
+  const base = {d1: 0, d2: 0, era: 0, worn: 0, dyn1: 0, dyn2: 0, hv1: 0, hv2: 0, sn1: 0, sn2: 0, warm: 0, hot: 0, warmOk: 1, peak: 0, beat: 0};
+  const ERA_REF = ['clean, straight through', 'voiced after the Stanton 680HP', 'voiced after the Ortofon Concorde Nightclub', 'voiced after the Shure SC35C'];
+
+  window.DULU = {
+    VIEW: [-4, -2, 68, 460], base, ERA_REF, EA, WA, DA,
+    // draw the strip into an <svg>; returns apply(state) and the parts' positions
+    draw(svg) {
+      svg.setAttribute('viewBox', this.VIEW.join(' '));
+      svg.innerHTML = build();
+      const $ = id => svg.querySelector('#' + id);
+      const setKnob = (id, a) => { const p = $(id + 'p'); if (p) p.style.transform = `rotate(${a}deg)`; };
+      const lit = (id, on, g) => { const e = $(id); if (!e) return; e.classList.toggle('on', !!on); if (g) e.querySelector('.glow').setAttribute('fill', `url(#${g})`); };
+      let cur = {...base};
+      const apply = s => {
+        const c = cur = {...cur, ...s}, on = c.d1 || c.d2;
+        lit('deck1', c.d1); lit('deck2', c.d2);
+        setKnob('era', EA[c.era]); lit('worn', c.worn);
+        lit('ledC', c.era > 0 && on, c.worn || c.era === 3 ? 'uO' : c.era === 2 ? 'uY' : 'uG');
+        for (const n of [1, 2]) {
+          const v = c['dyn' + n], go = v > 0 && c['d' + n];
+          setKnob('dyn' + n, DA(v)); lit('hv' + n, c['hv' + n]); lit('sn' + n, c['sn' + n]);
+          lit('ledD' + n, go, v > 3 ? 'uO' : v > 1.5 ? 'uY' : 'uG'); $('ledD' + n).classList.toggle('beat', !!(c.beat && go));
+        }
+        setKnob('warm', WA(c.warm)); lit('hot', c.hot);
+        lit('ledW', c.warm > 0 && on, c.warm > 300 ? 'uO' : c.warm > 150 ? 'uY' : 'uG');
+        const h = on ? Math.min(1, .35 + .65 * c.warm / 500 + (c.hot ? .12 : 0)) : .12;
+        svg.querySelectorAll('.heat').forEach(e => e.setAttribute('opacity', (e.tagName === 'rect' ? .25 + .75 * h : .15 + .7 * h).toFixed(2)));
+        svg.querySelectorAll('.spill').forEach(e => e.setAttribute('opacity', (h * .95).toFixed(2)));
+        lit('ledWarm', c.warmOk, c.warmOk === 'wait' ? 'uO' : 'uG'); $('ledWarm').classList.toggle('blink', c.warmOk === 'wait');
+        lit('ledPeak', c.peak);
+        return c;
+      };
+      // dim everything but the band y0 to y1 (mm); null lights the whole strip
+      const spot = band => {
+        const d = $('uDim'), hole = $('uHoleR');
+        if (!band) { d.setAttribute('opacity', '0'); return; }
+        d.setAttribute('opacity', '.62');
+        hole.style.transform = `translate(0px,${band[0]}px) scale(1,${band[1] - band[0]})`;
+      };
+      const rings = list => {
+        $('uRings').innerHTML = (list || []).map(([x, y, r]) => `<circle class="ring" cx="${x}" cy="${y}" r="${r}"/>`).join('');
+      };
+      apply({});
+      return {apply, spot, rings, get state() { return cur; }};
+    }
+  };
+})();
