@@ -360,7 +360,7 @@ sb.addEventListener('click', () => { vid.muted = !vid.muted; if (!vid.muted) vid
 
 // ---------- sign-up ----------
 // Paste the form service's address here (Formspree, Brevo...). While it is empty the form says so and sends nothing.
-const SIGNUP_URL = "";
+const SIGNUP_URL = "https://formspree.io/f/xpprqayq";
 const form = $('signup'), msg = $('msg'), send = $('send');
 const say = (t, c) => { msg.textContent = t; msg.className = c || ''; };
 form.addEventListener('submit', async e => {
