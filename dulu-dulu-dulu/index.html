@@ -117,6 +117,44 @@ nav .links a:hover,nav .links a[aria-current]{opacity:1;text-decoration:underlin
 .cart th,.cart td{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid #c4b99f;vertical-align:top}
 .cart thead th{font-weight:700;border-bottom:1.5px solid var(--birch-ink);font-size:13px}
 .cart td:last-child{font-weight:700}
+
+.chead2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.chead2 h2{margin:0;font-size:clamp(28px,3.2vw,46px);white-space:nowrap;max-width:none}
+.chead2 .intro{font-size:16px;max-width:36em;margin:0}
+.eln{display:inline-block;width:2.05em;height:1.04em;background:var(--birch-ink);-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat;vertical-align:middle}
+.labs{margin-top:16px;font-size:14px}.labs summary{cursor:pointer;font:400 12px Michroma,sans-serif;letter-spacing:.1em;color:var(--rust);padding:6px 0}
+.labgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 28px;margin-top:6px}
+.labgrid table{border-collapse:collapse;width:100%}.labgrid th,.labgrid td{text-align:left;padding:5px 8px 5px 0;border-bottom:1px solid #c4b99f}.labgrid td:last-child{font-weight:700}
+.carts .fine{font-size:13px;margin-top:14px;max-width:none}
+/* A: comparison table */
+.cmp{width:100%;border-collapse:collapse;margin-top:26px}
+.cmp th{font:400 11px Michroma,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--rust);text-align:left;padding:0 12px 8px 0;border-bottom:2px solid var(--birch-ink)}
+.cmp td{padding:10px 12px 10px 0;border-bottom:1px solid #c4b99f;vertical-align:middle}
+.cmp .eln{font-size:26px}.cmp td.dr{width:120px}.cmp td.dr svg{width:108px;height:auto;display:block}
+.cmp .nm b{display:block;font-size:17px;font-weight:800}.cmp .nm span{font-size:14px;color:#4a4740}
+.cmp .fg{white-space:nowrap}.cmp .fg .sym{width:52px;height:26px;margin-right:8px}.cmp .fg b{font-weight:800;font-size:15px}
+.cmp .say b{font-weight:800}.cmp .say{font-size:15px}
+/* B: compact cards */
+.cc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-top:26px}
+.cc article{border-top:2px solid var(--birch-ink);padding-top:12px}
+.cc .top{display:flex;justify-content:space-between;align-items:center;gap:12px}.cc .top .eln{font-size:34px}.cc .top svg{width:132px;height:auto;display:block}
+.cc h3{font-size:16px;margin:8px 0 0;font-stretch:112%}.cc .yr{font:400 10px Michroma,sans-serif;letter-spacing:.1em;color:var(--rust);margin:3px 0 8px;text-transform:uppercase}
+.cc .say{font-size:16px;margin:0 0 10px}.cc .say b{font-weight:800}
+.cc ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cc li{font-size:11px;color:#4a4740}.cc li .sym{display:block;width:60px;height:30px;margin-bottom:3px}.cc li b{display:block;font-size:15px;font-weight:800;color:var(--birch-ink)}
+/* C: selector */
+.sel{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,44px);margin-top:26px;border-top:2px solid var(--birch-ink);padding-top:16px;align-items:start}
+.sel .tabs{display:grid;gap:6px}.sel .tabs button{font:inherit;background:none;border:2px solid var(--birch-ink);padding:10px 16px;cursor:pointer;display:flex;align-items:center;gap:12px;text-align:left;color:var(--birch-ink)}
+.sel .tabs button .eln{font-size:24px}.sel .tabs button span{font-size:14px}
+.sel .tabs button[aria-selected=true]{background:var(--birch-ink);color:var(--birch)}.sel .tabs button[aria-selected=true] .eln{background:var(--birch)}
+.sel .pane{display:none;grid-template-columns:200px minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center}.sel .pane.on{display:grid}
+.sel .pane>svg{width:200px;height:auto;display:block}
+.sel .pane h3{font-size:19px;margin:0;font-stretch:112%}.sel .pane .yr{font:400 11px Michroma,sans-serif;letter-spacing:.1em;color:var(--rust);margin:4px 0 8px;text-transform:uppercase}
+.sel .pane .say{font-size:19px;margin:0 0 12px}.sel .pane .say b{font-weight:800}
+.sel .pane ul{list-style:none;margin:0;padding:0;display:flex;gap:28px}.sel .pane li{font-size:12px;color:#4a4740;min-width:96px}.sel .pane li .sym{display:block;width:84px;height:42px;margin-bottom:4px}.sel .pane li b{display:block;font-size:17px;font-weight:800;color:var(--birch-ink)}
+@media(max-width:820px){.chead2{grid-template-columns:1fr;gap:10px}.chead2 h2{white-space:normal}.labgrid{grid-template-columns:1fr}
+ .cmp thead{display:none}.cmp tr{display:grid;grid-template-columns:64px 1fr 1fr 1fr;gap:4px 8px;padding:10px 0;border-bottom:1px solid #c4b99f}.cmp td{border:0;padding:0}.cmp td.dr{display:none}.cmp td.nm,.cmp td.say{grid-column:2/-1}.cmp td.er{grid-row:1/3}.cmp td.fg{grid-row:3}.cmp td.fg:nth-of-type(5){grid-column:1/3}.cmp .fg .sym{display:block;width:44px;height:22px}.cmp td.fg::after{content:attr(data-l);display:block;font-size:11px;color:#4a4740;font-weight:400}.cmp td:nth-child(5){grid-column:1/3!important}.cmp td:nth-child(6){grid-column:3!important}.cmp td:nth-child(7){grid-column:4!important}
+ .cc{grid-template-columns:1fr}.sel{grid-template-columns:1fr}.sel .tabs{grid-template-columns:repeat(3,1fr)}.sel .tabs button span{display:none}.sel .tabs button{justify-content:center;padding:10px 4px}.sel .pane{grid-template-columns:1fr}.sel .pane>svg{width:160px}.sel .pane ul{gap:14px}.sel .pane li .sym{width:64px;height:32px}.sel .pane li{min-width:72px}}
 .carts .fine{font-size:15px;color:#4a4740;max-width:46em;margin-top:30px}
 @media(max-width:860px){.cgrid{grid-template-columns:1fr;row-gap:44px}.cart{display:block}.cart svg{max-width:420px}}
 
@@ -291,12 +329,8 @@ footer p{margin:0;max-width:52em}
 
 <section class="band birch gut carts" id="cartridges" aria-label="The cartridges behind each era">
  <p class="kick" style="color:var(--rust)">CARTRIDGE · ERA</p>
- <div class="chead"><h2>3 needles,<br>3 decades.</h2>
- <div class="cside"><p class="intro">Each ERA step is voiced after a DJ cartridge of its decade. The older the needle, the <b>closer the vinyl stage</b>, the <b>softer the top</b>, by a touch, and the <b>more harmonics</b>.</p></div></div>
- <div class="cgrid">
-  <article class="cart">
-   <div class="era">90s</div>
-   <svg viewBox="0 0 320 170" role="img" aria-label="Line drawing of a 1990s standard-mount DJ cartridge in profile, with a long angled stylus insert at the front">
+ <div class="chead2"><h2>3 needles, 3 decades.</h2><p class="intro">Turn ERA to pick how much record you want. The older the needle, the <b>closer the vinyl stage</b>, the <b>softer the top</b>, by a touch, and the <b>more harmonics</b>.</p></div>
+ <table class="cmp"><thead><tr><th>ERA</th><th></th><th>Voiced after</th><th>What you hear</th><th>Vinyl stage</th><th>Top end</th><th>Harmonics</th></tr></thead><tbody><tr><td class="er"><i class="eln" role="img" aria-label="90s" style="--m:url(/era-90s.png)"></i></td><td class="dr"><svg viewBox="0 0 320 170" role="img" aria-label="Line drawing of a 1990s standard-mount DJ cartridge in profile, with a long angled stylus insert at the front">
     <g fill="none" stroke="#1e1d1b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
      <path d="M54 34H214V44H54Z"/><path d="M70 39h14M186 39h14"/>
      <path d="M60 44H210Q216 44 216 50V112Q216 118 210 118H66Q60 118 60 112Z"/>
@@ -307,17 +341,7 @@ footer p{margin:0;max-width:52em}
      <path d="M60 60h-12M60 74h-12M60 88h-12M60 102h-12"/>
     </g>
     <path d="M30 156H300" stroke="#1e1d1b" stroke-width=".8" stroke-dasharray="3 4"/>
-   </svg>
-   <h3>Voiced after the Stanton 680HP</h3>
-   <p class="yr">A LATE 90s CLUB STANDARD</p>
-   <p class="dj">A touch of record. Still wide and bright, with the low bass pulled a little toward the centre.</p>
-   <ul class="syms"><li><i class="sym" data-k="w" data-e="1"></i><span>Vinyl stage</span><b>30.9 dB</b></li><li><i class="sym" data-k="t" data-e="1"></i><span>Top end</span><b>−0.3 dB</b></li><li><i class="sym" data-k="g" data-e="1"></i><span>Harmonics</span><b>2.6 %</b></li></ul>
-   <details><summary>Lab figures</summary><table><thead><tr><th>Figure</th><th>Published</th><th>DULU 90s</th></tr></thead>
-   <tbody><tr><td>Separation 1 kHz</td><td>over 30 dB</td><td>30.9 dB</td></tr><tr><td>Top end 20 kHz</td><td>20 Hz–20 kHz</td><td>−0.3 dB</td></tr><tr><td>Harmonics 10 kHz</td><td>not published</td><td>2.6 %</td></tr></tbody></table></details>
-  </article>
-  <article class="cart">
-   <div class="era">80s</div>
-   <svg viewBox="0 0 320 170" role="img" aria-label="Line drawing of a late 1980s one-piece DJ cartridge in profile: a slim body with a plug at the back and a finger lift at the front">
+   </svg></td><td class="nm"><b>Stanton 680HP</b><span>A late 90s club standard</span></td><td class="say"><b>A touch of record.</b> Still wide and bright.</td><td class="fg" data-l="Vinyl stage"><i class="sym" data-k="w" data-e="1"></i><b>30.9 dB</b></td><td class="fg" data-l="Top end"><i class="sym" data-k="t" data-e="1"></i><b>−0.3 dB</b></td><td class="fg" data-l="Harmonics"><i class="sym" data-k="g" data-e="1"></i><b>2.6 %</b></td></tr><tr><td class="er"><i class="eln" role="img" aria-label="80s" style="--m:url(/era-80s.png)"></i></td><td class="dr"><svg viewBox="0 0 320 170" role="img" aria-label="Line drawing of a late 1980s one-piece DJ cartridge in profile: a slim body with a plug at the back and a finger lift at the front">
     <g fill="none" stroke="#1e1d1b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
      <path d="M20 70H62V98H20Z"/><path d="M30 70V98M40 70V98" stroke-width=".9"/><path d="M14 76H20V92H14Z"/>
      <path d="M62 72L232 62Q246 61 248 72L250 96Q251 104 242 105L62 96Z"/>
@@ -327,17 +351,7 @@ footer p{margin:0;max-width:52em}
      <path d="M232 118L258 132"/><path d="M258 132l.5 7" stroke="#9a4a1f" stroke-width="2.2"/>
     </g>
     <path d="M10 156H300" stroke="#1e1d1b" stroke-width=".8" stroke-dasharray="3 4"/>
-   </svg>
-   <h3>Voiced after the Ortofon Concorde Nightclub Mk1</h3>
-   <p class="yr">SERIES LAUNCHED 1989</p>
-   <p class="dj">Clearly vinyl. A closer vinyl stage and a softer top than the 90s.</p>
-   <ul class="syms"><li><i class="sym" data-k="w" data-e="2"></i><span>Vinyl stage</span><b>23.0 dB</b></li><li><i class="sym" data-k="t" data-e="2"></i><span>Top end</span><b>−0.9 dB</b></li><li><i class="sym" data-k="g" data-e="2"></i><span>Harmonics</span><b>6.7 %</b></li></ul>
-   <details><summary>Lab figures</summary><table><thead><tr><th>Figure</th><th>Published</th><th>DULU 80s</th></tr></thead>
-   <tbody><tr><td>Separation 1 kHz</td><td>23 dB</td><td>23.0 dB</td></tr><tr><td>Top end 20 kHz</td><td>±1.5 dB</td><td>−0.9 dB</td></tr><tr><td>Harmonics 10 kHz</td><td>not published</td><td>6.7 %</td></tr></tbody></table></details>
-  </article>
-  <article class="cart">
-   <div class="era"><i>70s</i></div>
-   <svg viewBox="0 0 320 170" role="img" aria-label="Line drawing of a 1970s standard-mount DJ cartridge in profile: a squat body, a bevelled front and a stylus guard folded down">
+   </svg></td><td class="nm"><b>Ortofon Concorde Nightclub Mk1</b><span>Series launched 1989</span></td><td class="say"><b>Clearly vinyl.</b> Closer stage, softer top.</td><td class="fg" data-l="Vinyl stage"><i class="sym" data-k="w" data-e="2"></i><b>23.0 dB</b></td><td class="fg" data-l="Top end"><i class="sym" data-k="t" data-e="2"></i><b>−0.9 dB</b></td><td class="fg" data-l="Harmonics"><i class="sym" data-k="g" data-e="2"></i><b>6.7 %</b></td></tr><tr><td class="er"><i class="eln" role="img" aria-label="70s" style="--m:url(/era-70s.png)"></i></td><td class="dr"><svg viewBox="0 0 320 170" role="img" aria-label="Line drawing of a 1970s standard-mount DJ cartridge in profile: a squat body, a bevelled front and a stylus guard folded down">
     <g fill="none" stroke="#1e1d1b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
      <path d="M50 42H226V54H50Z"/><path d="M66 48h16M194 48h16"/>
      <path d="M58 54H218L230 100Q232 108 224 110H66Q58 110 58 102Z"/>
@@ -349,15 +363,8 @@ footer p{margin:0;max-width:52em}
      <path d="M58 66h-12M58 78h-12M58 90h-12M58 102h-12"/>
     </g>
     <path d="M30 160H300" stroke="#1e1d1b" stroke-width=".8" stroke-dasharray="3 4"/>
-   </svg>
-   <h3>Voiced after the Shure SC35C</h3>
-   <p class="yr">TEST BENCHED BY THE STUDIO SOUND LAB, 1979</p>
-   <p class="dj">An old record. Closer, softer and a little dirty on the hats.</p>
-   <ul class="syms"><li><i class="sym" data-k="w" data-e="3"></i><span>Vinyl stage</span><b>19.8 dB</b></li><li><i class="sym" data-k="t" data-e="3"></i><span>Top end</span><b>−1.2 dB</b></li><li><i class="sym" data-k="g" data-e="3"></i><span>Harmonics</span><b>10.0 %</b></li></ul>
-   <details><summary>Lab figures</summary><table><thead><tr><th>Figure</th><th>Published</th><th>DULU 70s</th></tr></thead>
-   <tbody><tr><td>Separation 1 kHz</td><td>20 dB (Shure spec)</td><td>19.8 dB</td></tr><tr><td>Top end 20 kHz</td><td>−1 dB (1979)</td><td>−1.2 dB</td></tr><tr><td>Harmonics 10 kHz</td><td>10 % (1979)</td><td>10.0 %</td></tr></tbody></table></details>
-  </article>
- </div>
+   </svg></td><td class="nm"><b>Shure SC35C</b><span>Test benched by the Studio Sound lab, 1979</span></td><td class="say"><b>An old record.</b> Closer, softer, a little dirty on the hats.</td><td class="fg" data-l="Vinyl stage"><i class="sym" data-k="w" data-e="3"></i><b>19.8 dB</b></td><td class="fg" data-l="Top end"><i class="sym" data-k="t" data-e="3"></i><b>−1.2 dB</b></td><td class="fg" data-l="Harmonics"><i class="sym" data-k="g" data-e="3"></i><b>10.0 %</b></td></tr></tbody></table>
+ <details class="labs"><summary>Lab figures</summary><div class="labgrid"><table><thead><tr><th>90s</th><th>Published</th><th>DULU</th></tr></thead><tbody><tr><td>Separation 1 kHz</td><td>over 30 dB</td><td>30.9 dB</td></tr><tr><td>Top end 20 kHz</td><td>20 Hz–20 kHz</td><td>−0.3 dB</td></tr><tr><td>Harmonics 10 kHz</td><td>not published</td><td>2.6 %</td></tr></tbody></table><table><thead><tr><th>80s</th><th>Published</th><th>DULU</th></tr></thead><tbody><tr><td>Separation 1 kHz</td><td>23 dB</td><td>23.0 dB</td></tr><tr><td>Top end 20 kHz</td><td>±1.5 dB</td><td>−0.9 dB</td></tr><tr><td>Harmonics 10 kHz</td><td>not published</td><td>6.7 %</td></tr></tbody></table><table><thead><tr><th>70s</th><th>Published</th><th>DULU</th></tr></thead><tbody><tr><td>Separation 1 kHz</td><td>20 dB (Shure spec)</td><td>19.8 dB</td></tr><tr><td>Top end 20 kHz</td><td>−1 dB (1979)</td><td>−1.2 dB</td></tr><tr><td>Harmonics 10 kHz</td><td>10 % (1979)</td><td>10.0 %</td></tr></tbody></table></div></details>
  <p class="fine">Drawings are our own, not the makers' products. Published figures come from each maker's specifications and from Studio Sound, May 1979. DULU figures are from the circuit model with each era set as new. The decades name the sound, not a release date. 00s is clean: no cartridge model applied.</p>
 </section>
 
