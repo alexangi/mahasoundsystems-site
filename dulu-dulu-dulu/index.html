@@ -335,11 +335,14 @@ footer p{margin:0;max-width:52em}
 <style>/* R12: 44 px tap areas */.labs summary,.perbox summary,.cart summary{min-height:44px;display:flex;align-items:center}footer p a{display:inline-block;padding:12px 2px;margin:-12px 0}@media(max-width:760px){.sdots button{width:44px!important;height:44px!important}.swd i{width:10px;height:10px}}</style>
 <style>/* R1: Hear it only when the player is on the page */.ex .hear{display:none!important}html.audio .ex .hear{display:inline-flex!important}</style>
 <script>document.addEventListener("DOMContentLoaded",function(){if(document.querySelector('script[src="listen.js"]'))document.documentElement.classList.add("audio")})</script>
+<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.card .skip{display:inline-block;margin:18px 0 0 18px;font:400 11px Michroma,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);text-decoration:none;vertical-align:middle;padding:14px 0}.card .skip:hover{color:var(--led)}
+.chap{position:sticky;top:60px;z-index:15;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:10px;padding-bottom:10px;background:rgba(12,12,13,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}.chap::-webkit-scrollbar{display:none}.chap a{flex:none;min-height:36px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid #34343a;border-radius:999px;font:400 10.5px Michroma,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);text-decoration:none}.chap a.on{border-color:var(--led);color:var(--led)}.band,#get{scroll-margin-top:120px}</style>
+<style>/* R10 footer */footer .fl{display:flex;flex-wrap:wrap;gap:0 16px;margin:8px 0 0}footer .fl a{white-space:nowrap}@media(max-width:600px){footer .fl{gap:0 12px;font-size:14px}}</style>
 </head>
 <body>
 <nav class="gut" aria-label="Main">
  <a href="../"><img src="../maha.png" alt="MAHA soundsystems, home" width="720" height="227"></a>
- <div class="links"><a href="../deru/">Soundsystems</a><a href="./" aria-current="page">Booth</a><a class="opt" href="https://instagram.com/mahasoundsystems">Instagram</a><a href="#get"><b>Free plugin</b></a></div>
+ <div class="links"><a href="../deru/">DERU</a><a href="../dulu-dulu-dulu/" aria-current="page">DULU</a><a href="../about/">About</a><a href="#get"><b>Plugin</b></a></div>
 </nav>
 
 <main>
@@ -355,7 +358,7 @@ footer p{margin:0;max-width:52em}
    <h1>Digital decks. Analogue soul.</h1>
    <p>What a vinyl deck into a valve amp does to the music, brought to the digital booth. No crackle, no wow, no rumble. An analogue line-level processor for two decks, wired between the CDJs and the mixer.</p>
    <div class="row"><a class="btn" href="#get">Join the plugin beta</a></div>
-   <a class="scrollhint only" href="#tour" data-go="1" aria-label="See how it works"><span aria-hidden="true">↓</span></a>
+   <a class="scrollhint only" href="#tour" data-go="1" aria-label="See how it works"><span aria-hidden="true">↓</span></a><a class="skip" href="#chapters">Skip the tour</a>
   </article>
   <article class="card" data-step="1">
    <p class="kick">01 / 06 · IN</p>
@@ -408,6 +411,7 @@ footer p{margin:0;max-width:52em}
  </div>
 </section>
 
+<nav class="chap gut" id="chapters" aria-label="On this page"><a href="#tour">Tour</a><a href="#mixer">Setup</a><a href="#cartridges">Needles</a><a href="#dynamics">Dynamics</a><a href="#warmth">Warmth</a><a href="#specs">Specs</a><a href="#settings">Presets</a><a href="#get">Plugin</a></nav>
 <section class="band gut" id="mixer" aria-label="Keep your mixer">
  <div class="mixer" style="border-top:0">
   <h2>Keep your mixer. Add the warmth.</h2>
@@ -473,7 +477,7 @@ footer p{margin:0;max-width:52em}
 <p class="feel">An old record. <span>Closer, softer, a little dirty on the hats.</span></p><p class="use"><b>USE IT</b>Edits, funk, dug-out finds.</p>
 <div class="mt"><span class="ml">Vinyl stage</span><i class="sym" data-k="w" data-e="3"></i><span class="mb"><b style="width:100%"></b></span><span class="mv">19.8 dB</span><span class="mn"></span></div><div class="mt"><span class="ml">Top end</span><i class="sym" data-k="t" data-e="3"></i><span class="mb"><b style="width:100%"></b></span><span class="mv">−1.2 dB</span><span class="mn"></span></div><div class="mt"><span class="ml">Harmonics</span><i class="sym" data-k="g" data-e="3"></i><span class="mb"><b style="width:100%"></b></span><span class="mv">10.0 %</span><span class="mn"></span></div></div></div><div class="swd" id="cDots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
  <details class="labs"><summary>Lab figures</summary><div class="labgrid"><table><thead><tr><th>90s</th><th>Published</th><th>DULU</th></tr></thead><tbody><tr><td>Separation 1 kHz</td><td>over 30 dB</td><td>30.9 dB</td></tr><tr><td>Top end 20 kHz</td><td>20 Hz–20 kHz</td><td>−0.3 dB</td></tr><tr><td>Harmonics 10 kHz</td><td>not published</td><td>2.6 %</td></tr></tbody></table><table><thead><tr><th>80s</th><th>Published</th><th>DULU</th></tr></thead><tbody><tr><td>Separation 1 kHz</td><td>23 dB</td><td>23.0 dB</td></tr><tr><td>Top end 20 kHz</td><td>±1.5 dB</td><td>−0.9 dB</td></tr><tr><td>Harmonics 10 kHz</td><td>not published</td><td>6.7 %</td></tr></tbody></table><table><thead><tr><th>70s</th><th>Published</th><th>DULU</th></tr></thead><tbody><tr><td>Separation 1 kHz</td><td>20 dB (Shure spec)</td><td>19.8 dB</td></tr><tr><td>Top end 20 kHz</td><td>−1 dB (1979)</td><td>−1.2 dB</td></tr><tr><td>Harmonics 10 kHz</td><td>10 % (1979)</td><td>10.0 %</td></tr></tbody></table></div></details>
- <p class="fine">Drawings are our own, not the makers' products. Published figures come from each maker's specifications and from Studio Sound, May 1979. DULU figures are from the circuit model with each era set as new. The decades name the sound, not a release date. 00s is clean: no cartridge model applied.</p>
+ <p class="fine">Drawings are our own, not the makers' products. Published figures come from each maker's specifications and from Studio Sound, May 1979. DULU figures are from the circuit model with each era set as new. The decades name the sound, not a release date. 00s is clean: no cartridge model applied. Cartridge names only say what each era is voiced after. Trademarks belong to their owners; MAHA is not affiliated with or endorsed by them.</p>
 </section>
 
 <section class="band gut feat fsec" id="dynamics" aria-label="Dynamics"><p class="kick">DYNAMICS · PER DECK</p><h2>Kicks up, loudness held.</h2><p class="lede" style="color:var(--soft)">Vinyl is often cut from a less limited master. PEAK LIFT adds up to +4.5 dB to the transients on each deck. It lifts what is there; it cannot undo a limiter.</p>
@@ -537,8 +541,8 @@ footer p{margin:0;max-width:52em}
 
 <footer class="gut">
  <img src="../maha.png" alt="MAHA soundsystems" width="720" height="227">
- <p>DULU DULU DULU is a design preview of a hardware project in development.<br>The unit is drawn from the build spec, and figures are design values from simulation.<br>Not built yet.<br>Cartridge names only say what each era is voiced after.<br>Trademarks belong to their owners. MAHA is not affiliated with or endorsed by them.<br>MAHA Soundsystems is an independent, non-commercial sound project for music in Singapore.<br>Nothing on this site is for sale.<br>The plugin and the sessions are free.</p>
- <p><a href="../">Home</a> · <a href="../deru/">Soundsystems</a> · <a href="./">Booth</a> · <a href="#get">Free plugin</a> · <a href="../about/">About</a> · <a href="https://instagram.com/mahasoundsystems">Instagram</a><br>Designed and built in Singapore.</p>
+ <p>Design preview: drawn from the build spec, figures from simulation. Not built yet.<br>An independent, non-commercial sound project for music in Singapore. Nothing here is for sale.<br>Designed and built in Singapore.</p>
+ <p class="fl"><a href="../deru/">DERU</a><a href="../dulu-dulu-dulu/" aria-current="page">DULU</a><a href="../dulu-dulu-dulu/#get">Plugin</a><a href="../about/">About</a><a href="https://instagram.com/mahasoundsystems">Instagram</a></p>
 </footer>
 
 <script>
@@ -766,5 +770,6 @@ tr.tabIndex=0;tr.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(i-1)
 show(0);}
 </script>
 <script>(function(){const b=document.getElementById('booth1');if(!b||!window.DULU)return;const u=document.createElementNS('http://www.w3.org/2000/svg','svg');u.setAttribute('x',336);u.setAttribute('y',2);u.setAttribute('width',68);u.setAttribute('height',460);b.appendChild(u);DULU.draw(u).apply({...DULU.base,d1:1,d2:1});})();</script>
+<script>{const ch=[...document.querySelectorAll(".chap a")],sec=ch.map(a=>document.querySelector(a.getAttribute("href")));const on=()=>{let k=-1;sec.forEach((x,i)=>{if(x&&x.getBoundingClientRect().top<160)k=i});ch.forEach((a,i)=>a.classList.toggle("on",i===k));const a=ch[k];if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth){const p=a.parentNode,l=a.offsetLeft-p.clientWidth/2+a.clientWidth/2;if(Math.abs(p.scrollLeft-l)>40)p.scrollTo({left:l,behavior:"smooth"})}};addEventListener("scroll",on,{passive:true});on();}</script>
 </body>
 </html>
