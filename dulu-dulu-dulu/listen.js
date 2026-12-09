@@ -10,7 +10,7 @@
     { f: '1-vinyl-warm-up', L: 16.0, name: 'Vinyl warm-up', loop: 'Deep house loop, 120 BPM',
       hear: 'The hats and keys draw in a little toward the middle, the top softens a touch, the kick steps forward and the low middle gets thicker.' },
     { f: '5-pure-valve', L: 15.483877551020408, name: 'Pure valve', loop: 'Bright electro loop, 124 BPM',
-      hear: 'Only the valve: the bass and synths get a thicker, rounder body. No vinyl stage, no peak lift.' }
+      hear: 'Only the valve: the bass and synths get a thicker, rounder body. No stereo narrowing, no peak lift.' }
   ];
   var PAD = 0.5, XF = 0.01;
   var $ = function (id) { return document.getElementById(id); };

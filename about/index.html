@@ -147,50 +147,57 @@ footer p{margin:0;max-width:52em}
 <style>/* R12: 44 px tap areas */.labs summary,.perbox summary,.cart summary{min-height:44px;display:flex;align-items:center}footer p a{display:inline-block;padding:12px 2px;margin:-12px 0}@media(max-width:760px){.sdots button{width:44px!important;height:44px!important}.swd i{width:10px;height:10px}}</style>
 
 <style>/* R10 footer */footer .fl{display:flex;flex-wrap:wrap;gap:0 16px;margin:8px 0 0}footer .fl a{white-space:nowrap}@media(max-width:600px){footer .fl{gap:0 12px;font-size:14px}}</style>
+<style>/* About, compact (9 Dec) */
+.ab-top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px);align-items:center;padding-top:clamp(28px,6vw,96px);padding-bottom:clamp(40px,6vw,96px)}
+.ab-pic{margin:0}.ab-pic img{display:block;width:100%;height:auto;border-radius:8px}
+.ab-txt .kick{font:400 13px Michroma,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--led,#ff8a10);margin:0 0 14px}
+.ab-txt h1{font-size:clamp(34px,4.6vw,72px);font-weight:900;margin:0 0 20px;line-height:1}
+.ab-txt .bio{font-size:clamp(18px,1.6vw,23px);line-height:1.5;margin:0 0 14px;max-width:32em}
+.ab-txt .why{color:var(--soft);margin:0 0 22px;max-width:34em;line-height:1.55}
+.ab-pts{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.ab-pts li{border-top:1px solid var(--line);padding:10px 0;color:var(--soft)}
+.ab-pts li b{font:400 10.5px Michroma,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--led,#ff8a10);margin-right:10px}
+.ab-make{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,36px);padding-bottom:clamp(48px,6vw,96px)}
+.ab-make a{display:flex;flex-direction:column;text-decoration:none;border-top:2px solid var(--birch);padding-top:14px}
+.ab-make .k{font:400 12px Michroma,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--led,#ff8a10)}
+.ab-make b{font-stretch:115%;font-weight:800;font-size:clamp(21px,1.9vw,28px);margin:8px 0 6px}
+.ab-make p{margin:0 0 12px;color:var(--soft)}
+.ab-make .go{margin-top:auto;font-weight:800;display:inline-flex;gap:8px;align-items:center;min-height:44px}
+.ab-make .go::after{content:"\2192";transition:transform .25s}.ab-make a:hover .go::after{transform:translateX(5px)}
+.follow .reach{margin:14px 0 0}.follow .reach a{color:inherit;font-weight:700}
+@media(max-width:760px){.ab-top{grid-template-columns:1fr}.ab-pic img{aspect-ratio:4/3;object-fit:cover;object-position:60% 30%}.ab-make{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <nav class="gut" aria-label="Main">
  <a href="../"><img src="../maha.png" alt="MAHA soundsystems, home" width="720" height="227"></a>
- <div class="links"><a href="../deru/">DERU</a><a href="../dulu-dulu-dulu/">DULU</a><a href="../about/" aria-current="page">About</a><a href="../dulu-dulu-dulu/#get"><b>Plugin</b></a></div>
+ <div class="links"><a href="../deru/">DERU</a><a href="../dulu-dulu-dulu/">DULU</a><a href="../about/" aria-current="page">About</a><a href="../dulu-dulu-dulu/#plugin"><b>Plugin</b></a></div>
 </nav>
 
 <main>
-<header class="ab-hero gut">
- <p class="kick">About · An independent sound project from Singapore</p>
- <h1>Sound for the rooms we actually play in.</h1>
- <p class="lead">MAHA Soundsystems is an independent, non-commercial sound project for music in Singapore. A sound lab, built by a DJ: speakers and booth gear for a café by day, a bar by night, a studio or a living room in between.</p>
+<header class="ab-top gut">
+ <figure class="ab-pic"><img src="alex.jpg" alt="Alex Maha, black and white portrait" width="800" height="1000"></figure>
+ <div class="ab-txt">
+  <p class="kick">About</p>
+  <h1>Sound for the rooms we actually play in.</h1>
+  <p class="bio">I'm Alex Maha, a French DJ based in Singapore. I play cafés, bars and small rooms, make my own edits, and build the speakers and booth gear I play on, by hand.</p>
+  <p class="why">MAHA Soundsystems is my independent, non-commercial sound lab for music in Singapore. Booths went digital and rooms got smaller, so I build for those rooms.</p>
+  <ul class="ab-pts">
+   <li><b>Built by a DJ.</b>Every box starts from what works in a real booth and a real room.</li>
+   <li><b>Systems, not speakers.</b>Tops voiced with their subs, devices with the decks beside them.</li>
+   <li><b>Shown, played, shared.</b>Heard at free listening sessions and DJ sets around Singapore.</li>
+   <li><b>Plugin first.</b>Hear the circuit free before the box exists.</li>
+  </ul>
+ </div>
 </header>
 
-<section class="what ab-why gut" aria-label="Who, where, why">
- <h2><span class="ln kick">Who and why:</span><span class="ln">A DJ, building for</span><span class="ln">the rooms here.</span></h2>
- <div class="pts">
-  <div><b>Who.</b><p>A DJ who plays Singapore's cafés, bars and small rooms, and builds the sound to play them on.</p></div>
-  <div><b>Where.</b><p>Singapore. Designed, built and tested here, in the rooms it is made for.</p></div>
-  <div><b>Why now.</b><p>Booths went digital and rooms got smaller. Big-club gear does not fit a café, and files do not sound like a record into a valve amp.</p></div>
-  <div><b>Reach us.</b><p>DM <a href="https://instagram.com/mahasoundsystems">@mahasoundsystems</a>, or share your interest below. Want to host a session? Ask.</p></div>
- </div>
-</section>
-
 <section class="ab-make gut" aria-label="What MAHA makes">
- <h2>What we make.</h2>
- <a href="../deru/"><span class="k">01 · Soundsystems</span><b>DERU Soundsystem</b><p>Two 10 inch coaxial tops on two 12 inch subs, voiced as one.</p><span class="go">See the system</span></a>
- <a href="../dulu-dulu-dulu/"><span class="k">02 · Booth</span><b>DULU DULU DULU</b><p>What a vinyl deck into a valve amp does to the music, brought to the digital booth. Free plugin now. Prototype next.</p><span class="go">See how it works</span></a>
- <a href="https://instagram.com/mahasoundsystems"><span class="k">03 · Sessions</span><b>Listening sessions</b><p>Free sessions and showcase sets with DJs in bars and small venues around Singapore, by invitation. Ask us.</p><span class="go">Ask for a session</span></a>
-</section>
-
-<section class="ab-how gut" aria-label="How the work is done">
- <h2>How we work.</h2>
- <ol>
-  <li><i>01</i><b>By hand, in Singapore.</b><span>Birch fronts with the layers showing, cut, finished and assembled here.</span></li>
-  <li><i>02</i><b>Simulated first, measured next.</b><span>Every figure on this site comes from the build specs and the circuit model.<br>Room measurements follow the first sessions.</span></li>
-  <li><i>03</i><b>Plugin first, prototype next.</b><span>The DULU DULU DULU circuit runs as a free plugin, so DJs can hear it before the box is built.</span></li>
-  <li><i>04</i><b>Checked by ear.</b><span>Press DECK off and you hear your original track, untouched.<br>Every claim can be heard.</span></li>
-  <li><i>05</i><b>No version 1 yet.</b><span>Nothing here is version 1 until the prototype exists.</span></li>
- </ol>
+ <a href="../deru/"><span class="k">Soundsystems</span><b>DERU</b><p>Two 10 inch coaxial tops on two 12 inch subs, voiced as one.</p><span class="go">See the system</span></a>
+ <a href="../dulu-dulu-dulu/"><span class="k">Booth</span><b>DULU DULU DULU</b><p>A vinyl deck into a valve amp, for the digital booth. Free plugin now.</p><span class="go">See how it works</span></a>
 </section>
 
 <section class="follow gut" id="follow" aria-label="Follow the project">
- <h2>Follow the build.</h2>
+ <div><h2>Follow the build.</h2><p class="reach">DM <a href="https://instagram.com/mahasoundsystems">@mahasoundsystems</a>. Want to host a listening session? Ask.</p></div>
  <div class="su on-birch" data-src="about" data-pick="sessions"></div>
 </section>
 </main>
@@ -198,7 +205,7 @@ footer p{margin:0;max-width:52em}
 <footer class="gut">
  <img src="../maha.png" alt="MAHA soundsystems" width="720" height="227">
  <p>An independent, non-commercial sound project for music in Singapore. Nothing here is for sale.<br>Designed and built in Singapore.</p>
- <p class="fl"><a href="../deru/">DERU</a><a href="../dulu-dulu-dulu/">DULU</a><a href="../dulu-dulu-dulu/#get">Plugin</a><a href="../about/" aria-current="page">About</a><a href="../log/">Log</a><a href="https://instagram.com/mahasoundsystems">Instagram</a></p>
+ <p class="fl"><a href="../deru/">DERU</a><a href="../dulu-dulu-dulu/">DULU</a><a href="../dulu-dulu-dulu/#plugin">Plugin</a><a href="../about/" aria-current="page">About</a><a href="../log/">Log</a><a href="https://instagram.com/mahasoundsystems">Instagram</a></p>
 </footer>
 <script src="../signup.js"></script>
 </body>
