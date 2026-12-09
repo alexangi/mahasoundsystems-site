@@ -1,14 +1,14 @@
 // Preset sound examples: the original loop and the DULU recording play together, in sync, and DECK crossfades between them in 10 ms.
 (function () {
   var P = [
-    { f: '1-vinyl-warm-up', L: 16.0, name: 'Vinyl warm-up', loop: 'Deep house loop, 120 BPM',
-      hear: 'The hats and keys draw in a little toward the middle, the top softens a touch, the kick steps forward and the low middle gets thicker.' },
+    { f: '4-loud-master', L: 14.76922902494331, name: 'Lift a loud master', loop: 'Loud techno master, 130 BPM',
+      hear: 'Only the kick changes: it stands out more from the bass and hats. Same loudness, same tone.' },
     { f: '2-club-classic', L: 15.737709750566893, name: 'Club classic', loop: 'Disco house loop, 122 BPM',
       hear: 'The strings and hats gather into a more solid centre, the top gets slightly softer, and each kick lands with more weight.' },
     { f: '3-dusty-70s', L: 10.0, name: 'Dusty 70s', loop: 'Funk break, 96 BPM',
       hear: 'The closest vinyl stage of the five: the hats and keys pull toward the middle and the top softens. The kick and snare punch harder.' },
-    { f: '4-loud-master', L: 14.76922902494331, name: 'Lift a loud master', loop: 'Loud techno master, 130 BPM',
-      hear: 'Only the kick changes: it stands out more from the bass and hats. Same loudness, same tone.' },
+    { f: '1-vinyl-warm-up', L: 16.0, name: 'Vinyl warm-up', loop: 'Deep house loop, 120 BPM',
+      hear: 'The hats and keys draw in a little toward the middle, the top softens a touch, the kick steps forward and the low middle gets thicker.' },
     { f: '5-pure-valve', L: 15.483877551020408, name: 'Pure valve', loop: 'Bright electro loop, 124 BPM',
       hear: 'Only the valve: the bass and synths get a thicker, rounder body. No vinyl stage, no peak lift.' }
   ];
