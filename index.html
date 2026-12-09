@@ -42,22 +42,29 @@ nav .links a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px
 .intro h1{font-size:clamp(28px,3.3vw,50px);font-weight:900}
 .intro p{margin:0;color:var(--soft);font-size:16px}
 
-.split{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto minmax(0,1fr);height:max(850px,calc(100svh - 10px))}
-.side{position:relative;display:grid;grid-row:span 3;grid-template-rows:subgrid;text-decoration:none;padding:clamp(20px,2.6vw,40px) clamp(20px,3vw,48px) clamp(16px,2vw,28px);overflow:hidden}
+.split{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto minmax(0,1fr) auto;height:max(850px,calc(100svh - 10px))}
+.side{position:relative;display:grid;grid-row:span 4;grid-template-rows:subgrid;text-decoration:none;padding:clamp(20px,2.6vw,40px) var(--px) clamp(18px,2.2vw,32px);overflow:hidden;--H:clamp(64px,6.2vw,108px);--px:clamp(20px,3vw,48px)}
 .side .lbl{display:flex;justify-content:space-between;font-size:14px}
-.side h2{font-size:clamp(44px,4.6vw,80px);font-weight:900;line-height:.9;margin-top:12px;white-space:nowrap}
-.side h2 small{display:block;font-size:clamp(17px,1.5vw,24px);font-weight:800;letter-spacing:-.005em;margin-top:.45em;line-height:1.2}
-.dlogo{display:block;height:clamp(64px,6.2vw,108px);width:auto}
-.side .sub{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 28px;flex-wrap:wrap;border-top:2px solid currentColor;margin-top:18px;padding-top:14px}
-.side .sub p{margin:0;max-width:27em;font-size:clamp(17px,1.3vw,21px);line-height:1.45}
+.brand{display:flex;align-items:flex-end;gap:calc(var(--H) * .204);margin-top:14px;height:var(--H);white-space:nowrap}
+.brand .mk{flex:none;width:var(--H);height:var(--H);background:currentColor;-webkit-mask:url(maha-mark.png) center/contain no-repeat;mask:url(maha-mark.png) center/contain no-repeat}
+.brand .wd{display:flex;flex-direction:column;justify-content:space-between;height:var(--H)}
+.brand .w1{font-size:calc(var(--H) * .84);font-weight:900;line-height:.72;letter-spacing:-.01em;margin-top:-.01em}
+.brand .w2{font-size:calc(var(--H) * .205);font-weight:800;line-height:.72;letter-spacing:.075em;text-transform:uppercase}
+.brand .dword{display:block;height:var(--H);width:auto;flex:none}
+.brand .tag{font-size:calc(var(--H) * .235);font-weight:800;line-height:1;margin:0 0 -.1em calc(var(--H) * .1);letter-spacing:-.005em}
+.side .sub{border-top:2px solid currentColor;margin-top:20px;padding-top:14px}
+.nolines .side .sub{border-top:0;padding-top:0;margin-top:clamp(18px,1.8vw,28px)}
+.side .sub p{margin:0;max-width:30em;font-size:clamp(17px,1.3vw,21px);line-height:1.45}
 .side .sub p b{font-weight:800}
-.side .go{font-weight:900;font-stretch:112%;font-size:clamp(22px,1.9vw,32px);white-space:nowrap;display:inline-flex;align-items:center;gap:12px;line-height:1}
+.side .go{justify-self:end;align-self:end;margin-top:14px;font-weight:900;font-stretch:112%;font-size:clamp(22px,1.9vw,32px);white-space:nowrap;display:inline-flex;align-items:center;gap:12px;line-height:1}
 .side .go::after{content:"→";transition:transform .25s}
 .side:hover .go::after{transform:translateX(6px)}
 .side .pic{position:relative;min-height:0;container-type:size}
+.dj .pic{overflow:hidden;margin:0 calc(var(--px) * -1)}
 .snd .pic>img{position:absolute;inset:14px 0 0 0;width:100%;height:calc(100% - 14px);object-fit:contain;object-position:center bottom}
 .ov{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(100cqw,calc((100cqh - 14px) * 820 / 640));aspect-ratio:820/640}
-.ov>svg{position:absolute;display:block;overflow:visible}.ov .bg{inset:0;width:100%;height:100%}
+.ov .zm{position:absolute;inset:0;transform-origin:0 0}
+.ov svg{position:absolute;display:block;overflow:visible}.ov .bg{inset:0;width:100%;height:100%}
 .ov #unit{left:23.29%;top:22.19%;width:8.29%;height:71.88%}
 .ov .cin{stroke:#d8d2c6;stroke-dasharray:2.4 1.6;stroke-dashoffset:-.8}.ov .cout{stroke:#ff8a10;stroke-dasharray:2.4 1.6;stroke-dashoffset:-.8}
 .snd{background:var(--birch);color:var(--birch-ink)}
@@ -65,7 +72,7 @@ nav .links a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px
 .dj{background:radial-gradient(55% 60% at 50% 60%,#222226,#0c0c0d 75%);color:var(--ink)}
 .dj .lbl{color:var(--led)}
 .dj .sub p{color:var(--soft)}.dj .sub p b{color:var(--ink)}
-@media(max-width:860px){.split{display:block;height:auto}.side{display:flex;flex-direction:column}.side .pic{container-type:normal;margin-top:18px}.snd .pic>img{position:static;width:100%;height:auto;max-height:72svh}.ov{position:relative;left:auto;bottom:auto;transform:none;width:100%}.side h2{white-space:normal}.side .lbl{font-size:10.5px}}
+@media(max-width:860px){.split{display:block;height:auto}.side{display:flex;flex-direction:column}.side .pic{container-type:normal;margin-top:18px}.snd .pic>img{position:static;width:100%;height:auto;max-height:72svh}.ov{position:relative;left:auto;bottom:auto;transform:none;width:100%}.brand{flex-wrap:wrap;height:auto;row-gap:14px}.brand .tag{flex-basis:100%;margin:0}.side .go{justify-self:start}.side .lbl{font-size:10.5px}}
 
 .glow{opacity:0;transition:opacity .45s}.on>.glow{opacity:1}
 .beat>.glow{animation:beat .484s infinite}
@@ -111,15 +118,17 @@ footer p{margin:0;max-width:52em}
 <section class="split" aria-label="The two sides of MAHA">
  <a class="side snd" href="deru/">
   <div class="hd"><p class="lbl"><span>01 · Soundsystems</span><span>In the room</span></p>
-  <h2>DERU<small>Soundsystem</small></h2></div>
-  <div class="sub"><p><b>Now: DERU.</b> Four boxes, one system: two coaxial tops on two 12 inch subs. <b>Coming next:</b> the club stack.</p><span class="go">See the system</span></div>
-  <div class="pic"><img src="deru/stack-pair.svg" alt="Line drawing of the DERU Soundsystem: one side stacked, the other side with the top on a pole" width="724" height="966"></div>
+  <h2 class="brand"><span class="mk" aria-hidden="true"></span><span class="wd"><span class="w1">DERU</span><span class="w2">Soundsystem</span></span></h2></div>
+  <div class="sub"><p><b>Now: DERU.</b> Four boxes, one system: two coaxial tops on two 12 inch subs. <b>Coming next:</b> the club stack.</p></div>
+  <div class="pic"><img src="deru/stack-pair.svg" alt="Line drawing of the DERU Soundsystem: one side stacked, the other side with the top on a pole" width="808" height="966"></div>
+  <span class="go">See the system</span>
  </a>
  <a class="side dj" href="dulu/">
   <div class="hd"><p class="lbl"><span>02 · Booth</span><span>On the decks</span></p>
-  <h2><img class="dlogo" src="dulu-logo.png" alt="DULU DULU DULU" width="885" height="382"><small>Digital decks. Analogue soul.</small></h2></div>
-  <div class="sub"><p>A valve strip between your CDJs and your mixer: cartridge colour, punch and a real valve per deck. <b>Plugin first, free.</b></p><span class="go">See how it works</span></div>
-  <div class="pic"><div class="ov"><svg class="bg" viewBox="150 -130 820 640" aria-hidden="true"><g fill="none" stroke="#4d4d55" stroke-width="3" font-family="Michroma,sans-serif" font-size="22" letter-spacing="3" text-anchor="middle"><g transform="translate(0 0)"><rect width="329" height="453" rx="16" fill="#141416"/><rect x="30" y="28" width="269" height="96" rx="6"/><circle cx="164.5" cy="270" r="120"/><circle cx="164.5" cy="270" r="62"/><circle cx="164.5" cy="270" r="8"/><rect x="30" y="404" width="62" height="28" rx="5"/><rect x="102" y="404" width="62" height="28" rx="5"/><text x="164.5" y="500" fill="#86817a" stroke="none">CDJ 1</text></g><g transform="translate(786 0)"><rect width="329" height="453" rx="16" fill="#141416"/><rect x="30" y="28" width="269" height="96" rx="6"/><circle cx="164.5" cy="270" r="120"/><circle cx="164.5" cy="270" r="62"/><circle cx="164.5" cy="270" r="8"/><rect x="30" y="404" width="62" height="28" rx="5"/><rect x="102" y="404" width="62" height="28" rx="5"/><text x="164.5" y="500" fill="#86817a" stroke="none">CDJ 2</text></g><g transform="translate(430 0)"><rect width="340" height="453" rx="16" fill="#141416"/><circle cx="62" cy="66" r="17"/><circle cx="62" cy="124" r="17"/><circle cx="62" cy="182" r="17"/><circle cx="134" cy="66" r="17"/><circle cx="134" cy="124" r="17"/><circle cx="134" cy="182" r="17"/><circle cx="206" cy="66" r="17"/><circle cx="206" cy="124" r="17"/><circle cx="206" cy="182" r="17"/><circle cx="278" cy="66" r="17"/><circle cx="278" cy="124" r="17"/><circle cx="278" cy="182" r="17"/><rect x="54" y="240" width="16" height="150" rx="3"/><rect x="126" y="240" width="16" height="150" rx="3"/><rect x="198" y="240" width="16" height="150" rx="3"/><rect x="270" y="240" width="16" height="150" rx="3"/><rect x="110" y="412" width="120" height="16" rx="3"/><text x="170" y="500" fill="#86817a" stroke="none">MIXER</text></g></g><g fill="none" stroke-width="3.2" stroke-linejoin="round"><path class="cin" d="M280 0 L280 -30 L350 -30 L350 12" pathLength="24"/><path class="cin" d="M840 0 L840 -110 L358 -110 L358 12" pathLength="128"/><path class="cout" d="M368 12 L368 -52 L520 -52 L520 0" pathLength="48"/><path class="cout" d="M376 12 L376 -78 L600 -78 L600 0" pathLength="72"/></g><circle cx="280" cy="0" r="5" fill="#d8d2c6"/><circle cx="840" cy="0" r="5" fill="#d8d2c6"/><circle cx="520" cy="0" r="5" fill="#ff8a10"/><circle cx="600" cy="0" r="5" fill="#ff8a10"/><g font-family="Michroma,sans-serif" font-size="17" letter-spacing="2.5"><text x="190" y="-40" fill="#d8d2c6">INPUT 1</text><text x="700" y="-120" fill="#d8d2c6">INPUT 2</text><text x="420" y="-88" fill="#ff8a10">OUTPUT 1 · 2</text></g><text x="363" y="500" fill="#ff8a10" font-family="Michroma,sans-serif" font-size="22" letter-spacing="3" text-anchor="middle">DULU</text></svg><svg id="unit" role="img" aria-label="The DULU DULU DULU strip between CDJ 1 and the mixer: both CDJs go into it, and its two outputs go to the mixer"></svg></div></div>
+  <h2 class="brand"><span class="mk" aria-hidden="true"></span><img class="dword" src="dulu-word.png" alt="DULU DULU DULU" width="427" height="372"><small class="tag">Digital decks. Analogue soul.</small></h2></div>
+  <div class="sub"><p>A valve strip between your CDJs and your mixer: cartridge colour, punch and a real valve per deck. <b>Plugin first, free.</b></p></div>
+  <div class="pic"><div class="ov"><div class="zm"><svg class="bg" viewBox="150 -130 820 640" aria-hidden="true"><g fill="none" stroke="#4d4d55" stroke-width="3" font-family="Michroma,sans-serif" font-size="22" letter-spacing="3" text-anchor="middle"><g transform="translate(0 0)"><rect width="329" height="453" rx="16" fill="#141416"/><rect x="30" y="28" width="269" height="96" rx="6"/><circle cx="164.5" cy="270" r="120"/><circle cx="164.5" cy="270" r="62"/><circle cx="164.5" cy="270" r="8"/><rect x="30" y="404" width="62" height="28" rx="5"/><rect x="102" y="404" width="62" height="28" rx="5"/><text x="164.5" y="500" fill="#86817a" stroke="none">CDJ 1</text></g><g transform="translate(786 0)"><rect width="329" height="453" rx="16" fill="#141416"/><rect x="30" y="28" width="269" height="96" rx="6"/><circle cx="164.5" cy="270" r="120"/><circle cx="164.5" cy="270" r="62"/><circle cx="164.5" cy="270" r="8"/><rect x="30" y="404" width="62" height="28" rx="5"/><rect x="102" y="404" width="62" height="28" rx="5"/><text x="164.5" y="500" fill="#86817a" stroke="none">CDJ 2</text></g><g transform="translate(430 0)"><rect width="340" height="453" rx="16" fill="#141416"/><circle cx="62" cy="66" r="17"/><circle cx="62" cy="124" r="17"/><circle cx="62" cy="182" r="17"/><circle cx="134" cy="66" r="17"/><circle cx="134" cy="124" r="17"/><circle cx="134" cy="182" r="17"/><circle cx="206" cy="66" r="17"/><circle cx="206" cy="124" r="17"/><circle cx="206" cy="182" r="17"/><circle cx="278" cy="66" r="17"/><circle cx="278" cy="124" r="17"/><circle cx="278" cy="182" r="17"/><rect x="54" y="240" width="16" height="150" rx="3"/><rect x="126" y="240" width="16" height="150" rx="3"/><rect x="198" y="240" width="16" height="150" rx="3"/><rect x="270" y="240" width="16" height="150" rx="3"/><rect x="110" y="412" width="120" height="16" rx="3"/><text x="170" y="500" fill="#86817a" stroke="none">MIXER</text></g></g><g fill="none" stroke-width="3.2" stroke-linejoin="round"><path class="cin" d="M280 0 L280 -30 L350 -30 L350 12" pathLength="24"/><path class="cin" d="M840 0 L840 -110 L358 -110 L358 12" pathLength="128"/><path class="cout" d="M368 12 L368 -52 L520 -52 L520 0" pathLength="48"/><path class="cout" d="M376 12 L376 -78 L600 -78 L600 0" pathLength="72"/></g><circle cx="280" cy="0" r="5" fill="#d8d2c6"/><circle cx="840" cy="0" r="5" fill="#d8d2c6"/><circle cx="520" cy="0" r="5" fill="#ff8a10"/><circle cx="600" cy="0" r="5" fill="#ff8a10"/><g font-family="Michroma,sans-serif" font-size="17" letter-spacing="2.5"><text x="190" y="-40" fill="#d8d2c6">INPUT 1</text><text x="700" y="-120" fill="#d8d2c6">INPUT 2</text><text x="420" y="-88" fill="#ff8a10">OUTPUT 1 · 2</text></g><text x="363" y="500" fill="#ff8a10" font-family="Michroma,sans-serif" font-size="22" letter-spacing="3" text-anchor="middle">DULU</text></svg><svg id="unit" role="img" aria-label="The DULU DULU DULU strip between CDJ 1 and the mixer: both CDJs go into it, and its two outputs go to the mixer"></svg></div></div></div>
+  <span class="go">See how it works</span>
  </a>
 </section>
 
@@ -151,6 +160,32 @@ footer p{margin:0;max-width:52em}
 <script>
 const U = DULU.draw(document.getElementById('unit'));
 U.apply({...DULU.base, d1: 1, d2: 1, era: 2, dyn1: 3, dyn2: 2.5, hv1: 1, warm: 350, beat: 1});
+</script>
+<script>
+/* PREVIEW variants: ?v=1 lines + whole unit, 2 no lines + whole unit, 3 no lines + close-up, 4 lines + close-up */
+const V = +(new URLSearchParams(location.search).get('v') || 2);
+document.documentElement.classList.toggle('nolines', V === 2 || V === 3);
+const CLOSE = V >= 3;
+(function zoom(){
+  const pic = document.querySelector('.dj .pic'), zm = document.querySelector('.dj .zm'), u = document.getElementById('unit');
+  if (!pic || !zm || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const P = pic.getBoundingClientRect(), Z = zm.getBoundingClientRect(), R = u.getBoundingClientRect();
+  // unit box in zm coordinates (zm unscaled)
+  const ux = R.left - Z.left, uy = R.top - Z.top, uw = R.width, uh = R.height, lab = uh * 0.075;
+  let s, tx, ty;
+  if (!CLOSE) { // whole unit + its DULU label fills the height
+    s = (P.height - 8) / (uh + lab + uh * 0.06);
+    ty = (P.top - Z.top) + P.height - 8 - (uy + uh + lab) * s;
+    tx = (P.left - Z.left) + P.width * 0.36 - (ux + uw / 2) * s;
+  } else {     // close-up on the top of the unit: valves, cartridge, dynamics
+    s = (P.height * 0.96) / (uh * 0.56);
+    ty = (P.top - Z.top) + P.height * 0.04 - (uy - uh * 0.02) * s;
+    tx = (P.left - Z.left) + P.width * 0.4 - (ux + uw / 2) * s;
+  }
+  s = Math.max(1, s);
+  zm.animate([{transform: 'none'}, {transform: `translate(${tx}px,${ty}px) scale(${s})`}],
+    {duration: 2000, delay: 450, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'forwards'});
+})();
 </script>
 </body>
 </html>
