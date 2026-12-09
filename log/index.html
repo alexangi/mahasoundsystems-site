@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build log · MAHA Soundsystems</title>
+<meta name="claude:search" content="About page of MAHA Soundsystems, an independent non-commercial sound project for music in Singapore: why it exists, what it makes (the DERU Soundsystem, the DULU DULU DULU booth strip and free listening sessions) and how the work is done, by hand and simulated first.">
+<meta name="description" content="MAHA Soundsystems build log: plugin versions, specs, sessions and parts, dated.">
+<link rel="canonical" href="https://mahasoundsystems.com/log/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Michroma&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE a DJ's own sound project: short, sure, a little rough; never a shop
+   IDEA two sides of one bench: boxes you hear in the room, devices you touch in the booth
+   PICTURE the first screen split down the middle: birch with the DERU stack drawing, black with the DULU strip lit
+   COLOUR birch #e8e0ce and near-black #0c0c0d as the two halves, rust and LED orange as the only accents
+   TYPE Archivo expanded 900 for the names, Archivo for text, Michroma for small labels
+   LAYOUT first screen: one line of intro over two equal halves; phone: the halves stack */
+:root{--bg:#0c0c0d;--ink:#f1ede4;--soft:#b9b4a9;--birch:#e8e0ce;--birch-ink:#1e1d1b;--rust:#9a4a1f;--led:#ff8a10;--line:#2b2b2e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--led);outline-offset:3px}
+h1,h2,h3{margin:0;font-stretch:125%;font-weight:800;letter-spacing:-.02em;line-height:1.02;text-wrap:balance}
+.gut{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;background:var(--birch);color:var(--birch-ink);font-weight:800;font-stretch:112%;text-decoration:none}
+.btn:hover{background:#fff}
+.btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.lbl{font:400 12px/1.3 Michroma,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:62px}
+nav img{width:118px;height:auto}
+nav .links{display:flex;gap:clamp(12px,2.4vw,28px);align-items:center;font-size:15px}
+nav .links a{text-decoration:none;opacity:.85;white-space:nowrap}
+nav .links a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+@media(max-width:600px){nav .links .opt{display:none}nav img{width:92px}nav .links{gap:14px;font-size:14px}}
+@media(max-width:600px){nav .links a{padding:12px 0;margin:-12px 0}footer p a{display:inline-block;padding:8px 0}input,select,textarea{font-size:16px}}
+
+.tagline{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;height:37px;margin-left:clamp(8px,2vw,34px)}.tagline h1{font-size:clamp(15px,1.5vw,22px);font-weight:900;margin:-2px 0 0;line-height:1;white-space:nowrap}.tagline p{margin:0;font-size:13px;line-height:1;color:var(--soft);white-space:nowrap}
+@media(max-width:1180px){.tagline{justify-content:center}.tagline p{display:none}}
+@media(max-width:860px){nav{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px;gap:6px 16px}.tagline{order:3;flex-basis:100%;margin-left:0;height:auto;gap:5px}.tagline h1{white-space:normal;margin:0;line-height:1.1}.tagline p{display:block;margin:0;white-space:normal}}
+.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:10px 32px;flex-wrap:wrap;padding-top:6px;padding-bottom:20px}
+.intro h1{font-size:clamp(28px,3.3vw,50px);font-weight:900}
+.intro p{margin:0;color:var(--soft);font-size:16px}
+
+.split{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto minmax(0,1fr) auto;height:max(850px,calc(100svh - 10px))}
+.side{position:relative;display:grid;grid-row:span 4;grid-template-rows:subgrid;text-decoration:none;padding:clamp(12px,1.3vw,20px) var(--px) clamp(18px,2.2vw,32px);overflow:hidden;--H:clamp(64px,6.2vw,108px);--px:clamp(20px,3vw,48px)}
+.side .lbl{display:flex;justify-content:space-between;font-size:14px}
+.brand{display:flex;align-items:flex-end;gap:calc(var(--H) * .204);margin-top:10px;height:var(--H);white-space:nowrap}
+.brand .mk{flex:none;width:var(--H);height:var(--H);background:currentColor;-webkit-mask:url(../maha-mark.png) center/contain no-repeat;mask:url(../maha-mark.png) center/contain no-repeat}
+.brand .wd{align-self:flex-start;height:var(--H)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.brand .w1{display:block;font-size:calc(var(--H) * 1.464);font-weight:900;line-height:1;letter-spacing:-.015em;margin-top:-.15em}
+.brand .w2{font-size:calc(var(--H) * .205);font-weight:800;line-height:.72;letter-spacing:.075em;text-transform:uppercase}
+.brand .dword{display:block;height:var(--H);width:auto;flex:none}
+.brand .tag{font-size:calc(var(--H) * .235);font-weight:800;line-height:1;margin:0 0 -.1em calc(var(--H) * .1);letter-spacing:-.005em}
+.side .sub{margin-top:clamp(18px,1.8vw,28px)}
+
+.side .sub p{margin:0;max-width:30em;font-size:clamp(17px,1.3vw,21px);line-height:1.45}
+.side .sub p b{font-weight:800}
+.side .go{justify-self:end;align-self:end;margin-top:14px;font-weight:900;font-stretch:112%;font-size:clamp(22px,1.9vw,32px);white-space:nowrap;display:inline-flex;align-items:center;gap:12px;line-height:1}
+.side .go::after{content:"→";transition:transform .25s}
+.side:hover .go::after{transform:translateX(6px)}
+.side .pic{position:relative;min-height:0;container-type:size}
+.dj .pic{overflow:hidden;margin:0 calc(var(--px) * -1)}
+.snd .pic>img{position:absolute;inset:14px 0 0 0;width:100%;height:calc(100% - 14px);object-fit:contain;object-position:center bottom}
+.ov{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(100cqw,calc((100cqh - 14px) * 820 / 640));aspect-ratio:820/640}
+.ov .zm{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0;will-change:transform;backface-visibility:hidden}
+.ov svg{position:absolute;display:block;overflow:visible}.ov .bg{inset:0;width:100%;height:100%}
+.ov #unit{left:23.29%;top:22.19%;width:8.29%;height:71.88%}
+.ov .cin{stroke:#d8d2c6;stroke-dasharray:2.4 1.6;stroke-dashoffset:-.8}.ov .cout{stroke:#ff8a10;stroke-dasharray:2.4 1.6;stroke-dashoffset:-.8}
+.snd{background:var(--birch);color:var(--birch-ink)}
+.snd .lbl{color:var(--rust)}
+.dj{background:radial-gradient(55% 60% at 50% 60%,#222226,#0c0c0d 75%);color:var(--ink)}
+.dj .lbl{color:var(--led)}
+.dj .sub p{color:var(--soft)}.dj .sub p b{color:var(--ink)}
+@media(max-width:860px){.split{display:block;height:auto}.side{display:flex;flex-direction:column}.side .pic{container-type:normal;margin-top:18px}.snd .pic>img{position:static;width:100%;height:auto;max-height:72svh}.ov{position:relative;left:auto;bottom:auto;transform:none;width:100%}.brand{flex-wrap:wrap;height:auto;row-gap:14px}.snd{--H:min(64px,calc((100vw - 44px) / 6.7))}.snd .brand{flex-wrap:nowrap;height:var(--H)}.brand .tag{flex-basis:100%;margin:0}.side .go{justify-self:start}.side .lbl{font-size:10.5px}}
+
+.glow{opacity:0;transition:opacity .45s}.on>.glow{opacity:1}
+.beat>.glow{animation:beat .484s infinite}
+@keyframes beat{0%{opacity:1}55%{opacity:.1}100%{opacity:.1}}
+@media(prefers-reduced-motion:reduce){.beat>.glow{animation:none;opacity:1}}
+
+.what{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,7vw,120px);border-top:1px solid var(--line);padding-top:clamp(52px,7vw,104px);padding-bottom:clamp(52px,7vw,104px)}
+.what h2{font-size:clamp(38px,4.4vw,72px)}
+.what h2 .kick{font-size:.42em;letter-spacing:0;margin-bottom:.35em}
+.pts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 36px;align-content:start}
+.pts div{border-top:2px solid var(--birch);padding-top:12px}
+.pts b{display:block;font-stretch:115%;font-weight:800;font-size:clamp(19px,1.7vw,24px);margin-bottom:6px}
+.pts p{margin:0;color:var(--soft)}
+@media(max-width:860px){.what{grid-template-columns:1fr}}
+@media(max-width:520px){.pts{grid-template-columns:1fr}}
+
+.follow{background:var(--birch);color:var(--birch-ink);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end;padding-top:clamp(52px,7vw,104px);padding-bottom:clamp(52px,7vw,104px)}
+.follow h2{font-size:clamp(46px,7vw,112px);font-weight:900}
+.follow p{margin:0 0 16px;max-width:30em}
+.follow .btn{background:var(--birch-ink);color:var(--birch)}
+.follow .btn:hover{background:#000}
+.follow .btn.ghost{background:none;color:var(--birch-ink);box-shadow:inset 0 0 0 1.5px var(--birch-ink)}
+.follow .btn.ghost:hover{background:var(--birch-ink);color:var(--birch)}
+.follow .row{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:760px){.follow{grid-template-columns:1fr}}
+footer{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between;align-items:flex-start;padding-top:40px;padding-bottom:48px;color:var(--soft);font-size:14.5px}
+footer img{width:140px;height:auto}
+footer p{margin:0;max-width:52em}
+.ln{display:block;white-space:nowrap}
+
+.tagline .t1{font-size:clamp(15px,1.5vw,22px);font-weight:900;margin:-2px 0 0;line-height:1;white-space:nowrap;color:var(--ink,#ecebe5);font-stretch:112%}
+@media(max-width:860px){.tagline .t1{white-space:normal;margin:0;line-height:1.1}}
+.what.ab-why h2{font-size:clamp(34px,3.6vw,58px)}
+.ab-hero{padding-top:clamp(40px,7vw,110px);padding-bottom:clamp(40px,6vw,90px)}
+.ab-hero .kick{font:400 13px Michroma,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--led,#ff8a10);margin:0 0 14px}
+.ab-hero h1{font-size:clamp(38px,6.2vw,96px);font-weight:900;max-width:13em;margin:0 0 22px;line-height:1}
+.ab-hero p.lead{font-size:clamp(18px,1.6vw,23px);max-width:34em;color:var(--soft);margin:0;line-height:1.5}
+.ab-make{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,36px);padding-bottom:clamp(52px,7vw,104px)}
+.ab-make h2{grid-column:1/-1;font-size:clamp(30px,3.4vw,54px);margin:0 0 4px}
+.ab-make a{display:flex;flex-direction:column;text-decoration:none;border-top:2px solid var(--birch);padding-top:14px;min-height:100%}
+.ab-make .k{font:400 12px Michroma,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--led,#ff8a10)}
+.ab-make b{font-stretch:115%;font-weight:800;font-size:clamp(21px,1.9vw,28px);margin:8px 0 8px}
+.ab-make p{margin:0 0 16px;color:var(--soft)}
+.ab-make .go{margin-top:auto;font-weight:800;display:inline-flex;gap:8px;align-items:center}
+.ab-make .go::after{content:"\2192";transition:transform .25s}.ab-make a:hover .go::after{transform:translateX(5px)}
+.ab-how{border-top:1px solid var(--line);padding-top:clamp(52px,7vw,104px);padding-bottom:clamp(52px,7vw,104px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,7vw,120px)}
+.ab-how h2{font-size:clamp(34px,4vw,64px)}
+.ab-how ol{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+.ab-how li{display:grid;grid-template-columns:44px 1fr;gap:4px 14px;border-top:1px solid var(--line);padding-top:14px}
+.ab-how li i{grid-row:1/3;font:400 13px Michroma,sans-serif;color:var(--led,#ff8a10);font-style:normal;padding-top:6px}
+.ab-how li b{font-stretch:115%;font-weight:800;font-size:clamp(19px,1.6vw,23px)}
+.ab-how li span{color:var(--soft)}
+@media(max-width:860px){.ab-make{grid-template-columns:1fr}.ab-how{grid-template-columns:1fr}}
+</style>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MAHA Soundsystems">
+<meta property="og:title" content="Build log · MAHA Soundsystems">
+<meta property="og:description" content="About MAHA Soundsystems: an independent, non-commercial sound project for music in Singapore. Speakers and booth gear for the rooms we actually play in.">
+<meta property="og:url" content="https://mahasoundsystems.com/log/">
+<meta property="og:image" content="https://mahasoundsystems.com/og-about.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<style>/* R12: 44 px tap areas */.labs summary,.perbox summary,.cart summary{min-height:44px;display:flex;align-items:center}footer p a{display:inline-block;padding:12px 2px;margin:-12px 0}@media(max-width:760px){.sdots button{width:44px!important;height:44px!important}.swd i{width:10px;height:10px}}</style>
+
+<style>/* R10 footer */footer .fl{display:flex;flex-wrap:wrap;gap:0 16px;margin:8px 0 0}footer .fl a{white-space:nowrap}@media(max-width:600px){footer .fl{gap:0 12px;font-size:14px}}</style>
+<style>.log{padding-top:20px;padding-bottom:clamp(52px,7vw,104px);max-width:900px}.log article{border-top:1px solid var(--line);padding:22px 0}.log time{font:400 11px Michroma,sans-serif;letter-spacing:.12em;color:var(--led)}.log h2{font-size:clamp(22px,2.6vw,32px);margin:8px 0 10px;line-height:1.15}.log ul{margin:0 0 12px;padding-left:18px;color:var(--soft)}.log li{margin:4px 0}.log a{color:var(--ink);font-weight:700}</style>
+</head>
+<body>
+<nav class="gut" aria-label="Main">
+ <a href="../"><img src="../maha.png" alt="MAHA soundsystems, home" width="720" height="227"></a>
+ <div class="links"><a href="../deru/">DERU</a><a href="../dulu-dulu-dulu/">DULU</a><a href="../about/">About</a><a href="../dulu-dulu-dulu/#get"><b>Plugin</b></a></div>
+</nav>
+
+<main>
+<header class="ab-hero gut">
+ <p class="kick">Build log · dated, newest first</p>
+ <h1>What changed, and when.</h1>
+ <p class="lead">Plugin versions, specs, sessions and parts as they happen. Every entry is dated.</p>
+</header>
+<section class="log gut" aria-label="Build log">
+ <article><time datetime="2026-12-09">9 Dec 2026</time><h2>Plugin 0.9.27 goes to the closed beta.</h2><ul><li>PEAK LIFT now opens fully at a 7 dB kick rise, so it acts on dense, loud masters.</li><li>LIVE SOUND shows what the valve adds in dB, for lows, mids and highs.</li><li>Presets ordered from lightest to strongest.</li></ul><a href="../dulu-dulu-dulu/#get">Join the plugin beta</a></article>
+ <article><time datetime="2026-12-09">9 Dec 2026</time><h2>DULU DULU DULU build spec 0.3.4.</h2><ul><li>The plugin and the box are one instrument: same controls, same bypass, same sound.</li><li>DECK dark is a true relay bypass, RCA in to RCA out.</li><li>The level lock is always on.</li><li>Firmware 0.1.6 written to match.</li></ul><a href="../dulu-dulu-dulu/#specs">See the specs</a></article>
+ <article><time datetime="2026-12-09">9 Dec 2026</time><h2>The DULU DULU DULU page.</h2><ul><li>A scroll tour of the unit, the three needles, dynamics, warmth and full specs.</li></ul><a href="../dulu-dulu-dulu/">See how it works</a></article>
+</section>
+<section class="follow gut" id="follow" aria-label="Follow the project">
+ <h2>Follow the build.</h2>
+ <div class="su on-birch" data-src="log" data-pick="plugin"></div>
+</section>
+</main>
+
+<footer class="gut">
+ <img src="../maha.png" alt="MAHA soundsystems" width="720" height="227">
+ <p>An independent, non-commercial sound project for music in Singapore. Nothing here is for sale.<br>Designed and built in Singapore.</p>
+ <p class="fl"><a href="../deru/">DERU</a><a href="../dulu-dulu-dulu/">DULU</a><a href="../dulu-dulu-dulu/#get">Plugin</a><a href="../about/">About</a><a href="../log/" aria-current="page">Log</a><a href="https://instagram.com/mahasoundsystems">Instagram</a></p>
+</footer>
+<script src="../signup.js"></script>
+</body>
+</html>
