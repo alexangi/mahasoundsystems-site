@@ -47,8 +47,9 @@ nav .links a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px
 .side .lbl{display:flex;justify-content:space-between;font-size:14px}
 .brand{display:flex;align-items:flex-end;gap:calc(var(--H) * .204);margin-top:14px;height:var(--H);white-space:nowrap}
 .brand .mk{flex:none;width:var(--H);height:var(--H);background:currentColor;-webkit-mask:url(maha-mark.png) center/contain no-repeat;mask:url(maha-mark.png) center/contain no-repeat}
-.brand .wd{display:flex;flex-direction:column;justify-content:space-between;height:var(--H)}
-.brand .w1{font-size:calc(var(--H) * .84);font-weight:900;line-height:.72;letter-spacing:-.01em;margin-top:-.01em}
+.brand .wd{align-self:flex-start;height:var(--H)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.brand .w1{display:block;font-size:calc(var(--H) * 1.464);font-weight:900;line-height:1;letter-spacing:-.015em;margin-top:-.15em}
 .brand .w2{font-size:calc(var(--H) * .205);font-weight:800;line-height:.72;letter-spacing:.075em;text-transform:uppercase}
 .brand .dword{display:block;height:var(--H);width:auto;flex:none}
 .brand .tag{font-size:calc(var(--H) * .235);font-weight:800;line-height:1;margin:0 0 -.1em calc(var(--H) * .1);letter-spacing:-.005em}
@@ -72,7 +73,7 @@ nav .links a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px
 .dj{background:radial-gradient(55% 60% at 50% 60%,#222226,#0c0c0d 75%);color:var(--ink)}
 .dj .lbl{color:var(--led)}
 .dj .sub p{color:var(--soft)}.dj .sub p b{color:var(--ink)}
-@media(max-width:860px){.split{display:block;height:auto}.side{display:flex;flex-direction:column}.side .pic{container-type:normal;margin-top:18px}.snd .pic>img{position:static;width:100%;height:auto;max-height:72svh}.ov{position:relative;left:auto;bottom:auto;transform:none;width:100%}.brand{flex-wrap:wrap;height:auto;row-gap:14px}.brand .tag{flex-basis:100%;margin:0}.side .go{justify-self:start}.side .lbl{font-size:10.5px}}
+@media(max-width:860px){.split{display:block;height:auto}.side{display:flex;flex-direction:column}.side .pic{container-type:normal;margin-top:18px}.snd .pic>img{position:static;width:100%;height:auto;max-height:72svh}.ov{position:relative;left:auto;bottom:auto;transform:none;width:100%}.brand{flex-wrap:wrap;height:auto;row-gap:14px}.snd{--H:min(64px,calc((100vw - 44px) / 6.7))}.snd .brand{flex-wrap:nowrap;height:var(--H)}.brand .tag{flex-basis:100%;margin:0}.side .go{justify-self:start}.side .lbl{font-size:10.5px}}
 
 .glow{opacity:0;transition:opacity .45s}.on>.glow{opacity:1}
 .beat>.glow{animation:beat .484s infinite}
@@ -119,8 +120,8 @@ footer p{margin:0;max-width:52em}
 <section class="split" aria-label="The two sides of MAHA">
  <a class="side snd" href="deru/">
   <div class="hd"><p class="lbl"><span>01 · Soundsystems</span><span>In the room</span></p>
-  <h2 class="brand"><span class="mk" aria-hidden="true"></span><span class="wd"><span class="w1">DERU</span><span class="w2">Soundsystem</span></span></h2></div>
-  <div class="sub"><p><b>Now: DERU.</b> Four boxes, one system: two coaxial tops on two 12 inch subs. <b>Coming next:</b> the club stack.</p></div>
+  <h2 class="brand"><span class="mk" aria-hidden="true"></span><span class="wd"><span class="w1">DERU</span></span><span class="sr-only"> Soundsystem</span></h2></div>
+  <div class="sub"><p><b>Now: DERU.</b> Four boxes, one system: two coaxial tops on two 12 inch subs.</p></div>
   <div class="pic"><img src="deru/stack-pair.svg" alt="Line drawing of the DERU Soundsystem: one side stacked, the other side with the top on a pole" width="808" height="966"></div>
   <span class="go">See the system</span>
  </a>
