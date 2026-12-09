@@ -41,7 +41,7 @@ nav .links a:hover,nav .links a[aria-current]{text-decoration:underline;text-und
 @media(max-width:600px){nav .links .opt{display:none}nav img{width:92px}nav .links{gap:14px;font-size:14px}}
 
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px);align-items:center;padding-top:clamp(10px,2vw,28px);padding-bottom:clamp(40px,5vw,72px)}
+.hero{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,2.5vw,40px);align-items:center;padding-top:clamp(10px,2vw,28px);padding-bottom:clamp(40px,5vw,72px)}
 .hero h1{font-size:clamp(92px,11vw,190px);font-weight:900;line-height:.8;letter-spacing:-.035em}
 .hero h1 b{display:inline-block;font-weight:900;white-space:nowrap}
 .hero h1 span{display:block;font-size:.285em;font-weight:800;letter-spacing:-.01em;line-height:1;margin-top:.32em}
@@ -70,16 +70,17 @@ nav .links a:hover,nav .links a[aria-current]{text-decoration:underline;text-und
 }
 
 /* figures strip */
-.strip{background:var(--ink);color:var(--bg);display:grid;grid-template-columns:minmax(0,1.45fr) repeat(3,minmax(0,1fr))}
-.strip div{padding:clamp(22px,3vw,40px) clamp(14px,2vw,28px);border-left:1px solid #48453f}
+.strip{background:var(--ink);color:var(--bg);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));container-type:inline-size;--sp:clamp(14px,2cqw,28px)}
+.strip div{padding:clamp(22px,3vw,40px) var(--sp);border-left:1px solid #48453f;min-width:0}
 .strip div:first-child{border-left:0;padding-left:0}
-.strip b{display:block;white-space:nowrap;font:500 clamp(24px,3.3vw,52px)/1.05 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:-.03em}
-.strip span{display:block;margin-top:8px;font-size:15px;color:#bdb5a2}
-@media(max-width:820px){.strip{grid-template-columns:1fr 1fr}.strip b{font-size:clamp(22px,6.4vw,40px)}.strip div:nth-child(3){border-left:0;padding-left:0}.strip div:nth-child(n+3){border-top:1px solid #48453f}}
+.strip b{display:block;white-space:nowrap;font:500 clamp(17px,calc((25cqw - 2 * var(--sp)) / 7.3),48px)/1.05 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:-.03em}
+.strip span{display:block;margin-top:10px;font-size:15px;line-height:1.35;color:#bdb5a2;text-wrap:balance}
+@media(max-width:820px){.strip{grid-template-columns:1fr 1fr}.strip b{font-size:clamp(17px,calc((50cqw - 2 * var(--sp)) / 7.3),40px)}.strip div:nth-child(3){border-left:0;padding-left:0}.strip div:nth-child(n+3){border-top:1px solid #48453f}}
 
 /* systems */
 .sys{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,4vw,64px)}
 h2{font-size:clamp(38px,5vw,76px)}
+.two{container-type:inline-size}.two span{display:block;white-space:nowrap;font-size:min(76px,12.2cqw)}
 .pts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 40px;counter-reset:p}
 .pts div{border-top:2px solid var(--ink);padding-top:14px;counter-increment:p}
 .pts div::before{content:counter(p,decimal-leading-zero);font:500 14px "IBM Plex Mono",monospace;color:var(--rust);display:block;margin-bottom:6px}
@@ -167,23 +168,23 @@ footer p{margin:0;max-width:50em}
    <li style="--y:77.23%"><i>03</i><b>12 inch woofer</b><span>handover to the top at 100 Hz</span></li>
    <li style="--y:92.96%"><i>04</i><b>Full width slot port</b><span>tuned to 34.6 Hz</span></li>
   </ol>
-  <img src="stack-pole.svg" alt="Line drawing of two ways to set up one side of the system. Left: an M10-COAX top standing on an M12-SUB, with numbered callouts for the twin slot ports, the coaxial driver, the 12 inch woofer and the full width slot port. Right: the same two boxes with the top raised on a pole from the sub." width="739" height="966">
+  <img src="stack-pole.svg" alt="Line drawing of two ways to set up one side of the system. Left: an M10-COAX top standing on an M12-SUB, with numbered callouts for the twin slot ports, the coaxial driver, the 12 inch woofer and the full width slot port. Right: the same two boxes with the top raised on a pole from the sub." width="776" height="966">
   <figcaption>One side of the system: stacked, or with the top on a pole. Calculated performance at 1 m.</figcaption>
  </figure>
 </section>
 
 <section class="strip gut" aria-label="Key figures, full system">
- <div><b>30 Hz–18 kHz</b><span>full system response, −6 dB</span></div>
- <div><b>130 dB</b><span>full system at the kick, continuous at 1 m</span></div>
+ <div><b>30 Hz – 18 kHz</b><span>full system response, −6 dB</span></div>
+ <div><b>130 dB</b><span>full system at the kick, continuous at 1&nbsp;m</span></div>
  <div><b>1,560 W</b><span>full system, four DSP amps</span></div>
  <div><b>12.5 + 34 kg</b><span>one top, one sub</span></div>
 </section>
 
-<section class="band gut" aria-label="Systems, not speakers">
+<section class="band gut" aria-label="System, not speakers">
  <div class="sys">
-  <h2>Systems, not speakers.</h2>
+  <h2 class="two"><span>System,<br>not speakers.</span></h2>
   <div class="pts">
-   <div><b>Every top has its sub.</b><p>The M10 never runs alone. Bass goes to the sub, so the top stays clean and loud.</p></div>
+   <div><b>Every top has its sub.</b><p>The M10 never runs alone.<br>Bass goes to the sub, so the top stays clean and loud.</p></div>
    <div><b>Coaxial drivers.</b><p>High and low leave from one point, so the sound is even wherever people stand or sit, and in the booth.</p></div>
    <div><b>Active DSP, three modes.</b><p>Studio, party and venue in one set of boxes. A limiter per driver, set from its datasheet.</p></div>
    <div><b>Designed to be seen.</b><p>Natural birch fronts with the layers showing, on a textured black body. Top and sub share one width, so they stack flush.</p></div>
