@@ -120,9 +120,14 @@ nav .links a:hover,nav .links a[aria-current]{opacity:1;text-decoration:underlin
 .setups{margin-top:clamp(40px,5vw,72px);border-top:1px solid var(--line);padding-top:28px}
 .sbar{display:flex;justify-content:space-between;align-items:center}.sbar .kick{margin:0}
 .snav{display:flex;gap:10px}.snav button{width:48px;height:48px;border:1.5px solid var(--birch);background:none;color:var(--birch);font-size:20px;cursor:pointer}.snav button:hover{background:var(--birch);color:#0c0c0d}
-.strack{display:grid;margin-top:22px}.slide{grid-area:1/1;margin:0;opacity:0;transform:translateX(30px);transition:opacity .5s,transform .6s cubic-bezier(.3,.7,.2,1);pointer-events:none}.slide.on{opacity:1;transform:none;pointer-events:auto}
-.slide svg{display:block;width:100%;height:min(40vw,60svh);min-height:150px;overflow:visible}
-.slide figcaption{margin-top:20px;font-size:17px;color:var(--soft);max-width:44em}.slide figcaption b{color:var(--ink)}
+.strack{display:grid;margin-top:22px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;margin-left:calc(-1 * max(5vw,16px));margin-right:calc(-1 * max(5vw,16px))}
+.slide{grid-area:1/1;margin:0;width:62%;justify-self:center;--d:0;--drag:0px;transform:translateX(calc(var(--d) * 92% + var(--drag))) scale(.8);opacity:.32;transition:opacity .5s,transform .6s cubic-bezier(.3,.7,.2,1);cursor:pointer}
+.slide.on{transform:translateX(var(--drag)) scale(1);opacity:1;cursor:grab}.slide.jump{transition:none}.strack.dragging .slide{transition:none;cursor:grabbing}
+.slide svg{display:block;width:100%;height:min(34vw,56svh);min-height:150px;overflow:visible;pointer-events:none}
+.slide figcaption{margin:20px auto 0;font-size:17px;color:var(--soft);max-width:36em;text-align:center;transition:opacity .4s}.slide:not(.on) figcaption{opacity:0}.slide figcaption b{color:var(--ink)}
+.sdots{justify-content:center}
+@media(max-width:760px){.slide{width:76%}.slide svg{height:min(46vw,50svh)}.slide figcaption{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.slide{transition:none}}
 .sdots{display:flex;gap:10px;margin-top:18px}.sdots button{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--dim);background:none;padding:0;cursor:pointer}.sdots button.on{background:var(--led);border-color:var(--led)}
 .setups .fine{font-size:14px;color:var(--dim);margin-top:18px}
 .mixer h2{font-size:clamp(40px,6.2vw,92px)}
@@ -608,9 +613,17 @@ document.querySelectorAll('.pbar button').forEach(b=>b.addEventListener('click',
 <script>
 {const sl=[...document.querySelectorAll('.slide')],dots=document.getElementById('sDots');let i=0;
 sl.forEach((f,k)=>{BOOTHS.build(f.querySelector('svg'),f.dataset.k.split(','));const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Setup '+(k+1));b.onclick=()=>show(k);dots.appendChild(b);});
-function show(k){i=(k+sl.length)%sl.length;sl.forEach((f,n)=>{f.classList.toggle('on',n===i);f.setAttribute('aria-hidden',n!==i)});[...dots.children].forEach((d,n)=>d.classList.toggle('on',n===i));document.getElementById('sNum').textContent=i+1;}
+const N=sl.length,tr=document.getElementById('sTrack');
+function show(k){i=(k+N)%N;sl.forEach((f,n)=>{let d=((n-i)%N+N)%N;if(d>N/2)d-=N;const old=+f.dataset.d||0;if(Math.abs(d-old)>1){f.classList.add('jump');requestAnimationFrame(()=>requestAnimationFrame(()=>f.classList.remove('jump')));}f.dataset.d=d;f.style.setProperty('--d',d);f.classList.toggle('on',n===i);f.setAttribute('aria-hidden',n!==i)});[...dots.children].forEach((d,n)=>d.classList.toggle('on',n===i));document.getElementById('sNum').textContent=i+1;}
 document.getElementById('sPrev').onclick=()=>show(i-1);document.getElementById('sNext').onclick=()=>show(i+1);
-let x0=null;const tr=document.getElementById('sTrack');tr.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});tr.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(i+(dx<0?1:-1));x0=null;});
+// drag or swipe; a click on a side setup brings it to the centre
+let x0=null,dx=0,moved=false;
+tr.addEventListener('pointerdown',e=>{x0=e.clientX;dx=0;moved=false;});
+addEventListener('pointermove',e=>{if(x0===null)return;dx=e.clientX-x0;if(Math.abs(dx)>6){moved=true;tr.classList.add('dragging');sl.forEach(f=>f.style.setProperty('--drag',dx+'px'));}});
+const end=()=>{if(x0===null)return;tr.classList.remove('dragging');sl.forEach(f=>f.style.setProperty('--drag','0px'));if(Math.abs(dx)>50)show(i+(dx<0?1:-1));x0=null;};
+addEventListener('pointerup',end);addEventListener('pointercancel',end);
+sl.forEach((f,n)=>f.addEventListener('click',()=>{if(!moved&&n!==i)show(n);}));
+tr.tabIndex=0;tr.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1);});
 show(0);}
 </script>
 </body>
