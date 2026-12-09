@@ -163,14 +163,15 @@
     s += deck('deck1', 11.2, 404, 1) + deck('deck2', 28.8, 404, 2);
     // CARTRIDGE: ERA, its legend, dulu level, WORN
     s += scale(15.1, 338.8, 9, EA.map(a => [a, '', 1]));
-    s += `<g font-family="Archivo,sans-serif" font-weight="800">` + ['00s', '90s', '80s', '70s'].map((e, k) => { const [ex2, ey2] = pt(15.1, 338.8, 13.2, EA[k]); return T(ex2 + .2, ey2 + .9, e, k === 3 ? 2.75 : 2.5, {a: 'start', x: k === 3 ? ' font-style="italic"' : ''}); }).join('') + `</g>`;
+    // era lettering: Alex's artwork as printed on the panel, each word in the same 6.3 x 3.2 mm box
+    s += ['00s', '90s', '80s', '70s'].map((e, k) => { const [ex2, ey2] = pt(15.1, 338.8, 12.9, EA[k]); return `<image href="/era-${e}.png" x="${f(ex2)}" y="${f(ey2 - 1.6 + (k - 1.5) * .35)}" width="6.3" height="3.2" preserveAspectRatio="none"/>`; }).join('');
     s += T(5.9, 355, 'ERA', 1.9, {a: 'start', ls: .2}) + ['00s = clean', '90s = dulu', '80s = dulu-dulu', '70s = dulu-dulu-dulu'].map((e, k) => T(5.9, 358.3 + k * 3.15, e, 1.45, {a: 'start'})).join('');
     s += led('ledC', 12.2, 323, 'uG') + T(15.6, 323.6, 'dulu level', 1.75, {a: 'start'});
     s += btn('worn', 9.8, 376.2, 'WORN');
     // DYNAMICS, deck 1 then deck 2
     s += scale(15.1, 267.1, 9, DL) + T(18.4, 285.6, 'PEAK LIFT, dB', 1.85, {ls: .1});
     s += led('ledD1', 5.7, 249, 'uG') + T(8.6, 249.6, 'punch', 1.75, {a: 'start'});
-    s += `<g font-family="Archivo,sans-serif" font-weight="300">${T(29.2, 252.8, '1', 7.2)}${T(11.2, 188.4, '2', 7.2)}</g>`;
+    s += T(29.6, 253.2, '1', 7.7) + T(10.6, 188.8, '2', 7.7);
     s += btn('hv1', 9.5, 292.8, 'HEAVIER') + btn('sn1', 9.5, 300.1, 'SNAPPIER');
     s += scale(24.9, 203.1, 9, DL) + T(22.4, 221.6, 'PEAK LIFT, dB', 1.85, {ls: .1});
     s += led('ledD2', 34.1, 184.9, 'uG') + T(31.2, 185.5, 'punch', 1.75, {a: 'end'});
@@ -183,7 +184,7 @@
     s += led('ledW', 11.2, 112.6, 'uO') + T(14.4, 113.2, 'valve tone', 1.75, {a: 'start'});
     s += btn('hot', 30.5, 162.1, 'HOTTER', 'l');
     // name, warm and peak lights
-    s += `<g font-family="Archivo,sans-serif" font-weight="900" font-stretch="75%">` + T(20, 93.8, 'DULU', 4.5, {tl: 11.6}) + T(20, 98.2, 'DULU', 4.5, {tl: 11.6}) + T(20, 102.6, 'DULU', 4.5, {tl: 11.6, x: ' font-style="italic"'}) + `</g>`;
+    s += `<image href="/dulu-word.png" x="13.85" y="90.4" width="12.3" height="12.3" preserveAspectRatio="none"/>`;
     s += led('ledWarm', 14.1, 81.5, 'uG') + led('ledPeak', 25.9, 81.5, 'uO') + T(14.1, 86.2, 'warm', 1.6) + T(25.9, 86.2, 'peak', 1.6);
     s += `</g>`;
     // the knobs stand on the print
