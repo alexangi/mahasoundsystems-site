@@ -52,8 +52,8 @@ nav .links a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px
 .brand .w2{font-size:calc(var(--H) * .205);font-weight:800;line-height:.72;letter-spacing:.075em;text-transform:uppercase}
 .brand .dword{display:block;height:var(--H);width:auto;flex:none}
 .brand .tag{font-size:calc(var(--H) * .235);font-weight:800;line-height:1;margin:0 0 -.1em calc(var(--H) * .1);letter-spacing:-.005em}
-.side .sub{border-top:2px solid currentColor;margin-top:20px;padding-top:14px}
-.nolines .side .sub{border-top:0;padding-top:0;margin-top:clamp(18px,1.8vw,28px)}
+.side .sub{margin-top:clamp(18px,1.8vw,28px)}
+
 .side .sub p{margin:0;max-width:30em;font-size:clamp(17px,1.3vw,21px);line-height:1.45}
 .side .sub p b{font-weight:800}
 .side .go{justify-self:end;align-self:end;margin-top:14px;font-weight:900;font-stretch:112%;font-size:clamp(22px,1.9vw,32px);white-space:nowrap;display:inline-flex;align-items:center;gap:12px;line-height:1}
@@ -162,10 +162,8 @@ const U = DULU.draw(document.getElementById('unit'));
 U.apply({...DULU.base, d1: 1, d2: 1, era: 2, dyn1: 3, dyn2: 2.5, hv1: 1, warm: 350, beat: 1});
 </script>
 <script>
-/* PREVIEW variants: ?v=1 lines + whole unit, 2 no lines + whole unit, 3 no lines + close-up, 4 lines + close-up */
-const V = +(new URLSearchParams(location.search).get('v') || 2);
-document.documentElement.classList.toggle('nolines', V === 2 || V === 3);
-const CLOSE = V >= 3;
+/* on open, zoom the booth view in on the top of the unit */
+const CLOSE = true;
 (function zoom(){
   const pic = document.querySelector('.dj .pic'), zm = document.querySelector('.dj .zm'), u = document.getElementById('unit');
   if (!pic || !zm || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
