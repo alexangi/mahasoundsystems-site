@@ -6,7 +6,7 @@
 <title>MAHA Soundsystems</title>
 <script>if (location.hash === '#get') location.replace('dulu-dulu-dulu/#get');</script>
 <meta name="claude:search" content="Home page of MAHA Soundsystems, an independent non-commercial sound project from Singapore. The first screen is split in two: Soundsystems on birch, with the drawing of the DERU Soundsystem stack, and Booth (DJ devices) on black, with the DULU DULU DULU strip standing upright with its valves lit. Below, what the project is and how to follow it.">
-<meta name="description" content="MAHA Soundsystems: soundsystems and booth gear, designed by a DJ in Singapore. An independent sound project.">
+<meta name="description" content="MAHA Soundsystems: an independent sound project from Singapore. Soundsystems and booth gear.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Michroma&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -38,14 +38,17 @@ nav .links a{text-decoration:none;opacity:.85;white-space:nowrap}
 nav .links a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
 @media(max-width:600px){nav .links .opt{display:none}nav img{width:92px}nav .links{gap:14px;font-size:14px}}
 
+.tagline{flex:1;min-width:0;display:flex;align-items:baseline;gap:6px 18px;flex-wrap:wrap;margin-left:clamp(8px,2vw,34px)}.tagline h1{font-size:clamp(15px,1.5vw,22px);font-weight:900;margin:0;line-height:1.15}.tagline p{margin:0;font-size:13px;color:var(--soft)}
+@media(max-width:1180px){.tagline p{display:none}}
+@media(max-width:860px){nav{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px;gap:6px 16px}.tagline{order:3;flex-basis:100%;margin-left:0}.tagline p{display:block}}
 .intro{display:flex;justify-content:space-between;align-items:flex-end;gap:10px 32px;flex-wrap:wrap;padding-top:6px;padding-bottom:20px}
 .intro h1{font-size:clamp(28px,3.3vw,50px);font-weight:900}
 .intro p{margin:0;color:var(--soft);font-size:16px}
 
 .split{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto minmax(0,1fr) auto;height:max(850px,calc(100svh - 10px))}
-.side{position:relative;display:grid;grid-row:span 4;grid-template-rows:subgrid;text-decoration:none;padding:clamp(20px,2.6vw,40px) var(--px) clamp(18px,2.2vw,32px);overflow:hidden;--H:clamp(64px,6.2vw,108px);--px:clamp(20px,3vw,48px)}
+.side{position:relative;display:grid;grid-row:span 4;grid-template-rows:subgrid;text-decoration:none;padding:clamp(12px,1.3vw,20px) var(--px) clamp(18px,2.2vw,32px);overflow:hidden;--H:clamp(64px,6.2vw,108px);--px:clamp(20px,3vw,48px)}
 .side .lbl{display:flex;justify-content:space-between;font-size:14px}
-.brand{display:flex;align-items:flex-end;gap:calc(var(--H) * .204);margin-top:14px;height:var(--H);white-space:nowrap}
+.brand{display:flex;align-items:flex-end;gap:calc(var(--H) * .204);margin-top:10px;height:var(--H);white-space:nowrap}
 .brand .mk{flex:none;width:var(--H);height:var(--H);background:currentColor;-webkit-mask:url(maha-mark.png) center/contain no-repeat;mask:url(maha-mark.png) center/contain no-repeat}
 .brand .wd{align-self:flex-start;height:var(--H)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -108,14 +111,11 @@ footer p{margin:0;max-width:52em}
 <body>
 <nav class="gut" aria-label="Main">
  <a href="./" aria-current="page"><img src="maha.png" alt="MAHA soundsystems, home" width="720" height="227"></a>
+ <div class="tagline"><h1>Sound for the rooms we actually play in.</h1><p>An independent sound project from Singapore.</p></div>
  <div class="links"><a href="deru/">Soundsystems</a><a href="dulu-dulu-dulu/">Booth</a><a class="opt" href="https://instagram.com/mahasoundsystems">Instagram</a><a href="dulu-dulu-dulu/#get"><b>Free plugin</b></a></div>
 </nav>
 
 <main>
-<header class="intro gut">
- <h1>Sound for the rooms we actually play in.</h1>
- <p>An independent sound project from Singapore. Speakers and booth gear, designed by a DJ.</p>
-</header>
 
 <section class="split" aria-label="The two sides of MAHA">
  <a class="side snd" href="deru/">
