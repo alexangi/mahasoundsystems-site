@@ -53,7 +53,7 @@ function build(svg,items){
   items.forEach(k=>{const [W,D]=SIZE[k], y=Dmax-D;
     if(k==='dulu') units.push([x,y]);
     else out.push(k==='cdj'?cdj(x,y,0):k==='cdjx'?cdj(x,y,1):k==='a9'?a9(x,y):k==='v10'?v10(x,y):xone(x,y));
-    out.push(k==='dulu'?`<image href="/dulu-logo.png" x="${x+W/2-50}" y="${Dmax+14}" width="100" height="43"/>`:`<text x="${x+W/2}" y="${Dmax+44}" stroke="none" fill="#86817a">${NAME[k]}</text>`);
+    out.push(k==='dulu'?`<image href="/dulu-word.png" x="${x+W/2-27}" y="${Dmax+12}" width="54" height="47"/>`:`<text x="${x+W/2}" y="${Dmax+44}" stroke="none" fill="#86817a">${NAME[k]}</text>`);
     x+=W+G;});
   x-=G;
   svg.setAttribute('preserveAspectRatio','xMidYMax meet');
