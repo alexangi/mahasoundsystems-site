@@ -94,19 +94,21 @@ nav .links a:hover,nav .links a[aria-current]{opacity:1;text-decoration:underlin
 .birch{background:var(--birch);color:var(--birch-ink)}
 .carts h2{font-size:clamp(40px,6vw,92px);max-width:12em}
 .carts .intro{max-width:40em;margin:18px 0 0;font-size:18px}
-.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:40px}
-.cart{border-top:2px solid var(--birch-ink);padding-top:14px}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,44px);margin-top:40px}
+.cart{border-top:2px solid var(--birch-ink);padding-top:14px;display:grid;grid-row:span 7;grid-template-rows:subgrid;align-content:start}
+.cart>*{align-self:start}.cart>svg{align-self:end}
+.cart th,.cart td{white-space:nowrap}.cart td:first-child{white-space:normal}.cart table{table-layout:fixed}.cart th:nth-child(1){width:38%}.cart th:nth-child(2){width:36%}.cart h3{align-self:end}
 .cart svg{width:100%;height:auto;display:block;margin:6px 0 10px}
 .cart .era{font:900 clamp(44px,5vw,72px)/.9 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.03em}
 .cart .era i{font-style:italic}
 .cart h3{font-size:19px;font-stretch:112%;margin:12px 0 4px}
 .cart .yr{font:400 12px Michroma,sans-serif;letter-spacing:.1em;color:var(--rust);margin:0 0 10px}
-.cart table{border-collapse:collapse;width:100%;font-size:15px}
+.cart table{border-collapse:collapse;width:100%;font-size:clamp(13px,1.05vw,15px)}
 .cart th,.cart td{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid #c4b99f;vertical-align:top}
 .cart thead th{font-weight:700;border-bottom:1.5px solid var(--birch-ink);font-size:13px}
 .cart td:last-child{font-weight:700}
 .carts .fine{font-size:15px;color:#4a4740;max-width:46em;margin-top:30px}
-@media(max-width:860px){.cgrid{grid-template-columns:1fr}.cart svg{max-width:420px}}
+@media(max-width:860px){.cgrid{grid-template-columns:1fr;row-gap:44px}.cart{display:block}.cart svg{max-width:420px}}
 
 .mixer{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end;border-top:1px solid var(--line)}
 .mixer h2{font-size:clamp(40px,6.2vw,92px)}
@@ -278,11 +280,11 @@ footer p{margin:0;max-width:52em}
     <path d="M30 156H300" stroke="#1e1d1b" stroke-width=".8" stroke-dasharray="3 4"/>
    </svg>
    <h3>Voiced after the Stanton 680HP</h3>
-   <p class="yr">CLUB STANDARD · FROM 1997</p>
-   <p class="dj">A touch of record. Still wide and bright, the kick gets a little body.</p>
+   <p class="yr">RELEASED 1997</p>
+   <p class="dj">A touch of record. Still wide and bright, with the low bass pulled a little toward the centre.</p>
    <ul class="syms"><li><i class="sym" data-k="w" data-e="1"></i><span>Stereo width</span><b>30.9 dB</b></li><li><i class="sym" data-k="t" data-e="1"></i><span>Top end</span><b>−0.3 dB</b></li><li><i class="sym" data-k="g" data-e="1"></i><span>Grit</span><b>2.6 %</b></li></ul>
    <details><summary>Lab figures</summary><table><thead><tr><th>Figure</th><th>Published</th><th>DULU 90s</th></tr></thead>
-   <tbody><tr><td>Separation, 1 kHz</td><td>over 30 dB</td><td>30.9 dB</td></tr><tr><td>Top end, 20 kHz</td><td>flat to 20 kHz</td><td>−0.3 dB</td></tr><tr><td>Grit, 10 kHz</td><td>not published</td><td>2.6 %</td></tr></tbody></table></details>
+   <tbody><tr><td>Separation 1 kHz</td><td>over 30 dB</td><td>30.9 dB</td></tr><tr><td>Top end 20 kHz</td><td>20 Hz–20 kHz *</td><td>−0.3 dB</td></tr><tr><td>Grit 10 kHz</td><td>not published</td><td>2.6 %</td></tr></tbody></table></details>
   </article>
   <article class="cart">
    <div class="era">80s</div>
@@ -298,11 +300,11 @@ footer p{margin:0;max-width:52em}
     <path d="M10 156H300" stroke="#1e1d1b" stroke-width=".8" stroke-dasharray="3 4"/>
    </svg>
    <h3>Voiced after the Ortofon Concorde Nightclub</h3>
-   <p class="yr">ONE-PIECE CLUB CARTRIDGE · FROM 1989</p>
-   <p class="dj">Clearly vinyl. A firmer centre and a softer top, like a club record of the time.</p>
+   <p class="yr">SERIES LAUNCHED 1989</p>
+   <p class="dj">Clearly vinyl. Narrower stereo and a softer top than the 90s.</p>
    <ul class="syms"><li><i class="sym" data-k="w" data-e="2"></i><span>Stereo width</span><b>23.0 dB</b></li><li><i class="sym" data-k="t" data-e="2"></i><span>Top end</span><b>−0.9 dB</b></li><li><i class="sym" data-k="g" data-e="2"></i><span>Grit</span><b>6.7 %</b></li></ul>
    <details><summary>Lab figures</summary><table><thead><tr><th>Figure</th><th>Published</th><th>DULU 80s</th></tr></thead>
-   <tbody><tr><td>Separation, 1 kHz</td><td>23 dB</td><td>23.0 dB</td></tr><tr><td>Separation, 15 kHz</td><td>15 dB</td><td>15.6 dB</td></tr><tr><td>Response</td><td>±1.5 dB to 20 kHz</td><td>−0.9 dB</td></tr></tbody></table></details>
+   <tbody><tr><td>Separation 1 kHz</td><td>23 dB</td><td>23.0 dB</td></tr><tr><td>Top end 20 kHz</td><td>±1.5 dB</td><td>−0.9 dB</td></tr><tr><td>Grit 10 kHz</td><td>not published</td><td>6.7 %</td></tr></tbody></table></details>
   </article>
   <article class="cart">
    <div class="era"><i>70s</i></div>
@@ -320,14 +322,14 @@ footer p{margin:0;max-width:52em}
     <path d="M30 160H300" stroke="#1e1d1b" stroke-width=".8" stroke-dasharray="3 4"/>
    </svg>
    <h3>Voiced after the Shure SC35C</h3>
-   <p class="yr">LAB-TESTED IN 1979</p>
+   <p class="yr">LAB-TESTED 1979</p>
    <p class="dj">An old record. Narrow, soft and a little dirty on the hats.</p>
    <ul class="syms"><li><i class="sym" data-k="w" data-e="3"></i><span>Stereo width</span><b>19.8 dB</b></li><li><i class="sym" data-k="t" data-e="3"></i><span>Top end</span><b>−1.2 dB</b></li><li><i class="sym" data-k="g" data-e="3"></i><span>Grit</span><b>10.0 %</b></li></ul>
    <details><summary>Lab figures</summary><table><thead><tr><th>Figure</th><th>Published</th><th>DULU 70s</th></tr></thead>
-   <tbody><tr><td>Separation, 1 kHz</td><td>20 dB</td><td>19.8 dB</td></tr><tr><td>Grit, 10 kHz</td><td>10 %, measured 1979</td><td>10.0 %</td></tr><tr><td>Top end, 20 kHz</td><td>−1 dB, measured 1979</td><td>−1.2 dB</td></tr></tbody></table></details>
+   <tbody><tr><td>Separation 1 kHz</td><td>20 dB</td><td>19.8 dB</td></tr><tr><td>Top end 20 kHz</td><td>−1 dB (1979)</td><td>−1.2 dB</td></tr><tr><td>Grit 10 kHz</td><td>10 % (1979)</td><td>10.0 %</td></tr></tbody></table></details>
   </article>
  </div>
- <p class="fine">Drawings are our own, not the makers' products. Published figures come from each maker's specifications and from Studio Sound, May 1979; DULU figures are from the circuit model with each era set as new. 00s is clean.</p>
+ <p class="fine">Stereo width is the left-right separation at 1 kHz. Top end is the level at 20 kHz against 1 kHz. Grit is the 2nd harmonic of a 10 kHz tone at −6 dBFS. Published figures come from each maker's specifications; figures marked 1979 were measured by Studio Sound, May 1979. * Stanton gives the range only, with no tolerance. DULU figures come from the DULU circuit model and its simulation, with each era set as new. 00s is clean. Drawings are our own, not the makers' products.</p>
 </section>
 
 <section class="band gut ex" id="settings" aria-label="Five example settings">
