@@ -65,7 +65,7 @@ nav .links a:hover,nav .links a[aria-current]{opacity:1;text-decoration:underlin
 .card{position:absolute;top:0;left:0;opacity:0;transform:translateY(18px);transition:opacity .4s,transform .5s cubic-bezier(.3,.7,.2,1);pointer-events:none}
 .card.on{opacity:1;pointer-events:auto}
 .card.sheet{padding:26px 18px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(to bottom,rgba(12,12,13,0) 0,rgba(12,12,13,.94) 26px,#0c0c0d 60px);box-sizing:border-box}
-.card.sheet h2{font-size:24px;margin-bottom:10px}.card.sheet .pts li{grid-template-columns:6.4em 1fr!important;gap:10px!important;font-size:14px}.card.sheet .kick{margin-bottom:6px}.card.sheet .booth{max-width:300px;margin:0 auto 8px}.card.sheet .inrow{gap:10px}.card.sheet .inlv{width:78px}.card.sheet .inrow p{font-size:14px}.card.sheet .fx{max-height:120px;width:100%}
+.card.sheet h2{font-size:24px;margin-bottom:10px}.card.sheet .kick{margin-bottom:6px}.card.sheet .booth{max-width:300px;margin:0 auto 8px}.card.sheet .inrow{gap:10px}.card.sheet .inlv{width:78px}.card.sheet .inrow p{font-size:14px}.card.sheet .fx{max-height:120px;width:100%}
 @media(max-height:760px){.card.sheet{padding-top:20px}.card.sheet .booth{max-width:250px}.card.sheet .pts li{font-size:13px;line-height:1.35}.card.sheet .pts{gap:3px}.card.sheet h2{font-size:21px}.card.sheet .eras{margin:4px 0 6px}.card.sheet .eras img{height:34px;width:auto}}
 .card h1{font-size:clamp(34px,4.4vw,64px);margin-bottom:14px}
 .card h2{font-size:clamp(26px,2.9vw,42px);margin-bottom:12px}
@@ -259,6 +259,14 @@ footer p{margin:0;max-width:52em}
 .pbar button[aria-selected=true]{border-color:var(--led);color:var(--led)}
 .ptabs figure{display:none;margin:0}.ptabs figure.on{display:block}.ptabs img{width:100%;height:auto;display:block;border-radius:8px;border:1px solid #2e2e33}
 .ptabs figcaption{font-size:15px;color:var(--soft);margin-top:10px}.pver{font-size:13px;color:var(--dim)!important;margin-top:4px}
+/* tour lists: clear rows. Desktop: label column + value, thin rule between rows. Phone: small uppercase label above its value. */
+.card .pts{gap:0!important;border-top:1px solid #2c2c31;margin-bottom:14px}
+.card .pts li{padding:9px 0!important;border-bottom:1px solid #2c2c31;align-items:baseline}
+.card .pts b{font-weight:700}
+@media(max-width:899px){
+ .card .pts li{display:block!important;padding:7px 0!important;font-size:14px!important;line-height:1.4!important}
+ .card .pts b{display:block;font:400 10px Michroma,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--led);margin-bottom:3px}
+}
 </style>
 <noscript><style>.tour{height:auto}.stage{position:static;height:auto}.card{position:static;opacity:1;transform:none;padding:24px max(5vw,16px)}.ubox,.dots,#lead{display:none}</style></noscript>
 </head>
