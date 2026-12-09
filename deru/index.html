@@ -89,16 +89,17 @@ h2{font-size:clamp(38px,5vw,76px)}
 @media(max-width:560px){.pts{grid-template-columns:1fr}}
 
 /* numbers */
-.nums{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,64px);align-items:start;margin-top:34px}
+.nums{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:start;margin-top:34px}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:18px}
 th,td{text-align:left;padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
-thead th{font-stretch:115%;font-weight:800;font-size:20px;border-bottom:2px solid var(--ink);white-space:nowrap}
+thead th{font-stretch:115%;font-weight:800;font-size:20px;line-height:1.3;padding-top:0;padding-bottom:12px;border-bottom:2px solid var(--ink);white-space:nowrap}
 td.mono{font-size:17px}
 tbody th{font-weight:500;color:var(--grey);white-space:nowrap}
 .note{font-size:15px;color:var(--grey);margin-top:14px}
-.resp{border-top:2px solid var(--ink);padding-top:14px}
-.resp h3{font-size:20px;font-stretch:115%;margin-bottom:10px}
+.resp{}
+.resp h3{font-size:20px;font-stretch:115%;line-height:1.3;margin:0 0 18px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.resp img{width:100%;height:auto;display:block}
 .key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 0;padding:0;list-style:none;font-size:15px}
 .key li::before{content:"";display:inline-block;width:20px;height:3px;background:var(--c);vertical-align:middle;margin-right:8px}
 .resp p{margin:12px 0 0;font-size:17px}
@@ -175,7 +176,7 @@ footer p{margin:0;max-width:50em}
  <div><b>30 Hz–18 kHz</b><span>full system response, −6 dB</span></div>
  <div><b>130 dB</b><span>full system at the kick, continuous at 1 m</span></div>
  <div><b>1,560 W</b><span>full system, four DSP amps</span></div>
- <div><b>93 kg</b><span>full system, two stacks of 930 mm</span></div>
+ <div><b>12.5 + 34 kg</b><span>one top, one sub</span></div>
 </section>
 
 <section class="band gut" aria-label="Systems, not speakers">
@@ -197,14 +198,14 @@ footer p{margin:0;max-width:50em}
  <div class="nums">
   <div>
    <div class="scroll"><table class="sysT">
-    <thead><tr><th scope="col"></th><th scope="col">DERU Soundsystem: 2 tops + 2 subs</th></tr></thead>
+    <thead><tr><th scope="col" colspan="2">Full system: 2 tops + 2 subs</th></tr></thead>
     <tbody>
      <tr><th scope="row">Range</th><td class="mono">30 Hz to 18 kHz, −6 dB</td></tr>
      <tr><th scope="row">Max SPL, 1 m</th><td class="mono">118 dB at 31.5 Hz<br>123 dB at 40–63 Hz<br>125–130 dB at the kick, 80–125 Hz<br>128 dB in the mids</td></tr>
      <tr><th scope="row">Crossovers</th><td class="mono">100 Hz sub to top, 1.2 kHz in the coax</td></tr>
      <tr><th scope="row">Amp power</th><td class="mono">1,560 W in four DSP plate amps</td></tr>
      <tr><th scope="row">Size</th><td class="mono">two stacks, 368 × 930 × 520 mm each</td></tr>
-     <tr><th scope="row">Weight</th><td class="mono">93 kg in total, 46.5 kg a side</td></tr>
+     <tr><th scope="row">Weight</th><td class="mono">M10-COAX 12.5 kg<br>M12-SUB 34 kg</td></tr>
     </tbody>
    </table></div>
    <p class="note">Calculated for the full system, both stacks playing: maximum sine at the limiters, 1 m, half space, from the driver datasheets and the box tuning. Room measurements follow the first sessions.</p>
