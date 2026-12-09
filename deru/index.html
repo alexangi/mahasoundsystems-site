@@ -170,11 +170,13 @@ footer p{margin:0;max-width:50em}
 <meta name="twitter:card" content="summary_large_image">
 
 <style>/* R12: 44 px tap areas */.labs summary,.perbox summary,.cart summary{min-height:44px;display:flex;align-items:center}footer p a{display:inline-block;padding:12px 2px;margin:-12px 0}@media(max-width:760px){.sdots button{width:44px!important;height:44px!important}.swd i{width:10px;height:10px}}</style>
+<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.hostq{margin-top:14px}.hostq a{color:inherit}</style>
+<style>/* R10 footer */footer .fl{display:flex;flex-wrap:wrap;gap:0 16px;margin:8px 0 0}footer .fl a{white-space:nowrap}@media(max-width:600px){footer .fl{gap:0 12px;font-size:14px}}</style>
 </head>
 <body>
 <nav class="gut" aria-label="Main">
  <a href="../"><img src="../maha.png" alt="MAHA soundsystems, home" width="720" height="227"></a>
- <div class="links"><a href="./" aria-current="page">Soundsystems</a><a href="../dulu-dulu-dulu/">Booth</a><a class="opt" href="https://instagram.com/mahasoundsystems">Instagram</a><a href="../dulu-dulu-dulu/#get"><b>Free plugin</b></a></div>
+ <div class="links"><a href="../deru/" aria-current="page">DERU</a><a href="../dulu-dulu-dulu/">DULU</a><a href="../about/">About</a><a href="../dulu-dulu-dulu/#get"><b>Plugin</b></a></div>
 </nav>
 
 <main>
@@ -280,8 +282,8 @@ footer p{margin:0;max-width:50em}
   <h2>Hear it live.</h2>
   <div>
    <p>Listening sessions by invitation, and showcase sets with DJs in bars and small venues around Singapore. Ask us for the next one.</p>
-   <p>Sessions are free. Want to come to one, or host one in your space? Send a message.</p>
-   <div class="row"><a class="btn" href="https://instagram.com/mahasoundsystems">DM @mahasoundsystems</a></div>
+   <div class="su" data-src="deru" data-pick="sessions"></div>
+   <p class="hostq">Sessions are free. Want to host one in your space? <a href="https://instagram.com/mahasoundsystems">DM @mahasoundsystems</a>.</p>
   </div>
  </div>
 </section>
@@ -289,8 +291,8 @@ footer p{margin:0;max-width:50em}
 
 <footer class="gut">
  <img src="../maha.png" alt="MAHA soundsystems" width="720" height="227">
- <p>DERU Soundsystem: 2 × M10-COAX, 2 × M12-SUB.<br>Performance figures are calculated at 1 m.<br>MAHA Soundsystems is an independent, non-commercial sound project for music in Singapore.<br>Nothing on this site is for sale.<br>The plugin and the sessions are free.</p>
- <p><a href="../">Home</a> · <a href="./">Soundsystems</a> · <a href="../dulu-dulu-dulu/">Booth</a> · <a href="../dulu-dulu-dulu/#get">Free plugin</a> · <a href="../about/">About</a> · <a href="https://instagram.com/mahasoundsystems">Instagram</a><br>Designed and built in Singapore.</p>
+ <p>DERU Soundsystem: 2 × M10-COAX, 2 × M12-SUB. Figures calculated at 1 m.<br>An independent, non-commercial sound project for music in Singapore. Nothing here is for sale.<br>Designed and built in Singapore.</p>
+ <p class="fl"><a href="../deru/" aria-current="page">DERU</a><a href="../dulu-dulu-dulu/">DULU</a><a href="../dulu-dulu-dulu/#get">Plugin</a><a href="../about/">About</a><a href="https://instagram.com/mahasoundsystems">Instagram</a></p>
 </footer>
 <script>
 // the name and the claim each fill their column on one line
@@ -304,5 +306,6 @@ function fit() {
 }
 fit(); addEventListener('resize', fit); document.fonts && document.fonts.ready.then(fit);
 </script>
+<script src="../signup.js"></script>
 </body>
 </html>
