@@ -140,7 +140,7 @@ footer p{margin:0;max-width:52em}
 .pa .side .pic,.pb .side .pic{min-height:0;container-type:size!important;margin-top:8px}
 .pa .snd .pic>img,.pb .snd .pic>img{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-height:none!important;object-fit:contain;object-position:center bottom}
 .pa .ov,.pb .ov{position:absolute!important;left:50%!important;bottom:0!important;transform:translateX(-50%)!important;width:min(100cqw,calc(100cqh * 820 / 640))!important}
-.pa .dj .pic,.pb .dj .pic{margin:8px 0 0;overflow:hidden}
+.pa .dj .pic,.pb .dj .pic{margin:8px 0 0;overflow:hidden}.pa .snd .pic,.pb .snd .pic{overflow:hidden}.pb .snd .pic>img{transform-origin:38% 62%;transform:scale(calc(1 + .7 * var(--dz,0)))}
 .pa .side .go,.pb .side .go{font-size:15px;margin-top:10px;justify-self:start;gap:8px}
 }
 </style>
@@ -235,6 +235,14 @@ U.apply({...DULU.base, d1: 1, d2: 1, era: 2, dyn1: 3, dyn2: 2.5, hv1: 1, warm: 3
     addEventListener('resize', () => setTimeout(() => { measure(); zm.style.transition = 'none'; tgt = T0(); upd(); }, 250));
     upd();
   }
+})();
+</script>
+<script>
+/* phones: the DERU drawing zooms with the scroll, like the DULU band */
+(function(){ if (matchMedia('(hover: hover)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const im = document.querySelector('.snd .pic>img'); if (!im) return; let raf = 0;
+  const upd = () => { raf = 0; const k = Math.min(1, Math.max(0, scrollY / (innerHeight * .35))); im.style.setProperty('--dz', (k * k * (3 - 2 * k)).toFixed(3)); };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(upd); }, {passive: true}); upd();
 })();
 </script>
 <script src="signup.js"></script>
