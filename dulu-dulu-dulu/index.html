@@ -193,7 +193,8 @@ nav .links a:hover,nav .links a[aria-current]{opacity:1;text-decoration:underlin
 .plug p{color:var(--soft);max-width:38em}
 .plug figure{margin:26px 0 0}
 .plug figcaption{font-size:14px;color:var(--dim);margin-top:8px}
-.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:34px;border-top:1px solid var(--line)}
+.roadh{margin:40px 0 0;font:400 12px Michroma,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--led)}
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:12px;border-top:1px solid var(--line)}
 .road div{padding:16px 16px 0 0;position:relative}
 .road div::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:#444}
 .road div.now::before{background:var(--led);box-shadow:0 0 12px var(--led)}
@@ -291,6 +292,10 @@ footer p{margin:0;max-width:52em}
  .card .pts li{display:block!important;padding:7px 0!important;font-size:14px!important;line-height:1.4!important}
  .card .pts b{display:block;font:400 10px Michroma,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--led);margin-bottom:3px}
 }
+.card .elead{margin:0 0 2px;color:var(--soft);font-size:15px}.card .elead b{color:var(--ink)}
+.card .enow{border-left:0;padding-left:0;margin:0 0 12px}.card .enow #eraNow{margin:0 0 6px;font:400 12px Michroma,sans-serif;letter-spacing:.08em;color:var(--led)}.card .enow .pts{margin-bottom:0}
+@media(max-width:899px){.card .enow #eraNow{font-size:10px;margin-bottom:2px}.card .elead{display:none}.card .enow .pts li{display:grid!important;grid-template-columns:62px 1fr;gap:8px;padding:6px 0!important}.card .enow .pts b{margin:0;padding-top:3px}.card .enow{margin-bottom:8px}}
+@media(max-width:899px){.card[data-step="2"] .eras img{height:30px;width:auto}.card[data-step="2"] .eras{margin:4px 0 8px}.card[data-step="2"] .syms.live{margin:0}.card[data-step="2"] .syms.live .sym{width:50px;height:25px}.card[data-step="2"] h2{margin-bottom:6px}.card[data-step="2"] .eras span{padding:5px 4px 4px;gap:3px}.card[data-step="2"] .enow .pts li{font-size:13.5px!important;padding:4px 0!important}}
 </style>
 <noscript><style>.tour{height:auto}.stage{position:static;height:auto}.card{position:static;opacity:1;transform:none;padding:24px max(5vw,16px)}.ubox,.dots,#lead{display:none}</style></noscript>
 </head>
@@ -325,10 +330,10 @@ footer p{margin:0;max-width:52em}
   <article class="card" data-step="2">
    <p class="kick">02 / 06 · CARTRIDGE</p>
    <h2>Your files, played like a record.</h2>
-   <ul class="pts"><li><b>ERA</b>Pick the decade of the needle. Each step is voiced after a classic DJ cartridge.</li><li><b>The sound</b>Low bass to the centre, left and right a little closer, a softer top, more harmonics.</li><li><b>Each era</b>A little past as-new, like a needle in regular use.</li><li><b>WORN</b>Pushes it half as far again.</li></ul>
+   <p class="elead">Turn <b>ERA</b> to pick a needle.</p>
    <div class="eras" aria-hidden="true"><span data-e="1"><img src="needle-90s.svg" alt="" width="96" height="51"><i class="el" style="--m:url(/era-90s.png)"></i></span><span data-e="2"><img src="needle-80s.svg" alt="" width="96" height="51"><i class="el" style="--m:url(/era-80s.png)"></i></span><span data-e="3"><img src="needle-70s.svg" alt="" width="96" height="51"><i class="el" style="--m:url(/era-70s.png)"></i></span></div>
+   <div class="now enow" aria-live="polite"><p id="eraNow">00s · clean, straight through</p><ul class="pts" id="eraPts"><li><b>Sound</b>Your file, untouched.</li><li><b>Use it</b>Hear what each needle adds.</li></ul></div>
    <ul class="syms live" aria-hidden="true"><li><i class="sym" data-k="w" data-e="0"></i><span>Stage</span></li><li><i class="sym" data-k="t" data-e="0"></i><span>Top</span></li><li><i class="sym" data-k="g" data-e="0"></i><span>Harmonics</span></li></ul>
-   <p class="now"><span id="eraNow">00s: clean, straight through</span><span class="say" id="eraSay">No cartridge applied.</span></p>
   </article>
   <article class="card" data-step="3">
    <p class="kick">03 / 06 · DYNAMICS</p>
@@ -358,11 +363,32 @@ footer p{margin:0;max-width:52em}
    <h2>Now hear it on your own tracks.</h2>
    <p>The plugin is this panel for one deck: free, for Windows and Mac.</p>
    <div class="row"><a class="btn" href="#get">Get the free plugin</a></div>
-   <a class="scrollhint only" href="#cartridges" aria-label="Next: the cartridges"><span aria-hidden="true">↓</span></a>
+   <a class="scrollhint only" href="#mixer" aria-label="Next: keep your mixer"><span aria-hidden="true">↓</span></a>
   </article>
 
   <div class="dots" id="dots" aria-label="Jump to a section"></div>
   <p class="preview">Design preview, drawn from the build spec. Not a photo.</p>
+ </div>
+</section>
+
+<section class="band gut" id="mixer" aria-label="Keep your mixer">
+ <div class="mixer" style="border-top:0">
+  <h2>Keep your mixer. Add the warmth.</h2>
+  <ul>
+   <li><b>No new mixer.</b>A valve mixer means replacing the mixer. DULU is designed to sit beside it and do three jobs.</li>
+   <li><b>No magic.</b>Every figure here comes from the circuit model in the build spec. Press DECK off and you hear your original file, untouched, so every claim can be checked by ear.</li>
+   <li><b>Built for the booth.</b>Real knobs, punch per deck, and a true pass-through: DECK off, or the power gone, is a straight wire.</li>
+  </ul>
+ </div>
+ <div class="setups" aria-roledescription="carousel" aria-label="Three booth setups with DULU DULU DULU">
+  <div class="sbar"><p class="kick">In a booth · <span id="sNum">1</span> / 3</p><div class="snav"><button type="button" id="sPrev" aria-label="Previous setup">←</button><button type="button" id="sNext" aria-label="Next setup">→</button></div></div>
+  <div class="strack" id="sTrack">
+   <figure class="slide on" data-k="cdjx,dulu,a9,cdjx"><svg role="img" aria-label="Top view, to scale: CDJ-3000X, DULU DULU DULU, DJM-A9, CDJ-3000X"></svg><figcaption><b>Two CDJ-3000X and a DJM-A9.</b> DULU stands between deck 1 and the mixer. Both decks run through it.</figcaption></figure>
+   <figure class="slide" data-k="cdj,dulu,xone,cdj"><svg role="img" aria-label="Top view, to scale: CDJ-3000, DULU DULU DULU, Xone:96, CDJ-3000"></svg><figcaption><b>Two CDJ-3000 and an Xone:96.</b> The same strip beside a fully analogue mixer.</figcaption></figure>
+   <figure class="slide" data-k="cdj,cdjx,dulu,v10,dulu,cdjx,cdj"><svg role="img" aria-label="Top view, to scale: CDJ-3000, CDJ-3000X, DULU DULU DULU, DJM-V10, DULU DULU DULU, CDJ-3000X, CDJ-3000"></svg><figcaption><b>Four decks, two DULU, a DJM-V10.</b> CDJ-3000X inside, CDJ-3000 outside. One DULU each side of the mixer takes the two decks on its side.</figcaption></figure>
+  </div>
+  <div class="sdots" id="sDots"></div>
+  <p class="fine">Our own outline drawings, to scale from each maker's published dimensions. Trademarks belong to their owners. MAHA is not affiliated with or endorsed by them.</p>
  </div>
 </section>
 
@@ -427,34 +453,13 @@ footer p{margin:0;max-width:52em}
  <ol><li><p class="n">01</p><h3>Lift a loud master</h3><dl><div><dt>ERA</dt><dd><span class="mini"><i class="sym" data-k="w" data-e="0"></i><i class="sym" data-k="t" data-e="0"></i><i class="sym" data-k="g" data-e="0"></i></span>00s</dd></div><div><dt>PEAK LIFT</dt><dd>+4.5 <small>HEAVIER</small></dd></div><div><dt>WARMTH</dt><dd>off</dd></div></dl><p>No colour, only lift. The kicks get some of their contrast back on loud, flat masters, while the level lock keeps the loudness where it was.</p><p class="for"><b>For</b>Techno and peak-time tracks that feel flat.</p><button type="button" class="hear" data-p="0"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v10l9-5z"/></svg>Hear it</button></li><li><p class="n">02</p><h3>Club classic</h3><dl><div><dt>ERA</dt><dd><span class="mini"><i class="sym" data-k="w" data-e="2"></i><i class="sym" data-k="t" data-e="2"></i><i class="sym" data-k="g" data-e="2"></i></span>80s</dd></div><div><dt>PEAK LIFT</dt><dd>+2.5 <small>HEAVIER</small></dd></div><div><dt>WARMTH</dt><dd>200 %</dd></div></dl><p>The middle era: clearly vinyl, a more solid centre, a slightly softer top. HEAVIER holds the lift on each kick so it lands with weight. Moderate warmth.</p><p class="for"><b>For</b>House, disco and edits.</p><button type="button" class="hear" data-p="1"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v10l9-5z"/></svg>Hear it</button></li><li><p class="n">03</p><h3>Dusty 70s</h3><dl><div><dt>ERA</dt><dd><span class="mini"><i class="sym" data-k="w" data-e="3"></i><i class="sym" data-k="t" data-e="3"></i><i class="sym" data-k="g" data-e="3"></i></span>70s</dd></div><div><dt>PEAK LIFT</dt><dd>+2 <small>HEAVIER · SNAPPIER</small></dd></div><div><dt>WARMTH</dt><dd>300 %</dd></div></dl><p>The oldest needle: the closest vinyl stage, the softest top and a few harmonics on bright hats. HEAVIER and SNAPPIER keep the groove punching under the dust.</p><p class="for"><b>For</b>Funk, breaks, rare grooves.</p><button type="button" class="hear" data-p="2"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v10l9-5z"/></svg>Hear it</button></li><li><p class="n">04</p><h3>Vinyl warm-up</h3><dl><div><dt>ERA</dt><dd><span class="mini"><i class="sym" data-k="w" data-e="1"></i><i class="sym" data-k="t" data-e="1"></i><i class="sym" data-k="g" data-e="1"></i></span>90s</dd></div><div><dt>PEAK LIFT</dt><dd>+3.5</dd></div><div><dt>WARMTH</dt><dd>400 %</dd></div></dl><p>A soft record feel with a thick valve body. The vinyl stage closes in a touch, kicks stand out a little more, and the valve thickens the body of the sound.</p><p class="for"><b>For</b>Openings, deep house, slow builds.</p><button type="button" class="hear" data-p="3"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v10l9-5z"/></svg>Hear it</button></li><li><p class="n">05</p><h3>Pure valve</h3><dl><div><dt>ERA</dt><dd><span class="mini"><i class="sym" data-k="w" data-e="0"></i><i class="sym" data-k="t" data-e="0"></i><i class="sym" data-k="g" data-e="0"></i></span>00s</dd></div><div><dt>PEAK LIFT</dt><dd>0</dd></div><div><dt>WARMTH</dt><dd>500 % · HOTTER</dd></div></dl><p>Only the valve, driven hard: thick, saturated, warm. Nothing else changes. Try it on thin or harsh files, or bring it in for a breakdown and back out for the drop.</p><p class="for"><b>For</b>Thin or harsh files, breakdowns.</p><button type="button" class="hear" data-p="4"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v10l9-5z"/></svg>Hear it</button></li></ol>
 </section>
 
-<section class="band gut" aria-label="Keep your mixer">
- <div class="mixer" style="border-top:0">
-  <h2>Keep your mixer. Add the warmth.</h2>
-  <ul>
-   <li><b>No new mixer.</b>A valve mixer means replacing the mixer. DULU is designed to sit beside it and do three jobs.</li>
-   <li><b>No magic.</b>Every figure here comes from the circuit model in the build spec. Press DECK off and you hear your original file, untouched, so every claim can be checked by ear.</li>
-   <li><b>Built for the booth.</b>Real knobs, punch per deck, and a true pass-through: DECK off, or the power gone, is a straight wire.</li>
-  </ul>
- </div>
- <div class="setups" aria-roledescription="carousel" aria-label="Three booth setups with DULU DULU DULU">
-  <div class="sbar"><p class="kick">In a booth · <span id="sNum">1</span> / 3</p><div class="snav"><button type="button" id="sPrev" aria-label="Previous setup">←</button><button type="button" id="sNext" aria-label="Next setup">→</button></div></div>
-  <div class="strack" id="sTrack">
-   <figure class="slide on" data-k="cdjx,dulu,a9,cdjx"><svg role="img" aria-label="Top view, to scale: CDJ-3000X, DULU DULU DULU, DJM-A9, CDJ-3000X"></svg><figcaption><b>Two CDJ-3000X and a DJM-A9.</b> DULU stands between deck 1 and the mixer. Both decks run through it.</figcaption></figure>
-   <figure class="slide" data-k="cdj,dulu,xone,cdj"><svg role="img" aria-label="Top view, to scale: CDJ-3000, DULU DULU DULU, Xone:96, CDJ-3000"></svg><figcaption><b>Two CDJ-3000 and an Xone:96.</b> The same strip beside a fully analogue mixer.</figcaption></figure>
-   <figure class="slide" data-k="cdj,cdjx,dulu,v10,dulu,cdjx,cdj"><svg role="img" aria-label="Top view, to scale: CDJ-3000, CDJ-3000X, DULU DULU DULU, DJM-V10, DULU DULU DULU, CDJ-3000X, CDJ-3000"></svg><figcaption><b>Four decks, two DULU, a DJM-V10.</b> CDJ-3000X inside, CDJ-3000 outside. One DULU each side of the mixer takes the two decks on its side.</figcaption></figure>
-  </div>
-  <div class="sdots" id="sDots"></div>
-  <p class="fine">Our own outline drawings, to scale from each maker's published dimensions. Trademarks belong to their owners. MAHA is not affiliated with or endorsed by them.</p>
- </div>
-</section>
-
 <section class="band gut" aria-label="Plugin first" style="border-top:1px solid var(--line)">
  <div class="plug">
   <div class="plugtop">
    <div>
     <h2>Plugin first. Prototype next.</h2>
     <p>Before the prototype is built, the whole circuit runs as a free plugin (VST3 and CLAP, plus AU on Mac) with one stereo channel. Put it on a channel in your DAW, play your own tracks and decide for yourself.</p>
-  <div class="ptabs"><div class="pbar" role="tablist" aria-label="Plugin screens"><button type="button" role="tab" aria-selected="true" data-t="0">Live sound</button><button type="button" role="tab" aria-selected="false" data-t="1">Presets</button><button type="button" role="tab" aria-selected="false" data-t="2">Cartridges</button><button type="button" role="tab" aria-selected="false" data-t="3">How to use</button><button type="button" role="tab" aria-selected="false" data-t="4">About</button></div><figure class="pt on" data-t="0"><img src="plugin-live.jpg" alt="The LIVE SOUND tab: a curve of what DULU changes in your track, or the spectrum in against out, the stereo picture, and what each section is doing in dB." width="950" height="840" loading="lazy"><figcaption>What DULU changes in your track, before and after: vinyl stage, top end and harmonics move as you turn the knobs.</figcaption></figure><figure class="pt" data-t="1"><img src="plugin-presets.jpg" alt="The PRESETS tab: the five starting settings, each with a LOAD button, and five slots to save your own." width="950" height="840" loading="lazy"><figcaption>The five presets from this page, one click to load, and five slots for your own.</figcaption></figure><figure class="pt" data-t="2"><img src="plugin-cartridges.jpg" alt="The CARTRIDGES tab: line drawings of the three cartridges with their figures." width="950" height="840" loading="lazy"><figcaption>The three needles each era is voiced after.</figcaption></figure><figure class="pt" data-t="3"><img src="plugin-howto.jpg" alt="The HOW TO USE tab: setup guides for a DAW, rekordbox, two decks and CDJs with a PC." width="950" height="840" loading="lazy"><figcaption>In a DAW, in rekordbox, on two decks, or with CDJs and a PC. Shown: rekordbox.</figcaption></figure><figure class="pt" data-t="4"><img src="plugin-about.jpg" alt="The ABOUT tab: what MAHA Soundsystems is, why DULU DULU DULU, and why the settings are what they are." width="950" height="840" loading="lazy"><figcaption>What MAHA is, why DULU, and why the settings are what they are.</figcaption></figure><p class="pver">The plugin, version 0.9.23. Every screen above is in the plugin.</p></div>
+  <div class="ptabs"><div class="pbar" role="tablist" aria-label="Plugin screens"><button type="button" role="tab" aria-selected="true" data-t="0">Live sound</button><button type="button" role="tab" aria-selected="false" data-t="1">Presets</button><button type="button" role="tab" aria-selected="false" data-t="2">Cartridges</button><button type="button" role="tab" aria-selected="false" data-t="3">How to use</button><button type="button" role="tab" aria-selected="false" data-t="4">About</button></div><figure class="pt on" data-t="0"><img src="plugin-live.jpg" alt="The LIVE SOUND tab: a curve of what DULU changes in your track, or the spectrum in against out, the stereo picture, and what each section is doing in dB." width="950" height="840" loading="lazy"><figcaption>What DULU changes in your track, before and after: vinyl stage, top end and harmonics move as you turn the knobs.</figcaption></figure><figure class="pt" data-t="1"><img src="plugin-presets.jpg" alt="The PRESETS tab: the five starting settings, each with a LOAD button, and five slots to save your own." width="950" height="840" loading="lazy"><figcaption>The five presets from this page, one click to load, and five slots for your own.</figcaption></figure><figure class="pt" data-t="2"><img src="plugin-cartridges.jpg" alt="The CARTRIDGES tab: line drawings of the three cartridges with their figures." width="950" height="840" loading="lazy"><figcaption>The three needles each era is voiced after.</figcaption></figure><figure class="pt" data-t="3"><img src="plugin-howto.jpg" alt="The HOW TO USE tab: setup guides for a DAW, rekordbox, two decks and CDJs with a PC." width="950" height="840" loading="lazy"><figcaption>In a DAW, in rekordbox, on two decks, or with CDJs and a PC. Shown: rekordbox.</figcaption></figure><figure class="pt" data-t="4"><img src="plugin-about.jpg" alt="The ABOUT tab: what MAHA Soundsystems is, why DULU DULU DULU, and why the settings are what they are." width="950" height="840" loading="lazy"><figcaption>What MAHA is, why DULU, and why the settings are what they are.</figcaption></figure><p class="pver">The plugin, version 0.9.27. Every screen above is in the plugin.</p></div>
    </div>
    <div class="get birch" id="get">
     <h3>Share your interest.</h3>
@@ -471,11 +476,12 @@ footer p{margin:0;max-width:52em}
     <label class="tick" for="consent"><input id="consent" type="checkbox"><span>Email me about what I picked. I can unsubscribe at any time.</span></label>
     <p id="msg" role="status" aria-live="polite"></p>
    </form>
-    <p class="beta">DJ and want to help test it? We are inviting 20 DJs to a free closed beta over the holidays. <a href="https://instagram.com/mahasoundsystems"><b>DM @mahasoundsystems</b></a>.</p>
+    <p class="beta">DJ and want to help test it? We are inviting 20 DJs to a free closed beta. <a href="https://instagram.com/mahasoundsystems"><b>DM @mahasoundsystems</b></a>.</p>
    </div>
   </div>
+  <h3 class="roadh">Roadmap</h3>
   <div class="road">
-   <div class="now"><b>Plugin 0.9.23</b><span>Closed beta with 20 DJs over the holidays.</span></div>
+   <div class="now"><b>Plugin 0.9.27</b><span>Closed beta with 20 DJs.</span></div>
    <div><b>Free release</b><span>Windows and Mac, by email.</span></div>
    <div><b>Prototype</b><span>One hand-built unit on real decks.</span></div>
    <div><b>Sessions</b><span>Shown and played at listening sessions.</span></div>
@@ -638,10 +644,12 @@ function go(i) {
   else for (const [ms, st] of s.t) timers.push(setTimeout(() => { const c = U.apply(st); eraLine(c); }, reduce ? 0 : ms));
   if (L.desk) { zoom(); requestAnimationFrame(() => place()); } else { L.mz = null; requestAnimationFrame(() => { place(); if (!(STEPS[active] || {}).band) zoom(); }); }
 }
+const ERA_TXT = [['Your file, untouched.', 'Hear what each needle adds.'], ['A touch of record. Still bright.', 'Any set. The lightest step.'], ['Clearly vinyl. Softer top.', 'Music that should sound pressed.'], ['An old record. Dirty on the hats.', 'Edits, funk, dug-out finds.']];
 const eraNow = $('eraNow'), eraPills = [...document.querySelectorAll('.eras span')];
 function eraLine(c) {
-  eraNow.textContent = (c.era ? ['', '90s', '80s', '70s'][c.era] : '00s') + ': ' + DULU.ERA_REF[c.era] + (c.worn ? ', worn' : '');
-  document.getElementById('eraSay').textContent = c.worn && c.era ? 'The same needle, pushed half as far again.' : ['No cartridge applied.', 'A touch of record. Still wide and bright.', 'Clearly vinyl. Closer stage, softer top.', 'An old record. Closer, softer, a little dirty on the hats.'][c.era];
+  eraNow.textContent = (c.era ? ['', '90s', '80s', '70s'][c.era] : '00s') + (c.worn && c.era ? ' WORN' : '') + ' · ' + ['clean, straight through', 'Stanton 680HP', 'Ortofon Concorde Nightclub', 'Shure SC35C'][c.era];
+  const T = c.worn && c.era ? ['Same needle, half as far again.', 'When a record should show its age.'] : ERA_TXT[c.era];
+  document.getElementById('eraPts').innerHTML = '<li><b>Sound</b>' + T[0] + '</li><li><b>Use it</b>' + T[1] + '</li>';
   eraPills.forEach(p => p.classList.toggle('on', +p.dataset.e === c.era));
   document.querySelectorAll('.syms.live .sym').forEach(el => { if (+el.dataset.e !== c.era) { el.dataset.e = c.era; el.innerHTML = SYM(el.dataset.k, c.era); } });
 }
