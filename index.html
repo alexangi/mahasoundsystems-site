@@ -42,15 +42,19 @@ nav .links a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px
 .intro h1{font-size:clamp(28px,3.3vw,50px);font-weight:900}
 .intro p{margin:0;color:var(--soft);font-size:16px}
 
-.split{display:grid;grid-template-columns:1fr 1fr;height:max(640px,calc(100svh - 62px - 110px))}
-.side{position:relative;display:grid;grid-template-rows:auto 1fr auto;text-decoration:none;padding:clamp(18px,2.6vw,36px) clamp(18px,3vw,44px);overflow:hidden}
-.side .lbl{display:flex;justify-content:space-between}
+.split{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr) auto;height:max(760px,calc(100svh - 62px))}
+.side{position:relative;display:grid;grid-row:span 3;grid-template-rows:subgrid;text-decoration:none;padding:clamp(18px,2.6vw,36px) clamp(18px,3vw,44px);overflow:hidden}
+.side .lbl{display:flex;justify-content:space-between;font-size:14px}
 .side h2{font-size:clamp(34px,3.9vw,64px);font-weight:900;line-height:.92;margin-top:12px;white-space:nowrap}
-.side h2 small{display:block;font-size:.36em;font-weight:800;letter-spacing:-.01em;margin-top:.3em}
-.side .pic{position:relative;min-height:0}
-.side .pic>img,.side .pic>svg{position:absolute;left:0;top:16px;width:100%;height:calc(100% - 32px);object-fit:contain;display:block;overflow:visible}
+.side h2 small{display:block;font-size:.4em;font-weight:800;letter-spacing:-.01em;margin-top:.3em}
+.side .pic{position:relative;min-height:0;container-type:size}
+.side .pic>img{position:absolute;left:0;top:10px;width:100%;height:calc(100% - 20px);object-fit:contain;display:block}
+.ov{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100cqw,calc(100cqh * 780 / 540));aspect-ratio:780/540}
+.ov>svg{position:absolute;display:block;overflow:visible}.ov .bg{inset:0;width:100%;height:100%}
+.ov #unit{left:45%;top:5.93%;width:8.72%;height:85.19%}
 .side .foot{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-top:2px solid currentColor;padding-top:14px}
-.side .foot p{margin:0;max-width:22em}
+.side .foot p{margin:0;max-width:26em;font-size:clamp(17px,1.35vw,21px);line-height:1.45}
+.side .foot p b{font-weight:800}
 .side .go{font-weight:800;font-stretch:112%;white-space:nowrap;display:inline-flex;align-items:center;gap:10px}
 .side .go::after{content:"→";transition:transform .25s}
 .side:hover .go::after{transform:translateX(6px)}
@@ -59,15 +63,17 @@ nav .links a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px
 .dj{background:radial-gradient(55% 60% at 50% 55%,#222226,#0c0c0d 75%);color:var(--ink)}
 .dj .lbl{color:var(--led)}
 .dj .foot p{color:var(--soft)}
-@media(max-width:860px){.split{grid-template-columns:1fr;height:auto}.side .pic{height:62svh}.side h2{white-space:normal;font-size:clamp(34px,10vw,56px)}.side h2 small{font-size:16px}.side .foot{flex-direction:column;align-items:flex-start}.side .lbl{font-size:10.5px}}
+.dlogo{display:block;font-weight:900;font-stretch:75%;line-height:.86;letter-spacing:-.01em;white-space:nowrap}.dlogo span{display:block}.dlogo span:last-child{font-style:italic}
+.dj h2{font-size:clamp(30px,2.9vw,48px)}
+@media(max-width:860px){.split{display:block!important}.side{grid-template-rows:auto auto auto!important}.side .pic{margin:16px 0;height:auto!important;container-type:normal}.side .pic>img{position:static;width:100%;height:auto;max-height:70svh}.ov{position:relative;left:auto;top:auto;transform:none;width:100%}.split{grid-template-columns:1fr;height:auto}.side .pic{height:62svh}.side h2{white-space:normal;font-size:clamp(34px,10vw,56px)}.side h2 small{font-size:16px}.side .foot{flex-direction:column;align-items:flex-start}.side .lbl{font-size:10.5px}}
 
 .glow{opacity:0;transition:opacity .45s}.on>.glow{opacity:1}
 .beat>.glow{animation:beat .484s infinite}
 @keyframes beat{0%{opacity:1}55%{opacity:.1}100%{opacity:.1}}
 @media(prefers-reduced-motion:reduce){.beat>.glow{animation:none;opacity:1}}
 
-.what{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);border-top:1px solid var(--line);padding-top:clamp(52px,7vw,104px);padding-bottom:clamp(52px,7vw,104px)}
-.what h2{font-size:clamp(38px,5.4vw,84px)}
+.what{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,7vw,120px);border-top:1px solid var(--line);padding-top:clamp(52px,7vw,104px);padding-bottom:clamp(52px,7vw,104px)}
+.what h2{font-size:clamp(38px,4.4vw,72px)}
 .pts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 36px;align-content:start}
 .pts div{border-top:2px solid var(--birch);padding-top:12px}
 .pts b{display:block;font-stretch:115%;font-weight:800;font-size:clamp(19px,1.7vw,24px);margin-bottom:6px}
@@ -88,6 +94,8 @@ footer{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between;a
 footer img{width:140px;height:auto}
 footer p{margin:0;max-width:52em}
 .ln{display:block;white-space:nowrap}
+@media(min-width:861px){.snd .pic{grid-row:1/3;grid-column:1}.snd>div:first-child{grid-row:1;grid-column:1;position:relative;z-index:1}.snd .foot{grid-row:3}
+.snd .pic>img{top:56px;height:calc(100% - 56px);object-position:right bottom;left:auto;right:0;width:74%}}
 </style>
 </head>
 <body>
@@ -107,12 +115,12 @@ footer p{margin:0;max-width:52em}
   <div><p class="lbl"><span>01 · Soundsystems</span><span>In the room</span></p>
   <h2>DERU<small>Soundsystem</small></h2></div>
   <div class="pic"><img src="deru/stack-pair.svg" alt="Line drawing of the DERU Soundsystem: a coaxial top stacked on a 12 inch sub, and a second pair with the top on a pole" width="687" height="966"></div>
-  <div class="foot"><p>GREAT ROAR. Four boxes, one system. 30 Hz to 18 kHz from two coaxial tops on two 12 inch subs.</p><span class="go">See the system</span></div>
+  <div class="foot"><p><b>Now: DERU.</b> Four boxes, one system: two coaxial tops on two 12 inch subs.<br><b>Coming next:</b> the club stack.</p><span class="go">See the system</span></div>
  </a>
  <a class="side dj" href="dulu/">
   <div><p class="lbl"><span>02 · Booth</span><span>On the decks</span></p>
-  <h2>DULU DULU DULU<small>Digital decks. Analogue soul.</small></h2></div>
-  <div class="pic"><svg id="unit" role="img" aria-label="The DULU DULU DULU strip standing upright with its two valves lit"></svg></div>
+  <h2><span class="dlogo" aria-label="DULU DULU DULU"><span>DULU</span><span>DULU</span><span>DULU</span></span><small>Digital decks. Analogue soul.</small></h2></div>
+  <div class="pic"><div class="ov"><svg class="bg" viewBox="-10 -20 780 540" aria-hidden="true"><g fill="none" stroke="#4d4d55" stroke-width="3" font-family="Michroma,sans-serif" font-size="22" letter-spacing="3" text-anchor="middle"><g transform="translate(0 0)"><rect width="329" height="453" rx="16" fill="#141416"/><rect x="30" y="28" width="269" height="96" rx="6"/><circle cx="164.5" cy="270" r="120"/><circle cx="164.5" cy="270" r="62"/><circle cx="164.5" cy="270" r="8"/><rect x="30" y="404" width="62" height="28" rx="5"/><rect x="102" y="404" width="62" height="28" rx="5"/><text fill="#86817a" stroke="none" x="164.5" y="500">CDJ 1</text></g><g transform="translate(420 0)"><rect width="340" height="453" rx="16" fill="#141416"/><circle cx="62" cy="66" r="17"/><circle cx="62" cy="124" r="17"/><circle cx="62" cy="182" r="17"/><circle cx="134" cy="66" r="17"/><circle cx="134" cy="124" r="17"/><circle cx="134" cy="182" r="17"/><circle cx="206" cy="66" r="17"/><circle cx="206" cy="124" r="17"/><circle cx="206" cy="182" r="17"/><circle cx="278" cy="66" r="17"/><circle cx="278" cy="124" r="17"/><circle cx="278" cy="182" r="17"/><rect x="54" y="240" width="16" height="150" rx="3"/><rect x="126" y="240" width="16" height="150" rx="3"/><rect x="198" y="240" width="16" height="150" rx="3"/><rect x="270" y="240" width="16" height="150" rx="3"/><rect x="110" y="412" width="120" height="16" rx="3"/><text fill="#86817a" stroke="none" x="170" y="500">MIXER</text></g></g><path d="M300 22V-8H360V8M404 20V-8H470V-2" fill="none" stroke="#ff8a10" stroke-width="3" stroke-dasharray="8 7" opacity=".7"/><text x="365" y="500" fill="#ff8a10" font-family="Michroma,sans-serif" font-size="22" letter-spacing="3" text-anchor="middle">DULU</text></svg><svg id="unit" role="img" aria-label="The DULU DULU DULU strip, drawn to scale, between CDJ 1 and the mixer, with its two valves lit"></svg></div></div>
   <div class="foot"><p>A valve strip between your CDJs and your mixer: cartridge colour, punch and a real valve per deck. Plugin first, free.</p><span class="go">See how it works</span></div>
  </a>
 </section>

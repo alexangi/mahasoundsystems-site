@@ -41,7 +41,7 @@ nav .links a:hover,nav .links a[aria-current]{text-decoration:underline;text-und
 @media(max-width:600px){nav .links .opt{display:none}nav img{width:92px}nav .links{gap:14px;font-size:14px}}
 
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center;padding-top:clamp(10px,2vw,28px);padding-bottom:clamp(40px,5vw,72px)}
+.hero{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px);align-items:center;padding-top:clamp(10px,2vw,28px);padding-bottom:clamp(40px,5vw,72px)}
 .hero h1{font-size:clamp(92px,11vw,190px);font-weight:900;line-height:.8;letter-spacing:-.035em}
 .hero h1 b{display:inline-block;font-weight:900;white-space:nowrap}
 .hero h1 span{display:block;font-size:.285em;font-weight:800;letter-spacing:-.01em;line-height:1;margin-top:.32em}
@@ -51,7 +51,7 @@ nav .links a:hover,nav .links a[aria-current]{text-decoration:underline;text-und
 .hero p.lede{font-size:clamp(18px,1.45vw,21px);max-width:30em;margin:22px 0 26px}
 
 .fig{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch}
-.fig img{height:min(74svh,700px);width:auto;max-width:none}
+.fig img{height:min(88svh,920px);width:auto;max-width:none}
 .legend{position:relative;list-style:none;margin:0;padding:0}
 .legend li{position:absolute;right:6px;top:var(--y);transform:translateY(-50%);text-align:right;line-height:1.2;max-width:100%}
 .legend b{display:block;font-weight:700;font-stretch:108%;font-size:clamp(15px,1.25vw,19px)}
@@ -110,6 +110,7 @@ tbody th{font-weight:500;color:var(--grey);white-space:nowrap}
 .parts article{border-top:2px solid var(--ink);padding-top:16px}
 .parts .big{display:block;font-weight:900;font-stretch:125%;font-size:clamp(40px,4.6vw,72px);line-height:.95;letter-spacing:-.03em}
 .parts .mono{display:block;color:var(--rust);font-size:15px;margin:10px 0 10px}
+.parts p b{color:var(--birch-ink,#1e1d1b);font-weight:800;display:block;margin-bottom:4px;font-size:1.08em}
 .parts p{margin:0;color:#35332f}
 @media(max-width:820px){.parts{grid-template-columns:1fr}}
 
@@ -138,6 +139,9 @@ tbody th{font-weight:500;color:var(--grey);white-space:nowrap}
 footer{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between;align-items:flex-start;padding-top:36px;padding-bottom:44px;font-size:15px;color:#35332f}
 footer img{width:140px;filter:brightness(.12)}
 footer p{margin:0;max-width:50em}
+.perbox{margin-top:18px}.perbox summary{cursor:pointer;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--rust);padding:6px 0}.perbox table{margin-top:8px}
+.sysT td{line-height:1.6}
+.rooms.merged{margin-top:clamp(44px,5vw,72px);border-top:2px solid var(--birch-ink,#1e1d1b);padding-top:clamp(24px,3vw,40px)}.rooms.merged h3{font-size:clamp(26px,2.6vw,40px);font-weight:900;font-stretch:112%;margin:0 0 10px}
 </style>
 </head>
 <body>
@@ -152,7 +156,7 @@ footer p{margin:0;max-width:50em}
   <p class="kick">2 × M10-COAX + 2 × M12-SUB</p>
   <h1><b class="fit" data-max="230">DERU</b><span>Soundsystem</span></h1>
   <p class="claim"><b class="fit" data-max="40">GREAT ROAR. <em>Four boxes, one system.</em></b></p>
-  <p class="lede">Two coaxial tops on two 12 inch subs, voiced as one. Built for the rooms Asia actually plays in: a café by day, a bar by night, a studio or a living room in between.</p>
+  <p class="lede">Two coaxial tops on two 12 inch subs, voiced as one. Built for the rooms we actually play in: a café by day, a bar by night, a studio or a living room in between.</p>
   <div class="row"><a class="btn" href="#listen">Come and listen</a><a class="btn ghost" href="#numbers">The numbers</a></div>
  </div>
  <figure class="fig">
@@ -167,11 +171,11 @@ footer p{margin:0;max-width:50em}
  </figure>
 </section>
 
-<section class="strip gut" aria-label="Key figures">
- <div><b>30 Hz–18 kHz</b><span>system response, −6 dB</span></div>
- <div><b>121 dB</b><span>per top, continuous at 1 m</span></div>
- <div><b>117 dB</b><span>per sub, continuous at 1 m</span></div>
- <div><b>368 × 930</b><span>mm, one top on one sub</span></div>
+<section class="strip gut" aria-label="Key figures, full system">
+ <div><b>30 Hz–18 kHz</b><span>full system response, −6 dB</span></div>
+ <div><b>130 dB</b><span>full system at the kick, continuous at 1 m</span></div>
+ <div><b>1,560 W</b><span>full system, four DSP amps</span></div>
+ <div><b>93 kg</b><span>full system, two stacks of 930 mm</span></div>
 </section>
 
 <section class="band gut" aria-label="Systems, not speakers">
@@ -192,7 +196,20 @@ footer p{margin:0;max-width:50em}
  <h2>The numbers.</h2>
  <div class="nums">
   <div>
-   <div class="scroll"><table>
+   <div class="scroll"><table class="sysT">
+    <thead><tr><th scope="col"></th><th scope="col">DERU Soundsystem: 2 tops + 2 subs</th></tr></thead>
+    <tbody>
+     <tr><th scope="row">Range</th><td class="mono">30 Hz to 18 kHz, −6 dB</td></tr>
+     <tr><th scope="row">Max SPL, 1 m</th><td class="mono">118 dB at 31.5 Hz<br>123 dB at 40–63 Hz<br>125–130 dB at the kick, 80–125 Hz<br>128 dB in the mids</td></tr>
+     <tr><th scope="row">Crossovers</th><td class="mono">100 Hz sub to top, 1.2 kHz in the coax</td></tr>
+     <tr><th scope="row">Amp power</th><td class="mono">1,560 W in four DSP plate amps</td></tr>
+     <tr><th scope="row">Size</th><td class="mono">two stacks, 368 × 930 × 520 mm each</td></tr>
+     <tr><th scope="row">Weight</th><td class="mono">93 kg in total, 46.5 kg a side</td></tr>
+    </tbody>
+   </table></div>
+   <p class="note">Calculated for the full system, both stacks playing: maximum sine at the limiters, 1 m, half space, from the driver datasheets and the box tuning. Room measurements follow the first sessions.</p>
+   <details class="perbox"><summary>Per box</summary>
+   <div class="scroll per"><table>
     <thead><tr><th scope="col"></th><th scope="col">M10-COAX</th><th scope="col">M12-SUB</th></tr></thead>
     <tbody>
      <tr><th scope="row">Driver</th><td>10 inch coaxial</td><td>12 inch woofer</td></tr>
@@ -205,7 +222,7 @@ footer p{margin:0;max-width:50em}
      <tr><th scope="row">Weight</th><td class="mono">12.5 kg</td><td class="mono">34 kg</td></tr>
     </tbody>
    </table></div>
-   <p class="note">System of 2 + 2. Figures are calculated from the driver datasheets and the box tuning; room measurements follow the first sessions.</p>
+   </details>
   </div>
   <div class="resp">
    <h3>Frequency response</h3>
@@ -217,19 +234,17 @@ footer p{margin:0;max-width:50em}
 </section>
 
 <section class="band gut" aria-label="Why these parts">
- <h2>Why these parts.</h2>
+ <h2>Why it sounds right in the room.</h2>
  <div class="parts">
-  <article><span class="big">10″</span><span class="mono">The top · coaxial</span><p>The horn sits in the middle of the woofer, so high and low leave from one point. The DJ hears what the room hears, and nobody stands in a gap between two drivers. Crossed at 1.2 kHz.</p></article>
-  <article><span class="big">12″</span><span class="mono">The sub · woofer</span><p>Reaches 30 Hz in a box only 368 mm wide, the same as the top. One clean column instead of a wide sub with a speaker sitting on it.</p></article>
-  <article><span class="big">DSP</span><span class="mono">The amps · class D</span><p>An amp with DSP inside each box. The crossover, the subsonic filter and the limiters live in the speaker, so it cannot be pushed past what the drivers take.</p></article>
+  <article><span class="big">10″</span><span class="mono">The top · coaxial</span><p><b>One point, one sound.</b> Highs and mids leave from the same spot, so vocals, hats and synths stay locked together wherever people stand: on the dance floor, at the bar, or in the booth. No sweet spot to hunt for, and the DJ hears what the room hears.</p></article>
+  <article><span class="big">12″</span><span class="mono">The sub · woofer</span><p><b>Tight bass, in time with the kick.</b> A 12 inch cone is light enough to start and stop with every kick, and still reaches 30 Hz. The sub takes everything below 100 Hz, so the top never strains on bass and vocals stay clean when it gets loud.</p></article>
+  <article><span class="big">DSP</span><span class="mono">The amps · class D</span><p><b>Loud without the harsh edge.</b> Each box has its own amp with the crossover and limiters set from its drivers. Turn it up and it gets louder, not harsher, and a long night cannot push it past what the speakers take.</p></article>
  </div>
-</section>
 
-<section class="band gut" aria-label="One system, three rooms">
- <div class="rooms">
+ <div class="rooms merged">
   <div>
-   <h2>One system, three rooms.</h2>
-   <p>Stacked as one column, or with the top on a pole about a metre above the sub. Pick the mode for the room you are in tonight.</p>
+   <h3>One system, three rooms.</h3>
+   <p>Stacked as one column, or with the top on a pole above the sub. Pick the mode on the DSP for the room you are in tonight.</p>
    <div class="modes">
     <div><span class="mono">Studio</span><b>Desk and nearfield</b><p>Monitoring for production and prep, at sensible levels.</p></div>
     <div><span class="mono">Party</span><b>Bar and lounge</b><p>Full range for a room of people, warm and loud enough.</p></div>
@@ -239,6 +254,7 @@ footer p{margin:0;max-width:50em}
   <figure><img src="rear.svg" alt="Rear view drawing of the stack showing the plate amp on the back of the top and of the sub" width="176" height="312" loading="lazy"><figcaption>Rear view: each box carries its own amp and DSP.</figcaption></figure>
  </div>
 </section>
+
 
 <section class="band book gut" id="listen" aria-label="Come and listen">
  <div class="bookg">
