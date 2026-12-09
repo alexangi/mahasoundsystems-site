@@ -532,11 +532,11 @@ const BL='#3f7fc4', RO='#cf5f88';
 function wall(x0,y0,x1,y1,ph){let d='';for(let i=0;i<=14;i++){const t=i/14,x=x0+(x1-x0)*t,y=y0+(y1-y0)*t,w=Math.sin(t*Math.PI*4+ph)*1.5*(1-t*.5);d+=(i?'L':'M')+(x+w).toFixed(1)+' '+y.toFixed(1);}return d;}
 function sym(k,e){
   const [sep,top,grit]=V[e];
-  if(k==='w'){const s=Math.max(0,Math.min(1,(40-sep)/20.2)),d=24-s*7;
-    const L=wall(32-d,5,30,27,0),R=wall(32+d,5,34,27,2);
-    const Lg=wall(32-d+4.5,5,32.5,25,2),Rg=wall(32+d-4.5,5,31.5,25,0);
-    const arc=s>0?`<path d="M${32-d+8} 6Q32 ${-3-s*3} ${32+d-8} 6" stroke="currentColor" stroke-width="1.3" fill="none" opacity="${(.35+s*.6).toFixed(2)}"/><path d="M${32-d+8} 6l3.4-.6-2 2.9zM${32+d-8} 6l-3.4-.6 2 2.9z" fill="currentColor" opacity="${(.35+s*.6).toFixed(2)}"/>`:'';
-    return `<svg viewBox="0 0 64 32"><path d="${Lg}" stroke="${RO}" stroke-width="1.3" fill="none" opacity="${(s*.75).toFixed(2)}"/><path d="${Rg}" stroke="${BL}" stroke-width="1.3" fill="none" opacity="${(s*.75).toFixed(2)}"/><path d="${L}" stroke="${BL}" stroke-width="2" fill="none" stroke-linecap="round"/><path d="${R}" stroke="${RO}" stroke-width="2" fill="none" stroke-linecap="round"/>${arc}<path d="M30 12h4l-1.2 13.5a.8.8 0 0 1-1.6 0z" fill="currentColor"/><circle cx="32" cy="27.6" r="1.7" fill="currentColor"/></svg>`;}
+  if(k==='w'){const s=Math.max(0,Math.min(1,(40-sep)/20.2)),sp=1-s*.55,f=n=>n.toFixed(1);let a='';
+    // needle with left/right sound that closes in as the era gets older, sitting in a 45/45 groove (L blue, R rose)
+    for(let i=1;i<=3;i++){const r=4+i*4.6,an=55*sp*Math.PI/180,a2=an*.22,P=(g,t)=>[32+g*r*Math.sin(t),19-r*Math.cos(t)],l1=P(-1,an),l2=P(-1,a2),r1=P(1,a2),r2=P(1,an),o=(1-i*.2).toFixed(2);
+      a+=`<path d="M${f(l1[0])} ${f(l1[1])}A${r} ${r} 0 0 1 ${f(l2[0])} ${f(l2[1])}" stroke="${BL}" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="${o}"/><path d="M${f(r1[0])} ${f(r1[1])}A${r} ${r} 0 0 1 ${f(r2[0])} ${f(r2[1])}" stroke="${RO}" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="${o}"/>`;}
+    return `<svg viewBox="0 0 64 32">${a}<path d="M2 26H25L32 31L39 26H62" fill="none" stroke="currentColor" stroke-width="1" opacity=".45"/><path d="M25 26L32 31" stroke="${BL}" stroke-width="1.8"/><path d="M32 31L39 26" stroke="${RO}" stroke-width="1.8"/><path d="M30.2 11h3.6l-1.1 17.5a.7.7 0 0 1-1.4 0z" fill="currentColor"/></svg>`;}
   if(k==='t'){const kf=Math.abs(top)/1.2*.62;let p='';
     for(let i=0;i<9;i++){const x=4+i*7,h=23*(1-kf*Math.pow(i/8,1.3));p+=`<path d="M${x-2.6} 29L${x} ${(29-h).toFixed(1)}L${x+2.6} 29Z" fill="currentColor" opacity="${i/8>0.01&&kf>0?(1-kf*.5*(i/8)).toFixed(2):1}"/>`;}
     return `<svg viewBox="0 0 64 32"><path d="M1 29.5H63" stroke="currentColor" stroke-width="1" opacity=".4"/>${p}</svg>`;}
