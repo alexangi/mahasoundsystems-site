@@ -395,6 +395,7 @@ footer p{margin:0;max-width:52em}
 </style>
 <style>.sbar2 .sdots{display:flex;gap:0}.sbar2 .sdots button{width:28px!important;height:36px!important;border:0!important;border-radius:0;background:radial-gradient(circle,transparent 0 3.4px,var(--dim) 3.8px 4.8px,transparent 5.3px)!important}.sbar2 .sdots button.on{background:radial-gradient(circle,var(--led) 0 4.8px,transparent 5.3px)!important}
 @media(max-width:899px){.tsu .slide svg{height:150px!important}.tsu .slide{width:84%}}@media(max-width:899px) and (max-height:780px){.tsu .slide svg{height:118px!important}}@media(min-width:900px){.tsu .slide svg{height:170px!important}}</style>
+<style>.card[data-step="1"] .tsu{margin:10px 0 0}</style>
 </head>
 <body>
 <nav class="gut" aria-label="Main">
@@ -421,7 +422,8 @@ footer p{margin:0;max-width:52em}
    <p class="kick">01 / 06 · IN</p>
    <h2>Plug in. Press DECK.</h2>
    <p class="slead">Keep your mixer. DULU sits in the line between each deck and the mixer.</p>
-   <div class="tsu" aria-roledescription="carousel" aria-label="Three booth setups with DULU DULU DULU">
+   <ul class="pts"><li><b>In · out</b>Each CDJ's RCA line out into DULU's rear input. DULU's RCA outputs into the mixer's line inputs.</li><li><b>DECK lit</b>CARTRIDGE, DYNAMICS, WARMTH, then the level lock.</li><li><b>DECK dark</b>Relay hard bypass, RCA in to RCA out. Also with power off, during warm-up or with a dead valve.</li><li><b>IN LEVEL</b>Rear switch, 0 to +12 dB in 3 dB steps, taken off again at the output. The mixer still sees unity.</li></ul>
+<div class="tsu" aria-roledescription="carousel" aria-label="Three booth setups with DULU DULU DULU">
     <div class="strack" id="sTrack">
 <figure class="slide on" data-k="cdjx,dulu,a9,cdjx"><svg role="img" aria-label="Top view, to scale: CDJ-3000X, DULU DULU DULU, DJM-A9, CDJ-3000X"></svg><figcaption>Two CDJ-3000X and a DJM-A9.</figcaption></figure>
 <figure class="slide" data-k="cdj,dulu,xone,cdj"><svg role="img" aria-label="Top view, to scale: CDJ-3000, DULU DULU DULU, Xone:96, CDJ-3000"></svg><figcaption>Two CDJ-3000 and an Xone:96.</figcaption></figure>
@@ -429,7 +431,7 @@ footer p{margin:0;max-width:52em}
     </div>
     <div class="sbar2"><button type="button" id="sPrev" aria-label="Previous setup">←</button><div class="sdots" id="sDots"></div><span class="snum"><span id="sNum">1</span> / 3<sup>³</sup></span><button type="button" id="sNext" aria-label="Next setup">→</button></div>
    </div>
-   <ul class="pts"><li><b>In · out</b>Each CDJ's RCA line out into DULU's rear input. DULU's RCA outputs into the mixer's line inputs.</li><li><b>DECK lit</b>CARTRIDGE, DYNAMICS, WARMTH, then the level lock.</li><li><b>DECK dark</b>Relay hard bypass, RCA in to RCA out. Also with power off, during warm-up or with a dead valve.</li><li><b>IN LEVEL</b>Rear switch, 0 to +12 dB in 3 dB steps, taken off again at the output. The mixer still sees unity.</li></ul>
+
   </article>
   <article class="card" data-step="2">
    <p class="kick">02 / 06 · CARTRIDGE</p>
@@ -623,7 +625,7 @@ rDn.onclick = () => { if (active < N - 1) goTo(active + 1); else document.getEle
 let L = {}; // layout
 function layout() {
   const vw = stage.clientWidth, vh = stage.clientHeight, desk = vw >= 900;
-  const top = desk ? 70 : 98, uh = vh - top - (desk ? 18 : 10), uw = uh * VIEW[2] / VIEW[3];
+  const top = desk ? 70 : 110, uh = vh - top - (desk ? 18 : 10), uw = uh * VIEW[2] / VIEW[3];
   const ux = desk ? Math.max(170, Math.round(vw * .3 - uw / 2)) : Math.round(Math.max(16, vw * .05));
   const ZM = desk ? 2.4 : 1.35;
   const cl = desk ? ux + uw * ZM + 56 : ux + uw * ZM + 8;
@@ -680,7 +682,7 @@ function place(now) {
   }
   L.mz = null;
   let y;
-  if (!s.at) y = L.desk ? (L.vh - h) / 2 + 10 : L.top + 8;
+  if (!s.at) y = L.desk ? (L.vh - h) / 2 + 10 : Math.max(L.top + 16, Math.round((L.vh + L.top - h) / 2));
   else y = toScreen(0, (s.band[0] + s.band[1]) / 2)[1] - h / 2;
   y = Math.max(L.top + 4, Math.min(L.vh - h - (L.desk ? 120 : 40), y));
   c.style.top = y + 'px';
