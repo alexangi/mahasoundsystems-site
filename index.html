@@ -121,44 +121,57 @@ footer p{margin:0;max-width:52em}
 <meta name="twitter:card" content="summary_large_image">
 
 <style>/* R12: 44 px tap areas */.labs summary,.perbox summary,.cart summary{min-height:44px;display:flex;align-items:center}footer p a{display:inline-block;padding:12px 2px;margin:-12px 0}@media(max-width:760px){.sdots button{width:44px!important;height:44px!important}.swd i{width:10px;height:10px}}</style>
-<style>.mline{margin:0;padding-top:72px;padding-bottom:6px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-size:15px;font-weight:400;line-height:1.3}.mline b{font:400 11px Michroma,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--led)}.mline span{color:var(--soft)}@media(max-width:600px){.mline{font-size:14px;padding-top:66px}}</style>
+<style>.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.mline{margin:0;padding-top:72px;padding-bottom:6px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-size:15px;font-weight:400;line-height:1.3}.mline b{font:400 11px Michroma,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--led)}.mline span{color:var(--soft)}@media(max-width:600px){.mline{font-size:14px;padding-top:66px}}</style>
 <style>/* R10 footer */footer .fl{display:flex;flex-wrap:wrap;gap:0 16px;margin:8px 0 0}footer .fl a{white-space:nowrap}@media(max-width:600px){footer .fl{gap:0 12px;font-size:14px}}</style>
+<style>/* phone: both products on the first screen (9 Dec). pa = halves side by side, pb = two stacked bands */
+.side .m{display:none}
+@media(max-width:860px){
+.split.pa,.split.pb{display:grid;height:calc(100svh - 60px);min-height:540px;max-height:900px}
+.pa{grid-template-columns:1fr 1fr;grid-template-rows:1fr!important}.pb{grid-template-columns:1fr!important;grid-template-rows:1fr 1fr!important}
+.pa .side,.pb .side{display:grid!important;min-height:0;overflow:hidden;--H:30px;--px:14px}
+.pa .side{grid-row:auto!important;grid-template-rows:auto auto minmax(0,1fr) auto!important;padding:12px 14px 14px}.pa .snd{--H:25px}
+.pb .side{grid-row:auto!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr auto!important;column-gap:10px;padding:14px 16px}.pb .snd{--H:30px}.pb .side .go{grid-row:4}
+.pb .side>*:not(.pic){grid-column:1}.pb .side .pic{grid-column:2;grid-row:1/-1;margin:0!important}
+.pa .side .lbl span:last-child,.pb .side .lbl span:last-child{display:none}
+.pa .brand,.pb .brand{flex-wrap:nowrap!important;height:var(--H)!important;row-gap:0;margin-top:8px}
+.pb .side{--H:34px}
+.pa .brand .tag,.pb .brand .tag,.pa .side .sub,.pb .side .sub{display:none}
+.pa .side .m,.pb .side .m{display:block;font-size:13.5px;line-height:1.35;margin:10px 0 0;font-weight:600}
+.pa .side .pic,.pb .side .pic{min-height:0;container-type:size!important;margin-top:8px}
+.pa .snd .pic>img,.pb .snd .pic>img{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-height:none!important;object-fit:contain;object-position:center bottom}
+.pa .ov,.pb .ov{position:absolute!important;left:50%!important;bottom:0!important;transform:translateX(-50%)!important;width:min(100cqw,calc(100cqh * 820 / 640))!important}
+.pa .dj .pic,.pb .dj .pic{margin:8px 0 0}
+.pa .side .go,.pb .side .go{font-size:15px;margin-top:10px;justify-self:start;gap:8px}
+}
+</style>
 </head>
 <body>
 <nav class="gut" aria-label="Main">
  <a href="./" aria-current="page"><img src="maha.png" alt="MAHA soundsystems, home" width="720" height="227"></a>
- <div class="links"><a href="deru/">DERU</a><a href="dulu-dulu-dulu/">DULU</a><a href="about/">About</a><a href="dulu-dulu-dulu/#get"><b>Plugin</b></a></div>
+ <div class="links"><a href="deru/">DERU</a><a href="dulu-dulu-dulu/">DULU</a><a href="about/">About</a><a href="dulu-dulu-dulu/#plugin"><b>Plugin</b></a></div>
 </nav>
 
 <main>
-<h1 class="mline gut"><b>MAHA Soundsystems</b><span>Sound for the rooms we actually play in.</span></h1>
+<h1 class="vh">MAHA Soundsystems. Sound for the rooms we actually play in.</h1>
 
-<section class="split" aria-label="The two sides of MAHA">
+<section class="split pa" aria-label="The two sides of MAHA">
  <a class="side snd" href="deru/">
   <div class="hd"><p class="lbl"><span>01 · Soundsystems</span><span>In the room</span></p>
   <h2 class="brand"><span class="mk" aria-hidden="true"></span><span class="wd"><span class="w1">DERU</span></span><span class="sr-only"> Soundsystem</span></h2></div>
-  <div class="sub"><p>Two 10 inch coaxial tops on two 12 inch subs, voiced as one. Built for the rooms we actually play in: a café by day, a bar by night, a studio or a living room in between.</p></div>
+  <p class="m">Coaxial tops on subs, tuned as one.</p><div class="sub"><p>Two 10 inch coaxial tops on two 12 inch subs, tuned as one system. For cafés, bars and studios.</p></div>
   <div class="pic"><img src="deru/stack-pair.svg" alt="Line drawing of the DERU Soundsystem: one side stacked, the other side with the top on a pole" width="808" height="966"></div>
   <span class="go">See the system</span>
  </a>
  <a class="side dj" href="dulu-dulu-dulu/">
   <div class="hd"><p class="lbl"><span>02 · Booth</span><span>On the decks</span></p>
   <h2 class="brand"><span class="mk" aria-hidden="true"></span><img class="dword" src="dulu-word.png" alt="DULU DULU DULU" width="427" height="372"><small class="tag">Digital decks. Analogue soul.</small></h2></div>
-  <div class="sub"><p>What a vinyl deck into a valve amp does to the music, brought to the digital booth. <b>Free plugin now. Prototype next.</b></p></div>
+  <p class="m">Vinyl and valve sound for digital decks.</p><div class="sub"><p>An analogue processor between your CDJs and the mixer. It gives digital files the sound of a vinyl deck into a valve amp. <b>Free plugin now. Prototype next.</b></p></div>
   <div class="pic"><div class="ov"><div class="zm"><svg class="bg" viewBox="150 -130 820 640" aria-hidden="true"><g fill="none" stroke="#4d4d55" stroke-width="3" font-family="Michroma,sans-serif" font-size="22" letter-spacing="3" text-anchor="middle"><g transform="translate(0 0)"><rect width="329" height="453" rx="16" fill="#141416"/><rect x="30" y="28" width="269" height="96" rx="6"/><circle cx="164.5" cy="270" r="120"/><circle cx="164.5" cy="270" r="62"/><circle cx="164.5" cy="270" r="8"/><rect x="30" y="404" width="62" height="28" rx="5"/><rect x="102" y="404" width="62" height="28" rx="5"/><text x="164.5" y="500" fill="#86817a" stroke="none">CDJ 1</text></g><g transform="translate(771 0)"><rect width="329" height="453" rx="16" fill="#141416"/><rect x="30" y="28" width="269" height="96" rx="6"/><circle cx="164.5" cy="270" r="120"/><circle cx="164.5" cy="270" r="62"/><circle cx="164.5" cy="270" r="8"/><rect x="30" y="404" width="62" height="28" rx="5"/><rect x="102" y="404" width="62" height="28" rx="5"/><text x="164.5" y="500" fill="#86817a" stroke="none">CDJ 2</text></g><g transform="translate(415 0)"><rect width="340" height="453" rx="16" fill="#141416"/><circle cx="62" cy="66" r="17"/><circle cx="62" cy="124" r="17"/><circle cx="62" cy="182" r="17"/><circle cx="134" cy="66" r="17"/><circle cx="134" cy="124" r="17"/><circle cx="134" cy="182" r="17"/><circle cx="206" cy="66" r="17"/><circle cx="206" cy="124" r="17"/><circle cx="206" cy="182" r="17"/><circle cx="278" cy="66" r="17"/><circle cx="278" cy="124" r="17"/><circle cx="278" cy="182" r="17"/><rect x="54" y="240" width="16" height="150" rx="3"/><rect x="126" y="240" width="16" height="150" rx="3"/><rect x="198" y="240" width="16" height="150" rx="3"/><rect x="270" y="240" width="16" height="150" rx="3"/><rect x="110" y="412" width="120" height="16" rx="3"/><text x="170" y="500" fill="#86817a" stroke="none">MIXER</text></g></g><g fill="none" stroke-width="3.2" stroke-linejoin="round"><path class="cin" d="M280 0 L280 -30 L350 -30 L350 12" pathLength="24"/><path class="cin" d="M825 0 L825 -110 L358 -110 L358 12" pathLength="124"/><path class="cout" d="M368 12 L368 -52 L505 -52 L505 0" pathLength="44"/><path class="cout" d="M376 12 L376 -78 L585 -78 L585 0" pathLength="68"/></g><circle cx="280" cy="0" r="5" fill="#d8d2c6"/><circle cx="825" cy="0" r="5" fill="#d8d2c6"/><circle cx="505" cy="0" r="5" fill="#ff8a10"/><circle cx="585" cy="0" r="5" fill="#ff8a10"/><g font-family="Michroma,sans-serif" font-size="17" letter-spacing="2.5"><text x="190" y="-40" fill="#d8d2c6">INPUT 1</text><text x="685" y="-120" fill="#d8d2c6">INPUT 2</text><text x="420" y="-88" fill="#ff8a10">OUTPUT 1 · 2</text></g><image href="/dulu-word.png" x="340" y="465" width="46" height="40" aria-label="DULU DULU DULU"/></svg><svg id="unit" role="img" aria-label="The DULU DULU DULU strip between CDJ 1 and the mixer: both CDJs go into it, and its two outputs go to the mixer"></svg></div></div></div>
   <span class="go">See how it works</span>
  </a>
 </section>
 
-<section class="what gut" aria-label="What MAHA is">
- <h2><span class="ln kick">MAHA Soundsystems:</span><span class="ln">A sound lab.</span></h2>
- <div class="pts">
-  <div><b>Built by a DJ.</b><p>Every box and every knob starts from what is needed and what works in a real booth and a real room, not from a catalogue.</p></div>
-  <div><b>Systems, not speakers.</b><p>Each top is voiced with its sub, each device with the decks it sits beside. They are designed as a whole, for power and consistency.</p></div>
-  <div><b>Shown, played, shared.</b><p>The work is heard at listening sessions and in DJ sets around Singapore. The plugin and the sessions are free.</p></div>
-  <div><b>For the scene here.</b><p>Indoor, compact, multi-use rooms: a café by day, a bar by night. MAHA is built for those rooms and the people who play them.</p></div>
- </div>
-</section>
+
 
 <section class="follow gut" id="follow" aria-label="Follow the project">
  <h2>Follow the build.</h2>
@@ -169,7 +182,7 @@ footer p{margin:0;max-width:52em}
 <footer class="gut">
  <img src="maha.png" alt="MAHA soundsystems" width="720" height="227">
  <p>An independent, non-commercial sound project for music in Singapore. Nothing here is for sale.<br>Designed and built in Singapore.</p>
- <p class="fl"><a href="deru/">DERU</a><a href="dulu-dulu-dulu/">DULU</a><a href="dulu-dulu-dulu/#get">Plugin</a><a href="about/">About</a><a href="log/">Log</a><a href="https://instagram.com/mahasoundsystems">Instagram</a></p>
+ <p class="fl"><a href="deru/">DERU</a><a href="dulu-dulu-dulu/">DULU</a><a href="dulu-dulu-dulu/#plugin">Plugin</a><a href="about/">About</a><a href="log/">Log</a><a href="https://instagram.com/mahasoundsystems">Instagram</a></p>
 </footer>
 <script src="unit.js"></script>
 <script>
