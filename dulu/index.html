@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DULU DULU DULU · MAHA Soundsystems</title>
-<meta name="claude:search" content="Project page for DULU DULU DULU by MAHA Soundsystems, an analogue strip with vinyl cartridge colour, peak lift and a real valve per deck that sits between two digital DJ decks and the mixer. The whole 425 mm unit stands upright and stays pinned on screen while the page scrolls; each feature lights up its section of the unit with a callout beside it, knobs turn and lights come on. Then three line drawings of the cartridges each era is voiced after, and an email sign-up for the free plugin. Dark studio look with birch bands.">
-<meta name="description" content="DULU DULU DULU: vinyl cartridge colour, punch and a real valve on every deck, for two digital decks. Free plugin first. A MAHA Soundsystems project, Singapore.">
+<meta name="claude:search" content="Project page for DULU DULU DULU by MAHA Soundsystems, an analogue strip with vinyl cartridge colour, peak lift and the warmth of a valve per deck that sits between two digital DJ decks and the mixer. The whole 425 mm unit stands upright and stays pinned on screen while the page scrolls; each feature lights up its section of the unit with a callout beside it, knobs turn and lights come on. Then three line drawings of the cartridges each era is voiced after, and an email sign-up for the free plugin. Dark studio look with birch bands.">
+<meta name="description" content="DULU DULU DULU: vinyl cartridge colour, punch and the warmth of a valve on every deck, for two digital decks. Free plugin first. A MAHA Soundsystems project, Singapore.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Michroma&display=swap" rel="stylesheet">
@@ -56,8 +56,8 @@ nav .links a:hover,nav .links a[aria-current]{opacity:1;text-decoration:underlin
 @keyframes ring{50%{stroke-opacity:.35}}
 .heat,.spill{transition:opacity .8s}
 #lead{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-#lead path{fill:none;stroke:var(--birch);stroke-width:1.2;opacity:.75;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .6s .15s}
-#lead circle{fill:var(--led);opacity:0;transition:opacity .3s .5s}
+#lead path{fill:none;stroke:var(--birch);stroke-width:1.2;opacity:.75;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .6s .85s}
+#lead circle{fill:var(--led);opacity:0;transition:opacity .3s 1.2s}
 #lead.on path{stroke-dashoffset:0}
 #lead.on circle{opacity:1}
 .card{position:absolute;top:0;left:0;opacity:0;transform:translateY(18px);transition:opacity .4s,transform .5s cubic-bezier(.3,.7,.2,1);pointer-events:none}
@@ -69,7 +69,9 @@ nav .links a:hover,nav .links a[aria-current]{opacity:1;text-decoration:underlin
 .card .why{color:var(--ink);border-top:1px solid #34343a;padding-top:10px;margin-top:12px}
 .card .why b{color:var(--led);margin-right:8px}
 .card .now{font-size:15px;color:var(--ink);border-left:2px solid var(--led);padding-left:10px}
-.card .scrollhint{font:400 11px Michroma,sans-serif;letter-spacing:.14em;color:var(--dim);margin-top:22px}
+.card .scrollhint{display:inline-flex;align-items:center;gap:10px;font:400 12px Michroma,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--birch);text-decoration:none;margin-top:26px;opacity:.85}.card .scrollhint span{display:inline-block;color:var(--led);font-size:16px;animation:bob 1.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(5px)}}
+.card .hlogo{display:block;height:clamp(70px,8vw,120px);width:auto;margin:0 0 22px}
+.ubox{transform-origin:0 0;transition:transform .9s cubic-bezier(.45,0,.2,1)}
 .eras{display:flex;gap:6px;margin:4px 0 12px}
 .eras{gap:10px!important}
 .eras span{display:flex;flex-direction:column;align-items:center;gap:4px;font:800 14px Archivo,sans-serif;padding:8px 8px 6px;border:1px solid #3c3c42;border-radius:10px;color:var(--soft);opacity:.55;transition:opacity .3s,border-color .3s}
@@ -93,7 +95,9 @@ nav .links a:hover,nav .links a[aria-current]{opacity:1;text-decoration:underlin
 .band{padding-top:clamp(52px,7vw,108px);padding-bottom:clamp(52px,7vw,108px)}
 .birch{background:var(--birch);color:var(--birch-ink)}
 .carts h2{font-size:clamp(40px,6vw,92px);max-width:12em}
-.carts .intro{max-width:40em;margin:18px 0 0;font-size:18px}
+.carts .intro{max-width:34em;margin:0;font-size:18px}
+.chead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:end}.chead h2{margin:0;max-width:none;font-size:clamp(38px,4.7vw,84px);white-space:nowrap}
+@media(max-width:860px){.chead{grid-template-columns:1fr;gap:18px}.chead h2{white-space:normal}}
 .cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,44px);margin-top:40px}
 .cart{border-top:2px solid var(--birch-ink);padding-top:14px;display:grid;grid-row:span 7;grid-template-rows:subgrid;align-content:start}
 .cart>*{align-self:start}.cart>svg{align-self:end}
@@ -199,11 +203,12 @@ footer p{margin:0;max-width:52em}
   <div id="tags" aria-hidden="true"></div>
 
   <article class="card hero" data-step="0">
-   <p class="kick">DULU DULU DULU · design preview</p>
+   <img class="hlogo" src="../dulu-logo.png" alt="DULU DULU DULU" width="885" height="382">
+   <p class="kick">Design preview</p>
    <h1>Digital decks. Analogue soul.</h1>
-   <p>An analogue strip for two digital decks. It sits between your CDJs and your mixer and gives them vinyl cartridge colour, more punch and a real valve on every deck.</p>
+   <p>It sits between your CDJs and your mixer and gives each deck vinyl cartridge colour, more punch and the warmth of a valve.</p>
    <div class="row"><a class="btn" href="#get">Get the free plugin</a><a class="btn ghost" href="#tour" data-go="1">How it works</a></div>
-   <p class="scrollhint">SCROLL ↓ THE UNIT STAYS, THE FEATURES COME TO YOU</p>
+   <a class="scrollhint" href="#tour" data-go="1">Scroll to see how it works <span aria-hidden="true">↓</span></a>
   </article>
   <article class="card" data-step="1">
    <p class="kick">01 / 06 · IN</p>
@@ -237,7 +242,7 @@ footer p{margin:0;max-width:52em}
   </article>
   <article class="card" data-step="5">
    <p class="kick">05 / 06 · VALVES</p>
-   <h2>A real valve on every deck.</h2>
+   <h2>The warmth of a valve, on every deck.</h2>
    <p>One <b>12AU7</b> per deck, the glass standing above the panel behind two black steel guard rails. A valve lifts straight out to change, and a cover drops over the rails for the flight case.</p>
   </article>
   <article class="card" data-step="6">
@@ -250,7 +255,7 @@ footer p{margin:0;max-width:52em}
   <article class="card" data-step="7">
    <p class="kick">The whole strip</p>
    <h2>Now hear it on your own tracks.</h2>
-   <p>The plugin is this panel for one deck: free, for Windows and Mac, with an info bubble on every knob.</p>
+   <p>The plugin is this panel for one deck: free, for Windows and Mac.</p>
    <div class="row"><a class="btn" href="#get">Get the free plugin</a><a class="btn ghost" href="#cartridges">The cartridges</a></div>
   </article>
 
@@ -261,9 +266,9 @@ footer p{margin:0;max-width:52em}
 
 <section class="band birch gut carts" id="cartridges" aria-label="The cartridges behind each era">
  <p class="kick" style="color:var(--rust)">CARTRIDGE · ERA</p>
- <h2>Three needles, three decades.</h2>
- <p class="intro">Each ERA step is voiced after a real DJ cartridge of its decade. The older the needle, the <b>narrower the stereo</b>, the <b>softer the top</b> and the <b>more grit</b>. Three symbols show how far each one goes.</p>
- <div class="symkey" aria-hidden="true"><span><i class="sym" data-k="w" data-e="0"></i>Stereo width</span><span><i class="sym" data-k="t" data-e="0"></i>Top end</span><span><i class="sym" data-k="g" data-e="0"></i>Grit</span></div>
+ <div class="chead"><h2>Three needles,<br>three decades.</h2>
+ <div class="cside"><p class="intro">Each ERA step is voiced after a real DJ cartridge of its decade. The older the needle, the <b>narrower the stereo</b>, the <b>softer the top</b> and the <b>more grit</b>. Three symbols show how far each one goes.</p>
+ <div class="symkey" aria-hidden="true"><span><i class="sym" data-k="w" data-e="0"></i>Stereo width</span><span><i class="sym" data-k="t" data-e="0"></i>Top end</span><span><i class="sym" data-k="g" data-e="0"></i>Grit</span></div></div></div>
  <div class="cgrid">
   <article class="cart">
    <div class="era">90s</div>
@@ -284,7 +289,7 @@ footer p{margin:0;max-width:52em}
    <p class="dj">A touch of record. Still wide and bright, with the low bass pulled a little toward the centre.</p>
    <ul class="syms"><li><i class="sym" data-k="w" data-e="1"></i><span>Stereo width</span><b>30.9 dB</b></li><li><i class="sym" data-k="t" data-e="1"></i><span>Top end</span><b>−0.3 dB</b></li><li><i class="sym" data-k="g" data-e="1"></i><span>Grit</span><b>2.6 %</b></li></ul>
    <details><summary>Lab figures</summary><table><thead><tr><th>Figure</th><th>Published</th><th>DULU 90s</th></tr></thead>
-   <tbody><tr><td>Separation 1 kHz</td><td>over 30 dB</td><td>30.9 dB</td></tr><tr><td>Top end 20 kHz</td><td>20 Hz–20 kHz *</td><td>−0.3 dB</td></tr><tr><td>Grit 10 kHz</td><td>not published</td><td>2.6 %</td></tr></tbody></table></details>
+   <tbody><tr><td>Separation 1 kHz</td><td>over 30 dB</td><td>30.9 dB</td></tr><tr><td>Top end 20 kHz</td><td>20 Hz–20 kHz</td><td>−0.3 dB</td></tr><tr><td>Grit 10 kHz</td><td>not published</td><td>2.6 %</td></tr></tbody></table></details>
   </article>
   <article class="cart">
    <div class="era">80s</div>
@@ -329,7 +334,7 @@ footer p{margin:0;max-width:52em}
    <tbody><tr><td>Separation 1 kHz</td><td>20 dB</td><td>19.8 dB</td></tr><tr><td>Top end 20 kHz</td><td>−1 dB (1979)</td><td>−1.2 dB</td></tr><tr><td>Grit 10 kHz</td><td>10 % (1979)</td><td>10.0 %</td></tr></tbody></table></details>
   </article>
  </div>
- <p class="fine">Stereo width is the left-right separation at 1 kHz. Top end is the level at 20 kHz against 1 kHz. Grit is the 2nd harmonic of a 10 kHz tone at −6 dBFS. Published figures come from each maker's specifications; figures marked 1979 were measured by Studio Sound, May 1979. * Stanton gives the range only, with no tolerance. DULU figures come from the DULU circuit model and its simulation, with each era set as new. 00s is clean. Drawings are our own, not the makers' products.</p>
+ <p class="fine">Drawings are our own, not the makers' products. Published figures come from each maker's specifications and from Studio Sound, May 1979. DULU figures are from the circuit model with each era set as new. 00s is clean: no cartridge model applied.</p>
 </section>
 
 <section class="band gut ex" id="settings" aria-label="Five example settings">
@@ -451,18 +456,32 @@ function layout() {
   const vw = stage.clientWidth, vh = stage.clientHeight, desk = vw >= 900;
   const top = desk ? 70 : 62, uh = vh - top - (desk ? 18 : 10), uw = uh * VIEW[2] / VIEW[3];
   const ux = desk ? Math.max(170, Math.round(vw * .3 - uw / 2)) : 0;
-  const cl = desk ? ux + uw + 64 : ux + uw + 8;
+  const ZM = desk ? 2.4 : 1.35;
+  const cl = desk ? ux + uw * ZM + 56 : ux + uw * ZM + 8;
   const cw = desk ? Math.min(520, vw - cl - Math.max(vw * .05 + 30, 50)) : vw - cl - 12;
   Object.assign(ubox.style, {left: ux + 'px', top: top + 'px', width: uw + 'px', height: uh + 'px'});
   stage.style.setProperty('--glow', ((ux + uw * .4) / vw * 100).toFixed(1) + '%');
   cards.forEach(c => { c.style.left = cl + 'px'; c.style.width = cw + 'px'; });
   lead.setAttribute('viewBox', `0 0 ${vw} ${vh}`);
-  L = {vw, vh, desk, top, uh, uw, ux, cl, cw, k: uh / VIEW[3]};
+  L = {vw, vh, desk, top, uh, uw, ux, cl, cw, k: uh / VIEW[3], Z: L.Z || 1, oy: L.oy || 0};
   // tags sit left of the strip at their section's height
   tagEls.forEach(e => { const y = toScreen(0, STEPS[e.dataset.i].tag[1])[1]; e.style.top = (y - 7) + 'px'; e.style.right = (vw - toScreen(0, 0)[0] + 8) + 'px'; e.style.setProperty('--tl', '34px'); });
-  place(true);
+  zoom(); place(true);
 }
-const toScreen = (x, y) => [L.ux + (x - VIEW[0]) * L.k, L.top + (y - VIEW[1]) * L.k];
+const toScreen = (x, y) => [L.ux + (x - VIEW[0]) * L.k * L.Z, L.top + L.oy + (y - VIEW[1]) * L.k * L.Z];
+// zoom: the whole unit on the first and last step, close on the section in between
+function zoom() {
+  const s = STEPS[active] || {};
+  if (!s.band) { L.Z = 1; L.oy = 0; }
+  else {
+    L.Z = L.desk ? 2.4 : 1.35;
+    const mid = (s.band[0] + s.band[1]) / 2;
+    let oy = L.vh / 2 - L.top - (mid - VIEW[1]) * L.k * L.Z;
+    L.oy = Math.min(0, Math.max(L.vh - (L.desk ? 18 : 10) - L.top - L.uh * L.Z, oy));
+  }
+  ubox.style.transform = `translateY(${L.oy}px) scale(${L.Z})`;
+  tagEls.forEach(e => { const y = toScreen(0, STEPS[e.dataset.i].tag[1])[1]; e.style.top = (y - 7) + 'px'; });
+}
 
 let active = -1, timers = [];
 function place(now) {
@@ -491,7 +510,7 @@ function go(i) {
   lead.classList.remove('on');
   U.spot(s.band || null); U.rings(s.rings);
   for (const [ms, st] of s.t) timers.push(setTimeout(() => { const c = U.apply(st); eraLine(c); }, reduce ? 0 : ms));
-  requestAnimationFrame(() => place());
+  zoom(); requestAnimationFrame(() => place());
 }
 const eraNow = $('eraNow'), eraPills = [...document.querySelectorAll('.eras span')];
 function eraLine(c) {
