@@ -175,6 +175,11 @@ footer p{margin:0;max-width:52em}
 .ex .mini{display:inline-flex;gap:2px;margin-right:8px;vertical-align:middle;color:var(--led)}.ex .mini .sym{width:34px;height:17px}
 @media(max-width:899px){.syms.live .sym{width:48px;height:24px}}
 @media(max-width:860px){.cgrid{grid-template-columns:1fr!important}}
+.ptabs{margin:28px 0 0;max-width:820px}.pbar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.pbar button{font:400 11px Michroma,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);background:none;border:1px solid #3c3c42;border-radius:99px;padding:8px 14px;cursor:pointer}
+.pbar button[aria-selected=true]{border-color:var(--led);color:var(--led)}
+.ptabs figure{display:none;margin:0}.ptabs figure.on{display:block}.ptabs img{width:100%;height:auto;display:block;border-radius:8px;border:1px solid #2e2e33}
+.ptabs figcaption{font-size:15px;color:var(--soft);margin-top:10px}.pver{font-size:13px;color:var(--dim)!important;margin-top:4px}
 </style>
 <noscript><style>.tour{height:auto}.stage{position:static;height:auto}.card{position:static;opacity:1;transform:none;padding:24px max(5vw,16px)}.ubox,.dots,#lead{display:none}</style></noscript>
 </head>
@@ -346,10 +351,10 @@ footer p{margin:0;max-width:52em}
 <section class="band gut" aria-label="Plugin first" style="border-top:1px solid var(--line)">
  <div class="plug">
   <h2>Plugin first. Hardware next.</h2>
-  <p>Before a single unit is built, the whole circuit runs as a VST3 plugin with one stereo channel. Put it on a channel in your DAW, play your own tracks and decide for yourself. Hover any knob and a bubble tells you what it does.</p>
-  <figure><img src="../plugin-bubbles.jpg" alt="The plugin window with an info bubble open over the DYNAMICS knob" width="836" height="387" loading="lazy"><figcaption>The plugin, 0.9.9, with an info bubble open.</figcaption></figure>
+  <p>Before a single unit is built, the whole circuit runs as a plugin (VST3 and CLAP, plus AU on Mac) with one stereo channel. Put it on a channel in your DAW, play your own tracks and decide for yourself. Hover any knob and a bubble tells you what it does.</p>
+  <div class="ptabs"><div class="pbar" role="tablist" aria-label="Plugin screens"><button type="button" role="tab" aria-selected="true" data-t="0">Live sound</button><button type="button" role="tab" aria-selected="false" data-t="1">Examples</button><button type="button" role="tab" aria-selected="false" data-t="2">Cartridges</button><button type="button" role="tab" aria-selected="false" data-t="3">How to use</button><button type="button" role="tab" aria-selected="false" data-t="4">About</button></div><figure class="pt on" data-t="0"><img src="plugin-live.jpg" alt="The LIVE SOUND tab: a live spectrum of your track against DULU, the stereo picture, and what each section is doing in dB." width="760" height="672" loading="lazy"><figcaption>Spectrum, stereo picture and the numbers change as you turn the knobs.</figcaption></figure><figure class="pt" data-t="1"><img src="plugin-examples.jpg" alt="The EXAMPLES tab: the five example settings, each with a LOAD button." width="760" height="672" loading="lazy"><figcaption>The five settings from this page, one click to load.</figcaption></figure><figure class="pt" data-t="2"><img src="plugin-cartridges.jpg" alt="The CARTRIDGES tab: line drawings of the three cartridges with their figures." width="760" height="672" loading="lazy"><figcaption>The three needles each era is voiced after.</figcaption></figure><figure class="pt" data-t="3"><img src="plugin-howto.jpg" alt="The HOW TO USE tab: setup guides for a DAW, rekordbox, two decks and CDJs with a PC." width="760" height="672" loading="lazy"><figcaption>In a DAW, in rekordbox, on two decks, or with CDJs and a PC. Shown: rekordbox.</figcaption></figure><figure class="pt" data-t="4"><img src="plugin-about.jpg" alt="The ABOUT tab: what MAHA Soundsystems is, why DULU DULU DULU, and why the settings are what they are." width="760" height="672" loading="lazy"><figcaption>What MAHA is, why DULU, and why the settings are what they are.</figcaption></figure><p class="pver">The plugin, version 0.9.10. Every screen above is in the plugin.</p></div>
   <div class="road">
-   <div class="now"><b>Plugin 0.9</b><span>Closed beta with 20 DJs over the holidays.</span></div>
+   <div class="now"><b>Plugin 0.9.10</b><span>Closed beta with 20 DJs over the holidays.</span></div>
    <div><b>Free release</b><span>Windows and Mac, by email.</span></div>
    <div><b>Prototype</b><span>One hand-built unit on real decks.</span></div>
    <div><b>Sessions</b><span>Shown and played at listening sessions.</span></div>
@@ -380,7 +385,7 @@ footer p{margin:0;max-width:52em}
 <footer class="gut">
  <img src="../maha.png" alt="MAHA soundsystems" width="720" height="227">
  <p>DULU DULU DULU is a design preview of a hardware project in development.<br>The unit is drawn from the build spec, and figures are design values from simulation.<br>Not built yet.<br>Cartridge names only say what each era is voiced after.<br>Trademarks belong to their owners. MAHA is not affiliated with or endorsed by them.<br>MAHA Soundsystems is an independent, non-commercial sound project for music in Singapore.<br>Nothing on this site is for sale.</p>
- <p><a href="../">Home</a> · <a href="../deru/">DERU Soundsystem</a> · <a href="https://instagram.com/mahasoundsystems">Instagram</a><br>Designed and built in Singapore.</p>
+ <p><a href="../">Home</a> · <a href="../deru/">Soundsystems</a> · <a href="./">Booth</a> · <a href="#get">Free plugin</a> · <a href="https://instagram.com/mahasoundsystems">Instagram</a><br>Designed and built in Singapore.</p>
 </footer>
 
 <script>
@@ -525,6 +530,11 @@ form.addEventListener('submit', async e => {
   send.disabled = false;
 });
 }
+</script>
+<script>
+document.querySelectorAll('.pbar button').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.t;
+ document.querySelectorAll('.pbar button').forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));
+ document.querySelectorAll('.ptabs figure').forEach(f=>f.classList.toggle('on',f.dataset.t===t));}));
 </script>
 </body>
 </html>
