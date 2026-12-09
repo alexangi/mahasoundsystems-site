@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAHA DERU system</title>
+<meta name="claude:search" content="Product page for the MAHA DERU system by MAHA Soundsystems: two M10-COAX coaxial tops and two M12-SUB subwoofers sold as one four-box system for bars, cafes, studios and small venues. It shows the stack drawing with callouts, the key figures, a spec table, the calculated frequency response, why each driver was chosen, and how to book a listening session. Birch-coloured ground with near-black type and a rust accent, like a printed hi-fi spec sheet.">
+<meta name="description" content="MAHA DERU: two coaxial tops and two 12-inch subs as one system. 30 Hz to 18 kHz, handmade in Singapore for Asia's urban rooms.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, but sold to venue owners: plain, exact, no audiophile talk
+   IDEA the printed spec sheet that comes with a pro speaker, on birch, as in the DERU teaser
+   PICTURE the exploded stack drawing from the teaser, with its numbered callouts, then the response chart
+   COLOUR birch #e8e0ce ground, ink #1e1d1b, rust #9a4a1f for figures that matter, grey #6f6b62 for notes
+   TYPE Archivo expanded 800 for headlines, Archivo for text, IBM Plex Mono for figures, as on the teaser
+   LAYOUT first screen: name and figures left, the stack drawing right; phone: name, drawing, figures */
+:root{color-scheme:light;--bg:#e8e0ce;--ink:#1e1d1b;--grey:#6f6b62;--rust:#9a4a1f;--line:#c9bfa8;--card:#efe9dc}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+h1,h2,h3{margin:0;font-stretch:125%;font-weight:800;letter-spacing:-.02em;line-height:1.03;text-wrap:balance}
+.gut{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.band{padding-top:clamp(44px,6.5vw,96px);padding-bottom:clamp(44px,6.5vw,96px);border-top:1.5px solid var(--ink)}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;background:var(--ink);color:var(--bg);font-weight:800;font-stretch:112%;text-decoration:none}
+.btn:hover{background:#000}
+.btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+nav img{width:118px;filter:brightness(.12)}
+nav .links{display:flex;gap:clamp(12px,2.4vw,28px);font-size:15px}
+nav .links a{text-decoration:none;white-space:nowrap}
+nav .links a:hover,nav .links a[aria-current]{text-decoration:underline;text-underline-offset:5px}
+@media(max-width:560px){nav .links .opt,nav .links [aria-current]{display:none}nav img{width:96px}}
+
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center;padding-top:clamp(16px,3vw,40px);padding-bottom:clamp(36px,5vw,72px)}
+.hero h1{font-size:clamp(56px,9vw,136px);font-weight:900;line-height:.92}
+.hero h1 span{display:block;font-size:.22em;font-weight:700;letter-spacing:0;margin-top:14px;color:var(--grey)}
+.hero p{font-size:clamp(18px,1.6vw,21px);max-width:28em;margin:22px 0 0}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:26px;border-top:1.5px solid var(--ink)}
+.figs div{padding:12px 12px 12px 0;border-bottom:1px solid var(--line)}
+.figs b{display:block;font-size:clamp(19px,1.9vw,26px);font-weight:500;line-height:1.2}
+.figs span{font-size:14px;color:var(--grey)}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.hero figure{margin:0}
+.hero figcaption{font-size:14px;color:var(--grey);margin-top:6px}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.hero figure{order:-1}.hero h1{order:-2}}
+
+.sys{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,56px)}
+.sys h2,.nums h2,.why h2,.rooms h2{font-size:clamp(34px,4.6vw,64px)}
+.pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px}
+.pts div{border-top:1.5px solid var(--ink);padding-top:12px}
+.pts b{display:block;font-stretch:112%;font-size:19px;margin-bottom:4px}
+.pts p{margin:0;color:#3d3b37}
+@media(max-width:900px){.sys{grid-template-columns:1fr}.pts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.pts{grid-template-columns:1fr}}
+
+.nums{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:start}
+.nums h2{margin-bottom:22px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-stretch:112%;font-weight:800;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+td.mono{font-size:15px}
+tbody th{font-weight:500;color:var(--grey);white-space:nowrap}
+.note{font-size:14px;color:var(--grey);margin-top:12px}
+.resp{background:var(--card);border:1px solid var(--line);padding:16px}
+.resp p{margin:10px 0 0;font-size:15px}
+@media(max-width:900px){.nums{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13px}td.mono{font-size:13px}th,td{padding:7px 6px 7px 0}}
+
+.why{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,56px)}
+.drv{display:grid;gap:0}
+.drv article{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:8px 28px;border-top:1.5px solid var(--ink);padding:16px 0}
+.drv h3{font-size:20px;font-stretch:112%}
+.drv .mono{display:block;color:var(--rust);font-size:14px;margin-top:6px;font-weight:500}
+.drv p{margin:0}
+@media(max-width:900px){.why{grid-template-columns:1fr}}
+@media(max-width:560px){.drv article{grid-template-columns:1fr}}
+
+.rooms{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:clamp(24px,4vw,56px);align-items:end}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:26px;border:1.5px solid var(--ink)}
+.modes div{padding:16px;border-right:1px solid var(--line)}
+.modes div:last-child{border-right:0}
+.modes b{display:block;font-stretch:112%;font-size:19px}
+.modes span{display:block;color:var(--rust);font-size:14px;margin-bottom:6px}
+.modes p{margin:0;font-size:16px;color:#3d3b37}
+.rooms figcaption{font-size:14px;color:var(--grey);margin-top:6px}
+.rooms > div > p{max-width:40em}
+@media(max-width:760px){.rooms{grid-template-columns:1fr}.rooms figure{max-width:220px}.modes{grid-template-columns:1fr}.modes div{border-right:0;border-bottom:1px solid var(--line)}.modes div:last-child{border-bottom:0}}
+
+.book{background:var(--ink);color:var(--bg);border-top:0}
+.bookg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.book h2{font-size:clamp(44px,7vw,104px)}
+.book p{color:#cfc7b4;max-width:34em;margin:0 0 12px}
+.book .btn{background:var(--bg);color:var(--ink)}
+.book .btn:hover{background:#fff}
+@media(max-width:760px){.bookg{grid-template-columns:1fr}}
+footer{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between;padding-top:36px;padding-bottom:44px;font-size:15px;color:#3d3b37}
+footer img{width:140px;filter:brightness(.12)}
+footer p{margin:0;max-width:36em}
+</style>
+</head>
+<body>
+<nav class="gut" aria-label="Main">
+ <a href="../"><img src="../maha.png" alt="MAHA soundsystems" width="720" height="227"></a>
+ <div class="links"><a href="../">DULU DULU DULU</a><a href="./" aria-current="page">DERU system</a><a class="opt" href="https://instagram.com/mahasoundsystems">Instagram</a><a href="#book"><b>Book a listen</b></a></div>
+</nav>
+
+<main>
+<section class="hero gut" aria-label="MAHA DERU">
+ <div>
+  <h1>MAHA DERU<span>Great roar. Four boxes, one system.</span></h1>
+  <p>Two M10-COAX tops on two M12-SUB subs, voiced and sold as one system. Pro sound for the rooms Asia actually plays in: a café by day, a bar by night, a studio or a living room in between.</p>
+  <div class="figs">
+   <div><b class="mono">30 Hz to 18 kHz</b><span>system response, −6 dB</span></div>
+   <div><b class="mono">121 dB</b><span>per top, continuous at 1 m</span></div>
+   <div><b class="mono">117 dB</b><span>per sub, continuous at 1 m</span></div>
+   <div><b class="mono">368 × 930 mm</b><span>one top on one sub</span></div>
+  </div>
+  <div class="row"><a class="btn" href="#book">Book a listening session</a><a class="btn ghost" href="#numbers">See the numbers</a></div>
+ </div>
+ <figure><img src="stack.svg" alt="Drawing of an M10-COAX top above an M12-SUB with callouts: twin front slot ports tuned to 70 Hz, a 10 inch coaxial driver, a 12 inch woofer and a full width slot port tuned to 34.6 Hz, beside the spec lists for each box" width="1000" height="690"><figcaption>One side of the system. Calculated performance at 1 m.</figcaption></figure>
+</section>
+
+<section class="band gut" aria-label="Systems, not speakers">
+ <div class="sys">
+  <h2>Systems, not speakers.</h2>
+  <div class="pts">
+   <div><b>Every top has its sub.</b><p>The M10 never runs alone. Bass goes to the sub, so the top stays clean and loud.</p></div>
+   <div><b>Coaxial drivers.</b><p>High and low come from one point, so the sound is even wherever people stand or sit, and in the booth.</p></div>
+   <div><b>Active DSP, several modes.</b><p>Studio, party and venue modes in one set of boxes. Limiters per driver, set from the datasheets.</p></div>
+   <div><b>Designed to be seen.</b><p>Natural birch fronts with the layered edges showing, on a textured black body. Same width top and sub, so they stack flush.</p></div>
+   <div><b>Built to move.</b><p>A tough body coating, a hard floor-grade clear coat on the front, and a pole cup in every top.</p></div>
+   <div><b>Handmade in Singapore.</b><p>Designed by a DJ, for DJs and the rooms they play in. Better sound than factory imports, better value than European brands shipped here.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band gut" id="numbers" aria-label="The numbers">
+ <div class="nums">
+  <div>
+   <h2>The numbers.</h2>
+   <div class="scroll"><table>
+    <thead><tr><th scope="col"></th><th scope="col">M10-COAX</th><th scope="col">M12-SUB</th></tr></thead>
+    <tbody>
+     <tr><th scope="row">Driver</th><td>10 inch coaxial, B&amp;C</td><td>12 inch woofer, B&amp;C</td></tr>
+     <tr><th scope="row">Amp</th><td>DSP plate amp, NCORE</td><td>DSP plate amp, NCORE</td></tr>
+     <tr><th scope="row">Power</th><td class="mono">300 W LF + 80 W HF</td><td class="mono">400 W</td></tr>
+     <tr><th scope="row">Tuning</th><td class="mono">70 Hz, twin slots</td><td class="mono">34.6 Hz, front slot</td></tr>
+     <tr><th scope="row">Filters</th><td class="mono">100 Hz HP, 1.2 kHz coax</td><td class="mono">24 Hz HP, 100 Hz LP</td></tr>
+     <tr><th scope="row">Max SPL, 1 m</th><td class="mono">121 dB</td><td class="mono">117 dB</td></tr>
+     <tr><th scope="row">Size W × H × D</th><td class="mono">368 × 315 × 260 mm</td><td class="mono">368 × 590 × 520 mm</td></tr>
+     <tr><th scope="row">Weight</th><td class="mono">12.5 kg</td><td class="mono">34 kg</td></tr>
+    </tbody>
+   </table></div>
+   <p class="note">System of 2 + 2. Figures are calculated from the drivers' datasheets and the box tuning; room measurements follow the first installs.</p>
+  </div>
+  <div class="resp">
+   <img src="response.svg" alt="Frequency response chart: the DERU stack with processing is flat from about 40 Hz to 18 kHz; the M12-SUB covers below 100 Hz and the M10-COAX above" width="600" height="340">
+   <p>Flat from about 45 Hz to 18 kHz with the processing on, and 6 dB down at 30 Hz. The handover at 100 Hz keeps the top out of the deep bass, which is where small tops usually run out.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band gut" aria-label="Why these parts">
+ <div class="why">
+  <h2>Why these parts.</h2>
+  <div class="drv">
+   <article><div><h3>The top</h3><span class="mono">B&amp;C 10CXN76</span></div><p>A 10 inch coaxial: the horn sits in the middle of the woofer, so high and low leave from one point. The DJ hears what the room hears, and nobody stands in a gap between two drivers. Crossed at 1.2 kHz.</p></article>
+   <article><div><h3>The sub</h3><span class="mono">B&amp;C 12FG100</span></div><p>A 12 inch woofer that reaches 30 Hz in a box only 368 mm wide, the same as the top. One clean column instead of a wide sub with a speaker sitting on it.</p></article>
+   <article><div><h3>The amps</h3><span class="mono">Hypex NCORE plate amps</span></div><p>Class D with DSP inside each box. The crossover, the subsonic filter and the limiters live in the speaker, so it cannot be pushed past what the drivers take.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="band gut" aria-label="One system, three rooms">
+ <div class="rooms">
+  <div>
+   <h2>One system, three rooms.</h2>
+   <p>Stacked as one column, or with the top on a pole about a metre above the sub. Pick the mode for the room you are in tonight.</p>
+   <div class="modes">
+    <div><span class="mono">Studio</span><b>Desk and nearfield</b><p>Monitoring for production and prep, at sensible levels.</p></div>
+    <div><span class="mono">Party</span><b>Bar and lounge</b><p>Full range for a room of people, warm and loud enough.</p></div>
+    <div><span class="mono">Venue</span><b>Small club and events</b><p>Everything the four boxes give, for a dancefloor.</p></div>
+   </div>
+  </div>
+  <figure><img src="rear.svg" alt="Rear view drawing of the stack showing the DSP NCORE plate amps on the back of each box" width="260" height="390"><figcaption>Rear view: the amps live in the boxes.</figcaption></figure>
+ </div>
+</section>
+
+<section class="band book gut" id="book" aria-label="Book a listening session">
+ <div class="bookg">
+  <h2>Hear it in your room.</h2>
+  <div>
+   <p>Listening sessions from December 2026. If you buy, we set the system up in your room and tune it there; commissioning is part of the system.</p>
+   <p>Ask for a session, the price, or a demo for your venue.</p>
+   <div class="row"><a class="btn" href="https://instagram.com/mahasoundsystems">DM @mahasoundsystems</a></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="gut">
+ <img src="../maha.png" alt="MAHA soundsystems" width="720" height="227">
+ <p>MAHA DERU: 2 × M10-COAX, 2 × M12-SUB. Performance figures are calculated at 1 m. Designed and built in Singapore.</p>
+ <p><a href="../">DULU DULU DULU</a> · <a href="https://instagram.com/mahasoundsystems">Instagram</a></p>
+</footer>
+</body>
+</html>
