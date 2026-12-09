@@ -78,6 +78,7 @@ nav .links a:hover,nav .links a[aria-current]{opacity:1;text-decoration:underlin
 .card .pts{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:7px}.card .pts li{color:var(--soft);display:grid;grid-template-columns:7em 1fr;gap:12px;line-height:1.4}.card .pts b{color:var(--ink);font-weight:700}
 @media(max-width:899px){.card .pts li{font-size:14px;grid-template-columns:1fr;gap:0}.card .pts{gap:5px}}
 .card .scrollhint{display:inline-flex;align-items:center;gap:10px;font:400 12px Michroma,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--birch);text-decoration:none;margin-top:26px;opacity:.85}.card .scrollhint span{display:inline-block;color:var(--led);font-size:16px;animation:bob 1.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(5px)}}
+.card .scrollhint.only{width:48px;height:48px;justify-content:center;border:1.5px solid #3a3a40;border-radius:50%;margin-top:30px;opacity:1}.card .scrollhint.only span{font-size:20px}.card .scrollhint.only:hover{border-color:var(--led)}
 .card .hlogo{display:block;height:clamp(70px,8vw,120px);width:auto;margin:0 0 22px}
 .ubox{transform-origin:0 0;transition:transform .9s cubic-bezier(.45,0,.2,1)}
 .eras{display:flex;gap:12px;margin:12px 0 16px}
@@ -279,8 +280,8 @@ footer p{margin:0;max-width:52em}
    <p class="kick">Design preview</p>
    <h1>Digital decks. Analogue soul.</h1>
    <p>What a vinyl deck into a valve amp does to the music, brought to the digital booth. No crackle, no wow, no rumble. It is designed to sit between two CDJs and the mixer.</p>
-   <div class="row"><a class="btn" href="#get">Get the free plugin</a><a class="btn ghost" href="#tour" data-go="1">How it works</a></div>
-   <a class="scrollhint" href="#tour" data-go="1">Scroll to see how it works <span aria-hidden="true">↓</span></a>
+   <div class="row"><a class="btn" href="#get">Get the free plugin</a></div>
+   <a class="scrollhint only" href="#tour" data-go="1" aria-label="See how it works"><span aria-hidden="true">↓</span></a>
   </article>
   <article class="card" data-step="1">
    <p class="kick">01 / 06 · IN</p>
@@ -324,8 +325,8 @@ footer p{margin:0;max-width:52em}
    <p class="kick">The whole strip</p>
    <h2>Now hear it on your own tracks.</h2>
    <p>The plugin is this panel for one deck: free, for Windows and Mac.</p>
-   <div class="row"><a class="btn" href="#get">Get the free plugin</a><a class="btn ghost" href="#get">Share your interest</a></div>
-   <a class="scrollhint" href="#cartridges">Keep scrolling: the cartridges <span aria-hidden="true">↓</span></a>
+   <div class="row"><a class="btn" href="#get">Get the free plugin</a></div>
+   <a class="scrollhint only" href="#cartridges" aria-label="Next: the cartridges"><span aria-hidden="true">↓</span></a>
   </article>
 
   <div class="dots" id="dots" aria-label="Jump to a section"></div>
