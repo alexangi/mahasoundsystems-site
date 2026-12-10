@@ -2,13 +2,918 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DULU DULU DULU · MAHA Soundsystems</title>
-<meta name="robots" content="noindex">
 <link rel="canonical" href="https://mahasoundsystems.com/dulu/">
-<script>location.replace('../dulu/' + location.search + location.hash);</script>
-<meta http-equiv="refresh" content="0; url=../dulu/">
+<meta name="claude:search" content="Project page for DULU DULU DULU by MAHA Soundsystems, an analogue strip with vinyl cartridge colour, peak lift and the warmth of a valve per deck that sits between two digital DJ decks and the mixer. The whole 425 mm unit stands upright and stays pinned on screen while the page scrolls; each feature lights up its section of the unit with a callout beside it, knobs turn and lights come on. Then three line drawings of the cartridges each era is voiced after, and an email sign-up for the free plugin. Dark studio look with birch bands.">
+<meta name="description" content="DULU DULU DULU: analogue soul for the digital booth. The needle, the cut, the valve, between two CDJs and the mixer. Free plugin now. A MAHA Soundsystems project, Singapore.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Michroma&display=swap" rel="stylesheet">
+<style>
+/* VOICE blunt and technical, for DJs; a project, never a shop
+   IDEA the real 425 mm strip stands upright and stays put; the page walks its signal path from the DJ's end to the valves
+   PICTURE the unit drawn from the build spec, lit like a studio shot; each step dims the rest and lights one section
+   COLOUR studio black, birch #e8e0ce from the MAHA logo, LED orange and green only where the box lights up
+   TYPE Archivo expanded 800 for headlines, Archivo for text, Michroma for the panel legends
+   LAYOUT desktop: unit left of centre, callout right with a leader line to the part, section names gather on the left; phone: unit at the left edge, callout beside it */
+:root{color-scheme:dark;--bg:#0c0c0d;--ink:#f1ede4;--soft:#b9b4a9;--dim:#86817a;--birch:#e8e0ce;--birch-ink:#1e1d1b;--led:#ff8a10;--line:#2b2b2e;--rust:#9a4a1f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--led);outline-offset:3px}
+h1,h2,h3{margin:0;font-stretch:125%;font-weight:800;letter-spacing:-.02em;line-height:1.03;text-wrap:balance}
+.gut{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;background:var(--birch);color:var(--birch-ink);font:inherit;font-weight:800;font-stretch:112%;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:#fff}
+.btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.kick{font:400 12px/1.3 Michroma,sans-serif;letter-spacing:.12em;color:var(--led);margin:0 0 12px;text-transform:uppercase}
+
+nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;height:62px;background:linear-gradient(var(--bg) 70%,rgba(12,12,13,0))}
+nav img{width:118px;height:auto}
+nav .links{display:flex;gap:clamp(12px,2.4vw,28px);align-items:center;font-size:15px}
+nav .links a{text-decoration:none;opacity:.8;white-space:nowrap}
+nav .links a:hover,nav .links a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:5px}
+@media(max-width:600px){nav .links .opt{display:none}nav img{width:92px}nav .links{gap:14px;font-size:14px}}
+@media(max-width:600px){nav .links a{padding:12px 0;margin:-12px 0}footer p a{display:inline-block;padding:8px 0}input,select,textarea{font-size:16px}}
+
+/* ---------- the tour ---------- */
+.tour{position:relative;height:calc(var(--n) * 72svh + 100svh)}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(42% 60% at var(--glow,30%) 56%,#202024 0%,#141416 45%,#0c0c0d 100%)}
+.ubox{position:absolute;top:66px}
+.ubox svg{display:block;width:100%;height:100%;overflow:visible}
+.glow{opacity:0;transition:opacity .45s}
+.on>.glow{opacity:1}
+.ptr{transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.beat>.glow{animation:beat .484s infinite}
+.blink>.glow{animation:blink 1s infinite}
+@keyframes beat{0%{opacity:1}55%{opacity:.1}100%{opacity:.1}}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:.15}}
+#uDim{transition:opacity .5s}
+#uHoleR{transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.ring{stroke-opacity:.95;animation:ring 1.6s ease-in-out infinite}
+@keyframes ring{50%{stroke-opacity:.35}}
+.heat,.spill{transition:opacity .8s}
+#lead{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#lead path{fill:none;stroke:var(--birch);stroke-width:1.2;opacity:.75;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .6s .85s}
+#lead circle{fill:var(--led);opacity:0;transition:opacity .3s 1.2s}
+#lead.on path{stroke-dashoffset:0}
+#lead.on circle{opacity:1}
+.card{position:absolute;top:0;left:0;opacity:0;transform:translateY(18px);transition:opacity .4s,transform .5s cubic-bezier(.3,.7,.2,1);pointer-events:none}
+.card.on{opacity:1;pointer-events:auto;transform:none}
+.card.sheet{padding:26px 18px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(to bottom,rgba(12,12,13,0) 0,rgba(12,12,13,.94) 26px,#0c0c0d 60px);box-sizing:border-box}
+.card.sheet h2{font-size:24px;margin-bottom:10px}.card.sheet .kick{margin-bottom:6px}.card.sheet .booth{max-width:300px;margin:0 auto 8px}.card.sheet .inrow{gap:10px}.card.sheet .inlv{width:78px}.card.sheet .inrow p{font-size:14px}.card.sheet .fx{max-height:120px;width:100%}
+@media(max-height:760px){.card.sheet{padding-top:20px}.card.sheet .booth{max-width:250px}.card.sheet .pts li{font-size:13px;line-height:1.35}.card.sheet .pts{gap:3px}.card.sheet h2{font-size:21px}.card.sheet .eras{margin:4px 0 6px}.card.sheet .eras img{height:34px;width:auto}}
+.card h1{font-size:clamp(34px,4.4vw,64px);margin-bottom:14px}
+.card h2{font-size:clamp(26px,2.9vw,42px);margin-bottom:12px}
+.card p{margin:0 0 10px;color:var(--soft)}
+.card p b{color:var(--ink);font-weight:700}
+.card .why{color:var(--ink);border-top:1px solid #34343a;padding-top:10px;margin-top:12px}
+.card .why b{color:var(--led);margin-right:8px}
+.card .now{font-size:15px;color:var(--ink);border-left:2px solid var(--led);padding-left:10px}
+.card .now .say{display:block;color:var(--soft);font-size:14px;margin-top:2px}
+.card .pts{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:7px}.card .pts li{color:var(--soft);display:grid;grid-template-columns:7em 1fr;gap:12px;line-height:1.4}.card .pts b{color:var(--ink);font-weight:700}
+@media(max-width:899px){.card .pts li{font-size:14px;grid-template-columns:1fr;gap:0}.card .pts{gap:5px}}
+.card .scrollhint{display:inline-flex;align-items:center;gap:10px;font:400 12px Michroma,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--birch);text-decoration:none;margin-top:26px;opacity:.85}.card .scrollhint span{display:inline-block;color:var(--led);font-size:16px;animation:bob 1.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(5px)}}
+.card .scrollhint.only{width:48px;height:48px;justify-content:center;border:1.5px solid #3a3a40;border-radius:50%;margin-top:30px;opacity:1}.card .scrollhint.only span{font-size:20px}.card .scrollhint.only:hover{border-color:var(--led)}
+.card .hlogo{display:block;height:clamp(70px,8vw,120px);width:auto;margin:0 0 22px}
+.ubox{transform-origin:0 0;transition:transform .9s cubic-bezier(.45,0,.2,1)}
+.eras{display:flex;gap:12px;margin:12px 0 16px}
+.eras span{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 10px 11px;border:1px solid #3c3c42;border-radius:12px;color:var(--soft);opacity:.5;transition:opacity .35s,border-color .35s,color .35s,transform .5s cubic-bezier(.3,.7,.2,1)}
+.eras img{width:100%;max-width:150px;height:auto;filter:invert(1) hue-rotate(180deg) brightness(1.1)}
+.eras .el{display:block;height:17px;aspect-ratio:449/229;background:currentColor;-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat}
+.eras span.on{opacity:1;border-color:var(--led);color:var(--led);transform:scale(1.08)}
+.booth{display:block;width:100%;max-width:520px;height:auto;margin:4px 0 14px}
+.inrow{display:flex;align-items:center;gap:16px}.inrow p{margin:0}.inlv{width:112px;flex:none;height:auto}
+@media(max-width:899px){.eras{gap:6px;margin:8px 0 12px}.eras span{padding:7px 4px 6px;gap:5px;border-radius:9px}.eras .el{height:12px}.eras span.on{transform:scale(1.06)}.booth{margin:2px 0 10px}}
+@media(min-width:900px) and (max-height:780px){.eras img{max-width:104px}.eras span{padding:8px 8px 7px;gap:5px}.eras{margin:8px 0 10px}}
+.tag{position:absolute;font:400 11px Michroma,sans-serif;letter-spacing:.12em;color:var(--birch);white-space:nowrap;opacity:0;transform:translateX(8px);transition:opacity .5s,transform .5s;display:flex;align-items:center;gap:10px}
+.tag::after{content:"";width:var(--tl,40px);height:1px;background:var(--birch);opacity:.45}
+.tag.on{opacity:.85;transform:none}
+.dots{position:absolute;right:22px;top:50%;transform:translateY(-50%);display:grid;gap:12px}
+.dots button{width:10px;height:10px;border-radius:50%;border:1px solid #6c6a66;background:none;padding:0;cursor:pointer}
+.dots button.on{background:var(--led);border-color:var(--led)}
+.dots button:focus-visible{outline:2px solid var(--led)}
+.preview{position:absolute;right:max(5vw,16px);bottom:14px;font-size:12px;color:var(--dim)}
+@media(max-width:899px){.dots,.tag{display:none}.card h1{font-size:30px}.card h2{font-size:23px}.card p{font-size:15px;line-height:1.5}.card .kick{font-size:10px}.preview{display:none}.card .btn{min-height:44px;padding:0 16px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){.ptr,.glow,.card,#uDim,#uHoleR,#lead path,.tag{transition:none}.beat>.glow,.blink>.glow,.ring{animation:none}}
+.nojs .tour{height:auto}.nojs .stage{position:static;height:auto}.nojs .card{position:static;opacity:1;transform:none;padding:20px max(5vw,16px)}
+
+/* ---------- below the tour ---------- */
+.band{padding-top:clamp(52px,7vw,108px);padding-bottom:clamp(52px,7vw,108px)}
+.birch{background:var(--birch);color:var(--birch-ink)}
+.carts h2{font-size:clamp(40px,6vw,92px);max-width:12em}
+.carts .intro{max-width:34em;margin:0;font-size:18px}
+.chead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:end}.chead h2{margin:0;max-width:none;font-size:clamp(38px,4.7vw,84px);white-space:nowrap}
+@media(max-width:860px){.chead{grid-template-columns:1fr;gap:18px}.chead h2{white-space:normal}}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,44px);margin-top:40px}
+.cart{border-top:2px solid var(--birch-ink);padding-top:14px;display:grid;grid-row:span 7;grid-template-rows:subgrid;align-content:start}
+.cart>*{align-self:start}.cart>svg{align-self:end}
+.cart th,.cart td{white-space:nowrap}.cart td:first-child{white-space:normal}.cart table{table-layout:fixed}.cart th:nth-child(1){width:38%}.cart th:nth-child(2){width:36%}.cart h3{align-self:end}
+.cart svg{width:100%;height:auto;display:block;margin:6px 0 10px}
+.cart .era{font:900 clamp(44px,5vw,72px)/.9 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.03em}
+.cart .era i{font-style:italic}
+.cart h3{font-size:19px;font-stretch:112%;margin:12px 0 4px}
+.cart .yr{font:400 12px Michroma,sans-serif;letter-spacing:.1em;color:var(--rust);margin:0 0 10px}
+.cart table{border-collapse:collapse;width:100%;font-size:clamp(13px,1.05vw,15px)}
+.cart th,.cart td{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid #c4b99f;vertical-align:top}
+.cart thead th{font-weight:700;border-bottom:1.5px solid var(--birch-ink);font-size:13px}
+.cart td:last-child{font-weight:700}
+
+.chead2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.chead2 h2{margin:0;font-size:clamp(28px,3.2vw,46px);white-space:nowrap;max-width:none}
+.chead2 .intro{font-size:16px;max-width:36em;margin:0}
+.eln{display:inline-block;width:2.05em;height:1.04em;background:var(--birch-ink);-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat;vertical-align:middle}
+.labs{margin-top:16px;font-size:14px}.labs summary{cursor:pointer;font:400 12px Michroma,sans-serif;letter-spacing:.1em;color:var(--rust);padding:6px 0}
+.labgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 28px;margin-top:6px}
+.labgrid table{border-collapse:collapse;width:100%}.labgrid th,.labgrid td{text-align:left;padding:5px 8px 5px 0;border-bottom:1px solid #c4b99f}.labgrid td:last-child{font-weight:700}
+.carts .fine{font-size:13px;margin-top:14px;max-width:none}
+/* A: comparison table */
+.cmp{width:100%;border-collapse:collapse;margin-top:26px}
+.cmp th{font:400 11px Michroma,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--rust);text-align:left;padding:0 12px 8px 0;border-bottom:2px solid var(--birch-ink)}
+.cmp td{padding:10px 12px 10px 0;border-bottom:1px solid #c4b99f;vertical-align:middle}
+.cmp .eln{font-size:26px}.cmp td.dr{width:120px}.cmp td.dr svg{width:108px;height:auto;display:block}
+.cmp .nm b{display:block;font-size:17px;font-weight:800}.cmp .nm span{font-size:14px;color:#4a4740}
+.cmp .fg{white-space:nowrap}.cmp .fg .sym{width:52px;height:26px;margin-right:8px}.cmp .fg b{font-weight:800;font-size:15px}
+.cmp .say b{font-weight:800}.cmp .say{font-size:15px}
+/* B: compact cards */
+.cc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-top:26px}
+.cc article{border-top:2px solid var(--birch-ink);padding-top:12px}
+.cc .top{display:flex;justify-content:space-between;align-items:center;gap:12px}.cc .top .eln{font-size:34px}.cc .top svg{width:132px;height:auto;display:block}
+.cc h3{font-size:16px;margin:8px 0 0;font-stretch:112%}.cc .yr{font:400 10px Michroma,sans-serif;letter-spacing:.1em;color:var(--rust);margin:3px 0 8px;text-transform:uppercase}
+.cc .say{font-size:16px;margin:0 0 10px}.cc .say b{font-weight:800}
+.cc ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cc li{font-size:11px;color:#4a4740}.cc li .sym{display:block;width:60px;height:30px;margin-bottom:3px}.cc li b{display:block;font-size:15px;font-weight:800;color:var(--birch-ink)}
+/* C: selector */
+.sel{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,44px);margin-top:26px;border-top:2px solid var(--birch-ink);padding-top:16px;align-items:start}
+.sel .tabs{display:grid;gap:6px}.sel .tabs button{font:inherit;background:none;border:2px solid var(--birch-ink);padding:10px 16px;cursor:pointer;display:flex;align-items:center;gap:12px;text-align:left;color:var(--birch-ink)}
+.sel .tabs button .eln{font-size:24px}.sel .tabs button span{font-size:14px}
+.sel .tabs button[aria-selected=true]{background:var(--birch-ink);color:var(--birch)}.sel .tabs button[aria-selected=true] .eln{background:var(--birch)}
+.sel .pane{display:none;grid-template-columns:200px minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center}.sel .pane.on{display:grid}
+.sel .pane>svg{width:200px;height:auto;display:block}
+.sel .pane h3{font-size:19px;margin:0;font-stretch:112%}.sel .pane .yr{font:400 11px Michroma,sans-serif;letter-spacing:.1em;color:var(--rust);margin:4px 0 8px;text-transform:uppercase}
+.sel .pane .say{font-size:19px;margin:0 0 12px}.sel .pane .say b{font-weight:800}
+.sel .pane ul{list-style:none;margin:0;padding:0;display:flex;gap:28px}.sel .pane li{font-size:12px;color:#4a4740;min-width:96px}.sel .pane li .sym{display:block;width:84px;height:42px;margin-bottom:4px}.sel .pane li b{display:block;font-size:17px;font-weight:800;color:var(--birch-ink)}
+@media(max-width:820px){.chead2{grid-template-columns:1fr;gap:10px}.chead2 h2{white-space:normal}.labgrid{grid-template-columns:1fr}
+ .cmp thead{display:none}.cmp tr{display:grid;grid-template-columns:64px 1fr 1fr 1fr;gap:4px 8px;padding:10px 0;border-bottom:1px solid #c4b99f}.cmp td{border:0;padding:0}.cmp td.dr{display:none}.cmp td.nm,.cmp td.say{grid-column:2/-1}.cmp td.er{grid-row:1/3}.cmp td.fg{grid-row:3}.cmp td.fg:nth-of-type(5){grid-column:1/3}.cmp .fg .sym{display:block;width:44px;height:22px}.cmp td.fg::after{content:attr(data-l);display:block;font-size:11px;color:#4a4740;font-weight:400}.cmp td:nth-child(5){grid-column:1/3!important}.cmp td:nth-child(6){grid-column:3!important}.cmp td:nth-child(7){grid-column:4!important}
+ .cc{grid-template-columns:1fr}.sel{grid-template-columns:1fr}.sel .tabs{grid-template-columns:repeat(3,1fr)}.sel .tabs button span{display:none}.sel .tabs button{justify-content:center;padding:10px 4px}.sel .pane{grid-template-columns:1fr}.sel .pane>svg{width:160px}.sel .pane ul{gap:14px}.sel .pane li .sym{width:64px;height:32px}.sel .pane li{min-width:72px}}
+.carts .fine{font-size:15px;color:#4a4740;max-width:46em;margin-top:30px}
+@media(max-width:860px){.cgrid{grid-template-columns:1fr;row-gap:44px}.cart{display:block}.cart svg{max-width:420px}}
+
+.mixer{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end;border-top:1px solid var(--line)}
+.setups{margin-top:clamp(40px,5vw,72px);border-top:1px solid var(--line);padding-top:28px}
+.sbar{display:flex;justify-content:space-between;align-items:center}.sbar .kick{margin:0}
+.snav{display:flex;gap:10px}.snav button{width:48px;height:48px;border:1.5px solid var(--birch);background:none;color:var(--birch);font-size:20px;cursor:pointer}.snav button:hover{background:var(--birch);color:#0c0c0d}
+.strack{display:grid;margin-top:22px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;margin-left:calc(-1 * max(5vw,16px));margin-right:calc(-1 * max(5vw,16px))}
+.slide{grid-area:1/1;margin:0;width:62%;justify-self:center;--d:0;--drag:0px;transform:translateX(calc(var(--d) * 92% + var(--drag))) scale(.8);opacity:.32;transition:opacity .5s,transform .6s cubic-bezier(.3,.7,.2,1);cursor:pointer}
+.slide.on{transform:translateX(var(--drag)) scale(1);opacity:1;cursor:grab}.slide.jump{transition:none}.strack.dragging .slide{transition:none;cursor:grabbing}
+.slide svg{display:block;width:100%;height:min(34vw,56svh);min-height:150px;overflow:visible;pointer-events:none}
+.slide figcaption{margin:20px auto 0;font-size:17px;color:var(--soft);max-width:36em;text-align:center;transition:opacity .4s}.slide:not(.on) figcaption{opacity:0}.slide figcaption b{color:var(--ink)}
+.sdots{justify-content:center}
+@media(max-width:760px){.slide{width:86%}.slide svg{height:min(56vw,50svh)}.slide figcaption{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.slide{transition:none}}
+.sdots{display:flex;gap:10px;margin-top:18px}.sdots button{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--dim);background:none;padding:0;cursor:pointer}.sdots button.on{background:var(--led);border-color:var(--led)}
+@media(max-width:760px){.sdots{gap:0}.sdots button{width:32px;height:32px;border:0;background:radial-gradient(circle,transparent 0 4px,var(--dim) 4.5px 5.8px,transparent 6.3px)}.sdots button.on{background:radial-gradient(circle,var(--led) 0 5.8px,transparent 6.3px)}}
+.setups .fine{font-size:14px;color:var(--dim);margin-top:18px}
+.mixer h2{font-size:clamp(40px,6.2vw,92px)}
+.mixer ul{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.mixer li{border-top:2px solid var(--birch);padding-top:12px;color:var(--soft)}
+.mixer li b{display:block;font-stretch:112%;font-size:19px;color:var(--ink)}
+@media(max-width:760px){.mixer{grid-template-columns:1fr}}
+
+.plug{max-width:1240px}.plug .road,.plug>.note{max-width:980px}
+.plugtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:clamp(28px,5vw,72px);align-items:start}
+.plugtop{margin-bottom:clamp(28px,4vw,48px)}
+@media(min-width:901px){.plugtop .get{position:sticky;top:84px}}
+@media(max-width:900px){.plugtop{grid-template-columns:1fr}.plugtop .get{order:0}}
+.plug h2{font-size:clamp(34px,4.4vw,60px);margin-bottom:16px}
+.plug p{color:var(--soft);max-width:38em}
+.plug figure{margin:26px 0 0}
+.plug figcaption{font-size:14px;color:var(--dim);margin-top:8px}
+.roadh{margin:40px 0 0;font:400 12px Michroma,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--led)}
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:12px;border-top:1px solid var(--line)}
+.road div{padding:16px 16px 0 0;position:relative}
+.road div::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:#444}
+.road div.now::before{background:var(--led);box-shadow:0 0 12px var(--led)}
+.road b{display:block;font-stretch:112%}
+.road span{font-size:15px;color:var(--soft)}
+.note{font-size:15px;color:var(--dim);margin-top:22px}
+@media(max-width:760px){.road{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}}
+
+.get{padding:clamp(20px,2.4vw,30px);border-radius:10px;scroll-margin-top:90px}
+.get h3{font-size:clamp(24px,2.3vw,32px);font-weight:900;font-stretch:112%;line-height:1.1;margin:0 0 10px}
+.get form{display:grid;gap:12px;margin:4px 0 14px}
+.get .field input{flex:1 1 180px;min-width:0}
+.plug .get p{color:var(--birch-ink)}
+.get .beta{margin:0;font-size:15px}
+.get p{max-width:30em;margin:0 0 14px}
+form{display:grid;gap:16px;align-content:start}
+.lab{font-weight:700}
+.field{display:flex;flex-wrap:wrap;gap:10px}
+input[type=email]{flex:1 1 240px;font:inherit;font-size:17px;padding:12px 14px;border:2px solid var(--birch-ink);background:#f7f3ea;color:var(--birch-ink);border-radius:0}
+.get .btn{background:var(--birch-ink);color:var(--birch)}
+.get .btn:hover{background:#000}
+.os{display:flex;border:2px solid var(--birch-ink);width:max-content}.os[hidden]{display:none}
+.pick{border:0;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:8px}.pick legend{font-weight:700;margin-bottom:8px;padding:0}.pick label{position:relative;cursor:pointer}.pick input{position:absolute;opacity:0;pointer-events:none}.pick span{display:block;padding:9px 14px;border:2px solid var(--birch-ink);font-weight:700}.pick input:checked+span{background:var(--birch-ink);color:var(--birch)}.pick input:focus-visible+span{outline:3px solid var(--led)}
+.os label{padding:9px 18px;cursor:pointer;font-weight:700;position:relative}
+.os input{position:absolute;opacity:0;pointer-events:none}
+.os label:has(input:checked){background:var(--birch-ink);color:var(--birch)}
+.os label:has(input:focus-visible){outline:3px solid var(--led)}
+.tick{display:flex;gap:10px;align-items:flex-start}
+.tick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--birch-ink);flex:none}
+#msg{min-height:1.5em;margin:0;font-weight:700}
+#msg.bad{color:#8f2a10}
+.beta{border-top:2px solid var(--birch-ink);padding-top:14px}
+footer{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between;align-items:flex-start;padding-top:40px;padding-bottom:48px;color:var(--soft);font-size:14.5px}
+footer img{width:140px;height:auto}
+footer p{margin:0;max-width:52em}
+.fx{display:block;width:100%;max-width:440px;height:auto;margin:4px 0 14px;overflow:visible}
+.fx .ph{animation:ph 4s linear infinite}@keyframes ph{from{transform:translateX(0)}to{transform:translateX(438px)}}
+.fx .hm{transform-box:fill-box;transform-origin:bottom;animation:hm 3.2s ease-in-out infinite;animation-delay:var(--d)}@keyframes hm{0%,100%{transform:scaleY(.25)}45%,70%{transform:scaleY(1)}}
+.fx .mt{transform-box:fill-box;transform-origin:left;animation:mt .9s ease-in-out infinite alternate}@keyframes mt{0%{transform:scaleX(.58)}30%{transform:scaleX(.8)}60%{transform:scaleX(.66)}100%{transform:scaleX(.74)}}
+@media(max-width:899px){.fx{margin:2px 0 8px}}
+@media(prefers-reduced-motion:reduce){.fx .ph,.fx .hm,.fx .mt{animation:none}}
+.ex h2{font-size:clamp(40px,6vw,92px)}.ex .intro{color:var(--soft);max-width:40em;margin:18px 0 0;font-size:18px}
+.ex ol{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.ex li{border:1px solid #2e2e33;border-radius:12px;padding:20px 20px 18px;background:#121214}
+.ex .n{font:400 12px Michroma,sans-serif;color:var(--led);margin:0 0 8px;letter-spacing:.12em}
+.ex h3{font-size:24px;margin:0 0 14px}
+.ex dl{margin:0 0 14px;display:grid;gap:6px}.ex dl div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #26262a;padding-bottom:6px}
+.ex dt{font:400 10.5px/1.8 Michroma,sans-serif;letter-spacing:.1em;color:var(--dim)}.ex dd{margin:0;font-weight:800;color:var(--ink);text-align:right}.ex dd small{display:block;font-size:12px;color:var(--led);font-weight:700}
+.ex li p{color:var(--soft);font-size:15.5px;margin:0 0 10px}.ex .for{color:var(--ink);margin:0}.ex .for b{color:var(--led);margin-right:8px}
+.sym{display:inline-block;width:64px;height:32px;vertical-align:middle;color:inherit}.sym svg{width:100%;height:100%;display:block;overflow:visible}
+.symkey{display:flex;flex-wrap:wrap;gap:10px 28px;margin:22px 0 0;font-weight:700;font-size:16px}.symkey span{display:flex;align-items:center;gap:10px}
+.cart .dj{font-size:clamp(19px,1.6vw,23px);font-weight:700;line-height:1.3;margin:4px 0 14px;max-width:18em}
+.syms{list-style:none;margin:0 0 12px;padding:0}.syms li{display:grid;grid-template-columns:72px 1fr auto;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #c4b99f;font-size:16px}.syms li b{font-weight:800}
+.cart details{margin-top:6px;font-size:15px}.cart summary{cursor:pointer;font:400 12px Michroma,sans-serif;letter-spacing:.1em;color:var(--rust);padding:6px 0}.cart details table{margin-top:6px}
+.syms.live{display:flex;gap:24px;margin:2px 0 14px}.syms.live .sym{width:104px;height:52px}.syms.live li{font-size:11px!important;gap:5px!important}.syms.live li{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:0;padding:0;font:400 10px Michroma,sans-serif;letter-spacing:.1em;color:var(--dim);text-transform:uppercase}.syms.live .sym{color:var(--led)}
+.ex .mini{display:inline-flex;gap:2px;margin-right:8px;vertical-align:middle;color:var(--led)}.ex .mini .sym{width:34px;height:17px}
+@media(max-width:899px){.syms.live{gap:8px}.syms.live .sym{width:60px;height:30px}.syms.live li{font-size:9px!important}}
+@media(min-width:900px) and (max-height:780px){.syms.live .sym{width:80px;height:40px}.syms.live{margin-bottom:8px}}
+@media(max-width:860px){.cgrid{grid-template-columns:1fr!important}}
+.ptabs{margin:28px 0 0;max-width:820px}.pbar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+@media(max-width:600px){.pbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * max(5vw,16px)) 12px;padding:0 max(5vw,16px);scroll-snap-type:x proximity}.pbar::-webkit-scrollbar{display:none}.pbar button{flex:none;scroll-snap-align:start}}
+.pbar button{font:400 11px Michroma,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);background:none;border:1px solid #3c3c42;border-radius:99px;padding:8px 14px;cursor:pointer}
+.pbar button[aria-selected=true]{border-color:var(--led);color:var(--led)}
+.ptabs figure{display:none;margin:0}.ptabs figure.on{display:block}.ptabs img{width:100%;height:auto;display:block;border-radius:8px;border:1px solid #2e2e33}
+.ptabs figcaption{font-size:15px;color:var(--soft);margin-top:10px}.pver{font-size:13px;color:var(--dim)!important;margin-top:4px}
+.lp{margin:40px 0 0;border:1px solid #2e2e33;border-radius:14px;background:#121214;padding:22px clamp(16px,3vw,28px) 20px;max-width:980px}
+.lp .kick{margin:0 0 16px}
+.lpbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(14px,2.5vw,26px)}
+.lpplay{width:64px;height:64px;border-radius:50%;border:0;background:var(--birch);color:var(--birch-ink);cursor:pointer;display:grid;place-items:center;padding:0}
+.lpplay:hover{background:#fff}.lpplay svg{width:24px;height:24px}.lpplay .ps,.lpplay.on .pp{display:none}.lpplay.on .ps{display:block}
+.lp.busy .lpplay{animation:lpb 1s ease-in-out infinite}@keyframes lpb{50%{opacity:.55}}
+.lpname{margin:0;font-size:clamp(21px,2.6vw,28px);font-weight:800;font-stretch:118%;line-height:1.15}.lpname span{font:400 12px Michroma,sans-serif;color:var(--led);letter-spacing:.12em;margin-right:10px;vertical-align:middle}
+.lploop{margin:4px 0 0;color:var(--dim);font-size:15px}
+.lpdeck{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;color:var(--ink);cursor:pointer;padding:0;font:400 11px Michroma,sans-serif;letter-spacing:.14em}
+.lpdeck i{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 50% 42%,#3a3a3f,#1b1b1e 70%);box-shadow:inset 0 -3px 0 #0006,0 0 0 2px #2e2e33;position:relative;transition:transform .08s}
+.lpdeck i:after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#3b2612;transition:background .12s,box-shadow .12s}
+.lpdeck.on i:after{background:var(--led);box-shadow:0 0 14px 3px #ff8a1099}
+.lpdeck:active i{transform:scale(.94)}
+.lpdeck b{font:inherit;color:var(--dim);font-size:10px;letter-spacing:.1em;min-width:8.5em;text-align:center}.lpdeck.on b{color:var(--led)}
+.lptrack{height:3px;background:#26262a;border-radius:2px;margin:20px 0 0;overflow:hidden}.lptrack i{display:block;height:100%;background:var(--led);transform-origin:0 50%;transform:scaleX(0)}
+.lpchips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.lpchips button{background:none;border:1px solid #34343a;color:var(--soft);border-radius:999px;padding:8px 14px;font:inherit;font-size:14.5px;cursor:pointer;min-height:40px}
+.lpchips button:hover{color:var(--ink);border-color:#55555c}.lpchips button[aria-pressed=true]{border-color:var(--led);color:var(--ink)}
+.lphear{margin:18px 0 0;color:var(--soft);font-size:16.5px;max-width:46em}.lphear b{color:var(--led);margin-right:8px}
+.lpnote{margin:14px 0 0;color:var(--dim);font-size:14px;max-width:52em}
+.ex .hear{margin:14px 0 0;background:none;border:1px solid #34343a;color:var(--ink);border-radius:999px;padding:7px 14px 7px 12px;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:40px}
+.ex .hear:hover{border-color:var(--led)}.ex .hear svg{width:12px;height:12px;fill:var(--led)}
+@media(max-width:600px){.lpbar{grid-template-columns:auto minmax(0,1fr)}.lpdeck{grid-column:1/-1;flex-direction:row;justify-content:flex-start;gap:14px;border-top:1px solid #26262a;padding-top:14px}.lpdeck b{text-align:left}.lpplay{width:56px;height:56px}}
+
+/* tour lists: clear rows. Desktop: label column + value, thin rule between rows. Phone: small uppercase label above its value. */
+.card .pts{gap:0!important;border-top:1px solid #2c2c31;margin-bottom:14px}
+.card .pts li{padding:9px 0!important;border-bottom:1px solid #2c2c31;align-items:baseline}
+.card .pts b{font-weight:700}
+@media(max-width:899px){
+ .card .pts li{display:block!important;padding:7px 0!important;font-size:14px!important;line-height:1.4!important}
+ .card .pts b{display:block;font:400 10px Michroma,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--led);margin-bottom:3px}
+}
+.card .elead{margin:0 0 2px;color:var(--soft);font-size:15px}.card .elead b{color:var(--ink)}
+.card .enow{border-left:0;padding-left:0;margin:0 0 12px}.card .enow #eraNow{margin:0 0 6px;font:400 12px Michroma,sans-serif;letter-spacing:.08em;color:var(--led)}.card .enow .pts{margin-bottom:0}
+@media(max-width:899px){.card .enow #eraNow{font-size:10px;margin-bottom:2px}.card .elead{display:none}.card .enow .pts li{display:grid!important;grid-template-columns:62px 1fr;gap:8px;padding:6px 0!important}.card .enow .pts b{margin:0;padding-top:3px}.card .enow{margin-bottom:8px}}
+@media(max-width:899px){.card[data-step="2"] .eras img{height:30px;width:auto}.card[data-step="2"] .eras{margin:4px 0 8px}.card[data-step="2"] .syms.live{margin:0}.card[data-step="2"] .syms.live .sym{width:50px;height:25px}.card[data-step="2"] h2{margin-bottom:6px}.card[data-step="2"] .eras span{padding:5px 4px 4px;gap:3px}.card[data-step="2"] .enow .pts li{font-size:13.5px!important;padding:4px 0!important}}
+
+.fsec h2{font-size:clamp(30px,8vw,46px);margin:6px 0 8px;line-height:1.02}.fsec .lede,.carts .intro{font-size:16px;margin:0 0 22px;max-width:34em}
+.optl-x{font:600 13px Arial;background:#ff8a10;color:#000;display:inline-block;padding:4px 10px;border-radius:4px;margin-bottom:12px}
+/* A: needle cards with meters */
+.nc{border-top:2px solid var(--birch-ink);padding:16px 0 18px}.nc .top{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center}
+.nc .eln{font-size:34px}.nc .nm b{display:block;font-size:17px}.nc .nm span{font-size:13px;opacity:.7}
+.nc .dr{grid-column:1/-1;display:none}
+.nc .feel{font-size:20px;margin:12px 0 2px;font-weight:800;font-stretch:112%}.nc .feel span{font-weight:400;font-stretch:100%}
+.nc .use{font-size:14px;margin:0 0 12px}.nc .use b{font:400 10px Michroma;letter-spacing:.12em;color:var(--rust);margin-right:8px}
+.mt{display:grid;grid-template-columns:86px 36px 1fr 64px;align-items:center;gap:8px;padding:5px 0;font-size:13px}
+.mt .ml{font:400 9.5px Michroma;letter-spacing:.1em;text-transform:uppercase}.mt .sym{width:36px;height:18px;color:var(--rust)}
+.mt .mb{height:8px;background:#d6ccb6;border-radius:4px;overflow:hidden}.mt .mb b{display:block;height:100%;background:var(--rust);border-radius:4px}
+.mt .mv{text-align:right;font-weight:700}.mt .mn{display:none}
+/* B: compare by sound */
+.cs{display:grid;gap:14px;margin:6px 0 22px}.csr{border-top:2px solid var(--birch-ink);padding-top:10px}
+.csr h3{display:flex;align-items:center;gap:10px;margin:0 0 6px;font:400 11px Michroma;letter-spacing:.12em;text-transform:uppercase}.csr h3 .sym{width:44px;height:22px;color:var(--rust)}
+.csr h3 em{margin-left:auto;font:400 12px Archivo;letter-spacing:0;text-transform:none;opacity:.7;font-style:normal}
+.bars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:end}
+.bars div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;font-size:12px}
+.bars div b{display:block;width:100%;background:var(--rust);border-radius:3px 3px 0 0}.bars div.z b{background:#c9bfa8}
+.bars div span{font-weight:700}.bars .eln{font-size:15px}
+.nl{border-top:1px solid #c4b99f;padding:10px 0;display:grid;grid-template-columns:52px 1fr;gap:2px 10px}.nl .eln{font-size:22px;grid-row:span 2}.nl b{font-size:15px}.nl p{margin:0;font-size:14px}
+/* C: swipe */
+.sw{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*max(5vw,18px));padding:0 max(5vw,18px) 6px}
+.sw .nc{flex:0 0 84%;scroll-snap-align:start;background:#f1ebdd;border:1px solid #cfc4ab;border-radius:14px;padding:16px}
+.sw .nc .dr{display:block}.sw .nc .dr svg{width:100%;max-width:220px;height:auto;display:block;margin:4px auto 0}
+.swd{display:flex;gap:6px;justify-content:center;margin-top:10px}.swd i{width:8px;height:8px;border-radius:50%;background:#c4b99f}.swd i.on{background:var(--rust)}
+/* dark feature sections */
+.feat{background:var(--bg);color:var(--ink)}.feat .kick{color:var(--led)}
+.fc{border-top:1px solid #2c2c31;padding:14px 0}.fc:last-of-type{border-bottom:1px solid #2c2c31}
+.fc .fh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.fc .fh b{font:400 13px Michroma;letter-spacing:.1em;color:var(--ink)}.fc .fh span{font-size:13px;color:var(--dim)}
+.fc .feel{font-size:19px;font-weight:800;font-stretch:112%;margin:6px 0 2px}.fc .feel span{font-weight:400;font-stretch:100%;color:var(--soft)}
+.fc .use{font-size:14px;color:var(--soft);margin:0}.fc .use b{font:400 10px Michroma;letter-spacing:.12em;color:var(--led);margin-right:8px}
+.fc svg{display:block;width:100%;max-width:360px;height:auto;margin:10px 0 2px}
+.birchf{background:var(--birch);color:var(--birch-ink)}.birchf .fc{border-color:#c4b99f}.birchf .fc .fh b{color:var(--birch-ink)}.birchf .fc .fh span,.birchf .fc .feel span,.birchf .fc .use{color:#4a4740}.birchf .fc .use b{color:var(--rust)}.birchf .kick{color:var(--rust)}
+/* specs */
+.spec dl{margin:0;display:grid;grid-template-columns:1fr}.spec .grp{font:400 10px Michroma;letter-spacing:.14em;text-transform:uppercase;color:var(--led);margin:22px 0 4px}
+.spec .r{display:grid;grid-template-columns:118px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid #2c2c31;font-size:14px}.spec dt{color:var(--dim)}.spec dd{margin:0;color:var(--ink)}
+.spec .fine{color:var(--dim);font-size:12.5px;margin-top:16px}
+
+.sw .nc{flex:0 0 min(84%,420px)}
+@media(min-width:900px){.sw{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;margin:26px 0 0;padding:0}.sw .nc{flex:none}.swd{display:none}.fsec .fcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 32px}.spec .specg{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px}}
+.carts .sw{margin-top:22px;scroll-padding-left:max(5vw,16px)}
+.fsec h2{font-size:clamp(30px,5vw,64px);max-width:14em}.fsec .lede{max-width:40em}
+@media(max-width:899px){.card .pts:not(#eraPts) li{font-size:13.5px!important;line-height:1.38!important;padding:6px 0!important}.card .pts:not(#eraPts) b{display:inline;margin:0 6px 0 0;font-size:9.5px}.card[data-step="1"] .booth{max-width:240px;margin:0 auto 6px;display:block}.card .inrow p{font-size:13.5px}}
+@media(max-width:899px) and (max-height:780px){.card[data-step="1"] .booth{max-width:150px!important;margin:0 auto 2px!important}.card[data-step="1"] .inrow .inlv{width:58px!important}.card[data-step="1"] .inrow{margin-top:2px}.card[data-step="1"] h2{margin-bottom:4px!important}.card[data-step="2"] .eras img{height:24px!important}.card[data-step="2"] .eras .el{height:10px!important}.card[data-step="2"] .syms.live .sym{width:44px!important;height:22px!important}.card[data-step="2"] h2{margin-bottom:4px!important}}
+@media(max-width:899px){.card.hero .skip{display:block;margin:8px 0 0;padding:12px 0}.card.hero .btn{padding:0 16px;white-space:nowrap}}
+@media(max-width:899px){.stage.nounit .ubox,.stage.nounit #tags{opacity:0;transition:opacity .3s}.card[data-step="1"].sheet .booth{max-width:100%!important;width:100%;margin:4px 0 8px!important}#booth1 text{font-size:40px}#booth1 g[font-size="27"] text{font-size:34px}}
+</style>
+<noscript><style>.tour{height:auto}.stage{position:static;height:auto}.card{position:static;opacity:1;transform:none;padding:24px max(5vw,16px)}.ubox,.dots,#lead{display:none}</style></noscript>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MAHA Soundsystems">
+<meta property="og:title" content="DULU DULU DULU · MAHA Soundsystems">
+<meta property="og:description" content="DULU DULU DULU: analogue soul for the digital booth. The needle, the cut, the valve, between two CDJs and the mixer. Free plugin now. A MAHA Soundsystems project, Singapore.">
+<meta property="og:url" content="https://mahasoundsystems.com/dulu/">
+<meta property="og:image" content="https://mahasoundsystems.com/og-dulu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<style>/* R12: 44 px tap areas */.labs summary,.perbox summary,.cart summary{min-height:44px;display:flex;align-items:center}footer p a{display:inline-block;padding:12px 2px;margin:-12px 0}@media(max-width:760px){.sdots button{width:44px!important;height:44px!important}.swd i{width:10px;height:10px}}</style>
+<style>/* R1: Hear it only when the player is on the page */.ex .hear{display:none!important}html.audio .ex .hear{display:inline-flex!important}</style>
+<script>document.addEventListener("DOMContentLoaded",function(){if(document.querySelector('script[src="../dulu/listen.js"]'))document.documentElement.classList.add("audio")})</script>
+<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.card .skip{display:inline-block;margin:18px 0 0 18px;font:400 11px Michroma,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);text-decoration:none;vertical-align:middle;padding:14px 0}.card .skip:hover{color:var(--led)}
+.chap{position:sticky;top:60px;z-index:15;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:10px;padding-bottom:10px;background:rgba(12,12,13,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}.chap::-webkit-scrollbar{display:none}.chap a{flex:none;min-height:36px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid #34343a;border-radius:999px;font:400 10.5px Michroma,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);text-decoration:none}.chap a.on{border-color:var(--led);color:var(--led)}.band{scroll-margin-top:42px}#get{scroll-margin-top:118px}@media(max-width:899px){.band{scroll-margin-top:90px}}</style>
+<style>/* R10 footer */nav .links .nn{display:inline-block;line-height:1}nav .links .nn small{display:block;font-size:9px;opacity:.6;letter-spacing:.06em;margin-top:4px;text-transform:uppercase;white-space:nowrap}nav .links{align-items:flex-start!important}nav .links a{line-height:1!important}nav .links a[aria-current]{text-decoration:none!important;opacity:1!important}nav .links a[aria-current] .nn{color:#ff9a2e}nav .links a:last-child{margin-left:6px}@media(max-width:380px){nav img{width:76px!important}nav .links{gap:8px!important;font-size:12px!important}}nav .links .nn{display:block;letter-spacing:.04em;line-height:1}@media(max-width:600px){nav{flex-wrap:nowrap!important}nav .links{gap:10px!important;font-size:12.5px!important}nav .links .nn small{white-space:normal;width:10.5em;font-size:7.5px;line-height:1.3;margin-top:3px}}footer>p:not(.fl){font-size:12px;line-height:1.6;opacity:.85}footer .fl{display:flex;flex-wrap:wrap;gap:0 16px;margin:8px 0 0}footer .fl a{white-space:nowrap}@media(max-width:600px){footer .fl{gap:0 12px;font-size:14px}}</style>
+<style>/* tour rail: dots + arrows (9 Dec) */
+.rail{position:absolute;right:18px;top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 0;background:rgba(12,12,13,.72);border:1px solid #2b2b2e;border-radius:999px;backdrop-filter:blur(6px)}
+.rail .dots{position:static;transform:none;display:flex;flex-direction:column;gap:0}
+.rail .dots button{width:30px;height:24px;border:0;border-radius:0;background:radial-gradient(circle,transparent 0 3.6px,#6c6a66 4px 5px,transparent 5.5px)}
+.rail .dots button.on{background:radial-gradient(circle,var(--led) 0 5px,transparent 5.5px)}
+.rail .ar{width:30px;height:32px;border:0;background:none;color:var(--ink);font:400 16px/1 system-ui,sans-serif;cursor:pointer;padding:0}
+.rail .ar:disabled{opacity:.25;cursor:default}.rail .ar:hover:not(:disabled){color:var(--led)}
+@media(max-width:899px){.rail{display:flex!important;flex-direction:row;top:64px;right:auto;left:50%;transform:translateX(-50%);padding:0 2px;gap:0}.rail .dots{display:flex!important;flex-direction:row}.rail .dots button{width:20px;height:32px;background:radial-gradient(circle,transparent 0 3px,#6c6a66 3.4px 4.4px,transparent 4.9px)}.rail .dots button.on{background:radial-gradient(circle,var(--led) 0 4.4px,transparent 4.9px)}.rail .ar{width:40px;height:32px;font-size:15px}}
+</style>
+<style>/* phone: bigger needle cards and symbols in step 02 (9 Dec) */
+@media(max-width:899px){.card[data-step="2"] .eras{gap:8px!important;margin:6px 0 10px!important}.card[data-step="2"] .eras span{padding:9px 4px 7px!important;gap:6px!important}.card[data-step="2"] .eras img{height:42px!important;width:auto!important}@media(min-height:860px){.card[data-step="2"] .eras img{height:54px!important}.card[data-step="2"] .eras .el{height:16px!important}.card[data-step="2"] .syms.live .sym{height:56px!important}}.card[data-step="2"] .eras .el{height:14px!important}
+.card[data-step="2"] .syms.live{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px!important;margin:8px 0 0!important}.card[data-step="2"] .syms.live li{font-size:10px!important;align-items:flex-start}.card[data-step="2"] .syms.live .sym{width:100%!important;height:46px!important}.card[data-step="2"] .syms.live .sym svg{width:100%;height:100%}}
+@media(max-width:899px) and (max-height:780px){.card[data-step="2"] .eras img{height:34px!important}.card[data-step="2"] .eras .el{height:12px!important}.card[data-step="2"] .syms.live .sym{height:38px!important}.card[data-step="2"] .eras span{padding:7px 4px 5px!important}}
+</style>
+<style>/* step 02: the three needles side by side (9 Dec) */
+.cmp{display:grid;grid-template-columns:62px repeat(3,minmax(0,1fr));column-gap:6px;margin:6px 0 0;align-items:start}
+.cmp>span{padding:6px 2px;border-top:1px solid #2b2b2e;font-size:13.5px;line-height:1.35;color:var(--soft);transition:opacity .35s,color .35s,background .35s}
+.cmp .rl{font:400 9px Michroma,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--led);padding-top:9px}
+.cmp>span:nth-child(-n+4){border-top:0}
+.cmp .ch{display:flex;flex-direction:column;align-items:center;gap:6px;padding:9px 4px 7px;border:1px solid #3c3c42;border-radius:10px;color:var(--soft)}
+.cmp .ch img{height:44px;width:auto;max-width:100%;filter:invert(1) hue-rotate(180deg) brightness(1.1)}
+.cmp .ch .el{display:block;height:14px;aspect-ratio:449/229;background:currentColor;-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat}
+.cmp .nm{font:400 9.5px/1.4 Michroma,sans-serif;letter-spacing:.04em;color:var(--ink)}
+.cmp .sy{color:var(--led)}.cmp .sym{display:block;width:100%;height:34px}.cmp .sym svg{width:100%;height:100%}
+.cmp:not([data-on="0"])>span:not(.rl){opacity:.45}
+.cmp[data-on="1"] .e1,.cmp[data-on="2"] .e2,.cmp[data-on="3"] .e3{opacity:1!important;color:var(--ink)}
+.cmp[data-on="1"] .ch.e1,.cmp[data-on="2"] .ch.e2,.cmp[data-on="3"] .ch.e3{border-color:var(--led);color:var(--led);background:rgba(255,138,16,.06)}
+.cmp[data-on="1"] .sy.e1,.cmp[data-on="2"] .sy.e2,.cmp[data-on="3"] .sy.e3{color:var(--led)}
+.card[data-step="2"] .enow{font:400 11px Michroma,sans-serif;letter-spacing:.08em;color:var(--led);margin:4px 0 6px;min-height:1.4em}
+@media(max-width:899px){.cmp{grid-template-columns:50px repeat(3,minmax(0,1fr));column-gap:5px}.cmp>span{font-size:12.5px!important;padding:5px 1px}.cmp .rl{font-size:8px;letter-spacing:.06em}.cmp .nm{font-size:8.5px}.cmp .ch img{height:36px}.cmp .ch .el{height:12px}.cmp .sym{height:28px}.card[data-step="2"] .enow{font-size:9.5px}}
+@media(max-width:899px) and (max-height:780px){.cmp .ch img{height:28px}.cmp .sym{height:22px}.cmp>span{padding:3px 1px}}
+</style>
+<style>/* step 02 compare v2 */
+.cmp{grid-template-columns:repeat(3,minmax(0,1fr))!important;column-gap:8px!important}
+.cmp .rl{grid-column:1/-1;border-top:0!important;padding:8px 0 0!important;font-size:9px!important;opacity:1!important}
+.cmp>span.c{border-top:0;padding-top:2px}
+.cmp .ch small{font:400 9px/1.35 Michroma,sans-serif;letter-spacing:.02em;text-align:center;color:inherit}
+@media(max-width:899px){.cmp{column-gap:6px!important}.cmp .rl{font-size:8.5px!important;padding-top:6px!important}.cmp .ch small{font-size:8px}.cmp .ch{padding:7px 3px 6px;gap:4px}}
+</style>
+<style>.cmp .rl em{font:inherit;font-style:normal;color:var(--dim);letter-spacing:.04em;text-transform:none;margin-left:6px}</style>
+<style>.cmp .ch{align-self:stretch}.cmp .sy{display:flex;justify-content:center}.cmp .sym{max-width:90px}@media(max-width:899px) and (max-height:780px){.cmp .ch img{height:24px!important}.cmp .ch small{display:none}.cmp .sym{height:20px!important}.cmp>span.c{font-size:12px!important;line-height:1.3}.cmp .rl{padding-top:4px!important}.card[data-step="2"] h2{font-size:21px!important}}</style>
+<style>@media(max-width:899px) and (max-height:780px){.card[data-step="1"].sheet .booth{max-width:80%!important;margin:2px auto 4px!important;display:block}.card[data-step="1"] .pts li{font-size:12.5px!important;padding:4px 0!important}.card[data-step="1"] .inrow p{font-size:12.5px!important}}</style>
+<style>/* merged tour (9 Dec) */
+.card .slead{color:var(--soft);margin:0 0 6px;font-size:15px}
+.tsu{margin:6px 0 4px}.tsu .strack{margin:0!important;overflow:hidden}.tsu .slide{width:74%}.tsu .slide svg{height:150px!important;min-height:0!important}
+.tsu .slide figcaption{margin:6px auto 0;font-size:12.5px;color:var(--ink)}
+.sbar2{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:2px}.sbar2 button{width:40px;height:36px;border:0;background:none;color:var(--ink);font-size:16px;cursor:pointer}.sbar2 .sdots{margin:0}.sbar2 .snum{font:400 9.5px Michroma,sans-serif;letter-spacing:.1em;color:var(--dim);margin-left:4px}
+.cmp .fv{display:block;text-align:center;font:400 9.5px Michroma,sans-serif;letter-spacing:.04em;font-style:normal;color:var(--soft);margin-top:2px}.cmp .sy{flex-direction:column;align-items:center}
+.card sup{font-size:.75em;color:var(--dim);margin-left:1px}
+.notes{padding-top:28px;padding-bottom:28px;border-top:1px solid var(--line);color:var(--dim);font-size:12.5px;line-height:1.5}.notes ol{margin:0;padding-left:1.4em;display:grid;gap:6px}.notes p{margin:8px 0 0}
+@media(max-width:899px){.tsu .slide{width:80%}.tsu .slide svg{height:104px!important}.card .slead{font-size:13.5px}.cmp .fv{font-size:8.5px}}
+@media(max-width:899px) and (max-height:780px){.tsu .slide svg{height:84px!important}.card .slead{font-size:12.5px;margin-bottom:2px}}
+</style>
+<style>.sbar2 .sdots{display:flex;gap:0}.sbar2 .sdots button{width:28px!important;height:36px!important;border:0!important;border-radius:0;background:radial-gradient(circle,transparent 0 3.4px,var(--dim) 3.8px 4.8px,transparent 5.3px)!important}.sbar2 .sdots button.on{background:radial-gradient(circle,var(--led) 0 4.8px,transparent 5.3px)!important}
+@media(max-width:899px){.tsu .slide svg{height:150px!important}.tsu .slide{width:84%}}@media(max-width:899px) and (max-height:780px){.tsu .slide svg{height:118px!important}}@media(min-width:900px){.tsu .slide svg{height:170px!important}}</style>
+<style>.card[data-step="1"] .tsu{margin:10px 0 0}</style>
+<style>/* N1 menu */nav .links .nn small .sh{display:none}@media(max-width:600px){nav .links .nn small{width:auto!important;white-space:nowrap!important;font-size:10px!important;letter-spacing:.06em!important;line-height:1.2!important}nav .links .nn small .lg{display:none}nav .links .nn small .sh{display:inline}}</style><style>/* N2 chapter bar */nav.chap{top:62px;height:auto;justify-content:flex-start;gap:8px;background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}body:has(#chapters) nav:not(.chap){background:var(--bg)}/* N4 */.get{min-width:0}.get .su{padding:0;background:none;box-shadow:none;max-width:none}.get .su p{max-width:none}.get .su fieldset{grid-template-columns:1fr}.get .su fieldset label{flex-direction:row;align-items:center;padding:12px 44px 12px 12px}/* N7 needles on phones */@media(max-width:899px){.cmp .rl{font-size:11px!important;letter-spacing:.06em!important}.cmp .rl em{font-size:11px}.cmp .ch small{display:block!important;font:500 11px/1.25 Archivo,sans-serif!important;letter-spacing:0}.cmp .fv{font-size:11px!important}.cmp>span.c{font-size:13px!important}.cmp sup{font-size:9px}}</style><style>/* menu size (Alex 10 Dec) */@media(min-width:601px){nav .links{font-size:16.5px!important}nav .links .nn small{font-size:10px!important;margin-top:5px!important}}</style><style>.cmp .e1,.cmp .e2,.cmp .e3{cursor:pointer}.cmp .ch:hover{border-color:var(--led)}</style><style>/* WORN column (Alex 10 Dec): a 4th column, clicked like the needles */
+.cmp{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.cmp .ch.w4{justify-content:center;cursor:pointer}.cmp .wb{width:34px;height:34px}.cmp .wl{opacity:.35}.cmp .wn{font:400 13px Michroma,sans-serif;letter-spacing:.06em;font-style:normal}
+.cmp .wv{display:flex!important;flex-direction:column;align-items:center;gap:1px;font:400 9.5px/1.5 Michroma,sans-serif;letter-spacing:.02em}.cmp .wv b{font-weight:400;white-space:nowrap}
+.cmp .w4{cursor:pointer}
+.cmp:not(.worn)>span.w4{opacity:.45}
+.cmp.worn>span.w4{opacity:1!important;color:var(--ink)}.cmp.worn .ch.w4{border-color:var(--led);color:var(--led);background:rgba(255,138,16,.06)}.cmp.worn .wl{opacity:1}
+.cmp.worn[data-on="1"] .wv .v1,.cmp.worn[data-on="2"] .wv .v2,.cmp.worn[data-on="3"] .wv .v3{color:var(--led)}
+@media(max-width:899px){.cmp{column-gap:4px!important}.cmp>span.wv{font-size:8px!important;line-height:1.45!important}.cmp .wn{font-size:10px}.cmp .wb{width:26px;height:26px}}
+</style><style>/* rows: control icons + lines to the box; section window options (Alex 10 Dec) */
+.pts li.hc{position:relative;padding-left:40px!important}.pts li .ctl{position:absolute;left:0;top:6px;width:28px;height:28px}.pts li .ctl svg{width:100%;height:100%;display:block}
+#lead .rows path{fill:none;stroke:var(--birch);stroke-width:1;opacity:.55}#lead .rows circle{fill:var(--led)}
+#lead .rows{opacity:0;transition:opacity .4s .7s}#lead.on .rows{opacity:1}
+#lead .win{opacity:0;transition:opacity .5s .4s}#lead.on .win{opacity:1}
+#lead .win .dim{fill:#000;opacity:.55}#lead .win .fr{fill:none;stroke:#ff8a10;stroke-width:1.2;opacity:.75}
+#lead .win.wb .fr{stroke:#d8d2c6;opacity:.25}#lead .win .cn{fill:none;stroke:#ff8a10;stroke-width:2.2}
+#lead .win .tb{fill:#ff8a10}#lead .win .tt{font:400 11px Michroma,sans-serif;letter-spacing:.12em;fill:#111}
+</style><style>.slogo{display:block;height:clamp(84px,9vw,140px);width:auto;margin:4px 0 6px}</style><style>@media(min-width:901px){.road{grid-template-columns:repeat(5,minmax(0,1fr))!important}}</style><style>/* booth setups: current one bigger, neighbours peek faded (Alex 10 Dec) */
+.tsu .strack{margin:0 calc(-1 * max(2.4vw,10px))!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%)}
+.tsu .slide{width:70%!important;transform:translateX(calc(var(--d) * 84% + var(--drag))) scale(.66);opacity:.42}
+.tsu .slide.on{transform:translateX(var(--drag)) scale(1);opacity:1;position:relative;z-index:1}
+@media(min-width:900px){.tsu .slide svg{height:205px!important}}
+@media(max-width:899px){.tsu .slide{width:76%!important}.tsu .slide svg{height:168px!important}}
+@media(max-width:899px) and (max-height:780px){.tsu .slide svg{height:132px!important}}
+@media(max-width:899px){.card[data-step="4"] .fx{display:none}}
+@media(max-width:899px){.card .pts:not(#eraPts) li.hc{padding-left:30px!important}.pts li.hc .ctl{width:22px;height:22px;top:5px}}
+</style>
+<style>/* hero scroll cue, more obvious (Alex 10 Dec) */
+.card .scrollhint.only{position:relative;width:64px;height:64px;border:1.5px solid var(--led);margin-top:34px;overflow:visible}
+.card .scrollhint.only span{font-size:26px}
+.card .scrollhint.only::after{content:"";position:absolute;inset:-1.5px;border-radius:50%;border:1.5px solid var(--led);animation:cuePulse 2s ease-out infinite;pointer-events:none}
+.card .scrollhint.only em{position:absolute;left:80px;top:50%;transform:translateY(-50%);font:400 12px Michroma,sans-serif;font-style:normal;letter-spacing:.16em;color:var(--birch);white-space:nowrap}
+@keyframes cuePulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.55);opacity:0}}
+@media(prefers-reduced-motion:reduce){.card .scrollhint.only::after{animation:none}}
+</style>
+<style>/* menu: JOIN THE PLUGIN BETA (Alex 10 Dec) */nav .links .jb span{white-space:nowrap}@media(max-width:600px){nav .links .jb span{display:block;font-size:9.5px;line-height:1.35;letter-spacing:0}}</style>
+<style>/* hero fits the screen height too (Alex 10 Dec) */@media(min-width:900px){.card.hero h1{font-size:clamp(34px,min(4.4vw,6.6vh),64px)}.card.hero .hlogo{height:clamp(64px,min(8vw,12vh),120px);margin-bottom:min(22px,2.4vh)}.card.hero .scrollhint.only{margin-top:min(34px,3.6vh)}}</style>
+<style>/* tour rows: one shared text column in every step (Alex 10 Dec) */
+.pts:has(li.hc) li{position:relative;padding-left:40px!important}
+@media(max-width:899px){.card .pts:not(#eraPts):has(li.hc) li{padding-left:30px!important}}
+</style>
+<style>/* era line bolder (Alex 10 Dec) */
+.card .enow#eraNow,.card #eraNow{font-size:14px!important;letter-spacing:.06em!important;color:#ff9a2e!important;-webkit-text-stroke:.6px currentColor;margin-bottom:8px!important}
+@media(max-width:899px){.card #eraNow{font-size:12px!important;-webkit-text-stroke:.45px currentColor}}
+</style>
+<style>/* preview note: 2 lines, smaller, right edge (Alex 10 Dec) */.preview{right:22px!important;bottom:12px!important;font-size:10.5px!important;line-height:1.4;text-align:right;z-index:3;pointer-events:none}</style>
 </head>
-<body style="background:#0c0c0d;color:#ecebe5;font-family:sans-serif">
-<p>This page has moved to <a style="color:#ff8a10" href="../dulu/">mahasoundsystems.com/dulu/</a>.</p>
+<body>
+<nav class="gut" aria-label="Main">
+ <a href="../"><img src="../maha.png" alt="MAHA soundsystems, home" width="720" height="227"></a>
+ <div class="links"><a href="../deru/"><span class="nn">DERU<small><span class="lg">Soundsystem for intimate rooms</span><span class="sh">Soundsystem</span></small></span></a><a href="../dulu/" aria-current="page"><span class="nn">DULU<small><span class="lg">Analogue soul for the digital booth</span><span class="sh">Booth</span></small></span></a><a href="../about/"><span class="nn">ABOUT</span></a><a href="#plugin"><span class="nn"><b class="jb"><span>JOIN THE</span> <span>PLUGIN BETA</span></b></span></a></div>
+</nav>
+
+<main>
+<section class="tour" id="tour" aria-label="DULU DULU DULU, section by section">
+ <div class="stage" id="stage">
+  <div class="ubox" id="ubox"><svg id="unit" role="img" aria-label="DULU DULU DULU standing upright: two valves under black guard rails at the far end, then the warm and peak lights, the name, WARMTH, DYNAMICS for decks 2 and 1, CARTRIDGE and the two DECK buttons at the DJ's end"></svg></div>
+  <svg id="lead" aria-hidden="true"><path pathLength="1" d=""/><circle r="4"/></svg>
+  <div id="tags" aria-hidden="true"></div>
+
+  <article class="card hero" data-step="0">
+   <img class="hlogo" src="../dulu-word.png" alt="DULU DULU DULU" width="1200" height="1042">
+   <p class="kick">Design preview</p>
+   <h1>Analogue soul for the digital booth.</h1>
+   <p class="hl">The needle, the cut, the valve.<br>Controls for two decks, between your CDJs and mixer.<br>No crackle, no wow, no rumble.<br>Your USB sets, with the weight of vinyl.</p>
+   <a class="scrollhint only" href="#tour" data-go="1" aria-label="Scroll to see how it works"><span aria-hidden="true">↓</span><em>Scroll</em></a>
+  </article>
+  <article class="card" data-step="1">
+   <p class="kick">01 / 05 · IN</p>
+   <h2>Plug in. Press DECK.</h2>
+   <p class="slead">Keep your mixer. DULU sits in the line between each deck and the mixer.</p>
+   <ul class="pts"><li><b>In · out</b>Each CDJ's RCA line out into DULU's rear input. DULU's RCA outputs into the mixer's line inputs.</li><li><b>DECK lit</b>CARTRIDGE, DYNAMICS, WARMTH, then the level lock.</li><li><b>DECK dark</b>Straight through, untouched. If the power cuts or a valve dies, the music keeps playing.</li><li><b>IN LEVEL</b>Rear switch, 0 to +12 dB in 3 dB steps, taken off again at the output. The mixer still sees unity.</li></ul>
+<div class="tsu" aria-roledescription="carousel" aria-label="Three booth setups with DULU DULU DULU">
+    <div class="strack" id="sTrack">
+<figure class="slide on" data-k="cdjx,dulu,a9,cdjx"><svg role="img" aria-label="Top view, to scale: CDJ-3000X, DULU DULU DULU, DJM-A9, CDJ-3000X"></svg><figcaption>Two CDJ-3000X and a DJM-A9.</figcaption></figure>
+<figure class="slide" data-k="cdj,dulu,xone,cdj"><svg role="img" aria-label="Top view, to scale: CDJ-3000, DULU DULU DULU, Xone:96, CDJ-3000"></svg><figcaption>Two CDJ-3000 and an Xone:96.</figcaption></figure>
+<figure class="slide" data-k="cdj,cdjx,dulu,v10,dulu,cdjx,cdj"><svg role="img" aria-label="Top view, to scale: CDJ-3000, CDJ-3000X, DULU DULU DULU, DJM-V10, DULU DULU DULU, CDJ-3000X, CDJ-3000"></svg><figcaption>Four decks, two DULU, a DJM-V10.</figcaption></figure>
+    </div>
+    <div class="sbar2"><button type="button" id="sPrev" aria-label="Previous setup">←</button><div class="sdots" id="sDots"></div><span class="snum"><span id="sNum">1</span> / 3<sup>³</sup></span><button type="button" id="sNext" aria-label="Next setup">→</button></div>
+   </div>
+
+  </article>
+  <article class="card" data-step="2">
+   <p class="kick">02 / 05 · CARTRIDGE</p>
+   <h2>Your files, played like a record.</h2>
+   <p class="now enow" aria-live="polite" id="eraNow">00s · clean, straight through</p>
+   <div class="cmp" id="cmp" data-on="0"><span class="ch e1" data-e="1"><img src="../dulu/needle-90s.svg" alt="" width="96" height="51"><i class="el" style="--m:url(/era-90s.png)"></i><small>Stanton 680HP<sup>¹</sup></small></span><span class="ch e2" data-e="2"><img src="../dulu/needle-80s.svg" alt="" width="96" height="51"><i class="el" style="--m:url(/era-80s.png)"></i><small>Ortofon Concorde Nightclub<sup>¹</sup></small></span><span class="ch e3" data-e="3"><img src="../dulu/needle-70s.svg" alt="" width="96" height="51"><i class="el" style="--m:url(/era-70s.png)"></i><small>Shure SC35C<sup>¹</sup></small></span><span class="ch w4" data-w="1"><svg class="wb" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="20" cy="20" r="9.5" fill="currentColor" opacity=".25"/><circle class="wl" cx="20" cy="20" r="4" fill="currentColor"/></svg><i class="wn">WORN</i><small>Press on top of any era</small></span><span class="rl">Sound</span><span class="c e1">A touch of record. Still bright.</span><span class="c e2">Clearly vinyl. Softer top.</span><span class="c e3">An old record. Dirty on the hats.</span><span class="c w4">The lit era’s flaws pushed 1.5× as far, as on a worn stylus.</span><span class="rl">Use it</span><span class="c e1">Any set. The lightest step.</span><span class="c e2">Music that should sound pressed.</span><span class="c e3">Edits, funk, dug-out finds.</span><span class="c w4">A rougher, older copy. Does nothing at 00s.</span><span class="rl">Stereo separation<sup>²</sup> <em>lower = narrower</em></span><span class="c e1 sy"><i class="sym" data-k="w" data-e="1"></i><em class="fv">30.9 dB</em></span><span class="c e2 sy"><i class="sym" data-k="w" data-e="2"></i><em class="fv">23.0 dB</em></span><span class="c e3 sy"><i class="sym" data-k="w" data-e="3"></i><em class="fv">19.8 dB</em></span><span class="c w4 wv"><b class="v1">90s 25.6 dB</b><b class="v2">80s 17.4 dB</b><b class="v3">70s 14.0 dB</b></span><span class="rl">Top end, 20 kHz<sup>²</sup></span><span class="c e1 sy"><i class="sym" data-k="t" data-e="1"></i><em class="fv">−0.3 dB</em></span><span class="c e2 sy"><i class="sym" data-k="t" data-e="2"></i><em class="fv">−0.9 dB</em></span><span class="c e3 sy"><i class="sym" data-k="t" data-e="3"></i><em class="fv">−1.2 dB</em></span><span class="c w4 wv"><b class="v1">90s −0.7 dB</b><b class="v2">80s −1.6 dB</b><b class="v3">70s −2.2 dB</b></span><span class="rl">Harmonics, 10 kHz<sup>²</sup></span><span class="c e1 sy"><i class="sym" data-k="g" data-e="1"></i><em class="fv">2.6 %</em></span><span class="c e2 sy"><i class="sym" data-k="g" data-e="2"></i><em class="fv">6.7 %</em></span><span class="c e3 sy"><i class="sym" data-k="g" data-e="3"></i><em class="fv">10.0 %</em></span><span class="c w4 wv"><b class="v1">90s 4.9 %</b><b class="v2">80s 13.4 %</b><b class="v3">70s 20.4 %</b></span></div>
+   </article>
+  <article class="card" data-step="3">
+   <p class="kick">03 / 05 · DYNAMICS</p>
+   <h2>Kick for loud, flat masters.</h2>
+   <svg class="fx" viewBox="0 0 440 158" role="img" aria-label="Waveform before and after: the kicks, snares and hats stand taller, the rest stays the same."><text x="0" y="12" fill="#86817a" font-family="Michroma,sans-serif" font-size="11" letter-spacing="1.5">BEFORE</text><path d="M0.0,48.0 L0.0,33.0 L3.4,38.9 L6.9,41.5 L10.3,39.3 L13.8,41.1 L17.2,39.9 L20.6,40.3 L24.1,36.0 L27.5,36.0 L30.9,36.0 L34.4,39.1 L37.8,41.6 L41.2,38.9 L44.7,41.7 L48.1,39.0 L51.6,41.3 L55.0,33.0 L58.4,39.5 L61.9,40.2 L65.3,40.0 L68.8,41.0 L72.2,39.4 L75.6,41.4 L79.1,36.0 L82.5,36.0 L85.9,36.0 L89.4,41.6 L92.8,39.2 L96.2,41.2 L99.7,39.8 L103.1,40.4 L106.6,40.5 L110.0,33.0 L113.4,39.5 L116.9,39.2 L120.3,41.6 L123.8,38.9 L127.2,41.7 L130.6,39.0 L134.1,36.0 L137.5,36.0 L140.9,36.0 L144.4,40.1 L147.8,40.1 L151.2,40.8 L154.7,39.5 L158.1,41.4 L161.6,39.0 L165.0,33.0 L168.4,38.9 L171.9,41.6 L175.3,39.1 L178.8,41.2 L182.2,39.7 L185.6,40.6 L189.1,36.0 L192.5,36.0 L195.9,36.0 L199.4,39.2 L202.8,41.6 L206.2,38.9 L209.7,41.7 L213.1,38.9 L216.6,41.5 L220.0,33.0 L223.4,39.5 L226.9,40.0 L230.3,40.2 L233.8,40.7 L237.2,39.6 L240.6,41.3 L244.1,36.0 L247.5,36.0 L250.9,36.0 L254.4,41.7 L257.8,39.1 L261.2,41.3 L264.7,39.6 L268.1,40.7 L271.6,40.3 L275.0,33.0 L278.4,39.5 L281.9,39.3 L285.3,41.5 L288.8,38.9 L292.2,41.7 L295.6,38.9 L299.1,36.0 L302.5,36.0 L305.9,36.0 L309.4,39.8 L312.8,40.4 L316.2,40.6 L319.7,39.7 L323.1,41.2 L326.6,39.1 L330.0,33.0 L333.4,38.9 L336.9,41.7 L340.3,39.0 L343.8,41.3 L347.2,39.5 L350.6,40.8 L354.1,36.0 L357.5,36.0 L360.9,36.0 L364.4,39.4 L367.8,41.4 L371.2,39.0 L374.7,41.7 L378.1,38.9 L381.6,41.6 L385.0,33.0 L388.4,39.5 L391.9,39.8 L395.3,40.5 L398.8,40.5 L402.2,39.8 L405.6,41.2 L409.1,36.0 L412.5,36.0 L415.9,36.0 L419.4,41.7 L422.8,39.0 L426.2,41.4 L429.7,39.4 L433.1,40.9 L436.6,40.0 L436.6,56.0 L433.1,55.1 L429.7,56.6 L426.2,54.6 L422.8,57.0 L419.4,54.3 L415.9,60.0 L412.5,60.0 L409.1,60.0 L405.6,54.8 L402.2,56.2 L398.8,55.5 L395.3,55.5 L391.9,56.2 L388.4,56.5 L385.0,63.0 L381.6,54.4 L378.1,57.1 L374.7,54.3 L371.2,57.0 L367.8,54.6 L364.4,56.6 L360.9,60.0 L357.5,60.0 L354.1,60.0 L350.6,55.2 L347.2,56.5 L343.8,54.7 L340.3,57.0 L336.9,54.3 L333.4,57.1 L330.0,63.0 L326.6,56.9 L323.1,54.8 L319.7,56.3 L316.2,55.4 L312.8,55.6 L309.4,56.2 L305.9,60.0 L302.5,60.0 L299.1,60.0 L295.6,57.1 L292.2,54.3 L288.8,57.1 L285.3,54.5 L281.9,56.7 L278.4,56.5 L275.0,63.0 L271.6,55.7 L268.1,55.3 L264.7,56.4 L261.2,54.7 L257.8,56.9 L254.4,54.3 L250.9,60.0 L247.5,60.0 L244.1,60.0 L240.6,54.7 L237.2,56.4 L233.8,55.3 L230.3,55.8 L226.9,56.0 L223.4,56.5 L220.0,63.0 L216.6,54.5 L213.1,57.1 L209.7,54.3 L206.2,57.1 L202.8,54.4 L199.4,56.8 L195.9,60.0 L192.5,60.0 L189.1,60.0 L185.6,55.4 L182.2,56.3 L178.8,54.8 L175.3,56.9 L171.9,54.4 L168.4,57.1 L165.0,63.0 L161.6,57.0 L158.1,54.6 L154.7,56.5 L151.2,55.2 L147.8,55.9 L144.4,55.9 L140.9,60.0 L137.5,60.0 L134.1,60.0 L130.6,57.0 L127.2,54.3 L123.8,57.1 L120.3,54.4 L116.9,56.8 L113.4,56.5 L110.0,63.0 L106.6,55.5 L103.1,55.6 L99.7,56.2 L96.2,54.8 L92.8,56.8 L89.4,54.4 L85.9,60.0 L82.5,60.0 L79.1,60.0 L75.6,54.6 L72.2,56.6 L68.8,55.0 L65.3,56.0 L61.9,55.8 L58.4,56.5 L55.0,63.0 L51.6,54.7 L48.1,57.0 L44.7,54.3 L41.2,57.1 L37.8,54.4 L34.4,56.9 L30.9,60.0 L27.5,60.0 L24.1,60.0 L20.6,55.7 L17.2,56.1 L13.8,54.9 L10.3,56.7 L6.9,54.5 L3.4,57.1 L0.0,63.0 Z" fill="#5c5a56"/><text x="0" y="84" fill="#ff8a10" font-family="Michroma,sans-serif" font-size="11" letter-spacing="1.5">AFTER · PEAK LIFT</text><path d="M0.0,130.0 L0.0,101.5 L3.4,113.8 L6.9,120.8 L10.3,121.2 L13.8,123.0 L17.2,121.9 L20.6,122.4 L24.1,111.4 L27.5,111.4 L30.9,111.4 L34.4,121.1 L37.8,123.6 L41.2,120.9 L44.7,123.8 L48.1,121.0 L51.6,123.4 L55.0,101.5 L58.4,113.8 L61.9,120.8 L65.3,122.0 L68.8,122.9 L72.2,121.4 L75.6,123.5 L79.1,111.4 L82.5,111.4 L85.9,111.4 L89.4,123.6 L92.8,121.2 L96.2,123.1 L99.7,121.8 L103.1,122.5 L106.6,122.5 L110.0,101.5 L113.4,113.8 L116.9,120.8 L120.3,123.6 L123.8,120.9 L127.2,123.8 L130.6,121.0 L134.1,111.4 L137.5,111.4 L140.9,111.4 L144.4,122.1 L147.8,122.1 L151.2,122.9 L154.7,121.5 L158.1,123.4 L161.6,121.0 L165.0,101.5 L168.4,113.8 L171.9,120.8 L175.3,121.1 L178.8,123.2 L182.2,121.8 L185.6,122.6 L189.1,111.4 L192.5,111.4 L195.9,111.4 L199.4,121.2 L202.8,123.6 L206.2,120.9 L209.7,123.8 L213.1,121.0 L216.6,123.5 L220.0,101.5 L223.4,113.8 L226.9,120.8 L230.3,122.2 L233.8,122.8 L237.2,121.5 L240.6,123.4 L244.1,111.4 L247.5,111.4 L250.9,111.4 L254.4,123.6 L257.8,121.1 L261.2,123.2 L264.7,121.6 L268.1,122.6 L271.6,122.2 L275.0,101.5 L278.4,113.8 L281.9,120.8 L285.3,123.5 L288.8,120.9 L292.2,123.8 L295.6,120.9 L299.1,111.4 L302.5,111.4 L305.9,111.4 L309.4,121.9 L312.8,122.4 L316.2,122.6 L319.7,121.6 L323.1,123.2 L326.6,121.1 L330.0,101.5 L333.4,113.8 L336.9,120.8 L340.3,121.0 L343.8,123.4 L347.2,121.5 L350.6,122.8 L354.1,111.4 L357.5,111.4 L360.9,111.4 L364.4,121.4 L367.8,123.5 L371.2,121.0 L374.7,123.8 L378.1,120.9 L381.6,123.6 L385.0,101.5 L388.4,113.8 L391.9,120.8 L395.3,122.5 L398.8,122.5 L402.2,121.8 L405.6,123.1 L409.1,111.4 L412.5,111.4 L415.9,111.4 L419.4,123.8 L422.8,121.0 L426.2,123.5 L429.7,121.4 L433.1,122.9 L436.6,122.1 L436.6,137.9 L433.1,137.1 L429.7,138.6 L426.2,136.5 L422.8,139.0 L419.4,136.2 L415.9,148.6 L412.5,148.6 L409.1,148.6 L405.6,136.9 L402.2,138.2 L398.8,137.5 L395.3,137.5 L391.9,139.2 L388.4,146.2 L385.0,158.5 L381.6,136.4 L378.1,139.1 L374.7,136.2 L371.2,139.0 L367.8,136.5 L364.4,138.6 L360.9,148.6 L357.5,148.6 L354.1,148.6 L350.6,137.2 L347.2,138.5 L343.8,136.6 L340.3,139.0 L336.9,139.2 L333.4,146.2 L330.0,158.5 L326.6,138.9 L323.1,136.8 L319.7,138.4 L316.2,137.4 L312.8,137.6 L309.4,138.1 L305.9,148.6 L302.5,148.6 L299.1,148.6 L295.6,139.1 L292.2,136.2 L288.8,139.1 L285.3,136.5 L281.9,139.2 L278.4,146.2 L275.0,158.5 L271.6,137.8 L268.1,137.4 L264.7,138.4 L261.2,136.8 L257.8,138.9 L254.4,136.4 L250.9,148.6 L247.5,148.6 L244.1,148.6 L240.6,136.6 L237.2,138.5 L233.8,137.2 L230.3,137.8 L226.9,139.2 L223.4,146.2 L220.0,158.5 L216.6,136.5 L213.1,139.0 L209.7,136.2 L206.2,139.1 L202.8,136.4 L199.4,138.8 L195.9,148.6 L192.5,148.6 L189.1,148.6 L185.6,137.4 L182.2,138.2 L178.8,136.8 L175.3,138.9 L171.9,139.2 L168.4,146.2 L165.0,158.5 L161.6,139.0 L158.1,136.6 L154.7,138.5 L151.2,137.1 L147.8,137.9 L144.4,137.9 L140.9,148.6 L137.5,148.6 L134.1,148.6 L130.6,139.0 L127.2,136.2 L123.8,139.1 L120.3,136.4 L116.9,139.2 L113.4,146.2 L110.0,158.5 L106.6,137.5 L103.1,137.5 L99.7,138.2 L96.2,136.9 L92.8,138.8 L89.4,136.4 L85.9,148.6 L82.5,148.6 L79.1,148.6 L75.6,136.5 L72.2,138.6 L68.8,137.1 L65.3,138.0 L61.9,139.2 L58.4,146.2 L55.0,158.5 L51.6,136.6 L48.1,139.0 L44.7,136.2 L41.2,139.1 L37.8,136.4 L34.4,138.9 L30.9,148.6 L27.5,148.6 L24.1,148.6 L20.6,137.6 L17.2,138.1 L13.8,137.0 L10.3,138.8 L6.9,139.2 L3.4,146.2 L0.0,158.5 Z" fill="#ff8a10"/><rect class="ph" x="0" y="16" width="2" height="142" fill="#f1ede4" opacity=".7"/></svg>
+   <ul class="pts"><li><b>punch</b>Green, yellow, orange: how far that deck's peaks are lifted.</li><li><b>PEAK LIFT</b>0 to +4.5 dB on transients, mostly kicks, per deck. Fully open at a 7 dB kick rise. For loud, flat masters.</li><li><b>HEAVIER</b>Lift held 185 ms, not 67.5 ms. For four-to-the-floor and deep house.</li><li><b>SNAPPIER</b>Full lift on hats and snares (2 to 8 kHz), not a quarter. For breaks, disco, live drums.</li></ul>
+  </article>
+  <article class="card" data-step="4">
+   <p class="kick">04 / 05 · WARMTH</p>
+   <h2>The warmth of a valve, on every deck.</h2>
+   <svg class="fx" viewBox="0 0 440 140" role="img" aria-label="One note in grey, and in orange the harmonics the valve adds above it: second, third and up, each softer than the last."><text x="440" y="12" fill="#ff8a10" font-family="Michroma,sans-serif" font-size="11" letter-spacing="1.5" text-anchor="end">+ VALVE HARMONICS</text><rect x="0.0" y="22.0" width="34" height="96.0" fill="#5c5a56"/><text x="17.0" y="136" fill="#86817a" font-family="Michroma,sans-serif" font-size="11" letter-spacing="1.5" text-anchor="middle">F</text><rect x="58.0" y="116.1" width="34" height="1.9" fill="#5c5a56"/><rect class="hm" style="--d:0.12s" x="58.0" y="73.8" width="34" height="44.2" fill="#ff8a10"/><text x="75.0" y="136" fill="#86817a" font-family="Michroma,sans-serif" font-size="11" letter-spacing="1.5" text-anchor="middle">2×</text><rect x="116.0" y="117.0" width="34" height="1.0" fill="#5c5a56"/><rect class="hm" style="--d:0.24s" x="116.0" y="89.2" width="34" height="28.8" fill="#ff8a10"/><text x="133.0" y="136" fill="#86817a" font-family="Michroma,sans-serif" font-size="11" letter-spacing="1.5" text-anchor="middle">3×</text><rect x="174.0" y="118.0" width="34" height="0.0" fill="#5c5a56"/><rect class="hm" style="--d:0.36s" x="174.0" y="100.7" width="34" height="17.3" fill="#ff8a10"/><text x="191.0" y="136" fill="#86817a" font-family="Michroma,sans-serif" font-size="11" letter-spacing="1.5" text-anchor="middle">4×</text><rect x="232.0" y="118.0" width="34" height="0.0" fill="#5c5a56"/><rect class="hm" style="--d:0.48s" x="232.0" y="107.4" width="34" height="10.6" fill="#ff8a10"/><text x="249.0" y="136" fill="#86817a" font-family="Michroma,sans-serif" font-size="11" letter-spacing="1.5" text-anchor="middle">5×</text><rect x="290.0" y="118.0" width="34" height="0.0" fill="#5c5a56"/><rect class="hm" style="--d:0.60s" x="290.0" y="111.3" width="34" height="6.7" fill="#ff8a10"/><text x="307.0" y="136" fill="#86817a" font-family="Michroma,sans-serif" font-size="11" letter-spacing="1.5" text-anchor="middle">6×</text><rect x="348.0" y="118.0" width="34" height="0.0" fill="#5c5a56"/><rect class="hm" style="--d:0.72s" x="348.0" y="113.7" width="34" height="4.3" fill="#ff8a10"/><text x="365.0" y="136" fill="#86817a" font-family="Michroma,sans-serif" font-size="11" letter-spacing="1.5" text-anchor="middle">7×</text><rect x="406.0" y="118.0" width="34" height="0.0" fill="#5c5a56"/><rect class="hm" style="--d:0.84s" x="406.0" y="115.1" width="34" height="2.9" fill="#ff8a10"/><text x="423.0" y="136" fill="#86817a" font-family="Michroma,sans-serif" font-size="11" letter-spacing="1.5" text-anchor="middle">8×</text></svg>
+   <ul class="pts"><li><b>Its own valve</b>One 12AU7 dual triode per deck, a triode per channel, on 183 V.</li><li><b>valve tone</b>Green, yellow, orange: how much valve tone is added.</li><li><b>VALVE TONE BLEND</b>Off, then 0 to 500 % of the valve stage's own contribution. 100 % warms a set, 300 % and up colours it.</li><li><b>HOTTER</b>+3 dB into the valve, −3 dB after it. More harmonics, same level.</li><li><b>Built to play out</b>Steel rails guard the valves. They lift out from the top, and a magnetic aluminium cover travels on the rails.</li></ul>
+  </article>
+  <article class="card" data-step="5">
+   <p class="kick">05 / 05 · OUT</p>
+   <h2>Colour, not volume.</h2>
+   <svg class="fx" viewBox="0 0 440 70" role="img" aria-label="Level meters: the output level matches the input level."><defs><linearGradient id="mg"><stop offset="0" stop-color="#3fae5a"/><stop offset=".75" stop-color="#c9b13a"/><stop offset="1" stop-color="#ff8a10"/></linearGradient></defs><text x="0" y="22" fill="#86817a" font-family="Michroma,sans-serif" font-size="11" letter-spacing="1.5">IN</text><rect x="44" y="12" width="396" height="12" rx="2" fill="#1d1d20"/><rect class="mt" x="44" y="12" width="396" height="12" rx="2" fill="url(#mg)"/><text x="0" y="56" fill="#86817a" font-family="Michroma,sans-serif" font-size="11" letter-spacing="1.5">OUT</text><rect x="44" y="46" width="396" height="12" rx="2" fill="#1d1d20"/><rect class="mt" x="44" y="46" width="396" height="12" rx="2" fill="url(#mg)"/></svg>
+   <ul class="pts"><li><b>Level lock</b>Always on. Output loudness within 0.05 LU of the dry deck in simulation: you compare tone, not level.</li><li><b>Peaks</b>The lock follows loudness, not peaks. Kicks keep their lift.</li><li><b>warm</b>Orange flashes while the valves heat, 15 to 45 s. Green when ready. Red: a dead valve, that deck bypasses.</li><li><b>peak</b>Orange: the output limiter is rounding peaks. Red: too hot inside, IN LEVEL too high.</li></ul>
+  </article>
+  <article class="card" data-step="6">
+   <p class="kick">The whole strip</p>
+   <h2>Now hear it on your own tracks.</h2>
+   <p>The box arrives mid to late 2027. Until then, use the plugin on your own tracks: the same model as the box, one deck per instance. VST3 and CLAP, plus AU on Mac. Free.</p>
+   <div class="row"><a class="btn" href="#get">Join the plugin beta</a></div>
+   <a class="scrollhint only" href="#settings" aria-label="Next: where to start"><span aria-hidden="true">↓</span></a>
+  </article>
+
+  <div class="rail" role="navigation" aria-label="Tour steps"><button type="button" class="ar" id="rUp" aria-label="Previous step">↑</button><div class="dots" id="dots"></div><button type="button" class="ar" id="rDn" aria-label="Next step">↓</button></div>
+  <p class="preview">Design preview, drawn from the build spec.<br>Not a photo.</p>
+ </div>
+</section>
+
+<nav class="chap gut" id="chapters" aria-label="On this page"><a href="#tour">Tour</a><a href="#settings">Presets</a><a href="#specs">Specs</a><a href="#plugin">Plugin</a></nav>
+
+
+
+
+
+
+
+
+<section class="band gut ex" id="settings" aria-label="Five example settings">
+ <p class="kick">Five settings to start with</p>
+ <h2>Where to start.</h2>
+ <p class="intro">The same five settings are in the plugin, in the PRESETS tab. Each one says what it does to the sound. They run from the lightest change to the strongest.</p>
+
+ <div class="lp" id="listen" aria-label="Listen to the presets">
+  <p class="kick">Listen: DULU on and off</p>
+  <div class="lpbar">
+   <button type="button" class="lpplay" id="lpPlay" aria-label="Play"><svg class="pp" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l15-8.5z" fill="currentColor"/></svg><svg class="ps" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" fill="currentColor"/></svg></button>
+   <div><p class="lpname"><span id="lpNum">01</span><b id="lpName">Lift a loud master</b></p><p class="lploop" id="lpLoop">Loud techno master, 130 BPM</p></div>
+   <button type="button" class="lpdeck on" id="lpDeck" aria-pressed="true" aria-label="DECK: switch DULU on or off"><i></i><span>DECK</span><b id="lpState">DULU on</b></button>
+  </div>
+  <div class="lptrack" aria-hidden="true"><i id="lpProg"></i></div>
+  <div class="lpchips" role="group" aria-label="Preset"><button type="button" data-p="0" aria-pressed="false">01 Lift a loud master</button><button type="button" data-p="1" aria-pressed="false">02 Club classic</button><button type="button" data-p="2" aria-pressed="false">03 Dusty 70s</button><button type="button" data-p="3" aria-pressed="false">04 Vinyl warm-up</button><button type="button" data-p="4" aria-pressed="false">05 Pure valve</button></div>
+  <p class="lphear"><b>Listen for</b><span id="lpHear"></span></p>
+  <p class="lpnote">Press DECK while the loop plays. Lit is DULU, dark is the original loop. Both play in sync and at the same loudness, as in the plugin, so you hear only what DULU changes. The loops are our own, made for this page, and DULU is recorded straight from the plugin. Headphones or good speakers help.</p>
+ </div>
+ <ol><li><p class="n">01</p><h3>Lift a loud master</h3><dl><div><dt>ERA</dt><dd><span class="mini"><i class="sym" data-k="w" data-e="0"></i><i class="sym" data-k="t" data-e="0"></i><i class="sym" data-k="g" data-e="0"></i></span>00s</dd></div><div><dt>PEAK LIFT</dt><dd>+4.5 <small>HEAVIER</small></dd></div><div><dt>WARMTH</dt><dd>off</dd></div></dl><p>No colour, only lift. The kicks get some of their contrast back on loud, flat masters, while the level lock keeps the loudness where it was.</p><p class="for"><b>For</b>Techno and peak-time tracks that feel flat.</p><button type="button" class="hear" data-p="0"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v10l9-5z"/></svg>Hear it</button></li><li><p class="n">02</p><h3>Club classic</h3><dl><div><dt>ERA</dt><dd><span class="mini"><i class="sym" data-k="w" data-e="2"></i><i class="sym" data-k="t" data-e="2"></i><i class="sym" data-k="g" data-e="2"></i></span>80s</dd></div><div><dt>PEAK LIFT</dt><dd>+2.5 <small>HEAVIER</small></dd></div><div><dt>WARMTH</dt><dd>200 %</dd></div></dl><p>The middle era: clearly vinyl, a more solid centre, a slightly softer top. HEAVIER holds the lift on each kick so it lands with weight. Moderate warmth.</p><p class="for"><b>For</b>House, disco and edits.</p><button type="button" class="hear" data-p="1"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v10l9-5z"/></svg>Hear it</button></li><li><p class="n">03</p><h3>Dusty 70s</h3><dl><div><dt>ERA</dt><dd><span class="mini"><i class="sym" data-k="w" data-e="3"></i><i class="sym" data-k="t" data-e="3"></i><i class="sym" data-k="g" data-e="3"></i></span>70s</dd></div><div><dt>PEAK LIFT</dt><dd>+2 <small>HEAVIER · SNAPPIER</small></dd></div><div><dt>WARMTH</dt><dd>300 %</dd></div></dl><p>The oldest needle: the narrowest stereo, the softest top and a few harmonics on bright hats. HEAVIER and SNAPPIER keep the groove punching under the dust.</p><p class="for"><b>For</b>Funk, breaks, rare grooves.</p><button type="button" class="hear" data-p="2"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v10l9-5z"/></svg>Hear it</button></li><li><p class="n">04</p><h3>Vinyl warm-up</h3><dl><div><dt>ERA</dt><dd><span class="mini"><i class="sym" data-k="w" data-e="1"></i><i class="sym" data-k="t" data-e="1"></i><i class="sym" data-k="g" data-e="1"></i></span>90s</dd></div><div><dt>PEAK LIFT</dt><dd>+3.5</dd></div><div><dt>WARMTH</dt><dd>400 %</dd></div></dl><p>A soft record feel with a thick valve body. The stereo narrows a touch, kicks stand out a little more, and the valve thickens the body of the sound.</p><p class="for"><b>For</b>Openings, deep house, slow builds.</p><button type="button" class="hear" data-p="3"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v10l9-5z"/></svg>Hear it</button></li><li><p class="n">05</p><h3>Pure valve</h3><dl><div><dt>ERA</dt><dd><span class="mini"><i class="sym" data-k="w" data-e="0"></i><i class="sym" data-k="t" data-e="0"></i><i class="sym" data-k="g" data-e="0"></i></span>00s</dd></div><div><dt>PEAK LIFT</dt><dd>0</dd></div><div><dt>WARMTH</dt><dd>500 % · HOTTER</dd></div></dl><p>Only the valve, driven hard: thick, saturated, warm. Nothing else changes. Try it on thin or harsh files, or bring it in for a breakdown and back out for the drop.</p><p class="for"><b>For</b>Thin or harsh files, breakdowns.</p><button type="button" class="hear" data-p="4"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v10l9-5z"/></svg>Hear it</button></li></ol>
+</section>
+
+<section class="band gut feat spec fsec" id="specs" aria-label="Specs"><p class="kick">SPECS</p><h2><img class="slogo" src="../dulu-word.png" alt="DULU DULU DULU" width="1200" height="1042"></h2><p class="lede" style="color:var(--soft)">Design values from build spec 0.3.6. The prototype is not built yet.</p><div class="specg"><div><p class="grp">In use</p><dl><div class="r"><dt>Decks</dt><dd>Two. Per deck: DECK, DYNAMICS, HEAVIER, SNAPPIER. Shared: ERA, WORN, WARMTH, HOTTER.</dd></div><div class="r"><dt>Signal path</dt><dd>Fully analogue audio. A processor only reads the controls and sets the gain cells.</dd></div><div class="r"><dt>Fits</dt><dd>Beside the mixer. 425 mm, as long as the body of a CDJ</dd></div><div class="r"><dt>Level lock</dt><dd>Always on. Loudness within 0.05 LU of the dry deck at every setting tried</dd></div><div class="r"><dt>Bypass</dt><dd>Relay hard bypass, RCA in to RCA out: DECK dark, power off, warm-up, dead valve.</dd></div><div class="r"><dt>Limiter</dt><dd>Output peak limiter, shown by the peak light.</dd></div></dl></div><div><p class="grp">Sound</p><dl><div class="r"><dt>Cartridge</dt><dd>ERA 00s, 90s, 80s, 70s, plus WORN</dd></div><div class="r"><dt>Dynamics</dt><dd>PEAK LIFT 0 to +4.5 dB, HEAVIER, SNAPPIER</dd></div><div class="r"><dt>Warmth</dt><dd>One 12AU7 per deck. Blend 0 to 500 %, HOTTER</dd></div></dl></div><div><p class="grp">Connections</p><dl><div class="r"><dt>Inputs</dt><dd>2 × stereo RCA, line level (CDJ full scale 2 V RMS).</dd></div><div class="r"><dt>Outputs</dt><dd>2 × stereo RCA, line level, to the mixer's line inputs.</dd></div><div class="r"><dt>IN LEVEL</dt><dd>Rear switch: 0, +3, +6, +9, +12 dB</dd></div><div class="r"><dt>USB-C</dt><dd>Firmware updates only</dd></div></dl></div><div><p class="grp">Body</p><dl><div class="r"><dt>Size</dt><dd>425 × 40 × 87.5 mm</dd></div><div class="r"><dt>Build</dt><dd>Folded 2 mm aluminium, matt black, no vents</dd></div><div class="r"><dt>Valve guard</dt><dd>Two steel rails, plus a cover for the case</dd></div><div class="r"><dt>Lights</dt><dd>dulu level, punch 1 and 2, valve tone, warm, peak</dd></div></dl></div><div><p class="grp">Power</p><dl><div class="r"><dt>Supply</dt><dd>24 V DC, 2 A, locking plug</dd></div><div class="r"><dt>Draw</dt><dd>About 14 W (estimate)</dd></div><div class="r"><dt>Comes with</dt><dd>Adapter, two 0.5 m RCA pairs, valve cover, quick card</dd></div></dl></div></div><p class="fine">Figures are from the circuit model and may change on the bench.</p></section>
+
+<section class="band gut" id="plugin" aria-label="Plugin first" style="border-top:1px solid var(--line)">
+ <div class="plug">
+  <div class="plugtop">
+   <div>
+    <h2>Plugin first. Prototype next.</h2>
+    <p>Before the prototype is built, the whole circuit runs as a free plugin (VST3 and CLAP, plus AU on Mac) with one stereo channel. Put it on a channel in your DAW, play your own tracks and decide for yourself.</p>
+  <div class="ptabs"><div class="pbar" role="tablist" aria-label="Plugin screens"><button type="button" role="tab" aria-selected="true" data-t="0">Live sound</button><button type="button" role="tab" aria-selected="false" data-t="1">Presets</button><button type="button" role="tab" aria-selected="false" data-t="2">Cartridges</button><button type="button" role="tab" aria-selected="false" data-t="3">How to use</button><button type="button" role="tab" aria-selected="false" data-t="4">About</button></div><figure class="pt on" data-t="0"><img src="../dulu/plugin-live.jpg" alt="The LIVE SOUND tab: a curve of what DULU changes in your track, or the spectrum in against out, the stereo picture, and what each section is doing in dB." width="950" height="840" loading="lazy"><figcaption>What DULU changes in your track, before and after: stereo separation, top end and harmonics move as you turn the knobs.</figcaption></figure><figure class="pt" data-t="1"><img src="../dulu/plugin-presets.jpg" alt="The PRESETS tab: the five starting settings, each with a LOAD button, and five slots to save your own." width="950" height="840" loading="lazy"><figcaption>The five presets from this page, one click to load, and five slots for your own.</figcaption></figure><figure class="pt" data-t="2"><img src="../dulu/plugin-cartridges.jpg" alt="The CARTRIDGES tab: line drawings of the three cartridges with their figures." width="950" height="840" loading="lazy"><figcaption>The three needles each era is voiced after.</figcaption></figure><figure class="pt" data-t="3"><img src="../dulu/plugin-howto.jpg" alt="The HOW TO USE tab: setup guides for a DAW, rekordbox, two decks and CDJs with a PC." width="950" height="840" loading="lazy"><figcaption>In a DAW, in rekordbox, on two decks, or with CDJs and a PC. Shown: rekordbox.</figcaption></figure><figure class="pt" data-t="4"><img src="../dulu/plugin-about.jpg" alt="The ABOUT tab: what MAHA Soundsystems is, why DULU DULU DULU, and why the settings are what they are." width="950" height="840" loading="lazy"><figcaption>What MAHA is, why DULU, and why the settings are what they are.</figcaption></figure><p class="pver">The plugin, version 0.9.30. Every screen above is in the plugin.</p></div>
+   </div>
+   <div class="get birch" id="get">
+    <div class="su" data-src="dulu" data-pick="plugin"></div>
+    <p class="beta">DJ and want to help test it? We are inviting 20 DJs to a free closed beta. <a href="https://instagram.com/mahasoundsystems"><b>DM @mahasoundsystems</b></a>.</p>
+   </div>
+  </div>
+  <h3 class="roadh">Roadmap</h3>
+  <div class="road">
+   <div class="now"><b>Plugin 0.9.30</b><span>Closed beta with 20 DJs.</span></div>
+   <div><b>Free release</b><span>Windows and Mac, by email.</span></div>
+   <div><b>Prototype</b><span>One hand-built unit on real decks.</span></div>
+   <div><b>Sessions</b><span>Shown and played at listening sessions.</span></div>
+   <div><b>The box</b><span>Mid to late 2027.</span></div>
+  </div>
+  <p class="note">Nothing here is version 1 until the prototype exists. <a href="../log/" style="color:inherit">See the build log</a>.</p>
+  <div class="igm"></div>
+ </div>
+</section>
+
+<section class="notes gut" id="notes" aria-label="Notes">
+ <ol>
+  <li value="1">The decades name the sound, not a release date. 00s is clean: no cartridge model applied. Cartridge names only say what each era is voiced after. Drawings are our own, not the makers' products.</li>
+  <li value="2">DULU figures are from the circuit model with each era set as new. Published figures come from each maker's specifications and from Studio Sound, May 1979: separation over 30 dB (90s), 23 dB (80s), 20 dB (70s, Shure spec); top end 20 Hz to 20 kHz (90s), ±1.5 dB (80s), −1 dB (70s, 1979); harmonics 10 % (70s, 1979), not published for 90s and 80s.</li>
+  <li value="3">Booth setups are our own outline drawings, to scale from each maker's published dimensions.</li>
+ </ol>
+ <p>Trademarks belong to their owners; MAHA is not affiliated with or endorsed by them.</p>
+</section>
+</main>
+
+<footer class="gut">
+ <img src="../maha.png" alt="MAHA soundsystems" width="720" height="227">
+ <p>Design preview: drawn from the build spec, figures from simulation. Not built yet.<br>An independent, non-commercial sound project for music in Singapore. Nothing here is for sale.<br>Designed and built in Singapore.</p>
+ <p class="fl"><a href="../deru/">DERU</a><a href="../dulu/" aria-current="page">DULU</a><a href="../dulu/#plugin">Plugin</a><a href="../about/">About</a><a href="../log/">Log</a><a href="https://instagram.com/mahasoundsystems">Instagram</a></p>
+</footer>
+
+<script>
+// one symbol per sound quality, drawn from the era's value, used everywhere on the page
+(function(){
+const V=[[40,0,0],[30.9,-.3,2.6],[23.0,-.9,6.7],[19.8,-1.2,10.0]];
+const BL='#3f7fc4', RO='#cf5f88';
+function wall(x0,y0,x1,y1,ph){let d='';for(let i=0;i<=14;i++){const t=i/14,x=x0+(x1-x0)*t,y=y0+(y1-y0)*t,w=Math.sin(t*Math.PI*4+ph)*1.5*(1-t*.5);d+=(i?'L':'M')+(x+w).toFixed(1)+' '+y.toFixed(1);}return d;}
+function sym(k,e){
+  const [sep,top,grit]=V[e];
+  if(k==='w'){const s=Math.max(0,Math.min(1,(40-sep)/20.2)),sp=1-s*.55,f=n=>n.toFixed(1);let a='';
+    // needle with left/right sound that closes in as the era gets older, sitting in a 45/45 groove (L blue, R rose)
+    for(let i=1;i<=3;i++){const r=4+i*4.6,an=55*sp*Math.PI/180,a2=an*.22,P=(g,t)=>[32+g*r*Math.sin(t),19-r*Math.cos(t)],l1=P(-1,an),l2=P(-1,a2),r1=P(1,a2),r2=P(1,an),o=(1-i*.2).toFixed(2);
+      a+=`<path d="M${f(l1[0])} ${f(l1[1])}A${r} ${r} 0 0 1 ${f(l2[0])} ${f(l2[1])}" stroke="${BL}" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="${o}"/><path d="M${f(r1[0])} ${f(r1[1])}A${r} ${r} 0 0 1 ${f(r2[0])} ${f(r2[1])}" stroke="${RO}" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="${o}"/>`;}
+    return `<svg viewBox="0 0 64 32">${a}<path d="M2 26H25L32 31L39 26H62" fill="none" stroke="currentColor" stroke-width="1" opacity=".45"/><path d="M25 26L32 31" stroke="${BL}" stroke-width="1.8"/><path d="M32 31L39 26" stroke="${RO}" stroke-width="1.8"/><path d="M30.2 11h3.6l-1.1 17.5a.7.7 0 0 1-1.4 0z" fill="currentColor"/></svg>`;}
+  if(k==='t'){const kf=Math.abs(top)/1.2*.62;let p='';
+    for(let i=0;i<9;i++){const x=4+i*7,h=23*(1-kf*Math.pow(i/8,1.3));p+=`<path d="M${x-2.6} 29L${x} ${(29-h).toFixed(1)}L${x+2.6} 29Z" fill="currentColor" opacity="${i/8>0.01&&kf>0?(1-kf*.5*(i/8)).toFixed(2):1}"/>`;}
+    return `<svg viewBox="0 0 64 32"><path d="M1 29.5H63" stroke="currentColor" stroke-width="1" opacity=".4"/>${p}</svg>`;}
+  const a=grit/10*.8;let b=`<rect x="3" y="5" width="8" height="24" rx="1.5" fill="currentColor" opacity=".38"/>`;
+  for(let j=0;j<6;j++){const x=15+j*8,h=24*a*Math.pow(.72,j);
+    b+=`<rect x="${x}" y="5" width="6" height="24" rx="1" fill="none" stroke="currentColor" stroke-width=".9" opacity=".3"/>`;
+    if(h>.4)b+=`<rect x="${x}" y="${(29-h).toFixed(1)}" width="6" height="${h.toFixed(1)}" rx="1" fill="currentColor"/>`;}
+  return `<svg viewBox="0 0 64 32">${b}</svg>`;
+}
+window.SYM=sym;
+window.drawSyms=function(root){(root||document).querySelectorAll('.sym').forEach(el=>{el.innerHTML=sym(el.dataset.k,+el.dataset.e);});};
+drawSyms();
+})();
+</script>
+<script>
+{const sw=document.getElementById('cSw'),dots=[...document.querySelectorAll('#cDots i')];
+if(sw)sw.addEventListener('scroll',()=>{const cs=[...sw.children];let k=0,best=1e9;cs.forEach((c,j)=>{const d=Math.abs(c.getBoundingClientRect().left-sw.getBoundingClientRect().left);if(d<best){best=d;k=j;}});dots.forEach((d,j)=>d.classList.toggle('on',j===k));},{passive:true});}
+</script>
+<script src="../signup.js"></script><script src="../ig.js"></script><script src="../unit.js"></script>
+<script src="../booths.js"></script>
+<script src="../dulu/listen.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const stage = $('stage'), tour = $('tour'), ubox = $('ubox'), svg = $('unit'), lead = $('lead'), tagsEl = $('tags');
+const U = DULU.draw(svg), base = DULU.base;
+const VIEW = DULU.VIEW;
+const cards = [...document.querySelectorAll('.card')];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// each step: the band of the strip it lights (mm from the far end), rings round its parts, where the leader points, and its moves
+const STEPS = [
+  {t: [[0, {...base}], [500, {d1: 1}], [950, {d2: 1}], [1500, {era: 2, dyn1: 3, dyn2: 2.5, beat: 1}], [2100, {warm: 300}], [2700, {hv1: 1}]]},
+  {band: [388, 427], full: 1, rings: [[11.2, 404, 7.6], [28.8, 404, 7.6]], at: [28.8, 404, 7.6], tag: ['IN · DECK', 404],
+   t: [[0, {...base}], [650, {d1: 1}], [1300, {d2: 1}]]},
+  {band: [313, 389], rings: [[14.2, 337.4, 12.4], [9.8, 376.2, 4.6], [9.8, 323, 3.4]], at: [14.2, 337.4, 12.4], tag: ['CARTRIDGE', 345],
+   scrub: 1, t: [[0, {...base, d1: 1, d2: 1}]]},
+  {band: [174, 313], rings: [[14.2, 265.7, 12.4], [24, 201.7, 12.4]], at: [24, 201.7, 12.4], tag: ['DYNAMICS', 240], zf: 1.4,
+   t: [[0, {d1: 1, d2: 1, era: 3, worn: 1, beat: 1, dyn1: 0, dyn2: 0, hv1: 0, hv2: 0, sn1: 0, sn2: 0}], [450, {dyn1: 3, dyn2: 3}], [1400, {dyn1: 4.5}], [2200, {hv1: 1}], [3000, {sn2: 1}]]},
+  {band: [-4, 174], rings: [[18.2, 44.5, 29], [19, 130.8, 15], [30.2, 162.1, 4.6], [6.2, 112.6, 3.4]], at: [19, 130.8, 15], tag: ['WARMTH', 135], minZ: .8,  // warmth + valves in one step (Alex 10 Dec)
+   t: [[0, {d1: 1, d2: 1, beat: 0, hot: 0, warm: 0}], [450, {warm: 150}], [1200, {warm: 300}], [2100, {warm: 500}], [2900, {hot: 1}]]},
+  {band: [74, 106], rings: [[14.1, 81.5, 3.8], [25.9, 81.5, 3.8]], at: [25.9, 81.5, 3.8], tag: ['OUT', 84],
+   t: [[0, {d1: 1, d2: 1, warm: 400, hot: 0, warmOk: 'wait', peak: 0}], [1700, {warmOk: 1}], [2500, {peak: 1}], [3300, {peak: 0}], [4100, {peak: 1}], [4500, {peak: 0}]]},
+  {t: [[0, {...base, d1: 1, d2: 1, era: 3, dyn1: 2, dyn2: 2, warm: 300, beat: 1}], [600, {hv1: 1}], [1000, {sn1: 1}], [1400, {hv2: 1}], [1800, {sn2: 1}]]}
+];
+const N = STEPS.length;
+// a step with scrub takes four steps' worth of scrolling: the scroll itself turns ERA, one needle at a time
+const WT = STEPS.map(s => s.scrub ? 4 : 1), ST = WT.map((w, i) => WT.slice(0, i).reduce((a, b) => a + b, 0)), TOT = ST[N - 1] + WT[N - 1];
+tour.style.setProperty('--n', TOT);
+
+// tags for the sections already explained (desktop)
+STEPS.forEach((s, i) => { if (s.tag) { const e = document.createElement('div'); e.className = 'tag'; e.textContent = s.tag[0]; e.dataset.i = i; tagsEl.appendChild(e); } });
+const tagEls = [...tagsEl.children];
+// jump dots
+STEPS.forEach((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', i ? (s.tag ? s.tag[0] : 'The whole strip') : 'Start'); b.onclick = () => goTo(i); $('dots').appendChild(b); });
+const dots = [...$('dots').children];
+const rUp = $('rUp'), rDn = $('rDn');
+// re-place the active card when its content changes height (needle text, symbols)
+if (window.ResizeObserver) { const ro = new ResizeObserver(() => { if (active >= 0 && L.vw) place(); }); cards.forEach(c => ro.observe(c)); }
+rUp.onclick = () => { if (active > 0) goTo(active - 1); };
+rDn.onclick = () => { if (active < N - 1) goTo(active + 1); else document.getElementById('settings').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); };
+
+let L = {}; // layout
+function layout() {
+  const vw = stage.clientWidth, vh = stage.clientHeight, desk = vw >= 900;
+  const top = desk ? 70 : 110, uh = vh - top - (desk ? 18 : 10), uw = uh * VIEW[2] / VIEW[3];
+  const ux = desk ? Math.max(170, Math.round(vw * .3 - uw / 2)) : Math.round(Math.max(16, vw * .05));
+  const ZM = desk ? 2.4 : 1.35;
+  const cl = desk ? ux + uw * ZM + 56 : ux + uw * ZM + 8;
+  const cw = desk ? Math.min(520, vw - cl - Math.max(vw * .05 + 30, 50)) : vw - cl - 12;
+  Object.assign(ubox.style, {left: ux + 'px', top: top + 'px', width: uw + 'px', height: uh + 'px'});
+  stage.style.setProperty('--glow', ((ux + uw * .4) / vw * 100).toFixed(1) + '%');
+  cards.forEach(c => { c.style.left = cl + 'px'; c.style.width = cw + 'px'; });
+  lead.setAttribute('viewBox', `0 0 ${vw} ${vh}`);
+  L = {vw, vh, desk, top, uh, uw, ux, cl, cw, k: uh / VIEW[3], Z: L.Z || 1, oy: L.oy || 0};
+  // tags sit left of the strip at their section's height
+  tagEls.forEach(e => { const y = toScreen(0, STEPS[e.dataset.i].tag[1])[1]; e.style.top = (y - 7) + 'px'; e.style.right = (vw - toScreen(0, 0)[0] + 8) + 'px'; e.style.setProperty('--tl', '34px'); });
+  zoom(); place(true);
+}
+const toScreen = (x, y) => [L.ux + (L.ox || 0) + (x - VIEW[0]) * L.k * L.Z, L.top + L.oy + (y - VIEW[1]) * L.k * L.Z];
+// zoom: the whole unit on the first and last step, close on the section in between
+const PADT = -1.5, PADB = 8;  // window margin round each section, in strip units (title kept clear)
+function zoom() {
+  const s = STEPS[active] || {};
+  if (!L.desk && s.band && L.mz) { L.Z = L.mz.Z; L.oy = L.mz.oy; L.ox = L.mz.ox; }
+  else if (!s.band) { L.Z = 1; L.oy = 0; L.ox = 0; }
+  else {
+    // Alex 10 Dec: closer than 2.4, but the whole window (section + its title + margin) always fits
+    const bh = (s.band[1] - s.band[0] + PADT + PADB) * L.k;
+    L.Z = L.desk ? Math.min(2.85, (L.vh - L.top - 56) / bh) : 1.35;
+    const mid = (s.band[0] - PADT + s.band[1] + PADB) / 2;
+    let oy = L.vh / 2 - L.top - (mid - VIEW[1]) * L.k * L.Z;
+    L.oy = Math.min(0, Math.max(L.vh - (L.desk ? 18 : 10) - L.top - L.uh * L.Z, oy)); L.ox = 0;
+  }
+  ubox.style.transform = `translate(${L.ox || 0}px, ${L.oy}px) scale(${L.Z})`;
+  tagEls.forEach(e => { const y = toScreen(0, STEPS[e.dataset.i].tag[1])[1]; e.style.top = (y - 7) + 'px'; });
+}
+
+
+// each explanation row: its control drawn again beside it, and a line to it on the box (Alex 10 Dec)
+const D1 = [14.2, 265.7], D2 = [24, 201.7];
+const ROWS = {1: [[0, 0], ['btn1', [[28.8, 404]]], ['btn0', [[28.8, 404]]], [0, 0]],
+  3: [['led3', [[30.2, 184.9]]], ['dial', [[...D2, 12.4]]], ['btn1', [[30.2, 228.8]]], ['btn1', [[30.2, 236.1]]]],
+  4: [['valve', [[18.2, 44.5, 29]]], ['led3', [[6.2, 112.6]]], ['dial', [[19, 130.8, 15]]], ['btn1', [[30.2, 162.1]]], [0, 0]],
+  5: [[0, 0], [0, 0], ['ledg', [[14.1, 81.5]]], ['ledo', [[25.9, 81.5]]]]};
+function ctlIcon(k) {
+  const ring = '<circle cx="12" cy="12" r="10.5" fill="none" stroke="#ff8a10" stroke-width="1.3"/>';
+  if (k === 'dial') return `<svg viewBox="0 0 24 24">${ring}<circle cx="12" cy="12" r="7.5" fill="#2a2a2e" stroke="#55555c"/><path d="M12 12L16.6 7.6" stroke="#f3eee2" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+  if (k === 'btn1' || k === 'btn0') return `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="#1d1d20" stroke="#5a5a60" stroke-width="1.4"/>${k === 'btn1' ? '<circle cx="12" cy="12" r="5" fill="#ff8a10"/><circle cx="12" cy="12" r="9.5" fill="none" stroke="#ff8a10" stroke-opacity=".45" stroke-width="2"/>' : '<circle cx="12" cy="12" r="5" fill="#2e2e32"/>'}</svg>`;
+  if (k === 'led3') return '<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="3.4" fill="#3fdc6b"/><circle cx="12" cy="12" r="3.4" fill="#ffd23a"/><circle cx="19" cy="12" r="3.4" fill="#ff8a10"/></svg>';
+  if (k === 'ledg' || k === 'ledo') { const c = k === 'ledg' ? '#3fdc6b' : '#ff8a10'; return `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="${c}" opacity=".22"/><circle cx="12" cy="12" r="4.6" fill="${c}"/></svg>`; }
+  if (k === 'valve') return '<svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="17" rx="5" fill="none" stroke="#d8d2c6" stroke-width="1.3"/><path d="M9.5 9h5M9.5 12h5" stroke="#ff8a10" stroke-width="1.3"/><path d="M8 21.5h8" stroke="#d8d2c6" stroke-width="1.3"/></svg>';
+  return '';
+}
+Object.entries(ROWS).forEach(([i, rows]) => { const lis = cards[i].querySelectorAll('.pts li'); rows.forEach(([k], j) => { if (k && lis[j]) { const e = document.createElement('i'); e.className = 'ctl'; e.innerHTML = ctlIcon(k); lis[j].classList.add('hc'); lis[j].prepend(e); } }); });
+const WMODE = (new URLSearchParams(location.search).get('w') || 'a');
+const NS = 'http://www.w3.org/2000/svg', rowG = document.createElementNS(NS, 'g'), winG = document.createElementNS(NS, 'g');
+rowG.setAttribute('class', 'rows'); winG.setAttribute('class', 'win w' + WMODE); lead.prepend(winG); lead.appendChild(rowG);
+function drawRows(s, c, y) {
+  rowG.innerHTML = ''; winG.innerHTML = '';
+  if (!L.desk || !s.band) return false;
+  // the window round the section, its title included
+  const [x0, y0] = toScreen(-3, s.band[0] - PADT), [x1, y1] = toScreen(43, s.band[1] + PADB), vw = L.vw, vh = L.vh;
+  const R = `M${x0} ${y0}H${x1}V${y1}H${x0}Z`;
+  if (WMODE === 'a') winG.innerHTML = `<path class="dim" fill-rule="evenodd" d="M0 0H${vw}V${vh}H0Z ${R}"/><path class="fr" d="${R}"/>`;
+  else if (WMODE === 'b') winG.innerHTML = `<path class="fr" d="${R}"/>` + [[x0, y0, 1, 1], [x1, y0, -1, 1], [x0, y1, 1, -1], [x1, y1, -1, -1]].map(([x, yy, a, b]) => `<path class="cn" d="M${x + 16 * a} ${yy}H${x}V${yy + 16 * b}"/>`).join('');
+  else if (WMODE === 'c') { winG.innerHTML = `<path class="dim" fill-rule="evenodd" d="M0 0H${vw}V${vh}H0Z ${R}"/><path class="fr" d="${R}"/><rect class="tb" x="${x0}" y="${y0 - 22}" width="${x1 - x0}" height="22"/><text class="tt" x="${x0 + 10}" y="${y0 - 7}">${(s.tag || [''])[0]}</text>`; }
+  const rows = ROWS[active]; if (!rows) return false;
+  const lis = [...c.querySelectorAll('.pts li')], sx = L.cl - 14; let html = '', any = 0;
+  rows.forEach(([k, tg], j) => { if (!tg || !lis[j]) return; any = 1;
+    const b = lis[j].querySelector('b') || lis[j], r = b.getBoundingClientRect(), sy = r.top + r.height / 2, kx = Math.max(x1 + 14, sx - 36);
+    tg.forEach(([mx, my, mr]) => { let [tx, ty] = toScreen(mx, my);
+      if (mr) { const rs = mr * L.k * L.Z, dx = kx - tx, dy = sy - ty, d = Math.hypot(dx, dy) || 1; tx += dx / d * rs; ty += dy / d * rs; }  /* knobs: dot on the ring (Alex 10 Dec) */ html += `<path d="M${sx} ${sy}H${kx}L${tx} ${ty}"/><circle cx="${tx}" cy="${ty}" r="3.2"/>`; });
+  });
+  rowG.innerHTML = html; return !!any;
+}
+let active = -1, timers = [];
+function place(now) {
+  if (active < 0) return;
+  const s = STEPS[active], c = cards[active];
+  const mob = !L.desk && !!s.band;
+  c.classList.toggle('sheet', mob);
+  c.style.left = (mob ? 0 : L.cl) + 'px'; c.style.width = (mob ? L.vw : L.cw) + 'px';
+  const heroD = L.desk && active === 0;  // hero: centred in the space beside the strip (Alex 10 Dec)
+  if (heroD) { const sr = L.ux + L.uw, w = Math.min(640, L.vw - sr - 160); c.style.width = w + 'px'; c.style.left = Math.round(sr + (L.vw - 70 - sr - w) / 2) + 'px'; }
+  const h = c.offsetHeight;
+  stage.classList.toggle('nounit', mob && !!s.full);
+  if (mob && s.full) {
+    // phone, wiring step: the booth drawing is the picture, full width; the strip steps aside
+    c.style.top = Math.max(L.top + 2, Math.round(L.top + (L.vh - L.top - h) / 2)) + 'px';
+    L.mz = {Z: 1, ox: 0, oy: 0}; zoom(); lead.classList.remove('on');
+    return;
+  }
+  if (mob) {
+    const y = Math.max(L.top + 80, L.vh - h);
+    c.style.top = y + 'px';
+    const area = y - L.top - 12, bh = (s.band[1] - s.band[0] + PADT + PADB) * L.k;
+    const Z = Math.min(4.1, Math.max(s.minZ || 1.3, Math.min(3.9, area * .95 / bh, L.vw * .7 / L.uw)) * (s.zf || 1));
+    const mid = (s.band[0] - PADT + s.band[1] + PADB) / 2;
+    L.mz = {Z, ox: L.vw / 2 - L.ux - L.uw * Z / 2, oy: L.top + 6 + area / 2 - L.top - (mid - VIEW[1]) * L.k * Z};
+    zoom(); lead.classList.remove('on');
+    return;
+  }
+  L.mz = null;
+  let y;
+  if (!s.at) y = L.desk ? (heroD ? L.top + (L.vh - L.top - h) / 2 : (L.vh - h) / 2 + 10) : Math.max(L.top + 16, Math.round((L.vh + L.top - h) / 2));
+  else y = toScreen(0, (s.band[0] + s.band[1]) / 2)[1] - h / 2;
+  y = Math.max(L.top + 4, Math.min(L.vh - h - (heroD ? 16 : L.desk ? 120 : 40), y));
+  c.style.top = y + 'px';
+  const p = lead.querySelector('path'), dot = lead.querySelector('circle');
+  const many = drawRows(s, c, y);
+  if (s.at && !many) {
+    const [tx, ty] = s.scrub ? toScreen(...eraDot(eraNowIdx)) : toScreen(s.at[0] + s.at[2] * .964, s.at[1] - s.at[2] * .268), sx = L.cl - 14, sy = y + (L.desk ? 30 : 22);
+    const kx = Math.max(tx + 14, sx - (L.desk ? 40 : 6));
+    p.setAttribute('d', `M${sx} ${sy}H${kx}L${tx} ${ty}`); dot.setAttribute('cx', tx); dot.setAttribute('cy', ty);
+    lead.classList.add('on');
+  } else if (many) { p.setAttribute('d', ''); dot.setAttribute('cx', -99); lead.classList.add('on'); } else lead.classList.remove('on');
+}
+function go(i) {
+  if (i === active) return;
+  active = i; timers.forEach(clearTimeout); timers = [];
+  const s = STEPS[i];
+  cards.forEach((c, k) => { c.classList.toggle('on', k === i); c.setAttribute('aria-hidden', k === i ? 'false' : 'true'); c.inert = k !== i; });
+  dots.forEach((d, k) => { d.classList.toggle('on', k === i); d.setAttribute('aria-current', k === i ? 'step' : 'false'); });
+  rUp.disabled = i === 0;
+  tagEls.forEach(e => e.classList.toggle('on', +e.dataset.i < i || i === N - 1));
+  lead.classList.remove('on');
+  U.spot(s.band || null); U.rings(s.rings);
+  if (s.scrub) { eraLine(U.apply(s.t[0][1])); sub = -1; }
+  else for (const [ms, st] of s.t) timers.push(setTimeout(() => { const c = U.apply(st); eraLine(c); }, reduce ? 0 : ms));
+  if (L.desk) { zoom(); requestAnimationFrame(() => place()); } else { L.mz = null; requestAnimationFrame(() => { place(); if (!(STEPS[active] || {}).band) zoom(); }); }
+}
+const ERA_TXT = [['Cartridge model bypassed.', 'Hear what each needle adds.'], ['A touch of record. Still bright.', 'Any set. The lightest step.'], ['Clearly vinyl. Softer top.', 'Music that should sound pressed.'], ['An old record. Dirty on the hats.', 'Edits, funk, dug-out finds.']];
+const eraNow = $('eraNow'), cmp = $('cmp');
+cmp.querySelectorAll('.sym').forEach(el => el.innerHTML = SYM(el.dataset.k, +el.dataset.e));
+// ERA: the leader ends just after the chosen era's name ("90s" + dot), and moves with it (Alex 10 Dec)
+let eraNowIdx = 0;
+function eraDot(i) { const a = [45, 75, 105, 135][i] * Math.PI / 180, ex = 15.1 + 12.9 * Math.sin(a), ey = 338.8 - 12.9 * Math.cos(a); return [ex + 7.1, ey + (i - 1.5) * .35]; }
+function eraLine(c) {
+  if (c.era !== eraNowIdx) { eraNowIdx = c.era; if (active >= 0 && STEPS[active].scrub) place(); }
+  const nm = ['clean, model bypassed', 'Stanton 680HP', 'Ortofon Concorde Nightclub', 'Shure SC35C'][c.era];
+  eraNow.textContent = (c.era ? ['', '90s', '80s', '70s'][c.era] : '00s') + (c.worn && c.era ? ' WORN · ' + nm + ', pushed 1.5× as far' : ' · ' + nm);
+  cmp.dataset.on = c.era; cmp.classList.toggle('worn', !!(c.worn && c.era));
+}
+// the cartridge step, driven by the scroll: 00s, 90s, 80s, 70s, then WORN
+let sub = -1, wornOn = 0;
+function scrub(f) {
+  const k = f < .2 ? 0 : f < .45 ? 1 : f < .7 ? 2 : 3;
+  if (k === sub) return;
+  sub = k; eraLine(U.apply({era: k, worn: wornOn && k ? 1 : 0}));
+}
+function progress() {
+  const r = tour.getBoundingClientRect(), span = r.height - innerHeight;
+  const u = Math.min(1, Math.max(0, -r.top / Math.max(1, span))) * TOT * .9999;
+  let i = N - 1; while (ST[i] > u) i--;
+  go(i);
+  if (STEPS[i].scrub) scrub((u - ST[i]) / WT[i]);
+}
+function goTo(i) {
+  const top = tour.getBoundingClientRect().top + scrollY, span = tour.offsetHeight - innerHeight;
+  scrollTo({top: top + span * (ST[i] + (STEPS[i].scrub ? .25 : .35)) / TOT, behavior: reduce ? 'auto' : 'smooth'});
+}
+document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); goTo(+a.dataset.go); }));
+// one wheel notch or swipe = one step, then it holds (Alex): stops for every step, and every needle in the cartridge step
+const SUBC = [.08, .33, .58, .85];
+const STOPS = []; STEPS.forEach((s, i) => { if (s.scrub) SUBC.forEach(c => STOPS.push(ST[i] + c * WT[i])); else STOPS.push(i ? ST[i] + .35 : 0); });
+let lockT = 0, lastW = 0;
+// click a needle to jump to it, back or forward (Alex 10 Dec); click the lit one again for 00s
+const SI = STEPS.findIndex(s => s.scrub);
+cmp.addEventListener('click', e => { if (e.target.closest('.w4')) { wornOn ^= 1; const k = sub < 0 ? 0 : sub; sub = -1; if (wornOn && !k) { const span = tour.offsetHeight - innerHeight; scrollTo({top: tour.getBoundingClientRect().top + scrollY + span * (ST[SI] + SUBC[1] * WT[SI]) / TOT, behavior: reduce ? 'auto' : 'smooth'}); } else scrub(SUBC[k]); return; } const c = e.target.closest('[class*="e1"],[class*="e2"],[class*="e3"]'); if (!c || !cmp.contains(c)) return;
+  const m = c.className.match(/\be([123])\b/); if (!m) return; let k = +m[1]; if (+cmp.dataset.on === k) k = 0;
+  const span = tour.offsetHeight - innerHeight; scrollTo({top: tour.getBoundingClientRect().top + scrollY + span * (ST[SI] + SUBC[k] * WT[SI]) / TOT, behavior: reduce ? 'auto' : 'smooth'}); lockT = performance.now() + 650; });
+
+function curU() { const r = tour.getBoundingClientRect(), span = tour.offsetHeight - innerHeight; return {r, span, u: -r.top / Math.max(1, span) * TOT}; }
+function stepBy(dir) {
+  const {r, span, u} = curU();
+  if (r.top > 2 || r.bottom < innerHeight - 2) return false;
+  let k = -1;
+  if (dir > 0) k = STOPS.findIndex(x => x > u + .02); else for (let j = STOPS.length - 1; j >= 0; j--) if (STOPS[j] < u - .02) { k = j; break; }
+  if (k < 0) return false;
+  scrollTo({top: tour.getBoundingClientRect().top + scrollY + span * STOPS[k] / TOT, behavior: reduce ? 'auto' : 'smooth'});
+  lockT = performance.now() + 650; return true;
+}
+addEventListener('wheel', e => {
+  if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+  const now = performance.now(), fresh = now - lastW > 180; lastW = now;
+  const {r} = curU(); if (r.top > 2 || r.bottom < innerHeight - 2) return;
+  const dir = Math.sign(e.deltaY), {u} = curU();
+  // leaving the tour: past the last stop going down, or before the first going up
+  if ((dir > 0 && u >= STOPS[STOPS.length - 1] - .02) || (dir < 0 && u <= STOPS[0] + .02)) { if (now < lockT) e.preventDefault(); return; }
+  e.preventDefault();
+  if (now < lockT || !fresh) return;
+  stepBy(dir);
+}, {passive: false});
+addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('input,textarea,select,[contenteditable]')) return;
+  const d = {ArrowDown: 1, PageDown: 1, ' ': e.shiftKey ? -1 : 1, ArrowUp: -1, PageUp: -1}[e.key];
+  if (!d || performance.now() < lockT) { if (d && curU().r.top <= 2 && curU().r.bottom >= innerHeight - 2) e.preventDefault(); return; }
+  if (stepBy(d)) e.preventDefault();
+});
+addEventListener('scroll', progress, {passive: true});
+addEventListener('resize', layout);
+document.fonts && document.fonts.ready.then(layout);
+layout(); progress();
+
+}
+</script>
+<script>
+document.querySelectorAll('.pbar button').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.t;
+ document.querySelectorAll('.pbar button').forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));
+ document.querySelectorAll('.ptabs figure').forEach(f=>f.classList.toggle('on',f.dataset.t===t));}));
+</script>
+<script>
+{const sl=[...document.querySelectorAll('.slide')],dots=document.getElementById('sDots');let i=0;
+sl.forEach((f,k)=>{BOOTHS.build(f.querySelector('svg'),f.dataset.k.split(','));const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Setup '+(k+1));b.onclick=()=>show(k);dots.appendChild(b);});
+const N=sl.length,tr=document.getElementById('sTrack');
+function show(k){i=(k+N)%N;sl.forEach((f,n)=>{let d=((n-i)%N+N)%N;if(d>N/2)d-=N;const old=+f.dataset.d||0;if(Math.abs(d-old)>1){f.classList.add('jump');requestAnimationFrame(()=>requestAnimationFrame(()=>f.classList.remove('jump')));}f.dataset.d=d;f.style.setProperty('--d',d);f.classList.toggle('on',n===i);f.setAttribute('aria-hidden',n!==i)});[...dots.children].forEach((d,n)=>d.classList.toggle('on',n===i));document.getElementById('sNum').textContent=i+1;}
+document.getElementById('sPrev').onclick=()=>show(i-1);document.getElementById('sNext').onclick=()=>show(i+1);
+// drag or swipe; a click on a side setup brings it to the centre
+let x0=null,dx=0,moved=false;
+tr.addEventListener('pointerdown',e=>{x0=e.clientX;dx=0;moved=false;});
+addEventListener('pointermove',e=>{if(x0===null)return;dx=e.clientX-x0;if(Math.abs(dx)>6){moved=true;tr.classList.add('dragging');sl.forEach(f=>f.style.setProperty('--drag',dx+'px'));}});
+const end=()=>{if(x0===null)return;tr.classList.remove('dragging');sl.forEach(f=>f.style.setProperty('--drag','0px'));if(Math.abs(dx)>50)show(i+(dx<0?1:-1));x0=null;};
+addEventListener('pointerup',end);addEventListener('pointercancel',end);
+sl.forEach((f,n)=>f.addEventListener('click',()=>{if(!moved&&n!==i)show(n);}));
+tr.tabIndex=0;tr.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1);});
+show(0);}
+</script>
+<script>(function(){const b=document.getElementById('booth1');if(!b||!window.DULU)return;const u=document.createElementNS('http://www.w3.org/2000/svg','svg');u.setAttribute('x',336);u.setAttribute('y',2);u.setAttribute('width',68);u.setAttribute('height',460);b.appendChild(u);DULU.draw(u).apply({...DULU.base,d1:1,d2:1});})();</script>
+<script>{const ch=[...document.querySelectorAll(".chap a")],sec=ch.map(a=>document.querySelector(a.getAttribute("href")));const on=()=>{let k=-1;sec.forEach((x,i)=>{if(x&&x.getBoundingClientRect().top<160)k=i});ch.forEach((a,i)=>a.classList.toggle("on",i===k));const a=ch[k];if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth){const p=a.parentNode,l=a.offsetLeft-p.clientWidth/2+a.clientWidth/2;if(Math.abs(p.scrollLeft-l)>40)p.scrollTo({left:l,behavior:"smooth"})}};addEventListener("scroll",on,{passive:true});on();}</script>
 </body>
 </html>
