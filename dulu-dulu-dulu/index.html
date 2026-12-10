@@ -424,11 +424,20 @@ footer p{margin:0;max-width:52em}
 @media(max-width:899px){.card[data-step="4"] .fx{display:none}}
 @media(max-width:899px){.card .pts:not(#eraPts) li.hc{padding-left:30px!important}.pts li.hc .ctl{width:22px;height:22px;top:5px}}
 </style>
+<style>/* hero scroll cue, more obvious (Alex 10 Dec) */
+.card .scrollhint.only{position:relative;width:64px;height:64px;border:1.5px solid var(--led);margin-top:34px;overflow:visible}
+.card .scrollhint.only span{font-size:26px}
+.card .scrollhint.only::after{content:"";position:absolute;inset:-1.5px;border-radius:50%;border:1.5px solid var(--led);animation:cuePulse 2s ease-out infinite;pointer-events:none}
+.card .scrollhint.only em{position:absolute;left:80px;top:50%;transform:translateY(-50%);font:400 12px Michroma,sans-serif;font-style:normal;letter-spacing:.16em;color:var(--birch);white-space:nowrap}
+@keyframes cuePulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.55);opacity:0}}
+@media(prefers-reduced-motion:reduce){.card .scrollhint.only::after{animation:none}}
+</style>
+<style>/* menu: JOIN THE PLUGIN BETA (Alex 10 Dec) */nav .links .jb span{white-space:nowrap}@media(max-width:600px){nav .links .jb span{display:block;font-size:9.5px;line-height:1.35;letter-spacing:0}}</style>
 </head>
 <body>
 <nav class="gut" aria-label="Main">
  <a href="../"><img src="../maha.png" alt="MAHA soundsystems, home" width="720" height="227"></a>
- <div class="links"><a href="../deru/"><span class="nn">DERU<small><span class="lg">Soundsystem for intimate rooms</span><span class="sh">Soundsystem</span></small></span></a><a href="../dulu-dulu-dulu/" aria-current="page"><span class="nn">DULU<small><span class="lg">Analogue soul for the digital booth</span><span class="sh">Booth</span></small></span></a><a href="../about/"><span class="nn">ABOUT</span></a><a href="#plugin"><span class="nn"><b>PLUGIN</b></span></a></div>
+ <div class="links"><a href="../deru/"><span class="nn">DERU<small><span class="lg">Soundsystem for intimate rooms</span><span class="sh">Soundsystem</span></small></span></a><a href="../dulu-dulu-dulu/" aria-current="page"><span class="nn">DULU<small><span class="lg">Analogue soul for the digital booth</span><span class="sh">Booth</span></small></span></a><a href="../about/"><span class="nn">ABOUT</span></a><a href="#plugin"><span class="nn"><b class="jb"><span>JOIN THE</span> <span>PLUGIN BETA</span></b></span></a></div>
 </nav>
 
 <main>
@@ -443,8 +452,7 @@ footer p{margin:0;max-width:52em}
    <p class="kick">Design preview</p>
    <h1>Analogue soul for the digital booth.</h1>
    <p>Give your USB sets the weight of vinyl: the needle and the cut, the open dynamics of a vinyl master and the warmth of a valve. Two decks, analogue line level, between your CDJs and mixer. No crackle, no wow, no rumble.</p>
-   <div class="row"><a class="btn" href="#get">Join the plugin beta</a></div>
-   <a class="scrollhint only" href="#tour" data-go="1" aria-label="See how it works"><span aria-hidden="true">↓</span></a>
+   <a class="scrollhint only" href="#tour" data-go="1" aria-label="Scroll to see how it works"><span aria-hidden="true">↓</span><em>Scroll</em></a>
   </article>
   <article class="card" data-step="1">
    <p class="kick">01 / 05 · IN</p>
@@ -734,7 +742,7 @@ function place(now) {
   }
   L.mz = null;
   let y;
-  if (!s.at) y = L.desk ? (L.vh - h) / 2 + 10 : Math.max(L.top + 16, Math.round((L.vh + L.top - h) / 2));
+  if (!s.at) y = L.desk ? (L.vh - h) / 2 + (active === 0 ? 48 : 10) : Math.max(L.top + 16, Math.round((L.vh + L.top - h) / 2));
   else y = toScreen(0, (s.band[0] + s.band[1]) / 2)[1] - h / 2;
   y = Math.max(L.top + 4, Math.min(L.vh - h - (L.desk ? 120 : 40), y));
   c.style.top = y + 'px';
