@@ -61,7 +61,7 @@ window.PRINT = function ({T, scale, led, btn, deck, pt, f, EA, DL, WL, INK}) {
    plate is drawn as a small shift up and to the left, so the body shows its right side and its
    DJ end, and the valves, knobs and guard rails stand up off the panel. */
 (function () {
-  const KX = .17, KY = .21;            // how far a millimetre of height shifts the drawing
+  const KX = .068, KY = .084;            // how far a millimetre of height shifts the drawing
   const SX = .32, SY = .40;            // how far a millimetre of height throws a shadow
   const BODY = 85.5, W = 40, L = 425;  // body below the top plate, plate width and length
   const INK = '#ecebe5';
