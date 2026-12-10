@@ -761,6 +761,37 @@ function goTo(i) {
   scrollTo({top: top + span * (ST[i] + (STEPS[i].scrub ? .25 : .35)) / TOT, behavior: reduce ? 'auto' : 'smooth'});
 }
 document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); goTo(+a.dataset.go); }));
+// one wheel notch or swipe = one step, then it holds (Alex): stops for every step, and every needle in the cartridge step
+const SUBC = [.07, .27, .5, .73, .92];
+const STOPS = []; STEPS.forEach((s, i) => { if (s.scrub) SUBC.forEach(c => STOPS.push(ST[i] + c * WT[i])); else STOPS.push(i ? ST[i] + .35 : 0); });
+let lockT = 0, lastW = 0;
+function curU() { const r = tour.getBoundingClientRect(), span = tour.offsetHeight - innerHeight; return {r, span, u: -r.top / Math.max(1, span) * TOT}; }
+function stepBy(dir) {
+  const {r, span, u} = curU();
+  if (r.top > 2 || r.bottom < innerHeight - 2) return false;
+  let k = -1;
+  if (dir > 0) k = STOPS.findIndex(x => x > u + .02); else for (let j = STOPS.length - 1; j >= 0; j--) if (STOPS[j] < u - .02) { k = j; break; }
+  if (k < 0) return false;
+  scrollTo({top: tour.getBoundingClientRect().top + scrollY + span * STOPS[k] / TOT, behavior: reduce ? 'auto' : 'smooth'});
+  lockT = performance.now() + 650; return true;
+}
+addEventListener('wheel', e => {
+  if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+  const now = performance.now(), fresh = now - lastW > 180; lastW = now;
+  const {r} = curU(); if (r.top > 2 || r.bottom < innerHeight - 2) return;
+  const dir = Math.sign(e.deltaY), {u} = curU();
+  // leaving the tour: past the last stop going down, or before the first going up
+  if ((dir > 0 && u >= STOPS[STOPS.length - 1] - .02) || (dir < 0 && u <= STOPS[0] + .02)) { if (now < lockT) e.preventDefault(); return; }
+  e.preventDefault();
+  if (now < lockT || !fresh) return;
+  stepBy(dir);
+}, {passive: false});
+addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('input,textarea,select,[contenteditable]')) return;
+  const d = {ArrowDown: 1, PageDown: 1, ' ': e.shiftKey ? -1 : 1, ArrowUp: -1, PageUp: -1}[e.key];
+  if (!d || performance.now() < lockT) { if (d && curU().r.top <= 2 && curU().r.bottom >= innerHeight - 2) e.preventDefault(); return; }
+  if (stepBy(d)) e.preventDefault();
+});
 addEventListener('scroll', progress, {passive: true});
 addEventListener('resize', layout);
 document.fonts && document.fonts.ready.then(layout);
