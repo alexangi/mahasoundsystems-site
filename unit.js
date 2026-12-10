@@ -9,7 +9,7 @@
   const BODY = 85.5, W = 40, L = 425;  // body below the top plate, plate width and length
   const INK = '#ecebe5';
   // panel lettering, font sizes in mm (Michroma cap = 0.75 x size): spec 0.3.6 section 8, Alex's pick 10 Dec
-  const PS = {ti: 3.8, lg: 2.67, cap: 2.67, sc: 2.0, key: 1.9, li: 2.5, dk: 2.4, sm: 2.2, lw: .2, era: 1};
+  const PS = {ti: 3.8, lg: 2.67, cap: 2.67, sc: 2.0, key: 1.9, li: 2.67, dk: 2.4, sm: 2.2, lw: .2, era: 1};
   const f = n => (+n).toFixed(2);
   const up = (x, y, z) => [x - KX * z, y - KY * z];
   const pt = (x, y, r, a) => [x + r * Math.sin(a * Math.PI / 180), y - r * Math.cos(a * Math.PI / 180)];
@@ -78,7 +78,14 @@
     for (const [a, lab, major] of marks) {
       const [x1, y1] = pt(x, y, r + .9, a), [x2, y2] = pt(x, y, r + (major ? 2.5 : 1.9), a);
       s += `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${INK}" stroke-width="${major ? .32 : .2}"/>`;
-      if (lab) { const [tx, ty] = pt(x, y, r + 4.7, a); s += T(tx, ty + .74, lab, 2.0); }
+      if (lab) {
+        // clear of the tick: offset by the label's own half width across and half height along (Alex: numbers off the lines)
+        const hwl = lab.replace('.', '').length * .66 + (lab.includes('.') ? .3 : 0), sa = Math.abs(Math.sin(a * Math.PI / 180)), ca = Math.abs(Math.cos(a * Math.PI / 180));
+        let [tx, ty] = pt(x, y, r + 3.4 + sa * hwl + ca * .8, a);
+        const cx = Math.min(37.4 - hwl, Math.max(2.2 + hwl, tx));
+        if (cx !== tx) ty += (ty < y ? -1 : 1) * Math.abs(cx - tx) * 2.2;  // pushed in from the edge: slide it along, away from the tick
+        s += T(cx, ty + .74, lab, 2.0);
+      }
     }
     return s;
   }
