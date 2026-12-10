@@ -15,7 +15,7 @@
   const pt = (x, y, r, a) => [x + r * Math.sin(a * Math.PI / 180), y - r * Math.cos(a * Math.PI / 180)];
   const T = (x, y, s, size, o) => {
     o = o || {}; if (typeof size === 'string') size = PS[size];
-    return `<text x="${f(x)}" y="${f(y)}" font-size="${size}" text-anchor="${o.a || 'middle'}"${o.ls ? ` letter-spacing="${o.ls}"` : ''}${o.tl ? ` textLength="${o.tl}" lengthAdjust="spacingAndGlyphs"` : ''}${size < 6 ? ` stroke="currentColor" stroke-width="${f(size * .015)}" paint-order="stroke"` : ''}${o.x || ''}>${s}</text>`;
+    return `<text x="${f(x)}" y="${f(y)}" font-size="${size}" text-anchor="${o.a || 'middle'}"${o.ls ? ` letter-spacing="${o.ls}"` : ''}${o.tl ? ` textLength="${o.tl}" lengthAdjust="spacingAndGlyphs"` : ''}${size < 6 ? ` stroke="currentColor" stroke-width="${f(size * (o.b ? .06 : .015))}" paint-order="stroke"` : ''}${o.x || ''}>${s}</text>`;
   };
   // a cylinder standing on (x, y), radius r, height h, seen from above: the hull of its foot and its top
   const hull = (x, y, r, h) => {
@@ -29,7 +29,7 @@
   const DA = v => -150 + 300 / 4.5 * v;
   const WA = v => v ? -100 + v / 2 : -150;
   const EA = [45, 75, 105, 135];
-  const DL = [0, 1, 2, 3, 4].map(v => [DA(v), String(v), 1]).concat([[150, '4.5', 1]]);
+  const DL = [0, 1, 2, 3, 4].map(v => [DA(v), v ? '+' + v : '0', 1]).concat([[150, '+4.5', 1]]);
   for (let v = .5; v < 3; v += 1) DL.push([DA(v), '', 0]);
   for (let v = 3.1; v < 4.5; v += .1) if (Math.abs(v - 4) > .05) DL.push([DA(v), '', 0]);
   const WL = [[WA(0), '0', 1]];
@@ -186,19 +186,19 @@
   s += btn('worn', 9.8, 376.2, 'WORN');
   // DYNAMICS
   const cap = few ? 'PEAK LIFT dB' : 'PEAK LIFT, dB';
-  s += scale(15.1, 267.1, 9, DL) + T(20, base(284.6, P.cap), cap, 'cap', {ls: .1});
+  s += scale(15.1, 267.1, 9, DL) + T(20, base(284.6, P.cap), cap, 'cap', {ls: .1, b: 1});
   s += led('ledD1', 4.2, 249, 'uG') + T(7.2, base(249, P.li), 'punch', 'li', {a: 'start'});
   s += T(30.6, 253.2, '1', 7.7, {c: 'ti'}) + T(9.6, 188.8, '2', 7.7, {c: 'ti'});
   s += btn('hv1', 9.5, 292.8, 'HEAVIER') + btn('sn1', 9.5, 300.1, 'SNAPPIER');
-  s += scale(24.9, 203.1, 9, DL) + T(20, base(220.6, P.cap), cap, 'cap', {ls: .1});
+  s += scale(24.9, 203.1, 9, DL) + T(20, base(220.6, P.cap), cap, 'cap', {ls: .1, b: 1});
   s += led('ledD2', 35.8, 184.9, 'uG') + T(32.8, base(184.9, P.li), 'punch', 'li', {a: 'end'});
   s += btn('hv2', 30.5, 228.8, 'HEAVIER', 'l') + btn('sn2', 30.5, 236.1, 'SNAPPIER', 'l');
   // WARMTH
   s += scale(20, 132.1, 11, WL);
   const [o1x, o1y] = pt(20, 132.1, 12.6, -150), [o2x, o2y] = pt(20, 132.1, 12.6, -100);
   s += `<path d="M${f(o1x)} ${f(o1y)}A12.6 12.6 0 0 1 ${f(o2x)} ${f(o2y)}" fill="none" stroke="${INK}" stroke-width=".22"/>`;
-  if (few) s += T(20, base(152.6, P.cap), 'BLEND %', 'cap', {ls: .15});
-  else s += T(20, base(150.0, P.cap), 'VALVE TONE', 'cap', {ls: .15}) + T(20, base(150.0 + P.cap * .75 * k + 1.2, P.cap), 'BLEND, %', 'cap', {ls: .15});
+  if (few) s += T(20, base(152.6, P.cap), 'BLEND %', 'cap', {ls: .15, b: 1});
+  else s += T(20, base(150.0, P.cap), 'VALVE TONE', 'cap', {ls: .15, b: 1}) + T(20, base(150.0 + P.cap * .75 * k + 1.2, P.cap), 'BLEND, %', 'cap', {ls: .15, b: 1});
   s += led('ledW', 6.2, 112.6, 'uO') + T(9.4, base(112.6, P.li), 'valve tone', 'li', {a: 'start'});
   s += btn('hot', 30.5, 162.1, 'HOTTER', 'l');
   s += `<image href="/dulu-word.png" x="13.85" y="${f(91.4 + (P.sm - 1.6) * .6)}" width="12.3" height="12.3" preserveAspectRatio="none"/>`;
