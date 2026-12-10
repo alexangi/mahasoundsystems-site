@@ -609,7 +609,7 @@ drawSyms();
 {const sw=document.getElementById('cSw'),dots=[...document.querySelectorAll('#cDots i')];
 if(sw)sw.addEventListener('scroll',()=>{const cs=[...sw.children];let k=0,best=1e9;cs.forEach((c,j)=>{const d=Math.abs(c.getBoundingClientRect().left-sw.getBoundingClientRect().left);if(d<best){best=d;k=j;}});dots.forEach((d,j)=>d.classList.toggle('on',j===k));},{passive:true});}
 </script>
-<script src="../signup.js"></script><script src="../ig.js"></script><script src="../unit.js"></script>
+<script src="../signup.js"></script><script src="../ig.js"></script><script src="../unit.js?v=2"></script>
 <script src="../booths.js"></script>
 <script>
 {

@@ -154,14 +154,14 @@ window.PRINT = function ({T, scale, led, btn, deck, pt, f, EA, DL, WL, INK}) {
     }
     s += `<circle cx="${f(tx)}" cy="${f(ty)}" r="${f(rt)}" fill="url(#uCap)" stroke="#5c5c62" stroke-opacity=".55" stroke-width=".22"/>`;
     s += `<circle cx="${f(tx)}" cy="${f(ty)}" r="${f(rt * .78)}" fill="none" stroke="#000" stroke-opacity=".45" stroke-width=".3"/>`;
-    s += `<ellipse cx="${f(tx - rt * .3)}" cy="${f(ty - rt * .36)}" rx="${f(rt * .34)}" ry="${f(rt * .14)}" transform="rotate(-38 ${f(tx - rt * .3)} ${f(ty - rt * .36)})" fill="#fff" opacity=".1"/>`;
+    s += `<path d="M${f(tx - rt * .97)} ${f(ty - rt * .2)}A${f(rt * .99)} ${f(rt * .99)} 0 0 1 ${f(tx + rt * .55)} ${f(ty - rt * .82)}" fill="none" stroke="#c9c9cf" stroke-opacity=".38" stroke-width=".28" stroke-linecap="round"/>`; s += `<ellipse cx="${f(tx - rt * .3)}" cy="${f(ty - rt * .36)}" rx="${f(rt * .38)}" ry="${f(rt * .15)}" transform="rotate(-38 ${f(tx - rt * .3)} ${f(ty - rt * .36)})" fill="#fff" opacity=".17"/>`;
     s += `<g class="ptr" id="${id}p" style="transform-origin:${f(tx)}px ${f(ty)}px"><line x1="${f(tx)}" y1="${f(ty - rt * .18)}" x2="${f(tx)}" y2="${f(ty - rt * .86)}" stroke="#f6f4ee" stroke-width="${f(r > 10 ? .95 : .8)}" stroke-linecap="round"/></g></g>`;
     return s;
   }
   // a push button with a lit ring, its label printed beside it
   function btn(id, x, y, label, side) {
     const r = 3.1;
-    return `<g id="${id}">${shadowOf(x, y, r, 2, .6)}<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="url(#uBezel)"/><circle class="cap" cx="${f(x - .25)}" cy="${f(y - .3)}" r="${r - .75}" fill="url(#uLens)"/>${glow(x - .25, y - .3, 5.5, 'uO')}<circle class="rip" cx="${f(x - .25)}" cy="${f(y - .3)}" r="${r}" fill="none" stroke="#ff9a2e" stroke-width=".35"/></g>` +
+    return `<g id="${id}">${shadowOf(x, y, r, 2, .6)}<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="url(#uBezel)"/><circle class="cap" cx="${f(x - .25)}" cy="${f(y - .3)}" r="${r - .75}" fill="url(#uCap)" stroke="#6a6a70" stroke-opacity=".45" stroke-width=".18"/><ellipse cx="${f(x - .9)}" cy="${f(y - 1.1)}" rx="1.05" ry=".45" transform="rotate(-38 ${f(x - .9)} ${f(y - 1.1)})" fill="#fff" opacity=".13"/><circle cx="${f(x - .25)}" cy="${f(y - .3)}" r=".8" fill="#2a1a0c" stroke="#000" stroke-opacity=".5" stroke-width=".12"/>${glow(x - .25, y - .3, 1.55, 'uO')}<circle class="rip" cx="${f(x - .25)}" cy="${f(y - .3)}" r="${r}" fill="none" stroke="#ff9a2e" stroke-width=".35"/></g>` +
       (label ? T(side === 'l' ? x - 4.4 : x + 4.4, y + (window.OPT.lg||1.75) * .37 * (window.OPT.stretch||1), label, 'lg', {a: side === 'l' ? 'end' : 'start', ls: .12}) : '');
   }
   function led(id, x, y, g) {
