@@ -171,7 +171,7 @@ footer p{margin:0;max-width:50em}
 
 <style>/* R12: 44 px tap areas */.labs summary,.perbox summary,.cart summary{min-height:44px;display:flex;align-items:center}footer p a{display:inline-block;padding:12px 2px;margin:-12px 0}@media(max-width:760px){.sdots button{width:44px!important;height:44px!important}.swd i{width:10px;height:10px}}</style>
 <style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.hostq{margin-top:14px}.hostq a{color:inherit}</style>
-<style>/* R10 footer */.pts div{display:grid;grid-template-columns:auto 1fr;column-gap:18px;align-items:start}.pts div::before{grid-column:1/-1}.pts .ic{grid-row:2/4;width:52px;height:52px;color:var(--rust);margin-top:2px}.pts div>b,.pts div>p{grid-column:2}@media(max-width:560px){.pts .ic{width:40px;height:40px}.pts div{column-gap:14px}}@media(min-width:1061px){.fig img{height:clamp(420px,calc(100svh - 320px),828px)!important}.hero{padding-bottom:20px!important}.strip div{padding-top:18px!important;padding-bottom:18px!important}.hero{align-items:start!important}.hero>div:first-child{padding-top:clamp(8px,2vw,28px)}}nav .links .nn{display:inline-block;line-height:1}nav .links .nn small{display:block;font-size:10px;opacity:.6;letter-spacing:.04em;margin-top:3px}footer>p:not(.fl){font-size:12px;line-height:1.6;opacity:.85}footer .fl{display:flex;flex-wrap:wrap;gap:0 16px;margin:8px 0 0}footer .fl a{white-space:nowrap}@media(max-width:600px){footer .fl{gap:0 12px;font-size:14px}}</style>
+<style>/* R10 footer */p.note.sm{font-size:12.5px!important;line-height:1.45!important;color:var(--grey)!important;margin:10px 0 0!important;max-width:none}.pts div{display:grid;grid-template-columns:auto 1fr;column-gap:18px;align-items:start}.pts div::before{grid-column:1/-1}.pts .ic{grid-row:2/4;width:52px;height:52px;color:var(--rust);margin-top:2px}.pts div>b,.pts div>p{grid-column:2}@media(max-width:560px){.pts .ic{width:40px;height:40px}.pts div{column-gap:14px}}@media(min-width:1061px){.fig img{height:clamp(420px,calc(100svh - 320px),828px)!important}.hero{padding-bottom:20px!important}.strip div{padding-top:18px!important;padding-bottom:18px!important}.hero{align-items:start!important}.hero>div:first-child{padding-top:clamp(8px,2vw,28px)}}nav .links .nn{display:inline-block;line-height:1}nav .links .nn small{display:block;font-size:10px;opacity:.6;letter-spacing:.04em;margin-top:3px}footer>p:not(.fl){font-size:12px;line-height:1.6;opacity:.85}footer .fl{display:flex;flex-wrap:wrap;gap:0 16px;margin:8px 0 0}footer .fl a{white-space:nowrap}@media(max-width:600px){footer .fl{gap:0 12px;font-size:14px}}</style>
 </head>
 <body>
 <nav class="gut" aria-label="Main">
@@ -236,7 +236,7 @@ footer p{margin:0;max-width:50em}
      <tr><th scope="row">Weight</th><td class="mono">M10-COAX 12.5 kg<br>M12-SUB 34 kg</td></tr>
     </tbody>
    </table></div>
-   <p class="note">Calculated for the full system, both stacks playing: maximum sine at the limiters, 1 m, half space, from the driver datasheets and the box tuning. Room measurements follow the first sessions.</p>
+   <p class="note sm">Calculated: both stacks, 1 m, half space, at the limiters. Room measurements to follow.</p>
    <details class="perbox"><summary>Per box</summary>
    <div class="scroll per"><table>
     <thead><tr><th scope="col"></th><th scope="col">M10-COAX</th><th scope="col">M12-SUB</th></tr></thead>
@@ -257,7 +257,7 @@ footer p{margin:0;max-width:50em}
    <h3>Frequency response</h3>
    <img src="response.svg" alt="Frequency response chart: the DERU stack with processing is flat from about 45 Hz to 18 kHz; the M12-SUB covers below 100 Hz and the M10-COAX above" width="418" height="250">
    <ul class="key"><li style="--c:#1e1d1b">Stack, processed</li><li style="--c:#9a4a1f">M10-COAX</li><li style="--c:#2e6b5e">M12-SUB</li></ul>
-   <p>Flat from about 45 Hz to 18 kHz with the processing on, 6 dB down at 30 Hz. The handover at 100 Hz keeps the top out of the deep bass, which is where small tops usually run out.</p>
+   <p class="note sm">Flat 45 Hz to 18 kHz, −6 dB at 30 Hz. Top hands over to the sub at 100 Hz.</p>
   </div>
  </div>
 </section>
@@ -268,11 +268,6 @@ footer p{margin:0;max-width:50em}
   <article><span class="mono">Studio · desk and nearfield</span><h3>Hear the mix as it is.</h3><p>Highs and mids leave from one point.<br>Flat from about 45 Hz to 18 kHz.</p></article>
   <article><span class="mono">Party · bar and lounge</span><h3>The same sound wherever people stand.</h3><p>No sweet spot to hunt for.<br>Warm and loud enough for a room of people.</p></article>
   <article><span class="mono">Venue · small club and events</span><h3>Loud without the harsh edge.</h3><p>Tight bass, in time with the kick.<br>Limiters keep it clean all night.</p></article>
- </div>
- <div class="how"><span>How</span>
-  <div><b>10 inch coaxial tops</b><i>One point, one sound.</i></div>
-  <div><b>12 inch subs</b><i>Everything below 100 Hz.</i></div>
-  <div><b>A DSP amp in every box</b><i>Pick the mode for tonight's room.</i></div>
  </div>
 </section>
 
