@@ -2,26 +2,36 @@
 // Use: <div class="su" data-src="home" data-pick="sessions"></div>  (pick: plugin, box or sessions)
 (function () {
   const URL = 'https://formspree.io/f/xpprqayq';
-  const css = `.su{background:var(--birch,#e8e0ce);color:var(--birch-ink,#1e1d1b);border-radius:10px;padding:clamp(18px,2.4vw,28px);max-width:520px}
+  const css = `.su{background:var(--birch,#e8e0ce);color:var(--birch-ink,#1e1d1b);border-radius:14px;padding:clamp(22px,3vw,40px);max-width:640px}
 .su.on-birch{background:#f3eee2;box-shadow:inset 0 0 0 1px #cfc4ab}
-.su h3{font-size:clamp(22px,2.2vw,30px);font-weight:900;font-stretch:112%;line-height:1.1;margin:0 0 8px}
-.su p{margin:0 0 12px;max-width:30em;font-size:15px}
-.su form{display:grid;gap:10px}
-.su fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 10px}.su legend{font:400 10px Michroma,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--rust,#9a4a1f);margin-bottom:6px}
-.su fieldset label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid #c4b99f;border-radius:999px;font-size:14px;cursor:pointer}
-.su fieldset input{accent-color:var(--rust,#9a4a1f)}
-.su .row{display:flex;gap:8px;flex-wrap:wrap}.su input[type=email]{flex:1 1 180px;min-width:0;min-height:48px;font:inherit;font-size:16px;padding:0 14px;border:1.5px solid var(--birch-ink,#1e1d1b);border-radius:4px;background:#fff;color:#1e1d1b}
-.su button{min-height:48px;padding:0 20px;font:inherit;font-weight:800;border:0;border-radius:4px;background:var(--birch-ink,#1e1d1b);color:var(--birch,#e8e0ce);cursor:pointer}
+.su h3{font-size:clamp(28px,3vw,44px);font-weight:900;font-stretch:112%;line-height:1.1;margin:0 0 8px}
+.su p{margin:0 0 18px;max-width:32em;font-size:clamp(15px,1.2vw,18px)}
+.su form{display:grid;gap:14px}
+.su fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.su legend{font:400 11px Michroma,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--rust,#9a4a1f);margin-bottom:10px}
+.su fieldset label{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:16px 14px 14px;border:1.5px solid #c4b99f;border-radius:12px;background:rgba(255,255,255,.35);cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.su fieldset label:hover{transform:translateY(-2px);border-color:var(--birch-ink,#1e1d1b)}
+.su fieldset input{position:absolute;opacity:0;pointer-events:none}
+.su fieldset svg{width:34px;height:34px;color:var(--rust,#9a4a1f)}
+.su fieldset label>span{display:grid;gap:4px}.su fieldset b{font-size:16px;font-weight:800;line-height:1.15}
+.su fieldset small{font-size:13px;line-height:1.3;opacity:.75;padding-right:4px}.su fieldset label>span{padding-right:14px}
+.su fieldset label::after{content:"";position:absolute;top:12px;right:12px;width:20px;height:20px;border-radius:50%;border:1.5px solid #b3a88e;background:#fff}
+.su fieldset label:has(input:checked){border-color:var(--rust,#9a4a1f);background:#fff;box-shadow:0 0 0 1px var(--rust,#9a4a1f)}
+.su fieldset label:has(input:checked)::after{border-color:var(--rust,#9a4a1f);background:var(--rust,#9a4a1f) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.su fieldset label:has(input:focus-visible){outline:2px solid var(--rust,#9a4a1f);outline-offset:2px}
+@media(max-width:520px){.su fieldset{grid-template-columns:1fr}.su fieldset label{flex-direction:row;align-items:center;padding:12px 44px 12px 12px}.su fieldset label>span{display:grid;gap:2px}}
+.su .row{display:flex;gap:8px;flex-wrap:wrap}.su input[type=email]{flex:1 1 180px;min-width:0;min-height:56px;font:inherit;font-size:17px;padding:0 16px;border:1.5px solid var(--birch-ink,#1e1d1b);border-radius:4px;background:#fff;color:#1e1d1b}
+.su button{min-height:56px;padding:0 26px;font:inherit;font-size:17px;font-weight:800;border:0;border-radius:4px;background:var(--birch-ink,#1e1d1b);color:var(--birch,#e8e0ce);cursor:pointer}
 .su .tick{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;cursor:pointer;min-height:44px}.su .tick input{margin-top:3px;accent-color:var(--rust,#9a4a1f)}
-.su .msg{min-height:1.2em;margin:0;font-size:14px}.su .msg.bad{color:#a12a12}
+.su .msg{min-height:1.2em;margin:0;font-size:14px}.su .msg:empty{display:none}.su form>.sr-only{position:absolute}.su .tick{margin-top:-4px}.su .msg.bad{color:#a12a12}
 .su .alt{margin:12px 0 0;font-size:14px}.su .alt a{color:inherit}
 .su p,.su .alt,.su span{color:var(--birch-ink,#1e1d1b)!important;opacity:1!important}.su .msg.bad{color:#a12a12!important}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   document.querySelectorAll('.su').forEach((el, n) => {
     const pick = el.dataset.pick || 'plugin', src = el.dataset.src || 'site', id = 'su' + n;
-    const box = (k, t) => `<label><input type="checkbox" name="${k}"${k === pick ? ' checked' : ''}><span>${t}</span></label>`;
+    const IC = {"plugin": "<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><rect x=\"3\" y=\"6\" width=\"26\" height=\"20\" rx=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M7 19l3-5 3 7 3-10 3 8 3-4 3 4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>", "box": "<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><rect x=\"11\" y=\"2.5\" width=\"10\" height=\"27\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"16\" cy=\"8\" r=\"2.4\" fill=\"currentColor\"/><circle cx=\"16\" cy=\"14\" r=\"2.4\" fill=\"currentColor\"/><circle cx=\"16\" cy=\"21\" r=\"1.8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"16\" cy=\"25.5\" r=\"1\" fill=\"currentColor\"/></svg>", "sessions": "<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"M5 19v-3a11 11 0 0 1 22 0v3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/><rect x=\"4\" y=\"18\" width=\"6\" height=\"10\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"22\" y=\"18\" width=\"6\" height=\"10\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>"};
+    const box = (k, t, d) => `<label><input type="checkbox" name="${k}"${k === pick ? ' checked' : ''}>${IC[k]}<span><b>${t}</b><small>${d}</small></span></label>`;
     el.innerHTML = `<h3>Share your interest.</h3><p>Tell us what you want to follow. We write to you only about that.</p>
-<form novalidate><fieldset><legend>I am interested in</legend>${box('plugin', 'The free plugin')}${box('box', 'The prototype build')}${box('sessions', 'Listening sessions')}</fieldset>
+<form novalidate><fieldset><legend>I am interested in</legend>${box('plugin', 'The free plugin', 'Beta for your DAW or rekordbox')}${box('box', 'The prototype build', 'Follow the box being made')}${box('sessions', 'Listening sessions', 'Hear DERU and DULU in a room')}</fieldset>
 <label class="sr-only" for="${id}e">Email</label><div class="row"><input id="${id}e" type="email" autocomplete="email" placeholder="you@example.com" required><button type="submit">Count me in</button></div>
 <label class="tick"><input type="checkbox" name="consent"><span>Email me about what I picked. I can unsubscribe at any time.</span></label><p class="msg" role="status" aria-live="polite"></p></form>
 <p class="alt">Or follow on Instagram: <a href="https://instagram.com/mahasoundsystems">@mahasoundsystems</a></p>`;
