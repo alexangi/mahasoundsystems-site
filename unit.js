@@ -78,12 +78,10 @@
     for (const [a, lab, major] of marks) {
       const [x1, y1] = pt(x, y, r + .9, a), [x2, y2] = pt(x, y, r + (major ? 2.5 : 1.9), a);
       s += `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${INK}" stroke-width="${major ? .32 : .2}"/>`;
-      if (lab) {
-        // clear of the tick: offset by the label's own half width across and half height along (Alex: numbers off the lines)
-        const hwl = lab.replace('.', '').length * .66 + (lab.includes('.') ? .3 : 0), sa = Math.abs(Math.sin(a * Math.PI / 180)), ca = Math.abs(Math.cos(a * Math.PI / 180));
-        let [tx, ty] = pt(x, y, r + 3.4 + sa * hwl + ca * .8, a);
-        const cx = Math.min(37.4 - hwl, Math.max(2.2 + hwl, tx));
-        if (cx !== tx) ty += (ty < y ? -1 : 1) * Math.abs(cx - tx) * 2.2;  // pushed in from the edge: slide it along, away from the tick
+      if (lab) {  // box spec 0.3.6 section 8: centre at r + 2.7 + size, kept inside x 2.2 to 36.9, slid away in y by 1.25 x the pull
+        const hwl = lab.length * .43 * 2.0; let [tx, ty] = pt(x, y, r + 4.7, a);
+        const cx = Math.min(36.9 - hwl, Math.max(2.2 + hwl, tx));
+        if (cx !== tx) ty += (ty < y ? -1 : 1) * Math.abs(cx - tx) * 1.25;
         s += T(cx, ty + .74, lab, 2.0);
       }
     }
@@ -193,11 +191,11 @@
   s += btn('worn', 9.8, 376.2, 'WORN');
   // DYNAMICS
   const cap = few ? 'PEAK LIFT dB' : 'PEAK LIFT, dB';
-  s += scale(15.1, 267.1, 9, DL) + T(20, base(284.6, P.cap), cap, 'cap', {ls: .1, b: 1});
+  s += scale(17.1, 267.1, 9, DL) + T(20, base(284.6, P.cap), cap, 'cap', {ls: .1, b: 1});
   s += led('ledD1', 4.2, 249, 'uG') + T(7.2, base(249, P.li), 'punch', 'li', {a: 'start'});
   s += T(30.6, 253.2, '1', 7.7, {c: 'ti'}) + T(9.6, 188.8, '2', 7.7, {c: 'ti'});
   s += btn('hv1', 9.5, 292.8, 'HEAVIER') + btn('sn1', 9.5, 300.1, 'SNAPPIER');
-  s += scale(24.9, 203.1, 9, DL) + T(20, base(220.6, P.cap), cap, 'cap', {ls: .1, b: 1});
+  s += scale(22.9, 203.1, 9, DL) + T(20, base(220.6, P.cap), cap, 'cap', {ls: .1, b: 1});
   s += led('ledD2', 35.8, 184.9, 'uG') + T(32.8, base(184.9, P.li), 'punch', 'li', {a: 'end'});
   s += btn('hv2', 30.5, 228.8, 'HEAVIER', 'l') + btn('sn2', 30.5, 236.1, 'SNAPPIER', 'l');
   // WARMTH
@@ -212,7 +210,7 @@
   s += led('ledWarm', 14.1, 81.5, 'uG') + led('ledPeak', 25.9, 81.5, 'uO') + T(14.1, base(85.3 + P.sm * .38 * k, P.sm), 'warm', 'sm') + T(25.9, base(85.3 + P.sm * .38 * k, P.sm), 'peak', 'sm');
     s += `</g>`;
     // the knobs stand on the print
-    s += knob('dyn2', 24.9, 203.1, 9, 11) + knob('dyn1', 15.1, 267.1, 9, 11) + knob('era', 15.1, 338.8, 9, 11) + knob('warm', 20, 132.1, 11, 12);
+    s += knob('dyn2', 22.9, 203.1, 9, 11) + knob('dyn1', 17.1, 267.1, 9, 11) + knob('era', 15.1, 338.8, 9, 11) + knob('warm', 20, 132.1, 11, 12);
     // valves behind the near rail, the far rail behind them
     s += rail(5.5) + valve('v1', 20, 32) + valve('v2', 20, 62) + rail(34.5);
     // spotlight: dims the strip outside the section being explained
