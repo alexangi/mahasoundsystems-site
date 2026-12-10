@@ -467,6 +467,7 @@ footer p{margin:0;max-width:52em}
 </style>
 <style>/* preview note: 2 lines, smaller, right edge (Alex 10 Dec) */.preview{right:22px!important;bottom:12px!important;font-size:10.5px!important;line-height:1.4;text-align:right;z-index:3;pointer-events:none}</style>
 <style>/* name meaning beside the logo (Alex 10 Dec) */.hname{display:flex;align-items:stretch;gap:16px;margin-bottom:min(22px,2.4vh)}.hname .hlogo{margin-bottom:0!important}.mean{list-style:none;margin:0;padding:.3% 0 .6%;display:grid;grid-template-rows:repeat(3,1fr);align-items:center;font:500 12px/1.2 Archivo,system-ui,sans-serif;letter-spacing:.03em;color:#8f8b82}.mean li{white-space:nowrap}.mean li::before{content:"";display:inline-block;width:10px;height:1px;background:currentColor;vertical-align:middle;margin-right:8px;opacity:.7}@media(max-width:899px){.mean{font-size:10.5px}.hname{gap:10px}}</style>
+<style>.mean{text-transform:uppercase;letter-spacing:.12em!important;font-size:11px!important}@media(max-width:899px){.mean{font-size:9.5px!important}}</style>
 </head>
 <body>
 <nav class="gut" aria-label="Main">
@@ -644,7 +645,7 @@ drawSyms();
 {const sw=document.getElementById('cSw'),dots=[...document.querySelectorAll('#cDots i')];
 if(sw)sw.addEventListener('scroll',()=>{const cs=[...sw.children];let k=0,best=1e9;cs.forEach((c,j)=>{const d=Math.abs(c.getBoundingClientRect().left-sw.getBoundingClientRect().left);if(d<best){best=d;k=j;}});dots.forEach((d,j)=>d.classList.toggle('on',j===k));},{passive:true});}
 </script>
-<script src="../signup.js"></script><script src="../ig.js"></script><script src="../unit.js"></script>
+<script src="../signup.js"></script><script src="../ig.js"></script><script src="../unit.js?v=2"></script>
 <script src="../booths.js"></script>
 <script src="../dulu/listen.js"></script>
 <script>
@@ -916,5 +917,9 @@ show(0);}
 </script>
 <script>(function(){const b=document.getElementById('booth1');if(!b||!window.DULU)return;const u=document.createElementNS('http://www.w3.org/2000/svg','svg');u.setAttribute('x',336);u.setAttribute('y',2);u.setAttribute('width',68);u.setAttribute('height',460);b.appendChild(u);DULU.draw(u).apply({...DULU.base,d1:1,d2:1});})();</script>
 <script>{const ch=[...document.querySelectorAll(".chap a")],sec=ch.map(a=>document.querySelector(a.getAttribute("href")));const on=()=>{let k=-1;sec.forEach((x,i)=>{if(x&&x.getBoundingClientRect().top<160)k=i});ch.forEach((a,i)=>a.classList.toggle("on",i===k));const a=ch[k];if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth){const p=a.parentNode,l=a.offsetLeft-p.clientWidth/2+a.clientWidth/2;if(Math.abs(p.scrollLeft-l)>40)p.scrollTo({left:l,behavior:"smooth"})}};addEventListener("scroll",on,{passive:true});on();}</script>
+<script>/* optical left edge: big headings start their ink on the logo/content edge (Alex 10 Dec) */
+(function(){function f(){var c=document.createElement('canvas').getContext('2d');document.querySelectorAll('main h1, main h2, main .fit').forEach(function(e){var t=e.firstChild&&e.firstChild.nodeType===3?e.firstChild.textContent:e.textContent;t=(t||'').trim();if(!t)return;var s=getComputedStyle(e);if(parseFloat(s.fontSize)<40)return;c.font=s.fontStyle+' '+s.fontWeight+' '+s.fontStretch+' '+s.fontSize+' '+s.fontFamily;var m=c.measureText(t[0]);var off=-m.actualBoundingBoxLeft;if(off>0&&off<parseFloat(s.fontSize)*.15)e.style.marginLeft=(-off).toFixed(1)+'px';});}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);addEventListener('load',f);addEventListener('resize',f);})();</script>
+
 </body>
 </html>
