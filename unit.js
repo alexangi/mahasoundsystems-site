@@ -8,12 +8,14 @@
   const SX = .32, SY = .40;            // how far a millimetre of height throws a shadow
   const BODY = 85.5, W = 40, L = 425;  // body below the top plate, plate width and length
   const INK = '#ecebe5';
+  // panel lettering, font sizes in mm (Michroma cap = 0.75 x size): spec 0.3.6 section 8, Alex's pick 10 Dec
+  const PS = {ti: 3.8, lg: 2.67, cap: 2.5, sc: 2.0, key: 1.9, li: 2.5, dk: 2.4, sm: 2.2, lw: .2, era: 1};
   const f = n => (+n).toFixed(2);
   const up = (x, y, z) => [x - KX * z, y - KY * z];
   const pt = (x, y, r, a) => [x + r * Math.sin(a * Math.PI / 180), y - r * Math.cos(a * Math.PI / 180)];
   const T = (x, y, s, size, o) => {
-    o = o || {};
-    return `<text x="${f(x)}" y="${f(y)}" font-size="${size}" text-anchor="${o.a || 'middle'}"${o.ls ? ` letter-spacing="${o.ls}"` : ''}${o.tl ? ` textLength="${o.tl}" lengthAdjust="spacingAndGlyphs"` : ''}${o.x || ''}>${s}</text>`;
+    o = o || {}; if (typeof size === 'string') size = PS[size];
+    return `<text x="${f(x)}" y="${f(y)}" font-size="${size}" text-anchor="${o.a || 'middle'}"${o.ls ? ` letter-spacing="${o.ls}"` : ''}${o.tl ? ` textLength="${o.tl}" lengthAdjust="spacingAndGlyphs"` : ''}${size < 6 ? ` stroke="currentColor" stroke-width="${f(size * .015)}" paint-order="stroke"` : ''}${o.x || ''}>${s}</text>`;
   };
   // a cylinder standing on (x, y), radius r, height h, seen from above: the hull of its foot and its top
   const hull = (x, y, r, h) => {
@@ -76,7 +78,7 @@
     for (const [a, lab, major] of marks) {
       const [x1, y1] = pt(x, y, r + .9, a), [x2, y2] = pt(x, y, r + (major ? 2.5 : 1.9), a);
       s += `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${INK}" stroke-width="${major ? .32 : .2}"/>`;
-      if (lab) { const [tx, ty] = pt(x, y, r + 4.4, a); s += T(tx, ty + .6, lab, 1.65); }
+      if (lab) { const [tx, ty] = pt(x, y, r + 4.7, a); s += T(tx, ty + .74, lab, 2.0); }
     }
     return s;
   }
@@ -98,14 +100,14 @@
   function btn(id, x, y, label, side) {
     const r = 3.1;
     return `<g id="${id}">${shadowOf(x, y, r, 2, .6)}<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="url(#uBezel)"/><circle class="cap" cx="${f(x - .25)}" cy="${f(y - .3)}" r="${r - .75}" fill="url(#uLens)"/>${glow(x - .25, y - .3, 5.5, 'uO')}<circle class="rip" cx="${f(x - .25)}" cy="${f(y - .3)}" r="${r}" fill="none" stroke="#ff9a2e" stroke-width=".35"/></g>` +
-      (label ? T(side === 'l' ? x - 4.4 : x + 4.4, y + .65, label, 1.75, {a: side === 'l' ? 'end' : 'start', ls: .12}) : '');
+      (label ? T(side === 'l' ? x - 4.4 : x + 4.4, y + .99, label, 2.67, {a: side === 'l' ? 'end' : 'start', ls: .12}) : '');
   }
   function led(id, x, y, g) {
     return `<g id="${id}"><circle cx="${f(x)}" cy="${f(y)}" r="2.15" fill="url(#uBezel)"/><circle cx="${f(x)}" cy="${f(y)}" r="1.6" fill="url(#uLens)"/><circle cx="${f(x - .5)}" cy="${f(y - .55)}" r=".4" fill="#fff" opacity=".25"/>${glow(x, y, 5.2, g || 'uO')}</g>`;
   }
   function deck(id, x, y, n) {
     return `<g id="${id}">${shadowOf(x, y, 5.8, 3, .65)}<circle cx="${f(x)}" cy="${f(y)}" r="5.8" fill="url(#uBezel)"/><circle class="cap" cx="${f(x - .4)}" cy="${f(y - .5)}" r="4.7" fill="url(#uCap)"/>${glow(x - .4, y - .5, 8.5, 'uW')}<circle cx="${f(x - .4)}" cy="${f(y - .5)}" r="1" fill="#d5d9e0"/><circle class="rip" cx="${f(x - .4)}" cy="${f(y - .5)}" r="5.8" fill="none" stroke="#f3f1ea" stroke-width=".4"/></g>` +
-      T(x, y + 12.2, 'DECK ' + n, 1.9, {ls: .15});
+      T(x, y + 11.4, 'DECK ' + n, 2.4, {ls: .15});
   }
   // a 12AU7 in its 23 mm hole: glass, the two triodes, mica, the getter at the top
   function valve(id, x, y) {
@@ -154,43 +156,53 @@
     s += `<rect x=".15" y=".15" width="${W - .3}" height="${L - .3}" rx="1.1" fill="none" stroke="#55555b" stroke-width=".3" stroke-opacity=".8"/>`;
     s += `<path d="M.4 ${L - .4}H${W - .4}V.6" fill="none" stroke="#000" stroke-width=".35" opacity=".6"/><path d="M${W} 1V${L - 1}" stroke="#6a6a72" stroke-width=".25" opacity=".7"/>`;
 
-    // the print: the signal path first
-    s += `<g fill="none" stroke="${INK}" stroke-width=".32" stroke-linejoin="round">`;
-    s += `<path d="M11.2 397.6V394.6H38.6V387.6" marker-end="url(#uArr)"/><path d="M28.8 397.6V394.6"/><path d="M38.6 388V384.5H33.4"/>`;
-    s += `<path d="M6.6 384.5H1.4V318" marker-end="url(#uArr)"/><path d="M1.4 318.5V308.4H6.8"/>`;
-    s += `<path d="M33.2 308.4H38.6V300" marker-end="url(#uArr)"/><path d="M38.6 300.5V170.2H31.6"/>`;
-    s += `<path d="M8.4 170.2H1.4V64.5Q1.4 62 3.9 62H6.4" marker-end="url(#uArr)"/><path d="M1.4 64.5V34.5Q1.4 32 3.9 32H6.4" marker-end="url(#uArr)"/>`;
-    s += `<path d="M33 62H35.9Q38.4 62 38.4 59.5V7.2" marker-end="url(#uArr)"/><path d="M33 32H38.4"/></g>`;
-    s += `<g font-family="Michroma,Archivo,sans-serif" fill="${INK}">`;
-    s += T(20, 385.5, 'CARTRIDGE', 2.4, {tl: 25.4}) + T(20, 309.4, 'DYNAMICS', 2.4, {tl: 25.2}) + T(20, 171.2, 'WARMTH', 2.4, {tl: 21.8});
-    s += T(20, 398.6, 'IN', 1.75, {ls: .2}) + T(33.4, 8.8, 'OUT', 1.75, {ls: .2});
-    // DECK
-    s += deck('deck1', 11.2, 404, 1) + deck('deck2', 28.8, 404, 2);
-    // CARTRIDGE: ERA, its legend, dulu level, WORN
-    s += scale(15.1, 338.8, 9, EA.map(a => [a, '', 1]));
-    // era lettering: Alex's artwork as printed on the panel, each word in the same 6.3 x 3.2 mm box
-    s += ['00s', '90s', '80s', '70s'].map((e, k) => { const [ex2, ey2] = pt(15.1, 338.8, 12.9, EA[k]); return `<image href="/era-${e}.png" x="${f(ex2)}" y="${f(ey2 - 1.6 + (k - 1.5) * .35)}" width="6.3" height="3.2" preserveAspectRatio="none"/>`; }).join('');
-    s += T(5.9, 355, 'ERA', 1.9, {a: 'start', ls: .2}) + ['00s = clean', '90s = dulu', '80s = dulu-dulu', '70s = dulu-dulu-dulu'].map((e, k) => T(5.9, 358.3 + k * 3.15, e, 1.45, {a: 'start'})).join('');
-    s += led('ledC', 12.2, 323, 'uG') + T(15.6, 323.6, 'dulu level', 1.75, {a: 'start'});
-    s += btn('worn', 9.8, 376.2, 'WORN');
-    // DYNAMICS, deck 1 then deck 2
-    s += scale(15.1, 267.1, 9, DL) + T(18.4, 285.6, 'PEAK LIFT, dB', 1.85, {ls: .1});
-    s += led('ledD1', 5.7, 249, 'uG') + T(8.6, 249.6, 'punch', 1.75, {a: 'start'});
-    s += T(29.6, 253.2, '1', 7.7) + T(10.6, 188.8, '2', 7.7);
-    s += btn('hv1', 9.5, 292.8, 'HEAVIER') + btn('sn1', 9.5, 300.1, 'SNAPPIER');
-    s += scale(24.9, 203.1, 9, DL) + T(22.4, 221.6, 'PEAK LIFT, dB', 1.85, {ls: .1});
-    s += led('ledD2', 34.1, 184.9, 'uG') + T(31.2, 185.5, 'punch', 1.75, {a: 'end'});
-    s += btn('hv2', 30.5, 228.8, 'HEAVIER', 'l') + btn('sn2', 30.5, 236.1, 'SNAPPIER', 'l');
-    // WARMTH
-    s += scale(20, 132.1, 11, WL);
-    const [o1x, o1y] = pt(20, 132.1, 12.6, -150), [o2x, o2y] = pt(20, 132.1, 12.6, -100);
-    s += `<path d="M${f(o1x)} ${f(o1y)}A12.6 12.6 0 0 1 ${f(o2x)} ${f(o2y)}" fill="none" stroke="${INK}" stroke-width=".22"/>`;
-    s += T(20, 151.2, 'VALVE TONE', 1.85, {ls: .15}) + T(20, 154.4, 'BLEND, %', 1.85, {ls: .15});
-    s += led('ledW', 11.2, 112.6, 'uO') + T(14.4, 113.2, 'valve tone', 1.75, {a: 'start'});
-    s += btn('hot', 30.5, 162.1, 'HOTTER', 'l');
-    // name, warm and peak lights
-    s += `<image href="/dulu-word.png" x="13.85" y="90.4" width="12.3" height="12.3" preserveAspectRatio="none"/>`;
-    s += led('ledWarm', 14.1, 81.5, 'uG') + led('ledPeak', 25.9, 81.5, 'uO') + T(14.1, 86.2, 'warm', 1.6) + T(25.9, 86.2, 'peak', 1.6);
+    // the print (Alex 10 Dec: option 1 bigger, titles at cap 2.85 mm, era key justified with ERA, thinner path line)
+
+  const P = PS, k = P.stretch || 1, few = !!P.few;
+  const TW = {CARTRIDGE: 8.38, DYNAMICS: 8.08, WARMTH: 7.08};
+  const hw = t => TW[t] * P.ti / 2 + 1.3;           // half the gap the title needs in the path line
+  const base = (y, size) => y + size * .375 * k;    // baseline that centres caps on y
+  s += `<g fill="none" stroke="${P.lineInk || INK}" stroke-width="${P.lw || .32}" stroke-linejoin="round">`;
+  const c = hw('CARTRIDGE'), d = hw('DYNAMICS'), w = hw('WARMTH');
+  s += `<path d="M11.2 397.6V394.6H38.6V387.6" marker-end="url(#uArr)"/><path d="M28.8 397.6V394.6"/><path d="M38.6 388V384.5H${f(20 + c)}"/>`;
+  s += `<path d="M${f(20 - c)} 384.5H1.4V318" marker-end="url(#uArr)"/><path d="M1.4 318.5V308.4H${f(20 - d)}"/>`;
+  s += `<path d="M${f(20 + d)} 308.4H38.6V300" marker-end="url(#uArr)"/><path d="M38.6 300.5V170.2H${f(20 + w)}"/>`;
+  s += `<path d="M${f(20 - w)} 170.2H1.4V64.5Q1.4 62 3.9 62H6.4" marker-end="url(#uArr)"/><path d="M1.4 64.5V34.5Q1.4 32 3.9 32H6.4" marker-end="url(#uArr)"/>`;
+  s += `<path d="M33 62H35.9Q38.4 62 38.4 59.5V7.2" marker-end="url(#uArr)"/><path d="M33 32H38.4"/></g>`;
+  s += `<g font-family="Michroma,Archivo,sans-serif" fill="${INK}" color="${INK}">`;
+  s += T(20, base(384.5, P.ti), 'CARTRIDGE', 'ti', {c: 'ti'}) + T(20, base(308.4, P.ti), 'DYNAMICS', 'ti', {c: 'ti'}) + T(20, base(170.2, P.ti), 'WARMTH', 'ti', {c: 'ti'});
+  s += T(20, base(397.6, P.sm), 'IN', 'sm', {ls: .2, c: 'mi'}) + T(33.4, base(7.6, P.sm), 'OUT', 'sm', {ls: .2, c: 'mi'});
+  s += deck('deck1', 11.2, 404, 1) + deck('deck2', 28.8, 404, 2);
+  // CARTRIDGE
+  s += scale(15.1, 338.8, 9, EA.map(a => [a, '', 1]));
+  s += ['00s', '90s', '80s', '70s'].map((e, i) => { const [ex2, ey2] = pt(15.1, 338.8, 12.9, EA[i]); const E = P.era || 1; return `<image href="/era-${e}.png" x="${f(ex2)}" y="${f(ey2 - 1.6 * E + (i - 1.5) * .35 * E)}" width="${f(6.3 * E)}" height="${f(3.2 * E)}" preserveAspectRatio="none"/>`; }).join('');
+  if (few) s += T(3.2, base(357.5, P.lg), 'ERA', 'lg', {a: 'start', ls: .2});
+  else {
+    s += T(3.2, base(354.4, P.lg), 'ERA', 'lg', {a: 'start', ls: .2});
+    const sp = Math.max(3.15, P.key * .75 * k + 1.3);
+    s += ['00s = clean', '90s = dulu', '80s = dulu-dulu', '70s = dulu-dulu-dulu'].map((e, i) => T(3.2, base(357.4 + P.key * .4 + i * sp, P.key), e, 'key', {a: 'start', c: 'mi'})).join('');
+  }
+  s += led('ledC', 7.2, 323, 'uG') + T(10.6, base(323, P.li), 'dulu level', 'li', {a: 'start'});
+  s += btn('worn', 9.8, 376.2, 'WORN');
+  // DYNAMICS
+  const cap = few ? 'PEAK LIFT dB' : 'PEAK LIFT, dB';
+  s += scale(15.1, 267.1, 9, DL) + T(20, base(284.6, P.cap), cap, 'cap', {ls: .1});
+  s += led('ledD1', 4.2, 249, 'uG') + T(7.2, base(249, P.li), 'punch', 'li', {a: 'start'});
+  s += T(30.6, 253.2, '1', 7.7, {c: 'ti'}) + T(9.6, 188.8, '2', 7.7, {c: 'ti'});
+  s += btn('hv1', 9.5, 292.8, 'HEAVIER') + btn('sn1', 9.5, 300.1, 'SNAPPIER');
+  s += scale(24.9, 203.1, 9, DL) + T(20, base(220.6, P.cap), cap, 'cap', {ls: .1});
+  s += led('ledD2', 35.8, 184.9, 'uG') + T(32.8, base(184.9, P.li), 'punch', 'li', {a: 'end'});
+  s += btn('hv2', 30.5, 228.8, 'HEAVIER', 'l') + btn('sn2', 30.5, 236.1, 'SNAPPIER', 'l');
+  // WARMTH
+  s += scale(20, 132.1, 11, WL);
+  const [o1x, o1y] = pt(20, 132.1, 12.6, -150), [o2x, o2y] = pt(20, 132.1, 12.6, -100);
+  s += `<path d="M${f(o1x)} ${f(o1y)}A12.6 12.6 0 0 1 ${f(o2x)} ${f(o2y)}" fill="none" stroke="${INK}" stroke-width=".22"/>`;
+  if (few) s += T(20, base(152.6, P.cap), 'BLEND %', 'cap', {ls: .15});
+  else s += T(20, base(150.0, P.cap), 'VALVE TONE', 'cap', {ls: .15}) + T(20, base(150.0 + P.cap * .75 * k + 1.2, P.cap), 'BLEND, %', 'cap', {ls: .15});
+  s += led('ledW', 6.2, 112.6, 'uO') + T(9.4, base(112.6, P.li), 'valve tone', 'li', {a: 'start'});
+  s += btn('hot', 30.5, 162.1, 'HOTTER', 'l');
+  s += `<image href="/dulu-word.png" x="13.85" y="${f(91.4 + (P.sm - 1.6) * .6)}" width="12.3" height="12.3" preserveAspectRatio="none"/>`;
+  s += led('ledWarm', 14.1, 81.5, 'uG') + led('ledPeak', 25.9, 81.5, 'uO') + T(14.1, base(85.3 + P.sm * .38 * k, P.sm), 'warm', 'sm') + T(25.9, base(85.3 + P.sm * .38 * k, P.sm), 'peak', 'sm');
     s += `</g>`;
     // the knobs stand on the print
     s += knob('dyn2', 24.9, 203.1, 9, 11) + knob('dyn1', 15.1, 267.1, 9, 11) + knob('era', 15.1, 338.8, 9, 11) + knob('warm', 20, 132.1, 11, 12);
