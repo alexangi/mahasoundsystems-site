@@ -7,7 +7,7 @@
 .su h3{font-size:clamp(28px,3vw,44px);font-weight:900;font-stretch:112%;line-height:1.1;margin:0 0 8px}
 .su p{margin:0 0 18px;max-width:32em;font-size:clamp(15px,1.2vw,18px)}
 .su form{display:grid;gap:14px}
-.su fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.su legend{font:400 11px Michroma,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--rust,#9a4a1f);margin-bottom:10px}
+.su{min-width:0;color-scheme:light}.su form,.su fieldset{min-width:0}.su fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.su legend{font:400 11px Michroma,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--rust,#9a4a1f);margin-bottom:10px}
 .su fieldset label{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:16px 14px 14px;border:1.5px solid #c4b99f;border-radius:12px;background:rgba(255,255,255,.35);cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
 .su fieldset label:hover{transform:translateY(-2px);border-color:var(--birch-ink,#1e1d1b)}
 .su fieldset input{position:absolute;opacity:0;pointer-events:none}
@@ -21,8 +21,10 @@
 @media(max-width:520px){.su fieldset{grid-template-columns:1fr}.su fieldset label{flex-direction:row;align-items:center;padding:12px 44px 12px 12px}.su fieldset label>span{display:grid;gap:2px}}
 .su .row{display:flex;gap:8px;flex-wrap:wrap}.su input[type=email]{flex:1 1 180px;min-width:0;min-height:56px;font:inherit;font-size:17px;padding:0 16px;border:1.5px solid var(--birch-ink,#1e1d1b);border-radius:4px;background:#fff;color:#1e1d1b}
 .su button{min-height:56px;padding:0 26px;font:inherit;font-size:17px;font-weight:800;border:0;border-radius:4px;background:var(--birch-ink,#1e1d1b);color:var(--birch,#e8e0ce);cursor:pointer}
-.su .tick{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;cursor:pointer;min-height:44px}.su .tick input{margin-top:3px;accent-color:var(--rust,#9a4a1f)}
-.su .msg{min-height:1.2em;margin:0;font-size:14px}.su .msg:empty{display:none}.su form>.sr-only{position:absolute}.su .tick{margin-top:-4px}.su .msg.bad{color:#a12a12}
+.su .tick{display:flex;gap:12px;align-items:center;font-size:14.5px;cursor:pointer;min-height:44px}.su .tick input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--rust,#9a4a1f)}
+.su .osp{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.su .osp[hidden]{display:none}.su .osp>span{font:400 11px Michroma,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--rust,#9a4a1f);margin-right:4px;flex-basis:100%}
+.su .osp label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid #c4b99f;border-radius:999px;background:rgba(255,255,255,.35);font-weight:700;cursor:pointer}.su .osp label:has(input:checked){border-color:var(--rust,#9a4a1f);background:#fff;box-shadow:0 0 0 1px var(--rust,#9a4a1f)}.su .osp input{width:18px;height:18px;margin:0;accent-color:var(--rust,#9a4a1f)}
+.su .msg{min-height:1.2em;margin:0;font-size:14px}.su .msg:empty{display:none}.su form>.sr-only{position:absolute}.su .msg.bad{color:#a12a12}
 .su .alt{margin:12px 0 0;font-size:14px}.su .alt a{color:inherit}
 .su p,.su .alt,.su span{color:var(--birch-ink,#1e1d1b)!important;opacity:1!important}.su .msg.bad{color:#a12a12!important}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -32,11 +34,15 @@
     const box = (k, t, d) => `<label><input type="checkbox" name="${k}"${k === pick ? ' checked' : ''}>${IC[k]}<span><b>${t}</b><small>${d}</small></span></label>`;
     el.innerHTML = `<h3>Share your interest.</h3><p>Tell us what you want to follow. We write to you only about that.</p>
 <form novalidate><fieldset><legend>I am interested in</legend>${box('plugin', 'The free plugin', 'Beta for your DAW or rekordbox')}${box('box', 'The prototype build', 'Follow the box being made')}${box('sessions', 'Listening sessions', 'Hear DERU and DULU in a room')}</fieldset>
+<div class="osp" role="radiogroup" aria-label="I make music on"${pick === 'plugin' ? '' : ' hidden'}><span>I make music on</span><label><input type="radio" name="os${n}" value="windows" checked>Windows</label><label><input type="radio" name="os${n}" value="mac">Mac</label></div>
+<label class="tick"><input type="checkbox" name="consent"><span>Email me about what I picked. I can unsubscribe at any time.</span></label>
 <label class="sr-only" for="${id}e">Email</label><div class="row"><input id="${id}e" type="email" autocomplete="email" placeholder="you@example.com" required><button type="submit">Count me in</button></div>
-<label class="tick"><input type="checkbox" name="consent"><span>Email me about what I picked. I can unsubscribe at any time.</span></label><p class="msg" role="status" aria-live="polite"></p></form>
+<p class="msg" role="status" aria-live="polite"></p></form>
 <p class="alt">Or follow on Instagram: <a href="https://instagram.com/mahasoundsystems">@mahasoundsystems</a></p>`;
     const f = el.querySelector('form'), m = el.querySelector('.msg'), b = el.querySelector('button');
     const say = (t, c) => { m.textContent = t; m.className = 'msg ' + (c || ''); };
+    const osr = el.querySelector('.osp');
+    f.querySelector('input[name=plugin]').addEventListener('change', e => { osr.hidden = !e.target.checked; });
     f.addEventListener('submit', async e => {
       e.preventDefault();
       const q = k => f.querySelector(`input[name=${k}]`).checked;
@@ -46,9 +52,9 @@
       if (!q('consent')) return say('Tick the box so we are allowed to email you.', 'bad');
       b.disabled = true; say('Sending...');
       try {
-        const r = await fetch(URL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ email, os: '', plugin, hardware, sessions, waitlist: hardware || sessions, consent: true, source: src + '-page' }) });
+        const r = await fetch(URL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ email, os: plugin ? f.querySelector(`input[name=os${n}]:checked`).value : '', plugin, hardware, sessions, waitlist: hardware || sessions, consent: true, source: src + '-page' }) });
         if (!r.ok) throw new Error(r.status);
-        f.reset(); say('You are in. We will write to you about what you picked.');
+        f.reset(); osr.hidden = pick !== 'plugin'; say(plugin ? 'You are in. The plugin link comes by email, for your system.' : 'You are in. We will write to you about what you picked.');
       } catch (err) { say('That did not go through. Check your connection and try again.', 'bad'); }
       b.disabled = false;
     });
