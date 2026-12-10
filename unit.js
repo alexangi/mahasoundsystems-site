@@ -9,7 +9,7 @@
   const BODY = 85.5, W = 40, L = 425;  // body below the top plate, plate width and length
   const INK = '#ecebe5';
   // panel lettering, font sizes in mm (Michroma cap = 0.75 x size): spec 0.3.6 section 8, Alex's pick 10 Dec
-  const PS = {ti: 3.8, lg: 2.67, cap: 2.5, sc: 2.0, key: 1.9, li: 2.5, dk: 2.4, sm: 2.2, lw: .2, era: 1};
+  const PS = {ti: 3.8, lg: 2.67, cap: 2.67, sc: 2.0, key: 1.9, li: 2.5, dk: 2.4, sm: 2.2, lw: .2, era: 1};
   const f = n => (+n).toFixed(2);
   const up = (x, y, z) => [x - KX * z, y - KY * z];
   const pt = (x, y, r, a) => [x + r * Math.sin(a * Math.PI / 180), y - r * Math.cos(a * Math.PI / 180)];
