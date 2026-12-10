@@ -1,5 +1,5 @@
 /* Panel lettering = box spec 0.3.6 section 8 (Alex, 10 Dec). Generated from the box thread's tools (box/panel-lettering/tools: unit2.js + print.js, jobs-pick.json); keep identical to the box. */
-window.OPT = {"ti": 3.8, "lg": 2.67, "cap": 2.67, "sc": 2.0, "key": 1.9, "li": 2.67, "dk": 2.4, "sm": 2.2, "bold": 0.015, "lw": 0.2, "capBold": 0.06, "plus": 1, "dx": 0, "half": 1, "fit": 1, "colx": 9.8, "ex": 6.6};
+window.OPT = {"ti": 3.8, "lg": 2.67, "cap": 2.67, "sc": 2.0, "key": 1.9, "li": 2.67, "dk": 2.4, "sm": 2.2, "bold": 0.015, "lw": 0.2, "capBold": 0.06, "plus": 1, "dx": 0, "half": 1, "fit": 1, "colx": 9.8, "ex": 6.6, "logo": 14.5, "iny": 392.2};
 // The panel print, parameterised by window.OPT (sizes are font sizes in mm; Michroma cap height = 0.75 x size)
 window.PRINT = function ({T, scale, led, btn, deck, pt, f, EA, DL, WL, INK}) {
   const P = window.OPT, k = P.stretch || 1, few = !!P.few;
@@ -15,7 +15,7 @@ window.PRINT = function ({T, scale, led, btn, deck, pt, f, EA, DL, WL, INK}) {
   s += `<path d="M33 62H35.9Q38.4 62 38.4 59.5V7.2" marker-end="url(#uArr)"/><path d="M33 32H38.4"/></g>`;
   s += `<g font-family="Michroma,Archivo,sans-serif" fill="currentColor" color="${INK}">`;
   s += T(20, base(384.5, P.ti), 'CARTRIDGE', 'ti', {c: 'ti'}) + T(20, base(308.4, P.ti), 'DYNAMICS', 'ti', {c: 'ti'}) + T(20, base(170.2, P.ti), 'WARMTH', 'ti', {c: 'ti'});
-  s += T(20, base(397.6, P.sm), 'IN', 'sm', {ls: .2, c: 'mi'}) + T(33.4, base(7.6, P.sm), 'OUT', 'sm', {ls: .2, c: 'mi'});
+  s += T(20, base(P.iny || 397.6, P.sm), 'IN', 'sm', {ls: .2, c: 'mi'}) + T(33.4, base(7.6, P.sm), 'OUT', 'sm', {ls: .2, c: 'mi'});
   s += deck('deck1', 11.2, 404, 1) + deck('deck2', 28.8, 404, 2);
   // CARTRIDGE
   s += scale(15.1, 338.8, 9, EA.map(a => [a, '', 1]));
@@ -51,11 +51,10 @@ window.PRINT = function ({T, scale, led, btn, deck, pt, f, EA, DL, WL, INK}) {
   else s += T(20, base(150.0, P.cap), 'VALVE TONE', 'cap', {ls: .15}) + T(20, base(150.0 + P.cap * .75 * k + 1.2, P.cap), 'BLEND, %', 'cap', {ls: .15});
   s += led('ledW', 6.2, 112.6, 'uO') + T(9.4, base(112.6, P.li), 'valve tone', 'li', {a: 'start'});
   s += btn('hot', P.colx ? 40 - P.colx : 30.5, 162.1, 'HOTTER', 'l');
-  s += `<image href="/dulu-word.png" x="13.85" y="${f(91.4 + (P.sm - 1.6) * .6)}" width="12.3" height="12.3" preserveAspectRatio="none"/>`;
+  { const L = P.logo || 12.3, cy = 91.4 + (P.sm - 1.6) * .6 + 6.15; s += `<image href="/dulu-word.png" x="${f(20 - L / 2)}" y="${f(cy - L / 2)}" width="${L}" height="${L}" preserveAspectRatio="none"/>`; }
   s += led('ledWarm', 14.1, 81.5, 'uG') + led('ledPeak', 25.9, 81.5, 'uO') + T(14.1, base(85.3 + P.sm * .38 * k, P.sm), 'warm', 'sm') + T(25.9, base(85.3 + P.sm * .38 * k, P.sm), 'peak', 'sm');
   return s + `</g>`;
 };
-
 /* DULU DULU DULU, the 425 x 40 mm strip, drawn standing up from the build spec (0.3.3).
    Units are millimetres. x runs across the 40 mm top plate (0 = left edge), y along its 425 mm
    (0 = the far end with the valves, 425 = the DJ's end with the DECK buttons). Height above the
