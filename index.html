@@ -171,7 +171,7 @@ footer p{margin:0;max-width:52em}
   <div class="hd"><p class="lbl"><span>01 · Soundsystems</span><span>In the room</span></p>
   <h2 class="brand"><span class="wd"><span class="w1">DERU</span></span><span class="sr-only"> Soundsystem</span></h2></div>
   <p class="m">2x 10 inch coax<br>+ 2x 12 inch subs<br>One system<br>Sized to add punch to intimate rooms</p><div class="sub"><p>2x 10 inch coax + 2x 12 inch subs<br>One system<br>Sized to add punch to intimate rooms</p></div>
-  <div class="pic"><img src="deru/stack-pair.svg?v=6" alt="Line drawing of the DERU Soundsystem: one side stacked, the other side with the top on a pole" width="808" height="966"></div>
+  <div class="pic"><img src="deru/stack-pair.svg?v=7" alt="Line drawing of the DERU Soundsystem: one side stacked, the other side with the top on a pole" width="808" height="966"></div>
   <span class="go">See the<br class="pbr"> system</span>
  </a>
  <a class="side dj" href="dulu-dulu-dulu/">
@@ -263,5 +263,12 @@ U.apply({...DULU.base, d1: 1, d2: 1, era: 2, dyn1: 3, dyn2: 2.5, hv1: 1, warm: 3
     side.addEventListener('mouseleave', () => { clearTimeout(settle); img.style.transition = 'transform 1s ' + EASE; img.style.transform = t0; });
   } // phones: no DERU zoom, it would run over the text beside it
 })();</script>
+<script>/* DERU text right under the title, whole drawing shown (Alex 10 Dec) */
+(() => { const side = document.querySelector('.side.snd'); if (!side) return; const sub = side.querySelector('.sub'), w = side.querySelector('.w1'), pic = side.querySelector('.pic'), img = pic && pic.querySelector('img');
+  function fitHome() { if (!sub || !w || !img) return; sub.style.transform = ''; pic.style.marginTop = ''; img.style.removeProperty('width'); if (innerWidth <= 860) return;
+    const gap = sub.getBoundingClientRect().top - (w.getBoundingClientRect().bottom + 26); if (gap > 0) sub.style.transform = 'translateY(' + (-gap).toFixed(1) + 'px)';
+    const pr = pic.getBoundingClientRect(), lift = pr.top - (sub.getBoundingClientRect().bottom + 18); if (lift > 0) pic.style.marginTop = (parseFloat(getComputedStyle(pic).marginTop) - lift) + 'px';
+    const r = pic.getBoundingClientRect(); img.style.setProperty('width', Math.min(r.width - 8, r.height * 808 / 966).toFixed(1) + 'px', 'important'); }
+  fitHome(); addEventListener('resize', fitHome); document.fonts && document.fonts.ready.then(fitHome); })();</script>
 </body>
 </html>
