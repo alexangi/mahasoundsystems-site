@@ -456,6 +456,7 @@ footer p{margin:0;max-width:52em}
 @media(prefers-reduced-motion:reduce){.card .scrollhint.only::after{animation:none}}
 </style>
 <style>/* menu: JOIN THE PLUGIN BETA (Alex 10 Dec) */nav .links .jb span{white-space:nowrap}@media(max-width:600px){nav .links .jb span{display:block;font-size:9.5px;line-height:1.35;letter-spacing:0}}</style>
+<style>/* hero fits the screen height too (Alex 10 Dec) */@media(min-width:900px){.card.hero h1{font-size:clamp(34px,min(4.4vw,6.6vh),64px)}.card.hero .hlogo{height:clamp(64px,min(8vw,12vh),120px);margin-bottom:min(22px,2.4vh)}.card.hero .scrollhint.only{margin-top:min(34px,3.6vh)}}</style>
 </head>
 <body>
 <nav class="gut" aria-label="Main">
@@ -758,6 +759,8 @@ function place(now) {
   const mob = !L.desk && !!s.band;
   c.classList.toggle('sheet', mob);
   c.style.left = (mob ? 0 : L.cl) + 'px'; c.style.width = (mob ? L.vw : L.cw) + 'px';
+  const heroD = L.desk && active === 0;  // hero: centred in the space beside the strip (Alex 10 Dec)
+  if (heroD) { const sr = L.ux + L.uw, w = Math.min(640, L.vw - sr - 160); c.style.width = w + 'px'; c.style.left = Math.round(sr + (L.vw - 70 - sr - w) / 2) + 'px'; }
   const h = c.offsetHeight;
   stage.classList.toggle('nounit', mob && !!s.full);
   if (mob && s.full) {
@@ -778,9 +781,9 @@ function place(now) {
   }
   L.mz = null;
   let y;
-  if (!s.at) y = L.desk ? (L.vh - h) / 2 + (active === 0 ? 48 : 10) : Math.max(L.top + 16, Math.round((L.vh + L.top - h) / 2));
+  if (!s.at) y = L.desk ? (heroD ? L.top + (L.vh - L.top - h) / 2 : (L.vh - h) / 2 + 10) : Math.max(L.top + 16, Math.round((L.vh + L.top - h) / 2));
   else y = toScreen(0, (s.band[0] + s.band[1]) / 2)[1] - h / 2;
-  y = Math.max(L.top + 4, Math.min(L.vh - h - (L.desk ? 120 : 40), y));
+  y = Math.max(L.top + 4, Math.min(L.vh - h - (heroD ? 16 : L.desk ? 120 : 40), y));
   c.style.top = y + 'px';
   const p = lead.querySelector('path'), dot = lead.querySelector('circle');
   const many = drawRows(s, c, y);
