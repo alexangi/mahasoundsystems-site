@@ -429,7 +429,15 @@ footer p{margin:0;max-width:52em}
 .cmp.worn>span.w4{opacity:1!important;color:var(--ink)}.cmp.worn .ch.w4{border-color:var(--led);color:var(--led);background:rgba(255,138,16,.06)}.cmp.worn .wl{opacity:1}
 .cmp.worn[data-on="1"] .wv .v1,.cmp.worn[data-on="2"] .wv .v2,.cmp.worn[data-on="3"] .wv .v3{color:var(--led)}
 @media(max-width:899px){.cmp{column-gap:4px!important}.cmp>span.wv{font-size:8px!important;line-height:1.45!important}.cmp .wn{font-size:10px}.cmp .wb{width:26px;height:26px}}
-</style></head>
+</style><style>/* rows: control icons + lines to the box; section window options (Alex 10 Dec) */
+.pts li.hc{position:relative;padding-left:40px!important}.pts li .ctl{position:absolute;left:0;top:6px;width:28px;height:28px}.pts li .ctl svg{width:100%;height:100%;display:block}
+#lead .rows path{fill:none;stroke:var(--birch);stroke-width:1;opacity:.55}#lead .rows circle{fill:var(--led)}
+#lead .rows{opacity:0;transition:opacity .4s .7s}#lead.on .rows{opacity:1}
+#lead .win{opacity:0;transition:opacity .5s .4s}#lead.on .win{opacity:1}
+#lead .win .dim{fill:#000;opacity:.55}#lead .win .fr{fill:none;stroke:#ff8a10;stroke-width:1.2;opacity:.75}
+#lead .win.wb .fr{stroke:#d8d2c6;opacity:.25}#lead .win .cn{fill:none;stroke:#ff8a10;stroke-width:2.2}
+#lead .win .tb{fill:#ff8a10}#lead .win .tt{font:400 11px Michroma,sans-serif;letter-spacing:.12em;fill:#111}
+</style><style>.slogo{display:block;height:clamp(84px,9vw,140px);width:auto;margin:4px 0 6px}</style></head>
 <body>
 <nav class="gut" aria-label="Main">
  <a href="../"><img src="../maha.png" alt="MAHA soundsystems, home" width="720" height="227"></a>
@@ -476,18 +484,18 @@ footer p{margin:0;max-width:52em}
    <p class="kick">03 / 06 · DYNAMICS</p>
    <h2>Kick for loud, flat masters.</h2>
    <svg class="fx" viewBox="0 0 440 158" role="img" aria-label="Waveform before and after: the kicks, snares and hats stand taller, the rest stays the same."><text x="0" y="12" fill="#86817a" font-family="Michroma,sans-serif" font-size="11" letter-spacing="1.5">BEFORE</text><path d="M0.0,48.0 L0.0,33.0 L3.4,38.9 L6.9,41.5 L10.3,39.3 L13.8,41.1 L17.2,39.9 L20.6,40.3 L24.1,36.0 L27.5,36.0 L30.9,36.0 L34.4,39.1 L37.8,41.6 L41.2,38.9 L44.7,41.7 L48.1,39.0 L51.6,41.3 L55.0,33.0 L58.4,39.5 L61.9,40.2 L65.3,40.0 L68.8,41.0 L72.2,39.4 L75.6,41.4 L79.1,36.0 L82.5,36.0 L85.9,36.0 L89.4,41.6 L92.8,39.2 L96.2,41.2 L99.7,39.8 L103.1,40.4 L106.6,40.5 L110.0,33.0 L113.4,39.5 L116.9,39.2 L120.3,41.6 L123.8,38.9 L127.2,41.7 L130.6,39.0 L134.1,36.0 L137.5,36.0 L140.9,36.0 L144.4,40.1 L147.8,40.1 L151.2,40.8 L154.7,39.5 L158.1,41.4 L161.6,39.0 L165.0,33.0 L168.4,38.9 L171.9,41.6 L175.3,39.1 L178.8,41.2 L182.2,39.7 L185.6,40.6 L189.1,36.0 L192.5,36.0 L195.9,36.0 L199.4,39.2 L202.8,41.6 L206.2,38.9 L209.7,41.7 L213.1,38.9 L216.6,41.5 L220.0,33.0 L223.4,39.5 L226.9,40.0 L230.3,40.2 L233.8,40.7 L237.2,39.6 L240.6,41.3 L244.1,36.0 L247.5,36.0 L250.9,36.0 L254.4,41.7 L257.8,39.1 L261.2,41.3 L264.7,39.6 L268.1,40.7 L271.6,40.3 L275.0,33.0 L278.4,39.5 L281.9,39.3 L285.3,41.5 L288.8,38.9 L292.2,41.7 L295.6,38.9 L299.1,36.0 L302.5,36.0 L305.9,36.0 L309.4,39.8 L312.8,40.4 L316.2,40.6 L319.7,39.7 L323.1,41.2 L326.6,39.1 L330.0,33.0 L333.4,38.9 L336.9,41.7 L340.3,39.0 L343.8,41.3 L347.2,39.5 L350.6,40.8 L354.1,36.0 L357.5,36.0 L360.9,36.0 L364.4,39.4 L367.8,41.4 L371.2,39.0 L374.7,41.7 L378.1,38.9 L381.6,41.6 L385.0,33.0 L388.4,39.5 L391.9,39.8 L395.3,40.5 L398.8,40.5 L402.2,39.8 L405.6,41.2 L409.1,36.0 L412.5,36.0 L415.9,36.0 L419.4,41.7 L422.8,39.0 L426.2,41.4 L429.7,39.4 L433.1,40.9 L436.6,40.0 L436.6,56.0 L433.1,55.1 L429.7,56.6 L426.2,54.6 L422.8,57.0 L419.4,54.3 L415.9,60.0 L412.5,60.0 L409.1,60.0 L405.6,54.8 L402.2,56.2 L398.8,55.5 L395.3,55.5 L391.9,56.2 L388.4,56.5 L385.0,63.0 L381.6,54.4 L378.1,57.1 L374.7,54.3 L371.2,57.0 L367.8,54.6 L364.4,56.6 L360.9,60.0 L357.5,60.0 L354.1,60.0 L350.6,55.2 L347.2,56.5 L343.8,54.7 L340.3,57.0 L336.9,54.3 L333.4,57.1 L330.0,63.0 L326.6,56.9 L323.1,54.8 L319.7,56.3 L316.2,55.4 L312.8,55.6 L309.4,56.2 L305.9,60.0 L302.5,60.0 L299.1,60.0 L295.6,57.1 L292.2,54.3 L288.8,57.1 L285.3,54.5 L281.9,56.7 L278.4,56.5 L275.0,63.0 L271.6,55.7 L268.1,55.3 L264.7,56.4 L261.2,54.7 L257.8,56.9 L254.4,54.3 L250.9,60.0 L247.5,60.0 L244.1,60.0 L240.6,54.7 L237.2,56.4 L233.8,55.3 L230.3,55.8 L226.9,56.0 L223.4,56.5 L220.0,63.0 L216.6,54.5 L213.1,57.1 L209.7,54.3 L206.2,57.1 L202.8,54.4 L199.4,56.8 L195.9,60.0 L192.5,60.0 L189.1,60.0 L185.6,55.4 L182.2,56.3 L178.8,54.8 L175.3,56.9 L171.9,54.4 L168.4,57.1 L165.0,63.0 L161.6,57.0 L158.1,54.6 L154.7,56.5 L151.2,55.2 L147.8,55.9 L144.4,55.9 L140.9,60.0 L137.5,60.0 L134.1,60.0 L130.6,57.0 L127.2,54.3 L123.8,57.1 L120.3,54.4 L116.9,56.8 L113.4,56.5 L110.0,63.0 L106.6,55.5 L103.1,55.6 L99.7,56.2 L96.2,54.8 L92.8,56.8 L89.4,54.4 L85.9,60.0 L82.5,60.0 L79.1,60.0 L75.6,54.6 L72.2,56.6 L68.8,55.0 L65.3,56.0 L61.9,55.8 L58.4,56.5 L55.0,63.0 L51.6,54.7 L48.1,57.0 L44.7,54.3 L41.2,57.1 L37.8,54.4 L34.4,56.9 L30.9,60.0 L27.5,60.0 L24.1,60.0 L20.6,55.7 L17.2,56.1 L13.8,54.9 L10.3,56.7 L6.9,54.5 L3.4,57.1 L0.0,63.0 Z" fill="#5c5a56"/><text x="0" y="84" fill="#ff8a10" font-family="Michroma,sans-serif" font-size="11" letter-spacing="1.5">AFTER · PEAK LIFT</text><path d="M0.0,130.0 L0.0,101.5 L3.4,113.8 L6.9,120.8 L10.3,121.2 L13.8,123.0 L17.2,121.9 L20.6,122.4 L24.1,111.4 L27.5,111.4 L30.9,111.4 L34.4,121.1 L37.8,123.6 L41.2,120.9 L44.7,123.8 L48.1,121.0 L51.6,123.4 L55.0,101.5 L58.4,113.8 L61.9,120.8 L65.3,122.0 L68.8,122.9 L72.2,121.4 L75.6,123.5 L79.1,111.4 L82.5,111.4 L85.9,111.4 L89.4,123.6 L92.8,121.2 L96.2,123.1 L99.7,121.8 L103.1,122.5 L106.6,122.5 L110.0,101.5 L113.4,113.8 L116.9,120.8 L120.3,123.6 L123.8,120.9 L127.2,123.8 L130.6,121.0 L134.1,111.4 L137.5,111.4 L140.9,111.4 L144.4,122.1 L147.8,122.1 L151.2,122.9 L154.7,121.5 L158.1,123.4 L161.6,121.0 L165.0,101.5 L168.4,113.8 L171.9,120.8 L175.3,121.1 L178.8,123.2 L182.2,121.8 L185.6,122.6 L189.1,111.4 L192.5,111.4 L195.9,111.4 L199.4,121.2 L202.8,123.6 L206.2,120.9 L209.7,123.8 L213.1,121.0 L216.6,123.5 L220.0,101.5 L223.4,113.8 L226.9,120.8 L230.3,122.2 L233.8,122.8 L237.2,121.5 L240.6,123.4 L244.1,111.4 L247.5,111.4 L250.9,111.4 L254.4,123.6 L257.8,121.1 L261.2,123.2 L264.7,121.6 L268.1,122.6 L271.6,122.2 L275.0,101.5 L278.4,113.8 L281.9,120.8 L285.3,123.5 L288.8,120.9 L292.2,123.8 L295.6,120.9 L299.1,111.4 L302.5,111.4 L305.9,111.4 L309.4,121.9 L312.8,122.4 L316.2,122.6 L319.7,121.6 L323.1,123.2 L326.6,121.1 L330.0,101.5 L333.4,113.8 L336.9,120.8 L340.3,121.0 L343.8,123.4 L347.2,121.5 L350.6,122.8 L354.1,111.4 L357.5,111.4 L360.9,111.4 L364.4,121.4 L367.8,123.5 L371.2,121.0 L374.7,123.8 L378.1,120.9 L381.6,123.6 L385.0,101.5 L388.4,113.8 L391.9,120.8 L395.3,122.5 L398.8,122.5 L402.2,121.8 L405.6,123.1 L409.1,111.4 L412.5,111.4 L415.9,111.4 L419.4,123.8 L422.8,121.0 L426.2,123.5 L429.7,121.4 L433.1,122.9 L436.6,122.1 L436.6,137.9 L433.1,137.1 L429.7,138.6 L426.2,136.5 L422.8,139.0 L419.4,136.2 L415.9,148.6 L412.5,148.6 L409.1,148.6 L405.6,136.9 L402.2,138.2 L398.8,137.5 L395.3,137.5 L391.9,139.2 L388.4,146.2 L385.0,158.5 L381.6,136.4 L378.1,139.1 L374.7,136.2 L371.2,139.0 L367.8,136.5 L364.4,138.6 L360.9,148.6 L357.5,148.6 L354.1,148.6 L350.6,137.2 L347.2,138.5 L343.8,136.6 L340.3,139.0 L336.9,139.2 L333.4,146.2 L330.0,158.5 L326.6,138.9 L323.1,136.8 L319.7,138.4 L316.2,137.4 L312.8,137.6 L309.4,138.1 L305.9,148.6 L302.5,148.6 L299.1,148.6 L295.6,139.1 L292.2,136.2 L288.8,139.1 L285.3,136.5 L281.9,139.2 L278.4,146.2 L275.0,158.5 L271.6,137.8 L268.1,137.4 L264.7,138.4 L261.2,136.8 L257.8,138.9 L254.4,136.4 L250.9,148.6 L247.5,148.6 L244.1,148.6 L240.6,136.6 L237.2,138.5 L233.8,137.2 L230.3,137.8 L226.9,139.2 L223.4,146.2 L220.0,158.5 L216.6,136.5 L213.1,139.0 L209.7,136.2 L206.2,139.1 L202.8,136.4 L199.4,138.8 L195.9,148.6 L192.5,148.6 L189.1,148.6 L185.6,137.4 L182.2,138.2 L178.8,136.8 L175.3,138.9 L171.9,139.2 L168.4,146.2 L165.0,158.5 L161.6,139.0 L158.1,136.6 L154.7,138.5 L151.2,137.1 L147.8,137.9 L144.4,137.9 L140.9,148.6 L137.5,148.6 L134.1,148.6 L130.6,139.0 L127.2,136.2 L123.8,139.1 L120.3,136.4 L116.9,139.2 L113.4,146.2 L110.0,158.5 L106.6,137.5 L103.1,137.5 L99.7,138.2 L96.2,136.9 L92.8,138.8 L89.4,136.4 L85.9,148.6 L82.5,148.6 L79.1,148.6 L75.6,136.5 L72.2,138.6 L68.8,137.1 L65.3,138.0 L61.9,139.2 L58.4,146.2 L55.0,158.5 L51.6,136.6 L48.1,139.0 L44.7,136.2 L41.2,139.1 L37.8,136.4 L34.4,138.9 L30.9,148.6 L27.5,148.6 L24.1,148.6 L20.6,137.6 L17.2,138.1 L13.8,137.0 L10.3,138.8 L6.9,139.2 L3.4,146.2 L0.0,158.5 Z" fill="#ff8a10"/><rect class="ph" x="0" y="16" width="2" height="142" fill="#f1ede4" opacity=".7"/></svg>
-   <ul class="pts"><li><b>PEAK LIFT</b>0 to +4.5 dB on transients, mostly kicks, per deck. Fully open at a 7 dB kick rise. For loud, flat masters.</li><li><b>HEAVIER</b>Lift held 185 ms, not 67.5 ms. For four-to-the-floor and deep house.</li><li><b>SNAPPIER</b>Full lift on hats and snares (2 to 8 kHz), not a quarter. For breaks, disco, live drums.</li><li><b>punch</b>Green, yellow, orange: how far that deck's peaks are lifted.</li></ul>
+   <ul class="pts"><li><b>punch</b>Green, yellow, orange: how far that deck's peaks are lifted.</li><li><b>PEAK LIFT</b>0 to +4.5 dB on transients, mostly kicks, per deck. Fully open at a 7 dB kick rise. For loud, flat masters.</li><li><b>HEAVIER</b>Lift held 185 ms, not 67.5 ms. For four-to-the-floor and deep house.</li><li><b>SNAPPIER</b>Full lift on hats and snares (2 to 8 kHz), not a quarter. For breaks, disco, live drums.</li></ul>
   </article>
   <article class="card" data-step="4">
    <p class="kick">04 / 06 · WARMTH</p>
    <h2>Make your set sound like yours.</h2>
    <svg class="fx" viewBox="0 0 440 140" role="img" aria-label="One note in grey, and in orange the harmonics the valve adds above it: second, third and up, each softer than the last."><text x="440" y="12" fill="#ff8a10" font-family="Michroma,sans-serif" font-size="11" letter-spacing="1.5" text-anchor="end">+ VALVE HARMONICS</text><rect x="0.0" y="22.0" width="34" height="96.0" fill="#5c5a56"/><text x="17.0" y="136" fill="#86817a" font-family="Michroma,sans-serif" font-size="11" letter-spacing="1.5" text-anchor="middle">F</text><rect x="58.0" y="116.1" width="34" height="1.9" fill="#5c5a56"/><rect class="hm" style="--d:0.12s" x="58.0" y="73.8" width="34" height="44.2" fill="#ff8a10"/><text x="75.0" y="136" fill="#86817a" font-family="Michroma,sans-serif" font-size="11" letter-spacing="1.5" text-anchor="middle">2×</text><rect x="116.0" y="117.0" width="34" height="1.0" fill="#5c5a56"/><rect class="hm" style="--d:0.24s" x="116.0" y="89.2" width="34" height="28.8" fill="#ff8a10"/><text x="133.0" y="136" fill="#86817a" font-family="Michroma,sans-serif" font-size="11" letter-spacing="1.5" text-anchor="middle">3×</text><rect x="174.0" y="118.0" width="34" height="0.0" fill="#5c5a56"/><rect class="hm" style="--d:0.36s" x="174.0" y="100.7" width="34" height="17.3" fill="#ff8a10"/><text x="191.0" y="136" fill="#86817a" font-family="Michroma,sans-serif" font-size="11" letter-spacing="1.5" text-anchor="middle">4×</text><rect x="232.0" y="118.0" width="34" height="0.0" fill="#5c5a56"/><rect class="hm" style="--d:0.48s" x="232.0" y="107.4" width="34" height="10.6" fill="#ff8a10"/><text x="249.0" y="136" fill="#86817a" font-family="Michroma,sans-serif" font-size="11" letter-spacing="1.5" text-anchor="middle">5×</text><rect x="290.0" y="118.0" width="34" height="0.0" fill="#5c5a56"/><rect class="hm" style="--d:0.60s" x="290.0" y="111.3" width="34" height="6.7" fill="#ff8a10"/><text x="307.0" y="136" fill="#86817a" font-family="Michroma,sans-serif" font-size="11" letter-spacing="1.5" text-anchor="middle">6×</text><rect x="348.0" y="118.0" width="34" height="0.0" fill="#5c5a56"/><rect class="hm" style="--d:0.72s" x="348.0" y="113.7" width="34" height="4.3" fill="#ff8a10"/><text x="365.0" y="136" fill="#86817a" font-family="Michroma,sans-serif" font-size="11" letter-spacing="1.5" text-anchor="middle">7×</text><rect x="406.0" y="118.0" width="34" height="0.0" fill="#5c5a56"/><rect class="hm" style="--d:0.84s" x="406.0" y="115.1" width="34" height="2.9" fill="#ff8a10"/><text x="423.0" y="136" fill="#86817a" font-family="Michroma,sans-serif" font-size="11" letter-spacing="1.5" text-anchor="middle">8×</text></svg>
-   <ul class="pts"><li><b>VALVE TONE BLEND</b>Off, then 0 to 500 % of the valve stage's own contribution. 100 % warms a set, 300 % and up colours it.</li><li><b>HOTTER</b>+3 dB into the valve, −3 dB after it. More harmonics, same level.</li><li><b>valve tone</b>Green, yellow, orange: how much valve tone is added.</li></ul>
+   <ul class="pts"><li><b>valve tone</b>Green, yellow, orange: how much valve tone is added.</li><li><b>VALVE TONE BLEND</b>Off, then 0 to 500 % of the valve stage's own contribution. 100 % warms a set, 300 % and up colours it.</li><li><b>HOTTER</b>+3 dB into the valve, −3 dB after it. More harmonics, same level.</li></ul>
   </article>
   <article class="card" data-step="5">
    <p class="kick">05 / 06 · VALVES</p>
    <h2>The warmth of a valve, on every deck.</h2>
-   <ul class="pts"><li><b>Valves</b>One 12AU7 dual triode per deck, one triode per channel, on a 183 V supply.</li><li><b>Guard</b>Two 5 mm steel rails along the valves. They stay on while you play.</li><li><b>Service</b>Valves lift out from the top, without opening the box.</li><li><b>Transport</b>An aluminium cover sits on the rails, held by magnets.</li></ul>
+   <ul class="pts"><li><b>Its own valve</b>Each deck gets one 12AU7 dual triode, a triode per channel, on 183 V.</li><li><b>Safe while you play</b>Two 5 mm steel rails guard the valves.</li><li><b>Quick to swap</b>Valves lift out from the top. No need to open the box.</li><li><b>Ready to travel</b>An aluminium cover sits on the rails, held by magnets.</li></ul>
   </article>
   <article class="card" data-step="6">
    <p class="kick">06 / 06 · OUT</p>
@@ -498,9 +506,9 @@ footer p{margin:0;max-width:52em}
   <article class="card" data-step="7">
    <p class="kick">The whole strip</p>
    <h2>Now hear it on your own tracks.</h2>
-   <p>The plugin runs the same model as the box, one deck per instance. VST3 and CLAP, plus AU on Mac. Free.</p>
+   <p>The box arrives mid to late 2027. Until then, use the plugin on your own tracks: the same model as the box, one deck per instance. VST3 and CLAP, plus AU on Mac. Free.</p>
    <div class="row"><a class="btn" href="#get">Join the plugin beta</a></div>
-   <a class="scrollhint only" href="#specs" aria-label="Next: specs"><span aria-hidden="true">↓</span></a>
+   <a class="scrollhint only" href="#settings" aria-label="Next: where to start"><span aria-hidden="true">↓</span></a>
   </article>
 
   <div class="rail" role="navigation" aria-label="Tour steps"><button type="button" class="ar" id="rUp" aria-label="Previous step">↑</button><div class="dots" id="dots"></div><button type="button" class="ar" id="rDn" aria-label="Next step">↓</button></div>
@@ -508,7 +516,7 @@ footer p{margin:0;max-width:52em}
  </div>
 </section>
 
-<nav class="chap gut" id="chapters" aria-label="On this page"><a href="#tour">Tour</a><a href="#specs">Specs</a><a href="#settings">Presets</a><a href="#plugin">Plugin</a></nav>
+<nav class="chap gut" id="chapters" aria-label="On this page"><a href="#tour">Tour</a><a href="#settings">Presets</a><a href="#specs">Specs</a><a href="#plugin">Plugin</a></nav>
 
 
 
@@ -516,8 +524,6 @@ footer p{margin:0;max-width:52em}
 
 
 
-
-<section class="band gut feat spec fsec" id="specs" aria-label="Specs"><p class="kick">SPECS</p><h2>DULU DULU DULU</h2><p class="lede" style="color:var(--soft)">Design values from build spec 0.3.4. The prototype is not built yet.</p><div class="specg"><div><p class="grp">In use</p><dl><div class="r"><dt>Decks</dt><dd>Two. Per deck: DECK, DYNAMICS, HEAVIER, SNAPPIER. Shared: ERA, WORN, WARMTH, HOTTER.</dd></div><div class="r"><dt>Signal path</dt><dd>Fully analogue audio. A processor only reads the controls and sets the gain cells.</dd></div><div class="r"><dt>Fits</dt><dd>Beside the mixer. 425 mm, as long as the body of a CDJ</dd></div><div class="r"><dt>Level lock</dt><dd>Always on. Loudness within 0.05 LU of the dry deck at every setting tried</dd></div><div class="r"><dt>Bypass</dt><dd>Relay hard bypass, RCA in to RCA out: DECK dark, power off, warm-up, dead valve.</dd></div><div class="r"><dt>Limiter</dt><dd>Output peak limiter, shown by the peak light.</dd></div></dl></div><div><p class="grp">Sound</p><dl><div class="r"><dt>Cartridge</dt><dd>ERA 00s, 90s, 80s, 70s, plus WORN</dd></div><div class="r"><dt>Dynamics</dt><dd>PEAK LIFT 0 to +4.5 dB, HEAVIER, SNAPPIER</dd></div><div class="r"><dt>Warmth</dt><dd>One 12AU7 per deck. Blend 0 to 500 %, HOTTER</dd></div></dl></div><div><p class="grp">Connections</p><dl><div class="r"><dt>Inputs</dt><dd>2 × stereo RCA, line level (CDJ full scale 2 V RMS).</dd></div><div class="r"><dt>Outputs</dt><dd>2 × stereo RCA, line level, to the mixer's line inputs.</dd></div><div class="r"><dt>IN LEVEL</dt><dd>Rear switch: 0, +3, +6, +9, +12 dB</dd></div><div class="r"><dt>USB-C</dt><dd>Firmware updates only</dd></div></dl></div><div><p class="grp">Body</p><dl><div class="r"><dt>Size</dt><dd>425 × 40 × 87.5 mm</dd></div><div class="r"><dt>Build</dt><dd>Folded 2 mm aluminium, matt black, no vents</dd></div><div class="r"><dt>Valve guard</dt><dd>Two steel rails, plus a cover for the case</dd></div><div class="r"><dt>Lights</dt><dd>dulu level, punch 1 and 2, valve tone, warm, peak</dd></div></dl></div><div><p class="grp">Power</p><dl><div class="r"><dt>Supply</dt><dd>24 V DC, 2 A, locking plug</dd></div><div class="r"><dt>Draw</dt><dd>About 14 W (estimate)</dd></div><div class="r"><dt>Comes with</dt><dd>Adapter, two 0.5 m RCA pairs, valve cover, quick card</dd></div></dl></div></div><p class="fine">Figures are from the circuit model and may change on the bench.</p></section>
 
 <section class="band gut ex" id="settings" aria-label="Five example settings">
  <p class="kick">Five settings to start with</p>
@@ -539,6 +545,8 @@ footer p{margin:0;max-width:52em}
  <ol><li><p class="n">01</p><h3>Lift a loud master</h3><dl><div><dt>ERA</dt><dd><span class="mini"><i class="sym" data-k="w" data-e="0"></i><i class="sym" data-k="t" data-e="0"></i><i class="sym" data-k="g" data-e="0"></i></span>00s</dd></div><div><dt>PEAK LIFT</dt><dd>+4.5 <small>HEAVIER</small></dd></div><div><dt>WARMTH</dt><dd>off</dd></div></dl><p>No colour, only lift. The kicks get some of their contrast back on loud, flat masters, while the level lock keeps the loudness where it was.</p><p class="for"><b>For</b>Techno and peak-time tracks that feel flat.</p><button type="button" class="hear" data-p="0"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v10l9-5z"/></svg>Hear it</button></li><li><p class="n">02</p><h3>Club classic</h3><dl><div><dt>ERA</dt><dd><span class="mini"><i class="sym" data-k="w" data-e="2"></i><i class="sym" data-k="t" data-e="2"></i><i class="sym" data-k="g" data-e="2"></i></span>80s</dd></div><div><dt>PEAK LIFT</dt><dd>+2.5 <small>HEAVIER</small></dd></div><div><dt>WARMTH</dt><dd>200 %</dd></div></dl><p>The middle era: clearly vinyl, a more solid centre, a slightly softer top. HEAVIER holds the lift on each kick so it lands with weight. Moderate warmth.</p><p class="for"><b>For</b>House, disco and edits.</p><button type="button" class="hear" data-p="1"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v10l9-5z"/></svg>Hear it</button></li><li><p class="n">03</p><h3>Dusty 70s</h3><dl><div><dt>ERA</dt><dd><span class="mini"><i class="sym" data-k="w" data-e="3"></i><i class="sym" data-k="t" data-e="3"></i><i class="sym" data-k="g" data-e="3"></i></span>70s</dd></div><div><dt>PEAK LIFT</dt><dd>+2 <small>HEAVIER · SNAPPIER</small></dd></div><div><dt>WARMTH</dt><dd>300 %</dd></div></dl><p>The oldest needle: the narrowest stereo, the softest top and a few harmonics on bright hats. HEAVIER and SNAPPIER keep the groove punching under the dust.</p><p class="for"><b>For</b>Funk, breaks, rare grooves.</p><button type="button" class="hear" data-p="2"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v10l9-5z"/></svg>Hear it</button></li><li><p class="n">04</p><h3>Vinyl warm-up</h3><dl><div><dt>ERA</dt><dd><span class="mini"><i class="sym" data-k="w" data-e="1"></i><i class="sym" data-k="t" data-e="1"></i><i class="sym" data-k="g" data-e="1"></i></span>90s</dd></div><div><dt>PEAK LIFT</dt><dd>+3.5</dd></div><div><dt>WARMTH</dt><dd>400 %</dd></div></dl><p>A soft record feel with a thick valve body. The stereo narrows a touch, kicks stand out a little more, and the valve thickens the body of the sound.</p><p class="for"><b>For</b>Openings, deep house, slow builds.</p><button type="button" class="hear" data-p="3"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v10l9-5z"/></svg>Hear it</button></li><li><p class="n">05</p><h3>Pure valve</h3><dl><div><dt>ERA</dt><dd><span class="mini"><i class="sym" data-k="w" data-e="0"></i><i class="sym" data-k="t" data-e="0"></i><i class="sym" data-k="g" data-e="0"></i></span>00s</dd></div><div><dt>PEAK LIFT</dt><dd>0</dd></div><div><dt>WARMTH</dt><dd>500 % · HOTTER</dd></div></dl><p>Only the valve, driven hard: thick, saturated, warm. Nothing else changes. Try it on thin or harsh files, or bring it in for a breakdown and back out for the drop.</p><p class="for"><b>For</b>Thin or harsh files, breakdowns.</p><button type="button" class="hear" data-p="4"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v10l9-5z"/></svg>Hear it</button></li></ol>
 </section>
 
+<section class="band gut feat spec fsec" id="specs" aria-label="Specs"><p class="kick">SPECS</p><h2><img class="slogo" src="../dulu-word.png" alt="DULU DULU DULU" width="1200" height="1042"></h2><p class="lede" style="color:var(--soft)">Design values from build spec 0.3.6. The prototype is not built yet.</p><div class="specg"><div><p class="grp">In use</p><dl><div class="r"><dt>Decks</dt><dd>Two. Per deck: DECK, DYNAMICS, HEAVIER, SNAPPIER. Shared: ERA, WORN, WARMTH, HOTTER.</dd></div><div class="r"><dt>Signal path</dt><dd>Fully analogue audio. A processor only reads the controls and sets the gain cells.</dd></div><div class="r"><dt>Fits</dt><dd>Beside the mixer. 425 mm, as long as the body of a CDJ</dd></div><div class="r"><dt>Level lock</dt><dd>Always on. Loudness within 0.05 LU of the dry deck at every setting tried</dd></div><div class="r"><dt>Bypass</dt><dd>Relay hard bypass, RCA in to RCA out: DECK dark, power off, warm-up, dead valve.</dd></div><div class="r"><dt>Limiter</dt><dd>Output peak limiter, shown by the peak light.</dd></div></dl></div><div><p class="grp">Sound</p><dl><div class="r"><dt>Cartridge</dt><dd>ERA 00s, 90s, 80s, 70s, plus WORN</dd></div><div class="r"><dt>Dynamics</dt><dd>PEAK LIFT 0 to +4.5 dB, HEAVIER, SNAPPIER</dd></div><div class="r"><dt>Warmth</dt><dd>One 12AU7 per deck. Blend 0 to 500 %, HOTTER</dd></div></dl></div><div><p class="grp">Connections</p><dl><div class="r"><dt>Inputs</dt><dd>2 × stereo RCA, line level (CDJ full scale 2 V RMS).</dd></div><div class="r"><dt>Outputs</dt><dd>2 × stereo RCA, line level, to the mixer's line inputs.</dd></div><div class="r"><dt>IN LEVEL</dt><dd>Rear switch: 0, +3, +6, +9, +12 dB</dd></div><div class="r"><dt>USB-C</dt><dd>Firmware updates only</dd></div></dl></div><div><p class="grp">Body</p><dl><div class="r"><dt>Size</dt><dd>425 × 40 × 87.5 mm</dd></div><div class="r"><dt>Build</dt><dd>Folded 2 mm aluminium, matt black, no vents</dd></div><div class="r"><dt>Valve guard</dt><dd>Two steel rails, plus a cover for the case</dd></div><div class="r"><dt>Lights</dt><dd>dulu level, punch 1 and 2, valve tone, warm, peak</dd></div></dl></div><div><p class="grp">Power</p><dl><div class="r"><dt>Supply</dt><dd>24 V DC, 2 A, locking plug</dd></div><div class="r"><dt>Draw</dt><dd>About 14 W (estimate)</dd></div><div class="r"><dt>Comes with</dt><dd>Adapter, two 0.5 m RCA pairs, valve cover, quick card</dd></div></dl></div></div><p class="fine">Figures are from the circuit model and may change on the bench.</p></section>
+
 <section class="band gut" id="plugin" aria-label="Plugin first" style="border-top:1px solid var(--line)">
  <div class="plug">
   <div class="plugtop">
@@ -558,6 +566,7 @@ footer p{margin:0;max-width:52em}
    <div><b>Free release</b><span>Windows and Mac, by email.</span></div>
    <div><b>Prototype</b><span>One hand-built unit on real decks.</span></div>
    <div><b>Sessions</b><span>Shown and played at listening sessions.</span></div>
+   <div><b>The box</b><span>Mid to late 2027.</span></div>
   </div>
   <p class="note">Nothing here is version 1 until the prototype exists. <a href="../log/" style="color:inherit">See the build log</a>.</p>
   <div class="igm"></div>
@@ -655,7 +664,7 @@ const rUp = $('rUp'), rDn = $('rDn');
 // re-place the active card when its content changes height (needle text, symbols)
 if (window.ResizeObserver) { const ro = new ResizeObserver(() => { if (active >= 0 && L.vw) place(); }); cards.forEach(c => ro.observe(c)); }
 rUp.onclick = () => { if (active > 0) goTo(active - 1); };
-rDn.onclick = () => { if (active < N - 1) goTo(active + 1); else document.getElementById('specs').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); };
+rDn.onclick = () => { if (active < N - 1) goTo(active + 1); else document.getElementById('settings').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); };
 
 let L = {}; // layout
 function layout() {
@@ -690,6 +699,44 @@ function zoom() {
   tagEls.forEach(e => { const y = toScreen(0, STEPS[e.dataset.i].tag[1])[1]; e.style.top = (y - 7) + 'px'; });
 }
 
+
+// each explanation row: its control drawn again beside it, and a line to it on the box (Alex 10 Dec)
+const D1 = [14.2, 265.7], D2 = [24, 201.7];
+const ROWS = {1: [[0, 0], ['btn1', [[28.8, 404]]], ['btn0', [[28.8, 404]]], [0, 0]],
+  3: [['led3', [[30.2, 184.9]]], ['dial', [D2]], ['btn1', [[30.2, 228.8]]], ['btn1', [[30.2, 236.1]]]],
+  4: [['led3', [[6.2, 112.6]]], ['dial', [[19, 130.8]]], ['btn1', [[30.2, 162.1]]]],
+  5: [['valve', [[16.5, 43]]], [0, 0], [0, 0], [0, 0]],
+  6: [[0, 0], [0, 0], ['ledg', [[14.1, 81.5]]], ['ledo', [[25.9, 81.5]]]]};
+function ctlIcon(k) {
+  const ring = '<circle cx="12" cy="12" r="10.5" fill="none" stroke="#ff8a10" stroke-width="1.3"/>';
+  if (k === 'dial') return `<svg viewBox="0 0 24 24">${ring}<circle cx="12" cy="12" r="7.5" fill="#2a2a2e" stroke="#55555c"/><path d="M12 12L16.6 7.6" stroke="#f3eee2" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+  if (k === 'btn1' || k === 'btn0') return `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="#1d1d20" stroke="#5a5a60" stroke-width="1.4"/>${k === 'btn1' ? '<circle cx="12" cy="12" r="5" fill="#ff8a10"/><circle cx="12" cy="12" r="9.5" fill="none" stroke="#ff8a10" stroke-opacity=".45" stroke-width="2"/>' : '<circle cx="12" cy="12" r="5" fill="#2e2e32"/>'}</svg>`;
+  if (k === 'led3') return '<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="3.4" fill="#3fdc6b"/><circle cx="12" cy="12" r="3.4" fill="#ffd23a"/><circle cx="19" cy="12" r="3.4" fill="#ff8a10"/></svg>';
+  if (k === 'ledg' || k === 'ledo') { const c = k === 'ledg' ? '#3fdc6b' : '#ff8a10'; return `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="${c}" opacity=".22"/><circle cx="12" cy="12" r="4.6" fill="${c}"/></svg>`; }
+  if (k === 'valve') return '<svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="17" rx="5" fill="none" stroke="#d8d2c6" stroke-width="1.3"/><path d="M9.5 9h5M9.5 12h5" stroke="#ff8a10" stroke-width="1.3"/><path d="M8 21.5h8" stroke="#d8d2c6" stroke-width="1.3"/></svg>';
+  return '';
+}
+Object.entries(ROWS).forEach(([i, rows]) => { const lis = cards[i].querySelectorAll('.pts li'); rows.forEach(([k], j) => { if (k && lis[j]) { const e = document.createElement('i'); e.className = 'ctl'; e.innerHTML = ctlIcon(k); lis[j].classList.add('hc'); lis[j].prepend(e); } }); });
+const WMODE = (new URLSearchParams(location.search).get('w') || 'a');
+const NS = 'http://www.w3.org/2000/svg', rowG = document.createElementNS(NS, 'g'), winG = document.createElementNS(NS, 'g');
+rowG.setAttribute('class', 'rows'); winG.setAttribute('class', 'win w' + WMODE); lead.prepend(winG); lead.appendChild(rowG);
+function drawRows(s, c, y) {
+  rowG.innerHTML = ''; winG.innerHTML = '';
+  if (!L.desk || !s.band) return false;
+  // the window round the section, its title included
+  const [x0, y0] = toScreen(-1.2, s.band[0]), [x1, y1] = toScreen(41.2, s.band[1]), vw = L.vw, vh = L.vh;
+  const R = `M${x0} ${y0}H${x1}V${y1}H${x0}Z`;
+  if (WMODE === 'a') winG.innerHTML = `<path class="dim" fill-rule="evenodd" d="M0 0H${vw}V${vh}H0Z ${R}"/><path class="fr" d="${R}"/>`;
+  else if (WMODE === 'b') winG.innerHTML = `<path class="fr" d="${R}"/>` + [[x0, y0, 1, 1], [x1, y0, -1, 1], [x0, y1, 1, -1], [x1, y1, -1, -1]].map(([x, yy, a, b]) => `<path class="cn" d="M${x + 16 * a} ${yy}H${x}V${yy + 16 * b}"/>`).join('');
+  else if (WMODE === 'c') { winG.innerHTML = `<path class="dim" fill-rule="evenodd" d="M0 0H${vw}V${vh}H0Z ${R}"/><path class="fr" d="${R}"/><rect class="tb" x="${x0}" y="${y0 - 22}" width="${x1 - x0}" height="22"/><text class="tt" x="${x0 + 10}" y="${y0 - 7}">${(s.tag || [''])[0]}</text>`; }
+  const rows = ROWS[active]; if (!rows) return false;
+  const lis = [...c.querySelectorAll('.pts li')], sx = L.cl - 14; let html = '', any = 0;
+  rows.forEach(([k, tg], j) => { if (!tg || !lis[j]) return; any = 1;
+    const b = lis[j].querySelector('b') || lis[j], r = b.getBoundingClientRect(), sy = r.top + r.height / 2, kx = Math.max(x1 + 14, sx - 36);
+    tg.forEach(([mx, my]) => { const [tx, ty] = toScreen(mx, my); html += `<path d="M${sx} ${sy}H${kx}L${tx} ${ty}"/><circle cx="${tx}" cy="${ty}" r="3.2"/>`; });
+  });
+  rowG.innerHTML = html; return !!any;
+}
 let active = -1, timers = [];
 function place(now) {
   if (active < 0) return;
@@ -722,12 +769,13 @@ function place(now) {
   y = Math.max(L.top + 4, Math.min(L.vh - h - (L.desk ? 120 : 40), y));
   c.style.top = y + 'px';
   const p = lead.querySelector('path'), dot = lead.querySelector('circle');
-  if (s.at) {
+  const many = drawRows(s, c, y);
+  if (s.at && !many) {
     const [tx, ty] = toScreen(s.at[0] + s.at[2] * .72, s.at[1] - s.at[2] * .2), sx = L.cl - 14, sy = y + (L.desk ? 30 : 22);
     const kx = Math.max(tx + 14, sx - (L.desk ? 40 : 6));
     p.setAttribute('d', `M${sx} ${sy}H${kx}L${tx} ${ty}`); dot.setAttribute('cx', tx); dot.setAttribute('cy', ty);
     lead.classList.add('on');
-  } else lead.classList.remove('on');
+  } else if (many) { p.setAttribute('d', ''); dot.setAttribute('cx', -99); lead.classList.add('on'); } else lead.classList.remove('on');
 }
 function go(i) {
   if (i === active) return;
