@@ -250,5 +250,18 @@ U.apply({...DULU.base, d1: 1, d2: 1, era: 2, dyn1: 3, dyn2: 2.5, hv1: 1, warm: 3
 })();
 </script>
 <script src="ig.js"></script><script src="signup.js"></script>
+<script>/* DERU drawing zooms like DULU's (Alex 10 Dec): pointer zoom on desktop, scroll zoom on phones */
+(() => { const side = document.querySelector('.side.snd'), pic = side && side.querySelector('.pic'), img = pic && pic.querySelector('img');
+  if (!img || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  pic.style.overflow = 'hidden'; const EASE = 'cubic-bezier(.45,0,.2,1)', S = 2.1;
+  const base = () => getComputedStyle(img).transform === 'none' ? '' : '';
+  if (matchMedia('(hover: hover)').matches) {
+    const org = e => { const r = img.getBoundingClientRect(); const fx = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), fy = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)); img.style.transformOrigin = (fx * 100).toFixed(1) + '% ' + (fy * 100).toFixed(1) + '%'; };
+    const t0 = img.style.transform; let settle;
+    side.addEventListener('mouseenter', e => { org(e); img.style.transition = 'transform 1s ' + EASE + ', transform-origin .35s'; img.style.transform = (t0 ? t0 + ' ' : getComputedStyle(img).transform !== 'none' ? getComputedStyle(img).transform + ' ' : '') + 'scale(' + S + ')'; clearTimeout(settle); settle = setTimeout(() => img.style.transition = 'transform 1s ' + EASE + ', transform-origin .5s cubic-bezier(.2,.7,.3,1)', 900); });
+    side.addEventListener('mousemove', org);
+    side.addEventListener('mouseleave', () => { clearTimeout(settle); img.style.transition = 'transform 1s ' + EASE; img.style.transform = t0; });
+  } // phones: no DERU zoom, it would run over the text beside it
+})();</script>
 </body>
 </html>
