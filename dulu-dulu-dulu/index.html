@@ -434,6 +434,15 @@ footer p{margin:0;max-width:52em}
 </style>
 <style>/* menu: JOIN THE PLUGIN BETA (Alex 10 Dec) */nav .links .jb span{white-space:nowrap}@media(max-width:600px){nav .links .jb span{display:block;font-size:9.5px;line-height:1.35;letter-spacing:0}}</style>
 <style>/* hero fits the screen height too (Alex 10 Dec) */@media(min-width:900px){.card.hero h1{font-size:clamp(34px,min(4.4vw,6.6vh),64px)}.card.hero .hlogo{height:clamp(64px,min(8vw,12vh),120px);margin-bottom:min(22px,2.4vh)}.card.hero .scrollhint.only{margin-top:min(34px,3.6vh)}}</style>
+<style>/* tour rows: one shared text column in every step (Alex 10 Dec) */
+.pts:has(li.hc) li{position:relative;padding-left:40px!important}
+@media(max-width:899px){.card .pts:not(#eraPts):has(li.hc) li{padding-left:30px!important}}
+</style>
+<style>/* era line bolder (Alex 10 Dec) */
+.card .enow#eraNow,.card #eraNow{font-size:14px!important;letter-spacing:.06em!important;color:#ff9a2e!important;-webkit-text-stroke:.6px currentColor;margin-bottom:8px!important}
+@media(max-width:899px){.card #eraNow{font-size:12px!important;-webkit-text-stroke:.45px currentColor}}
+</style>
+<style>/* preview note: 2 lines, smaller, right edge (Alex 10 Dec) */.preview{right:22px!important;bottom:12px!important;font-size:10.5px!important;line-height:1.4;text-align:right;z-index:3;pointer-events:none}</style>
 </head>
 <body>
 <nav class="gut" aria-label="Main">
@@ -452,7 +461,7 @@ footer p{margin:0;max-width:52em}
    <img class="hlogo" src="../dulu-word.png" alt="DULU DULU DULU" width="1200" height="1042">
    <p class="kick">Design preview</p>
    <h1>Analogue soul for the digital booth.</h1>
-   <p>Give your USB sets the weight of vinyl: the needle and the cut, the open dynamics of a vinyl master and the warmth of a valve. Two decks, analogue line level, between your CDJs and mixer. No crackle, no wow, no rumble.</p>
+   <p class="hl">Your USB sets, with the weight of vinyl.<br>The needle, the cut, the valve.<br>Two decks, between your CDJs and mixer.<br>No crackle, no wow, no rumble.</p>
    <a class="scrollhint only" href="#tour" data-go="1" aria-label="Scroll to see how it works"><span aria-hidden="true">↓</span><em>Scroll</em></a>
   </article>
   <article class="card" data-step="1">
@@ -503,7 +512,7 @@ footer p{margin:0;max-width:52em}
   </article>
 
   <div class="rail" role="navigation" aria-label="Tour steps"><button type="button" class="ar" id="rUp" aria-label="Previous step">↑</button><div class="dots" id="dots"></div><button type="button" class="ar" id="rDn" aria-label="Next step">↓</button></div>
-  <p class="preview">Design preview, drawn from the build spec. Not a photo.</p>
+  <p class="preview">Design preview, drawn from the build spec.<br>Not a photo.</p>
  </div>
 </section>
 
