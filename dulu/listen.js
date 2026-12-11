@@ -12,7 +12,10 @@
     { n: '06', f: '06-loud-master', name: 'Lift a loud master', era: 0, worn: 0, dyn: 4.5, hv: 1, sn: 0, warm: 0, hot: 0, vk: 0, hear: 'Only the kicks move: more contrast against the bass, same loudness, same tone.' },
     { n: '07', f: '07-pure-valve', name: 'Pure valve', era: 0, worn: 0, dyn: 0, hv: 0, sn: 0, warm: 500, hot: 1, vk: 0.5073, hear: 'Only the valve: a thicker, rounder body. Stereo, top and punch stay put.' }
   ];
-  var TRACK = { title: 'Groove 01 · MAHA', bpm: 111.0, L: 21.621633 };
+  // the tracks on the deck: a page can bring its own (window.DULU_TRACKS); each has its renders in dir: NN-slug-on/off/valve.mp3, vk = valve layer scale per preset
+  var TRACKS = window.DULU_TRACKS || [{ title: 'Groove 01 \u00b7 MAHA', bpm: 111.0, L: 21.621633, dir: '/dulu/audio/', vk: [0.1837, 0.2104, 0.2041, 0.2953, 0.3954, 0, 0.5073] }];
+  var tr = 0, TRACK = TRACKS[0];
+  var VK = function (i) { return TRACK.vk[i] || 0; };
   var PAD = 0.5, XF = 0.012, NF = 16384, NB = 120, B0 = 104;
   var ORANGE = '#f59e0b', CREAM = '232,224,206', LB = 'rgb(120,175,235)', RR = 'rgb(235,120,135)';
   var $ = function (id) { return document.getElementById(id); };
@@ -45,7 +48,7 @@
   var db = function (x) { return 10 * Math.log10(x + 1e-20); };
   function measure() {
     var sr = ctx.sampleRate, iL = td.iL, iR = td.iR, oL = dulu ? td.oL : td.iL, oR = dulu ? td.oR : td.iR, vL = td.vL, vR = td.vR, N = iL.length, o0 = N - NF;
-    var withV = dulu && P[cur].vk > 0, vk = P[cur].vk;
+    var withV = dulu && VK(cur) > 0, vk = VK(cur);
     var eI = 0, pkO = 0, k, a, b, c, d;
     for (k = 0; k < NF; k++) { a = iL[o0 + k]; b = iR[o0 + k]; c = oL[o0 + k]; d = oR[o0 + k]; eI += a * a + b * b; pkO = Math.max(pkO, Math.abs(c), Math.abs(d));
       re[0][k] = a * win[k]; im[0][k] = 0; re[1][k] = b * win[k]; im[1][k] = 0; re[2][k] = c * win[k]; im[2][k] = 0; re[3][k] = d * win[k]; im[3][k] = 0;
@@ -139,6 +142,12 @@
       var sc = isD ? Lv.scopeOut : Lv.scopeIn; g.beginPath(); g.moveTo(gx - 4 - D * 0.7071, gy - 4 - D * 0.7071); g.lineTo(gx - 4, gy - 4); g.lineTo(gx + 4, gy - 4); g.lineTo(gx + 4 + D * 0.7071, gy - 4 - D * 0.7071); g.strokeStyle = cr(0.12); g.lineWidth = 1; g.stroke();
       wall(gx, gy, D, -1, sc, 0, 0, LB, 1.6, 9); wall(gx, gy, D, 1, sc, 1, 0, RR, 1.6, 9);
       if (isD && bleedShow > 0.01) { wall(gx, gy, D, -1, sc, 0, bleedShow * 2.5, 'rgba(235,120,135,.9)', 1.1, 9); wall(gx, gy, D, 1, sc, 1, bleedShow * 2.5, 'rgba(120,175,235,.9)', 1.1, 9); }
+      // the site's vinyl stage symbol: the sound arcs close in with the era; the needle rides the music
+      var k = 1.4, sm = live ? Math.max(-3, Math.min(3, sc[0][511] * gIn * 2)) : 0, ox = gx + sm - 32 * k, oy = gy - 8 - 28.5 * k, sepE = [40, 30.9, 23.0, 19.8][P[cur].era] - (P[cur].worn ? [0, 2.4, 3.7, 3.5][P[cur].era] : 0);
+      var ss = isD && dulu ? Math.max(0, Math.min(1, (40 - sepE) / 20.2)) : 0, sp = 1 - ss * 0.55, an = 55 * sp * Math.PI / 180, a2 = an * 0.22, acx = ox + 32 * k, acy = oy + 19 * k, hp = Math.PI / 2;
+      for (var ai = 1; ai <= 3; ai++) { var ar = (4 + ai * 4.6) * k, ao = 1 - ai * 0.2; g.lineWidth = 1.8 * k * 0.8; g.lineCap = 'round';
+        g.beginPath(); g.arc(acx, acy, ar, -hp - an, -hp - a2); g.strokeStyle = 'rgba(63,127,196,' + ao + ')'; g.stroke(); g.beginPath(); g.arc(acx, acy, ar, -hp + a2, -hp + an); g.strokeStyle = 'rgba(207,95,136,' + ao + ')'; g.stroke(); }
+      g.lineCap = 'butt'; g.beginPath(); g.moveTo(ox + 30.2 * k, oy + 11 * k); g.lineTo(ox + 33.8 * k, oy + 11 * k); g.lineTo(ox + 32.7 * k, oy + 28.5 * k); g.lineTo(ox + 31.3 * k, oy + 28.5 * k); g.closePath(); g.fillStyle = isD && dulu ? ORANGE : cr(0.85); g.fill();
       g.font = '9px ' + MI; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = LB; g.fillText('L', gx - D * 0.7071 - 2, gy - D * 0.7071 - 14); g.fillStyle = RR; g.fillText('R', gx + D * 0.7071 + 2, gy - D * 0.7071 - 14); };
     var Hh = sy1 - by0, D = Math.max(34, Math.min(58, W * 0.12)), g1 = bx0 + W * 0.25, g2 = bx1 - W * 0.25, gy = by0 + 56 + D * 0.7071;
     groove(g1, gy, D, false); groove(g2, gy, D, true);
@@ -152,7 +161,7 @@
       if (right) { g.font = '9.5px ' + MI; g.textAlign = 'right'; var rw = g.measureText(right[0]).width + 8, fits = bx1 - 6 - rw > mid + tw / 2 + 4, ry = fits ? y : y + 13; if (fits) { g.fillStyle = '#0e0e10'; g.fillRect(bx1 - 6 - rw, y - 7, rw, 14); } g.fillStyle = right[1]; g.fillText(right[0], bx1 - 6, ry); } };
     var W2 = Math.min(180, W * 0.4), rT = gy + 38, rH = rT + 0.42 * (sy1 - rT);
     // TOP END
-    var y0 = rT, base = rH - 16, spH = base - y0 - 12, dT = live ? Math.max(-9, Math.min(3, Lv.topOut - Lv.topIn)) : 0; topShow += 0.6 * (dT - topShow);
+    var y0 = rT, base = rH - 22, spH = base - y0 - 12, dT = live ? Math.max(-9, Math.min(3, Lv.topOut - Lv.topIn)) : 0; topShow += 0.6 * (dT - topShow);
     rowHead(y0, 'TOP END', [(topShow > 0.05 ? '+' : Math.abs(topShow) < 0.05 ? '' : '−') + Math.abs(Math.abs(topShow) < 0.05 ? 0 : topShow).toFixed(1) + ' dB (x4)', 'rgba(245,158,11,.95)']);
     var NS = NB - B0, ref = -200; for (var b = B0; b < NB; b++) ref = Math.max(ref, Lv.bandIn[b]); if (live) topRef = Math.max(ref, topRef - 0.4); var lv = Lv.levelOut - Lv.levelIn;
     for (var col = 0; col < 2; col++) { var cx0 = (col ? g2 : g1) - W2 / 2; g.strokeStyle = cr(0.25); g.beginPath(); g.moveTo(cx0, base + 0.5); g.lineTo(cx0 + W2, base + 0.5); g.stroke();
@@ -163,7 +172,7 @@
         g.fillStyle = pr < 0.5 && live ? cr(0.15) : col && dulu ? 'rgba(245,158,11,' + (0.95 - 0.45 * rd) + ')' : cr(0.85); g.fill(); }
       g.font = '8px ' + MI; g.fillStyle = cr(0.45); g.textAlign = 'center'; g.textBaseline = 'top'; g.fillText('8k', cx0 + 8, base + 3); g.fillText('20k', cx0 + W2 - 10, base + 3); }
     // WHAT THE VALVE ADDS
-    y0 = rH; var gx0 = bx0 + 10, gx1 = bx1 - 10, top = y0 + 26, vb = sy1 - 32, von = live && dulu && P[cur].vk > 0 && Lv.valveOn;
+    y0 = rH; var gx0 = bx0 + 10, gx1 = bx1 - 10, top = y0 + 26, vb = sy1 - 32, von = live && dulu && VK(cur) > 0 && Lv.valveOn;
     rowHead(y0, 'WHAT THE VALVE ADDS', W > 380 ? ['vs the music', cr(0.45)] : null);
     var mx = -200; for (b = 0; b < NB; b++) mx = Math.max(mx, Lv.bandM[b]); if (live) valveTop += 0.15 * (mx + 9 - valveTop);
     var Yv = function (d) { return top + (vb - top) * Math.min(1, Math.max(0, (valveTop - d) / 48)); };
@@ -183,7 +192,7 @@
   function figs() {
     var live = on(), v = [Lv.widthOut - Lv.widthIn, Lv.crestOut - Lv.crestIn, Lv.topOut - Lv.topIn, Lv.valveDb[3], Lv.levelOut - Lv.levelIn];
     for (var k = 0; k < 5; k++) { var t, hot;
-      if (!live) { t = '–'; hot = false; } else if (k === 3) { t = vtxt(dulu && P[cur].vk > 0 && Lv.valveOn ? v[3] : -200, true); hot = dulu && P[cur].vk > 0 && Lv.valveOn; }
+      if (!live) { t = '–'; hot = false; } else if (k === 3) { t = vtxt(dulu && VK(cur) > 0 && Lv.valveOn ? v[3] : -200, true); hot = dulu && VK(cur) > 0 && Lv.valveOn; }
       else { var x = Math.abs(v[k]) < 0.05 ? 0 : v[k]; t = (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(1) + ' dB'; hot = Math.abs(x) >= 0.3; }
       var b = rows[k].querySelector('b'); if (b.textContent !== t) b.textContent = t; rows[k].classList.toggle('hot', !!hot); }
   }
@@ -219,98 +228,83 @@
       g.font = '9px ' + MI; g.fillStyle = cr(0.6); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(playing ? 'PLAY' : 'PAUSE', cx, cy + 2); }
   }
 
-  // ---------- the DULU box (one deck), drawn in SVG; every light and knob follows the sound or the preset ----------
+  // ---------- the DULU box: the real face artwork (the app's panel_bg, 72 x 226 mm), with what moves on it drawn on top, as the app does ----------
+  // Positions in mm from src/MDuluUI.cpp. The PRESET block (two red digits, up, down, OK) is the box's option C, placed under the name.
   var SV = 'http://www.w3.org/2000/svg', bx = $('lpBox'), el = {};
   function mk(tag, at, par) { var e = document.createElementNS(SV, tag); for (var k in at) e.setAttribute(k, at[k]); (par || bx).appendChild(e); return e; }
-  var SEG = { a: [3, 0, 18, 0], b: [21, 3, 21, 16], c: [21, 20, 21, 33], d: [3, 36, 18, 36], e: [0, 20, 0, 33], f: [0, 3, 0, 16], g: [3, 18, 18, 18] };
+  var K_WARM = [19.5, 84, 11], K_DYN = [19.5, 132, 9], K_ERA = [19.5, 181.5, 9], N_RC = 43.5, N_L_TONE = 74, N_B_HOT = 97, N_L_PUNCH = 122.5, N_B_HV = 133.5, N_B_SN = 140.8, N_L_DULU = 168.5, N_B_WORN = 197.5,
+      N_DECK = [10.5, 217], N_LWARM = [44.1, 56.5], N_LPEAK = [55.9, 56.5], EANG = [45, 75, 105, 135], WPCT = [0, 100, 200, 300, 400, 500], WANG = [-150, -50, 0, 50, 100, 150];
+  var LC = [null, '#22c55e', '#f5cf0b', '#ff8a10', '#e5484d'];
+  var SEG = { a: [.6, 0, 3.2, 0], b: [3.8, .6, 3.8, 2.9], c: [3.8, 3.7, 3.8, 6.0], d: [.6, 6.6, 3.2, 6.6], e: [0, 3.7, 0, 6.0], f: [0, .6, 0, 2.9], g: [.6, 3.3, 3.2, 3.3] };
   var DIG = ['abcdef', 'bc', 'abged', 'abgcd', 'fgbc', 'afgcd', 'afgedc', 'abc', 'abcdefg', 'abfgcd'];
-  function knob(id, cx, cy, r, label, ticks) {
-    var g = mk('g', {}); mk('circle', { cx: cx, cy: cy, r: r + 7, fill: 'none', stroke: '#2a2a2f', 'stroke-width': 1 }, g);
-    ticks.forEach(function (t) { var a = (t[0] - 90) * Math.PI / 180, x1 = cx + Math.cos(a) * (r + 4), y1 = cy + Math.sin(a) * (r + 4), x2 = cx + Math.cos(a) * (r + 8), y2 = cy + Math.sin(a) * (r + 8); mk('line', { x1: x1, y1: y1, x2: x2, y2: y2, stroke: '#8a857b', 'stroke-width': 1 }, g);
-      if (t[1]) { var tx = mk('text', { x: cx + Math.cos(a) * (r + 15), y: cy + Math.sin(a) * (r + 15) + 2.5, 'class': 'bt', 'text-anchor': 'middle' }, g); tx.textContent = t[1]; tx.setAttribute('data-k', id); tx.setAttribute('data-v', t[2] == null ? '' : t[2]); } });
-    var k = mk('g', { 'class': 'kn', style: 'transform-origin:' + cx + 'px ' + cy + 'px' }, g);
-    mk('circle', { cx: cx, cy: cy, r: r, fill: 'url(#kg)', stroke: '#050506', 'stroke-width': 1.5 }, k); mk('circle', { cx: cx, cy: cy, r: r - 5, fill: '#141416' }, k);
-    mk('line', { x1: cx, y1: cy - r + 2, x2: cx, y2: cy - r * 0.45, stroke: '#f1ede4', 'stroke-width': 2.2, 'stroke-linecap': 'round' }, k);
-    var tl = mk('text', { x: cx, y: cy + r + 24, 'class': 'bc', 'text-anchor': 'middle' }, g); tl.textContent = label; el[id] = k; }
-  function led(id, x, y, label, dx) { var g = mk('g', {}); mk('circle', { cx: x, cy: y, r: 4.6, fill: '#111', stroke: '#2e2e33' }, g); el[id] = mk('circle', { cx: x, cy: y, r: 3.2, fill: '#3a2410', 'class': 'led' }, g);
-    if (label) { var t = mk('text', { x: x + (dx || 9), y: y + 2.6, 'class': 'bl' }, g); t.textContent = label; } }
-  function btn(id, x, y, r, label, fn) { var g = mk('g', { 'class': 'bb', tabindex: '0', role: 'button', 'aria-label': label }); mk('circle', { cx: x, cy: y, r: r + 2.5, fill: '#0a0a0b' }, g); mk('circle', { cx: x, cy: y, r: r, fill: 'url(#bg)', stroke: '#45454b', 'stroke-width': 1 }, g); el[id] = g;
+  function ptrEl(k, h) { var tx = k[0] - 0.068 * h, ty = k[1] - 0.084 * h, rt = k[2] * 0.93, g = mk('g', { 'class': 'kn', style: 'transform-origin:' + tx + 'px ' + ty + 'px' });
+    mk('line', { x1: tx, y1: ty - rt * 0.18, x2: tx, y2: ty - rt * 0.86, stroke: '#f6f4ee', 'stroke-width': k[2] > 10 ? 0.95 : 0.8, 'stroke-linecap': 'round' }, g); return g; }
+  function lampEl(x, y) { var g = mk('g', { opacity: 0 }); var c1 = mk('circle', { cx: x, cy: y, r: 5.2 }, g), c2 = mk('circle', { cx: x, cy: y, r: 1.6 }, g); return { g: g, halo: c1, core: c2, c: -1 }; }
+  function setLamp(L, c) { if (L.c === c) return; L.c = c; if (!c) { L.g.setAttribute('opacity', 0); return; } L.g.setAttribute('opacity', 1); L.halo.setAttribute('fill', 'url(#lh' + c + ')'); L.core.setAttribute('fill', 'url(#lc' + c + ')'); }
+  function litEl(y) { var x = N_RC - 0.25; y -= 0.3; var g = mk('g', { opacity: 0 }); mk('circle', { cx: x, cy: y, r: 1.9, fill: 'url(#bh)' }, g); mk('circle', { cx: x, cy: y, r: 0.95, fill: 'url(#bc)' }, g); return g; }
+  function btn(x, y, r, label, fn) { var g = mk('g', { 'class': 'bb', tabindex: '0', role: 'button', 'aria-label': label });
+    mk('circle', { cx: x, cy: y, r: r + 0.5, fill: '#0b0b0c' }, g); mk('circle', { cx: x, cy: y, r: r, fill: 'url(#cap)', stroke: '#5a5a60', 'stroke-width': 0.25 }, g); mk('circle', { cx: x, cy: y, r: r + 2.2, fill: 'transparent' }, g);
     g.addEventListener('click', fn); g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } }); return g; }
-  function title(t, y) { mk('line', { x1: 12, y1: y, x2: 168, y2: y, stroke: '#3a3a40', 'stroke-width': 0.8 }); var r = mk('rect', { x: 90 - t.length * 4.1 - 6, y: y - 6, width: t.length * 8.2 + 12, height: 12, fill: '#1b1b1e' }); var tx = mk('text', { x: 90, y: y + 3.4, 'class': 'bh', 'text-anchor': 'middle' }); tx.textContent = t; }
   function buildBox() {
-    var defs = mk('defs', {});
-    defs.innerHTML = '<radialGradient id="kg" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#55555c"/><stop offset="1" stop-color="#1a1a1d"/></radialGradient><radialGradient id="bg" cx=".45" cy=".35" r=".7"><stop offset="0" stop-color="#3c3c42"/><stop offset="1" stop-color="#18181b"/></radialGradient>' +
-      '<radialGradient id="vg"><stop offset="0" stop-color="#ffb347"/><stop offset=".45" stop-color="#ff7a10" stop-opacity=".7"/><stop offset="1" stop-color="#ff5a00" stop-opacity="0"/></radialGradient><filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
-      '<linearGradient id="gls" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".3" stop-color="#fff" stop-opacity=".04"/><stop offset=".8" stop-color="#fff" stop-opacity=".02"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient>';
-    mk('rect', { x: 1, y: 1, width: 178, height: 598, rx: 10, fill: '#1b1b1e', stroke: '#34343a', 'stroke-width': 1.5 });
-    [[10, 10], [170, 10], [10, 590], [170, 590]].forEach(function (p) { mk('circle', { cx: p[0], cy: p[1], r: 3, fill: '#2c2c31', stroke: '#111' }); });
-    mk('image', { href: '/maha-mark.png', x: 74, y: 14, width: 32, height: 10, opacity: 0.8 });
-    mk('image', { href: '/dulu-word.png', x: 52, y: 28, width: 76, height: 66 });
-    // IN jack (the cable from the deck plugs in here) and the OUT meter
-    mk('circle', { cx: 12, cy: 300, r: 6, fill: '#0b0b0c', stroke: '#8a857b', 'stroke-width': 1.2 }); var it = mk('text', { x: 12, y: 316, 'class': 'bl', 'text-anchor': 'middle' }); it.textContent = 'IN';
-    el.meter = []; for (var k = 0; k < 8; k++) el.meter.push(mk('rect', { x: 164, y: 270 - k * 8, width: 7, height: 5, rx: 1, fill: '#24160a', 'class': 'mt' }));
-    var ot = mk('text', { x: 167.5, y: 286, 'class': 'bl', 'text-anchor': 'middle' }); ot.textContent = 'OUT';
-    // PRESET: two red digits, up, down, OK (the box's option C)
-    title('PRESET', 106);
-    mk('rect', { x: 18, y: 116, width: 70, height: 50, rx: 4, fill: '#120404', stroke: '#2c2c31', 'stroke-width': 1.5 });
-    el.seg = []; for (var dgt = 0; dgt < 2; dgt++) { var gg = mk('g', { transform: 'translate(' + (28 + dgt * 28) + ',123) skewX(-6)', filter: 'url(#gl)' }); var segs = {};
-      for (var s in SEG) { var q = SEG[s]; segs[s] = mk('line', { x1: q[0], y1: q[1], x2: q[2], y2: q[3], stroke: '#2a0806', 'stroke-width': 4.2, 'stroke-linecap': 'round' }, gg); } el.seg.push(segs); }
-    btn('up', 110, 128, 10, 'Next preset', function () { browse(1); }); mk('path', { d: 'M105 131l5-7 5 7z', fill: '#d8d2c6', 'pointer-events': 'none' });
-    btn('dn', 110, 155, 10, 'Previous preset', function () { browse(-1); }); mk('path', { d: 'M105 152l5 7 5-7z', fill: '#d8d2c6', 'pointer-events': 'none' });
-    btn('ok', 146, 141, 13, 'OK: load the preset', function () { load(sel); }); var okt = mk('text', { x: 146, y: 144.5, 'class': 'bk', 'text-anchor': 'middle', 'pointer-events': 'none' }); okt.textContent = 'OK';
-    // the valve: its glow follows what the valve adds, measured live
-    var vg = mk('g', {}); el.vglow = mk('ellipse', { cx: 90, cy: 212, rx: 34, ry: 40, fill: 'url(#vg)', opacity: 0 }, vg);
-    mk('rect', { x: 72, y: 176, width: 36, height: 66, rx: 16, fill: 'url(#gls)', stroke: '#6b665d', 'stroke-width': 1 }, vg);
-    mk('rect', { x: 81, y: 192, width: 18, height: 34, rx: 2, fill: 'none', stroke: '#5e5a53', 'stroke-width': 1.2 }, vg);
-    el.fil = mk('line', { x1: 90, y1: 198, x2: 90, y2: 222, stroke: '#3a2410', 'stroke-width': 2.4, 'stroke-linecap': 'round' }, vg);
-    mk('rect', { x: 76, y: 242, width: 28, height: 8, rx: 2, fill: '#2a2a2f' }, vg);
-    var vt = mk('text', { x: 90, y: 262, 'class': 'bl', 'text-anchor': 'middle' }); vt.textContent = 'valve tone';
-    // WARMTH
-    title('WARMTH', 278);
-    knob('kw', 62, 312, 17, 'BLEND %', [[-135, '0', 0], [-81, '100'], [-27, '200'], [27, '300'], [81, '400'], [135, '500']]);
-    led('lh', 112, 304, 'HOTTER');
-    // DYNAMICS
-    title('DYNAMICS', 366);
-    knob('kd', 62, 400, 17, 'PEAK LIFT dB', [[-135, '0'], [-75, '1'], [-15, '2'], [45, '3'], [105, '4'], [135, '4.5', '']]);
-    led('lv', 112, 384, 'HEAVIER'); led('ls', 112, 402, 'SNAPPIER'); led('ll', 112, 420, 'lift now');
-    // CARTRIDGE
-    title('CARTRIDGE', 456);
-    knob('ke', 62, 492, 17, 'ERA', [[-90, '00s'], [-30, '90s'], [30, '80s'], [90, '70s']]);
-    led('lw', 112, 486, 'WORN');
-    // DECK: dark cap, small orange dot when on (as the app)
-    var dk = btn('deck', 90, 556, 15, 'DECK: DULU on or bypass', toggle); el.deckDot = mk('circle', { cx: 90, cy: 556, r: 3.4, fill: '#3a2410', 'pointer-events': 'none' });
-    var dt = mk('text', { x: 90, y: 583, 'class': 'bc', 'text-anchor': 'middle' }); dt.textContent = 'DECK';
-    el.deckT = mk('text', { x: 122, y: 559, 'class': 'bl' }); el.deckL = mk('text', { x: 58, y: 559, 'class': 'bl', 'text-anchor': 'end' }); el.deckL.textContent = 'ON';
+    var d = '<radialGradient id="cap" cx=".42" cy=".35" r=".75"><stop offset="0" stop-color="#4a4a50"/><stop offset="1" stop-color="#151517"/></radialGradient>' +
+      '<radialGradient id="bh"><stop offset=".4" stop-color="#ff8a10" stop-opacity=".45"/><stop offset="1" stop-color="#ff8a10" stop-opacity="0"/></radialGradient><radialGradient id="bc" cx=".4" cy=".37" r=".6"><stop offset="0" stop-color="#ffd9a0"/><stop offset="1" stop-color="#ff8a10"/></radialGradient>' +
+      '<radialGradient id="dk"><stop offset=".28" stop-color="#eef4ff" stop-opacity=".9"/><stop offset="1" stop-color="#eef4ff" stop-opacity="0"/></radialGradient><radialGradient id="ed"><stop offset=".2" stop-color="#f59e0b" stop-opacity=".9"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>';
+    for (var c = 1; c <= 4; c++) { var q = LC[c]; d += '<radialGradient id="lh' + c + '"><stop offset=".23" stop-color="' + q + '" stop-opacity=".8"/><stop offset="1" stop-color="' + q + '" stop-opacity="0"/></radialGradient><radialGradient id="lc' + c + '" cx=".4" cy=".38" r=".62"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="' + q + '"/></radialGradient>'; }
+    mk('defs', {}).innerHTML = d + '<filter id="sg" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation=".35" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>';
+    mk('image', { href: (window.DULU_IMG != null ? window.DULU_IMG : '/dulu/') + 'box-face.jpg', x: 0, y: 0, width: 72, height: 226, preserveAspectRatio: 'none' });
+    el.hot = mk('image', { href: (window.DULU_IMG != null ? window.DULU_IMG : '/dulu/') + 'box-face-hot.jpg', x: 26, y: 0, width: 46, height: 62, preserveAspectRatio: 'none', opacity: 0.3 });
+    el.kw = ptrEl(K_WARM, 12); el.kd = ptrEl(K_DYN, 11); el.ke = ptrEl(K_ERA, 11);
+    el.era = mk('g', {}); mk('circle', { cx: 0, cy: 0, r: 1.7, fill: 'url(#ed)' }, el.era); mk('circle', { cx: 0, cy: 0, r: 0.55, fill: '#ffd98a' }, el.era);
+    el.hv = litEl(N_B_HV); el.sn = litEl(N_B_SN); el.wn = litEl(N_B_WORN); el.ht = litEl(N_B_HOT);
+    el.lTone = lampEl(N_RC, N_L_TONE); el.lPunch = lampEl(N_RC, N_L_PUNCH); el.lDulu = lampEl(N_RC, N_L_DULU); el.lWarm = lampEl(N_LWARM[0], N_LWARM[1]); el.lPeak = lampEl(N_LPEAK[0], N_LPEAK[1]); setLamp(el.lWarm, 1);
+    // PRESET (option C): two red digits, up, down, OK
+    mk('rect', { x: 3.4, y: 47.2, width: 12.6, height: 8.8, rx: 0.6, fill: '#0d0303', stroke: '#3a3a40', 'stroke-width': 0.3 });
+    el.seg = []; for (var g = 0; g < 2; g++) { var gg = mk('g', { transform: 'translate(' + (5.3 + g * 5.4) + ',48.3) skewX(-6)', filter: 'url(#sg)' }); var segs = {};
+      for (var s in SEG) { var q2 = SEG[s]; segs[s] = mk('line', { x1: q2[0], y1: q2[1], x2: q2[2], y2: q2[3], stroke: '#2a0806', 'stroke-width': 0.85, 'stroke-linecap': 'round' }, gg); } el.seg.push(segs); }
+    var t = mk('text', { x: 9.7, y: 58.4, 'class': 'bl', 'text-anchor': 'middle' }); t.textContent = 'PRESET';
+    btn(20.4, 49.1, 2.0, 'Next preset', function () { browse(1); }); mk('path', { d: 'M19.3 49.8l1.1-1.6 1.1 1.6z', fill: '#d8d2c6', 'pointer-events': 'none' });
+    btn(20.4, 54.5, 2.0, 'Previous preset', function () { browse(-1); }); mk('path', { d: 'M19.3 53.8l1.1 1.6 1.1-1.6z', fill: '#d8d2c6', 'pointer-events': 'none' });
+    btn(26.6, 51.8, 2.4, 'OK: load the preset', function () { load(sel); }); var ok = mk('text', { x: 26.6, y: 52.45, 'class': 'bk', 'text-anchor': 'middle', 'pointer-events': 'none' }); ok.textContent = 'OK';
+    // DECK: lit white when DULU is in, as the app and the website box
+    el.deck = mk('g', { opacity: 1, 'pointer-events': 'none' }); mk('circle', { cx: N_DECK[0] - 0.4, cy: N_DECK[1] - 0.5, r: 8.5, fill: 'url(#dk)' }, el.deck); mk('circle', { cx: N_DECK[0] - 0.4, cy: N_DECK[1] - 0.5, r: 2.6, fill: '#fff' }, el.deck); mk('circle', { cx: N_DECK[0] - 0.4, cy: N_DECK[1] - 0.5, r: 1, fill: '#d5d9e0' }, el.deck);
+    var dg = mk('g', { 'class': 'bb', tabindex: '0', role: 'button', 'aria-label': 'DECK: DULU on or bypass' }); mk('circle', { cx: N_DECK[0], cy: N_DECK[1], r: 6, fill: 'transparent' }, dg);
+    dg.addEventListener('click', toggle); dg.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
   }
   function setDigits(nstr, dim) { for (var d = 0; d < 2; d++) { var on = DIG[+nstr[d]]; for (var s in SEG) el.seg[d][s].setAttribute('stroke', on.indexOf(s) >= 0 && !dim ? '#ff3b2f' : '#2a0806'); } }
+  function wAng(w) { for (var k = 1; k < 6; k++) if (w <= WPCT[k]) return WANG[k - 1] + (WANG[k] - WANG[k - 1]) * (w - WPCT[k - 1]) / 100; return 150; }
   function setBox() {
-    var p = P[cur]; el.kw.style.transform = 'rotate(' + (-135 + 270 * p.warm / 500) + 'deg)'; el.kd.style.transform = 'rotate(' + (-135 + 270 * p.dyn / 4.5) + 'deg)'; el.ke.style.transform = 'rotate(' + [-90, -30, 30, 90][p.era] + 'deg)';
-    var L = function (e, v) { e.setAttribute('fill', v ? '#ff8a10' : '#3a2410'); e.classList.toggle('lit', !!v); };
-    L(el.lh, p.hot); L(el.lv, p.hv); L(el.ls, p.sn); L(el.lw, p.worn); L(el.deckDot, dulu); el.deckL.textContent = dulu ? 'ON' : 'OFF'; el.deckT.textContent = dulu ? 'DULU' : 'BYPASS';
-    box.classList.toggle('byp', !dulu);
+    var p = P[cur]; el.kw.style.transform = 'rotate(' + wAng(p.warm) + 'deg)'; el.kd.style.transform = 'rotate(' + (-150 + 300 / 4.5 * p.dyn) + 'deg)'; el.ke.style.transform = 'rotate(' + EANG[p.era] + 'deg)';
+    var a = EANG[p.era] * Math.PI / 180, ex = K_ERA[0] + 12.9 * Math.sin(a) + 7.0, ey = K_ERA[1] - 12.9 * Math.cos(a) + (p.era - 1.5) * 0.35; el.era.setAttribute('transform', 'translate(' + ex + ' ' + ey + ')');
+    el.hv.setAttribute('opacity', p.hv ? 1 : 0); el.sn.setAttribute('opacity', p.sn ? 1 : 0); el.wn.setAttribute('opacity', p.worn ? 1 : 0); el.ht.setAttribute('opacity', p.hot ? 1 : 0);
+    el.deck.setAttribute('opacity', dulu ? 1 : 0); box.classList.toggle('byp', !dulu);
   }
-  var blinkT = 0;
+  var blinkT = 0, glowI = 0.3, musicPk = 0;
   function browse(dir) { sel = (sel + dir + P.length) % P.length; chipState(); if (sel === cur) { blinkT = 0; setDigits(P[cur].n); } else blinkT = performance.now(); prefetch(sel); if (!raf) tick(performance.now()); }
   function boxLive(now) {
     if (blinkT) setDigits(P[sel].n, Math.floor((now - blinkT) / 280) % 2 === 1);
-    var live = on(), lvl = live && dulu && P[cur].vk > 0 ? Math.max(0, Math.min(1, (Lv.valveDb[3] + 45) / 35)) : 0; // the app's warmth meter scale
-    el.vglow.setAttribute('opacity', (0.12 + 0.88 * lvl) * (live && dulu && P[cur].vk > 0 ? 1 : 0)); el.fil.setAttribute('stroke', lvl > 0.02 ? 'rgb(255,' + Math.round(120 + 80 * lvl) + ',40)' : '#3a2410');
-    var lift = live && P[cur].dyn > 0 ? Math.max(0, Math.min(1, (Lv.liftNow - 0.3) / 1.5)) : 0; el.ll.setAttribute('fill', lift > 0.05 ? 'rgba(255,214,10,' + (0.35 + 0.65 * lift) + ')' : '#3a2410');
-    var pk = live ? Lv.peakOut : -60; for (var k = 0; k < 8; k++) { var thr = -42 + k * 6; el.meter[k].setAttribute('fill', pk > thr ? (k === 7 ? '#ff3b2f' : k > 4 ? '#ffb020' : '#3ccf6a') : '#24160a'); }
+    var live = on(), p = P[cur], byp = !dulu, lv = function (x, t) { return x > t[2] ? 3 : x > t[1] ? 2 : x > t[0] ? 1 : 0; };
+    // the valve glows as the app draws it: with WARMTH and HOTTER, breathing with the music coming out
+    musicPk += ((live ? Math.pow(10, Lv.peakOut / 20) : 0) - musicPk) * 0.3;
+    var w = byp ? 0 : Math.min(1, p.warm / 500), vl = live && !byp && VK(cur) > 0 ? lv(Lv.valveDb[3], [-45, -30, -18]) : 0;
+    var I = Math.min(1, 0.22 + 0.45 * w + 0.15 * w * (vl / 3) + (p.hot && !byp ? 0.08 : 0) + (byp ? 0 : 0.30 * (0.3 + 0.7 * w) * musicPk)); glowI += (I - glowI) * 0.35; el.hot.setAttribute('opacity', glowI.toFixed(3));
+    setLamp(el.lTone, vl);                                                                 // valve tone: what the valve adds, measured
+    setLamp(el.lPunch, live && !byp && p.dyn > 0 ? lv(Lv.liftNow, [0.3, 1.0, 2.0]) : 0);   // punch: the kick lift happening now, measured
+    setLamp(el.lDulu, live && !byp && p.era > 0 ? lv(Lv.peakOut, [-30, -12, -4]) : 0);     // dulu level: how hard the music drives the cartridge stage
+    setLamp(el.lPeak, live && Lv.peakOut > -0.3 ? 3 : 0);                                  // peak: the output near full scale
   }
-
   // ---------- presets row ----------
   var chips = box.querySelectorAll('.lpres button');
   function chipState() { for (var k = 0; k < chips.length; k++) { chips[k].setAttribute('aria-pressed', k === cur ? 'true' : 'false'); chips[k].classList.toggle('sel', k === sel && sel !== cur); } $('lpHear').textContent = P[sel].hear; $('lpPName').textContent = P[sel].name + (sel !== cur ? '  ·  press OK' : ''); }
 
   // ---------- audio ----------
   function decode(b) { return new Promise(function (res, rej) { var q = ctx.decodeAudioData(b, res, rej); if (q && q.then) q.then(res, rej); }); }
-  function fetchSet(i) {
-    if (!cache[i]) cache[i] = Promise.all(['on', 'off', 'valve'].map(function (t) {
-      if (t === 'valve' && !(P[i].vk > 0)) return null;
-      return fetch('/dulu/audio/' + P[i].f + '-' + t + '.mp3').then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(decode);
-    })).catch(function (e) { delete cache[i]; throw e; });
-    return cache[i];
+  function fetchSet(i, ti) {
+    if (ti == null) ti = tr; var T = TRACKS[ti], key = ti + ':' + i;
+    if (!cache[key]) cache[key] = Promise.all(['on', 'off', 'valve'].map(function (t) {
+      if (t === 'valve' && !(T.vk[i] > 0)) return null;
+      return fetch(T.dir + P[i].f + '-' + t + '.mp3').then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(decode);
+    })).catch(function (e) { delete cache[key]; throw e; });
+    return cache[key];
   }
   function prefetch(i) { if (ctx) fetchSet(i).catch(function () {}); }
   function ensure() {
@@ -332,7 +326,7 @@
       var when = t + XF + 0.01;
       srcs.forEach(function (s) { try { s.stop(when); } catch (e) {} }); var old = srcs; setTimeout(function () { old.forEach(function (s) { s.disconnect(); }); }, 200);
       cur = i; sel = i; blinkT = 0; setDigits(P[i].n); setBox(); chipState(); Lv.primed = false;
-      if (!wave) wave = buildWave(b[1]);
+      if (!wave || wave.tr !== tr) { wave = buildWave(b[1]); wave.tr = tr; }
       srcs = []; [[b[0], gOn, an.on], [b[1], gOff, an.off], [b[2], null, an.v]].forEach(function (x) { if (!x[0]) return; var s = ctx.createBufferSource(); s.buffer = x[0]; s.loop = true; s.loopStart = PAD; s.loopEnd = PAD + TRACK.L;
         if (x[1]) s.connect(x[1]); s.connect(x[2].sp); s.start(when, PAD + at); srcs.push(s); });
       if (!b[2]) { td.vL.fill(0); td.vR.fill(0); }
@@ -341,6 +335,11 @@
       prefetch((i + 1) % P.length); prefetch((i + P.length - 1) % P.length);
     }, function () { if (my !== token) return; box.classList.remove('busy'); playing = false; setUi(); $('lpPName').textContent = 'Could not load the track. Try again.'; });
   }
+  function setTrack(d) { tr = (tr + d + TRACKS.length) % TRACKS.length; TRACK = TRACKS[tr]; wave = null; Lv.primed = false;
+    $('lpTitle').textContent = TRACK.title; $('lpBpm').textContent = TRACK.bpm.toFixed(1); $('lpTn').textContent = '01';
+  $('lpTp').addEventListener('click', function () { setTrack(-1); }); $('lpTnx').addEventListener('click', function () { setTrack(1); });
+  if (TRACKS.length < 2) box.classList.add('one'); $('lpTn').textContent = (tr < 9 ? '0' : '') + (tr + 1);
+    pausedAt = 0; if (playing) start(cur, 0); else { setUi(); preWave(); } }
   function load(i) { if (playing) start(i, pos()); else { cur = i; sel = i; blinkT = 0; setDigits(P[i].n); setBox(); chipState(); if (ctx) prefetch(i); } }
   function play() { start(cur, pausedAt); }
   function pause() { pausedAt = pos(); token++; playing = false; stopSrc(); box.classList.remove('busy'); setUi(); }
@@ -360,7 +359,7 @@
     raf = 0;
     if (playing && an.on && now - lastCalc > 45) { lastCalc = now;
       an.on.L.getFloatTimeDomainData(td.oL); an.on.R.getFloatTimeDomainData(td.oR); an.off.L.getFloatTimeDomainData(td.iL); an.off.R.getFloatTimeDomainData(td.iR);
-      if (P[cur].vk > 0) { an.v.L.getFloatTimeDomainData(td.vL); an.v.R.getFloatTimeDomainData(td.vR); }
+      if (VK(cur) > 0) { an.v.L.getFloatTimeDomainData(td.vL); an.v.R.getFloatTimeDomainData(td.vR); }
       measure(); }
     if (!playing) Lv.playing = false;
     drawDeck(); drawCurve(now); drawPics(); figs(); boxLive(now);
@@ -379,9 +378,13 @@
   for (var h = 0; h < hear.length; h++) (function (b) { b.addEventListener('click', function () { var i = +b.getAttribute('data-p'); cur = sel = i; start(i, playing ? pos() : pausedAt); box.scrollIntoView({ behavior: 'smooth', block: 'center' }); }); })(hear[h]);
   document.addEventListener('visibilitychange', function () { if (document.hidden && playing) pause(); });
   if (window.ResizeObserver) new ResizeObserver(function () { if (!raf) tick(performance.now()); }).observe(box);
-  $('lpTitle').textContent = TRACK.title; $('lpBpm').textContent = TRACK.bpm.toFixed(1);
+  $('lpTitle').textContent = TRACK.title; $('lpBpm').textContent = TRACK.bpm.toFixed(1); $('lpTn').textContent = '01';
+  $('lpTp').addEventListener('click', function () { setTrack(-1); }); $('lpTnx').addEventListener('click', function () { setTrack(1); });
+  if (TRACKS.length < 2) box.classList.add('one');
   setDigits(P[0].n); setBox(); chipState(); setUi(); tick(performance.now());
   // the overview shows before the first play: decode the original once, quietly
-  if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); fetch('/dulu/audio/' + P[0].f + '-off.mp3').then(function (r) { return r.arrayBuffer(); }).then(function (ab) {
-    var AC = window.OfflineAudioContext || window.webkitOfflineAudioContext; var oc = new AC(2, 44100, 44100); return new Promise(function (res, rej) { var q = oc.decodeAudioData(ab, res, rej); if (q && q.then) q.then(res, rej); }); }).then(function (b) { if (!wave) { wave = buildWave(b); if (!raf) tick(performance.now()); } }).catch(function () {}); } }); io.observe(box); }
+  function preWave() { var my = tr; fetch(TRACK.dir + P[cur].f + '-off.mp3').then(function (r) { return r.arrayBuffer(); }).then(function (ab) {
+    var AC = window.OfflineAudioContext || window.webkitOfflineAudioContext; var oc = new AC(2, 44100, 44100); return new Promise(function (res, rej) { var q = oc.decodeAudioData(ab, res, rej); if (q && q.then) q.then(res, rej); }); })
+    .then(function (b) { if (my === tr && !wave) { wave = buildWave(b); wave.tr = tr; if (!raf) tick(performance.now()); } }).catch(function () {}); }
+  if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); preWave(); } }); io.observe(box); }
 })();
