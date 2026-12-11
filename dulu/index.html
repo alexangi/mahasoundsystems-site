@@ -446,6 +446,7 @@ footer p{margin:0;max-width:52em}
 <style>/* name meaning beside the logo (Alex 10 Dec) */.hname{display:flex;align-items:stretch;gap:16px;margin-bottom:min(22px,2.4vh)}.hname .hlogo{margin-bottom:0!important}.mean{list-style:none;margin:0;padding:.3% 0 .6%;display:grid;grid-template-rows:repeat(3,1fr);align-items:center;font:500 12px/1.2 Archivo,system-ui,sans-serif;letter-spacing:.03em;color:#8f8b82}.mean li{white-space:nowrap}.mean li::before{content:"";display:inline-block;width:10px;height:1px;background:currentColor;vertical-align:middle;margin-right:8px;opacity:.7}@media(max-width:899px){.mean{font-size:10.5px}.hname{gap:10px}}</style>
 <style>.mean{text-transform:uppercase;letter-spacing:.12em!important;font-size:11px!important}@media(max-width:899px){.mean{font-size:9.5px!important}}</style>
 <style>.mean{font-size:9.5px!important;font-weight:300!important;letter-spacing:.14em!important}@media(max-width:899px){.mean{font-size:8.5px!important}}</style>
+<style>/* plugin 0.9.35 screens + app coming (Alex 10 Dec) */.plug .fmts{font:400 11px Michroma,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)!important;margin-top:10px}.plug .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:820px;margin-top:26px}.plug .shots figure,.plug .appnext figure{margin:0}.plug .shots img,.plug .appnext img{width:100%;height:auto;display:block;border-radius:8px;border:1px solid #2e2e33}.plug .shots figcaption{font-size:14px;color:var(--soft);margin-top:10px;line-height:1.45}.plug .shots figcaption b{display:block;font:400 11px Michroma,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--led);margin-bottom:4px}.plug .appnext{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:28px;align-items:center;max-width:820px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}.plug .appnext h3{font-size:clamp(26px,2.6vw,36px);margin:6px 0 12px}.plug .appnext p{margin:0 0 10px}@media(max-width:600px){.plug .shots{grid-template-columns:repeat(3,72%);overflow-x:auto;scroll-snap-type:x mandatory;margin-left:calc(-1 * max(5vw,16px));margin-right:calc(-1 * max(5vw,16px));padding:0 max(5vw,16px);scrollbar-width:none}.plug .shots figure{scroll-snap-align:start}.plug .appnext{grid-template-columns:110px minmax(0,1fr);gap:16px}}</style>
 <style>/* seven presets in one row on wide screens (Alex 10 Dec) */@media(min-width:1500px){.ex ol{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:14px!important}.ex ol li{padding-left:16px!important;padding-right:16px!important}}@media(min-width:900px) and (max-width:1499px){.ex ol{grid-template-columns:repeat(4,minmax(0,1fr))!important}}</style>
 <style>/* smaller, further from the logo, each line on its DULU baseline (Alex 10 Dec) */.mean{font-size:8px!important;margin-left:22px!important;display:block!important;position:relative;padding:0!important;min-width:24em}.mean li{position:absolute;left:0;line-height:1;bottom:calc(var(--b) - .2em)}.mean li:nth-child(1){--b:69.19%}.mean li:nth-child(2){--b:33.11%}.mean li:nth-child(3){--b:0%}.hname .hlogo{flex-shrink:0}@media(max-width:899px){.mean{font-size:7.5px!important;margin-left:12px!important;min-width:0;flex:1}}@media(max-width:520px){.mean{font-size:6.5px!important;letter-spacing:.06em!important;margin-left:8px!important}.mean li::before{display:none!important}}@media(max-width:374px){.mean{font-size:6px!important;letter-spacing:.04em!important;margin-left:0!important}}</style>
 </head>
@@ -545,8 +546,23 @@ footer p{margin:0;max-width:52em}
   <div class="plugtop">
    <div>
     <h2>Plugin first. Prototype next.</h2>
-    <p>Before the prototype is built, the whole circuit runs as a free plugin (VST3 and CLAP, plus AU on Mac) with one stereo channel. Put it on a channel in your DAW, play your own tracks and decide for yourself.</p>
-  <div class="ptabs"><div class="pbar" role="tablist" aria-label="Plugin screens"><button type="button" role="tab" aria-selected="true" data-t="0">Live sound</button><button type="button" role="tab" aria-selected="false" data-t="1">Presets</button><button type="button" role="tab" aria-selected="false" data-t="2">Cartridges</button><button type="button" role="tab" aria-selected="false" data-t="3">How to use</button><button type="button" role="tab" aria-selected="false" data-t="4">About</button></div><figure class="pt on" data-t="0"><img src="plugin-live.jpg" alt="The LIVE SOUND tab: a curve of what DULU changes in your track, or the spectrum in against out, the stereo picture, and what each section is doing in dB." width="950" height="840" loading="lazy"><figcaption>What DULU changes in your track, before and after: stereo separation, top end and harmonics move as you turn the knobs.</figcaption></figure><figure class="pt" data-t="1"><img src="plugin-presets.jpg" alt="The PRESETS tab: the five starting settings, each with a LOAD button, and five slots to save your own." width="950" height="840" loading="lazy"><figcaption>The presets from this page, one click to load, and five slots for your own.</figcaption></figure><figure class="pt" data-t="2"><img src="plugin-cartridges.jpg" alt="The CARTRIDGES tab: line drawings of the three cartridges with their figures." width="950" height="840" loading="lazy"><figcaption>The three needles each era is voiced after.</figcaption></figure><figure class="pt" data-t="3"><img src="plugin-howto.jpg" alt="The HOW TO USE tab: setup guides for a DAW, rekordbox, two decks and CDJs with a PC." width="950" height="840" loading="lazy"><figcaption>In a DAW, in rekordbox, on two decks, or with CDJs and a PC. Shown: rekordbox.</figcaption></figure><figure class="pt" data-t="4"><img src="plugin-about.jpg" alt="The ABOUT tab: what MAHA Soundsystems is, why DULU DULU DULU, and why the settings are what they are." width="950" height="840" loading="lazy"><figcaption>What MAHA is, why DULU, and why the settings are what they are.</figcaption></figure><p class="pver">The plugin, version 0.9.30. Every screen above is in the plugin.</p></div>
+    <p>Before the prototype is built, the whole circuit runs as a free plugin: one deck, one stereo input. Its window is the box's own face, with three pages beside it. Put it on a channel in your DAW, play your own tracks and decide for yourself.</p>
+    <p class="fmts">Windows: VST3, CLAP · Mac: VST3, AU, CLAP</p>
+  <div class="shots">
+   <figure><img src="plugin-live.jpg?v=36" alt="The plugin's LIVE page beside the box face: a chart of what DULU changes in the track, the stereo picture before and after, and what each section is doing." width="523" height="840" loading="lazy"><figcaption><b>Live</b>What DULU changes in your track, drawn only where the track has sound.</figcaption></figure>
+   <figure><img src="plugin-presets.jpg?v=36" alt="The PRESETS page: the seven factory presets, one click to load, and five slots of your own with name and delete buttons." width="523" height="840" loading="lazy"><figcaption><b>Presets</b>The seven from this page, plus five of your own to name, save and delete.</figcaption></figure>
+   <figure><img src="plugin-help.jpg?v=36" alt="The HELP page: five steps to start, tips on the controls, and the website link." width="523" height="840" loading="lazy"><figcaption><b>Help</b>Five steps to start. Rest on any control for its tip.</figcaption></figure>
+  </div>
+  <p class="pver">The plugin, version 0.9.36.</p>
+  <div class="appnext">
+   <figure><img src="app-sound.jpg?v=36" alt="The DULU app's SOUND page: where the sound comes from, where it goes, and a button that installs the DULU sound device." width="523" height="840" loading="lazy"></figure>
+   <div>
+    <p class="kick">Coming next</p>
+    <h3>The DULU app.</h3>
+    <p>No DAW needed. The app adds a DULU sound device: choose it as rekordbox's output and your master plays through DULU, then on to your headphones or speakers. Same face, same sound, same version as the plugin.</p>
+    <p>Running on our Windows test laptop now, at about 10 ms. Mac after that. Tick "The free plugin and app" to hear when it opens.</p>
+   </div>
+  </div>
    </div>
    <div class="get birch" id="get">
     <div class="su" data-src="dulu" data-pick="plugin"></div>
@@ -555,7 +571,8 @@ footer p{margin:0;max-width:52em}
   </div>
   <h3 class="roadh">Roadmap</h3>
   <div class="road">
-   <div class="now"><b>Plugin 0.9.30</b><span>Closed beta with 20 DJs.</span></div>
+   <div class="now"><b>Plugin 0.9.36</b><span>Closed beta with 20 DJs.</span></div>
+   <div><b>DULU app</b><span>No DAW needed. Windows first, then Mac.</span></div>
    <div><b>Free release</b><span>Windows and Mac, by email.</span></div>
    <div><b>Prototype</b><span>One hand-built unit on real decks.</span></div>
    <div><b>Sessions</b><span>Shown and played at listening sessions.</span></div>
@@ -613,7 +630,7 @@ drawSyms();
 {const sw=document.getElementById('cSw'),dots=[...document.querySelectorAll('#cDots i')];
 if(sw)sw.addEventListener('scroll',()=>{const cs=[...sw.children];let k=0,best=1e9;cs.forEach((c,j)=>{const d=Math.abs(c.getBoundingClientRect().left-sw.getBoundingClientRect().left);if(d<best){best=d;k=j;}});dots.forEach((d,j)=>d.classList.toggle('on',j===k));},{passive:true});}
 </script>
-<script src="../signup.js"></script><script src="../ig.js"></script><script src="../unit.js?v=3"></script>
+<script src="../signup.js?v=2"></script><script src="../ig.js"></script><script src="../unit.js?v=3"></script>
 <script src="../booths.js"></script>
 <script>
 {
