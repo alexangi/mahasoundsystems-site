@@ -360,7 +360,7 @@ footer p{margin:0;max-width:52em}
 
 <style>/* R12: 44 px tap areas */.labs summary,.perbox summary,.cart summary{min-height:44px;display:flex;align-items:center}footer p a{display:inline-block;padding:12px 2px;margin:-12px 0}@media(max-width:760px){.sdots button{width:44px!important;height:44px!important}.swd i{width:10px;height:10px}}</style>
 <style>/* R1: Hear it only when the player is on the page */.ex .hear{display:none!important}html.audio .ex .hear{display:inline-flex!important}</style>
-<script>document.addEventListener("DOMContentLoaded",function(){if(document.querySelector('script[src="listen.js?v=2"]'))document.documentElement.classList.add("audio")})</script>
+<script>document.addEventListener("DOMContentLoaded",function(){if(document.querySelector('script[src="listen.js?v=3"]'))document.documentElement.classList.add("audio")})</script>
 <style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.card .skip{display:inline-block;margin:18px 0 0 18px;font:400 11px Michroma,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);text-decoration:none;vertical-align:middle;padding:14px 0}.card .skip:hover{color:var(--led)}
 .chap{position:sticky;top:60px;z-index:15;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:10px;padding-bottom:10px;background:rgba(12,12,13,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}.chap::-webkit-scrollbar{display:none}.chap a{flex:none;min-height:36px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid #34343a;border-radius:999px;font:400 10.5px Michroma,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);text-decoration:none}.chap a.on{border-color:var(--led);color:var(--led)}.band{scroll-margin-top:42px}#get{scroll-margin-top:118px}@media(max-width:899px){.band{scroll-margin-top:90px}}</style>
 <style>/* R10 footer */nav .links .nn{display:inline-block;line-height:1}nav .links .nn small{display:block;font-size:9px;opacity:.6;letter-spacing:.06em;margin-top:4px;text-transform:uppercase;white-space:nowrap}nav .links{align-items:flex-start!important}nav .links a{line-height:1!important}nav .links a[aria-current]{text-decoration:none!important;opacity:1!important}nav .links a[aria-current] .nn{color:#ff9a2e}nav .links a:last-child{margin-left:6px}@media(max-width:380px){nav img{width:76px!important}nav .links{gap:8px!important;font-size:12px!important}}nav .links .nn{display:block;letter-spacing:.04em;line-height:1}@media(max-width:600px){nav{flex-wrap:nowrap!important}nav .links{gap:10px!important;font-size:12.5px!important}nav .links .nn small{white-space:normal;width:10.5em;font-size:7.5px;line-height:1.3;margin-top:3px}}footer>p:not(.fl){font-size:12px;line-height:1.6;opacity:.85}footer .fl{display:flex;flex-wrap:wrap;gap:0 16px;margin:8px 0 0}footer .fl a{white-space:nowrap}@media(max-width:600px){footer .fl{gap:0 12px;font-size:14px}}</style>
@@ -475,34 +475,53 @@ footer p{margin:0;max-width:52em}
 <style>/* F2: phone menu words stay under their own name (review 3) */@media(max-width:899px){nav .links .nn small{font-size:8.5px!important;letter-spacing:.02em!important}}</style>
 <style>/* F3: name lines readable (review 3) */.mean{font-size:13px!important;font-weight:400!important;letter-spacing:.1em!important;min-width:27em!important}.mean li{bottom:calc(var(--b) - .22em)!important}@media(max-width:899px){.hname{flex-wrap:wrap!important}.mean{flex:0 0 100%!important;min-width:0!important;margin:10px 0 0!important;font-size:12px!important;letter-spacing:.08em!important;display:grid!important;gap:4px}.mean li{position:static!important}.mean li::before{display:none!important}}</style>
 <style>/* F7: needle comparison readable on desktop (review 3) */@media(min-width:901px){.cmp:not([data-on="0"])>span:not(.rl){opacity:.78}.cmp .fv{font-size:12px!important;letter-spacing:0!important}.wv{font-size:12px!important;letter-spacing:0!important;line-height:1.5!important}.cmp .nm{font-size:11px!important}.cmp .ch small{font-size:11px}.cmp .rl{font-size:10.5px!important}}</style>
-<style>/* player v2: hear it, see it (Alex 11 Dec) */
+<style>/* player v3: a CDJ-style deck through DULU, the app's LIVE page (Alex 11 Dec) */
 .lp{max-width:none!important}
-.lphead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 28px;align-items:baseline}.lphead .kick{margin:0!important}.lpsub{margin:0;color:var(--soft);font-size:15.5px;max-width:48em}
-.lpgrid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:22px;align-items:start}
-.lpbar{grid-template-columns:auto minmax(0,1fr)!important}
-.lptrack{margin:10px 0 0!important}
-.lpdeck{grid-column:auto!important;width:100%;flex-direction:row!important;justify-content:flex-start!important;gap:14px!important;margin-top:18px;padding:12px 14px!important;border:1px solid #2e2e33!important;border-radius:12px;background:#0e0e10}
-.lpdeck span{font-size:12px}.lpdeck b{font-size:12px!important;min-width:0!important;text-align:left!important}
-.lpchips{display:grid!important;grid-template-columns:1fr 1fr;gap:6px!important;margin-top:16px!important}
-.lpchips button{display:flex;align-items:center;gap:10px;text-align:left;min-height:44px!important;padding:8px 12px!important;border-radius:10px!important;font-size:14.5px!important}
-.lpchips button span{font:400 10.5px Michroma,sans-serif;color:var(--dim);letter-spacing:.08em}
-.lpchips button[aria-pressed=true]{background:#2a1806;border-color:var(--led)!important}.lpchips button[aria-pressed=true] span{color:var(--led)}
-.lpchips button:last-child:nth-child(odd){grid-column:1/-1}
-.lpview{border:1px solid #26262a;border-radius:12px;padding:16px clamp(12px,2vw,20px) 14px;background:#0e0e10}
-.lpcap{margin:0 0 8px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}.lpcap b{font:400 11px Michroma,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}.lpcap span{color:var(--dim);font-size:13.5px}
-.lpchart{display:block;width:100%;height:clamp(170px,22vw,240px)}
-.lpkey{margin:6px 0 0;color:var(--dim);font-size:13px;display:flex;align-items:center;gap:6px}.lpkey i{display:inline-block;width:18px;height:0;border-top:2.5px solid var(--led);margin-left:8px}.lpkey i.k1{margin-left:0}.lpkey i.k2{border-top:1.5px dashed rgba(255,138,16,.6)}
-.lpfigs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
-.lpf{border-top:1px solid #2c2c31;padding-top:10px;display:grid;gap:2px}
-.lpf span{font:400 10px Michroma,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
-.lpf b{font-size:clamp(19px,1.9vw,24px);font-weight:800;font-stretch:115%;color:var(--led);font-variant-numeric:tabular-nums}
-.lpf small{color:var(--dim);font-size:13px}
-.lpf em{position:relative;display:block;height:4px;background:#26262a;border-radius:2px;margin-top:6px}.lpf em::after{content:"";position:absolute;left:50%;top:-3px;width:1px;height:10px;background:#55555c}
-.lpf em i{position:absolute;top:0;height:100%;background:var(--led);border-radius:2px;transition:left .25s,width .25s}
-.lp.byp .lpf b{color:var(--soft)}.lp.byp .lpf em i{width:0!important}
-.lphear{margin:14px 0 0!important;font-size:15.5px!important}
-@media(max-width:899px){.lphead{grid-template-columns:1fr}.lpgrid{grid-template-columns:1fr}.lpfigs{grid-template-columns:1fr 1fr;gap:12px 16px}}
-@media(max-width:899px){.lpchips{display:flex!important;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1 * clamp(16px,3vw,28px));padding-right:16px}.lpchips::-webkit-scrollbar{display:none}.lpchips button{flex:none}.lpchips button:last-child:nth-child(odd){grid-column:auto}}
+.lphead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 28px;align-items:baseline}.lphead .kick{margin:0!important}.lpsub{margin:0;color:var(--soft);font-size:15.5px;max-width:52em}
+.rig{display:grid;grid-template-columns:300px 44px 172px minmax(0,1fr);grid-template-areas:"cdj wire box lv" "pre pre pre pre";align-items:center;margin-top:22px;border:1px solid #26262a;border-radius:16px;background:linear-gradient(#141416,#101012);padding:22px}
+.cdj{grid-area:cdj;background:linear-gradient(160deg,#2a2a2e,#19191c);border-radius:14px;border:1px solid #3a3a40;padding:14px;box-shadow:inset 0 1px 0 #ffffff14,0 10px 30px #0008}
+.cscr{background:#05070a;border:1px solid #333;border-radius:6px;padding:8px 10px 8px}
+.ct{display:flex;justify-content:space-between;gap:8px;font:400 9px Michroma,sans-serif;color:#9fb0c3;letter-spacing:.08em}.ct b{color:#fff;font-weight:400}
+.ct2{margin-top:5px;align-items:baseline;font-size:10px}.ct2>b{font:700 13px Archivo,sans-serif;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ct3{margin-top:4px;font-size:8.5px}.ct3 i{font:700 14px Archivo,sans-serif;letter-spacing:0;font-style:normal;color:#fff;font-variant-numeric:tabular-nums;margin-left:4px}.ct3 i.rem{color:#ff8a10}
+.czoom{display:block;width:100%;height:58px;margin-top:6px}.cover{display:block;width:100%;height:26px;margin-top:6px;cursor:pointer;border-top:1px solid #1d2229}
+.cbody{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;margin-top:14px}
+.cbtns{display:flex;flex-direction:column;gap:14px;align-items:center}
+.cb{width:58px;height:58px;border-radius:50%;border:0;background:radial-gradient(circle at 50% 40%,#3a3a3f,#1c1c1f 70%);color:#ddd;font:400 10px Michroma,sans-serif;letter-spacing:.08em;cursor:pointer;box-shadow:0 0 0 3px #111,0 0 0 5px #4a3a2a;display:grid;place-items:center}
+.cb svg{width:28px;height:13px}
+.cb.cue.at{box-shadow:0 0 0 3px #111,0 0 0 5px #ff8a10,0 0 14px #ff8a1055}
+.cb.play{box-shadow:0 0 0 3px #111,0 0 0 5px #1f5e33;animation:blk 1s steps(2) infinite}
+.lp.playing .cb.play{animation:none;box-shadow:0 0 0 3px #111,0 0 0 5px #3ccf6a,0 0 18px #3ccf6a66}
+@keyframes blk{50%{box-shadow:0 0 0 3px #111,0 0 0 5px #3ccf6a}}
+.cb:focus-visible,.lpdeckb:focus-visible,.lpr button:focus-visible{outline:2px solid #ff8a10;outline-offset:3px}
+.cjog{display:block;width:100%;aspect-ratio:1;max-width:220px;justify-self:center}
+.wire{grid-area:wire;align-self:stretch;position:relative}.wire svg{position:absolute;inset:0;width:100%;height:100%}
+.wire path{fill:none;vector-effect:non-scaling-stroke}.wire .w0{stroke:#3a3a40;stroke-width:5}.wire .w1{stroke:#d8d2c6;stroke-width:1.5;stroke-dasharray:3 9;opacity:.35}
+.lp.playing .wire .w1{opacity:1;stroke:#ff8a10;animation:flow .5s linear infinite}@keyframes flow{to{stroke-dashoffset:-12}}
+.dbox{grid-area:box}#lpBox{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 24px #000a)}
+#lpBox text{fill:#d8d2c6}#lpBox .bh{font:400 8.4px Michroma,sans-serif;letter-spacing:.06em}#lpBox .bc{font:400 7px Michroma,sans-serif}#lpBox .bl{font:400 6.4px Michroma,sans-serif;fill:#a9a397}#lpBox .bt{font:400 5.6px Michroma,sans-serif;fill:#8a857b}#lpBox .bk{font:400 7px Michroma,sans-serif}
+#lpBox .kn{transition:transform .45s cubic-bezier(.3,1.4,.5,1)}#lpBox .bb{cursor:pointer;outline:none}#lpBox .bb:hover circle:last-child{stroke:#8a857b}#lpBox .bb:focus-visible circle:first-child{stroke:#ff8a10;stroke-width:2}#lpBox .bb:active{transform:translateY(.6px)}
+#lpBox .led.lit{filter:drop-shadow(0 0 3px #ff8a10)}
+.lv{grid-area:lv;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;margin-left:22px;background:#0e0e10;border:1px solid #26262a;border-radius:12px;padding:16px 18px;align-self:stretch}
+.lvcap{margin:0 0 6px;font:400 10.5px Michroma,sans-serif;letter-spacing:.1em;color:var(--soft)}.lvcap.c{text-align:center}
+.lvcurve{display:block;width:100%;height:200px}.lvpics{display:block;width:100%;height:390px}
+.lvrows{margin-top:12px}.lvrows div{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;border-top:1px solid #222226}.lvrows div:first-child{border-top:0}
+.lvrows span{color:rgba(232,224,206,.85);font-size:15px}.lvrows b{font:800 18px Archivo,sans-serif;font-stretch:115%;font-variant-numeric:tabular-nums;color:#f5eede}.lvrows .hot b{color:#f59e0b}
+.lvkey{margin:4px 0 0;display:flex;justify-content:center;gap:16px;font:400 9px Michroma,sans-serif;letter-spacing:.06em}.lvkey i{font-style:normal}
+.lpdeckb{margin-top:12px;width:100%;display:flex;align-items:center;gap:12px;padding:11px 14px;border:1px solid #2e2e33;border-radius:12px;background:#121214;color:var(--ink);cursor:pointer;font:inherit}
+.lpdeckb i{width:10px;height:10px;border-radius:50%;background:#3a2410}.lpdeckb[aria-pressed=true] i{background:#ff8a10;box-shadow:0 0 8px #ff8a10}.lpdeckb span{font:400 11px Michroma,sans-serif;letter-spacing:.1em}.lpdeckb b{font:400 11px Michroma,sans-serif;letter-spacing:.08em;color:#f59e0b}.lpdeckb[aria-pressed=false] b{color:var(--soft)}
+.lpres{grid-area:pre;margin-top:18px;border:1px solid #26262a;border-radius:12px;padding:14px 16px;background:#111113}
+.lpr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.lpr button{border:1px solid #2e2e33;border-radius:8px;padding:8px 10px;background:none;color:var(--soft);text-align:left;font:inherit;font-size:14.5px;cursor:pointer;min-height:48px}
+.lpr button span{display:block;font:400 10px Michroma,sans-serif;color:var(--dim);letter-spacing:.1em}
+.lpr button:hover{color:var(--ink);border-color:#55555c}.lpr button[aria-pressed=true]{border-color:#ff8a10;background:#2a1806;color:var(--ink)}.lpr button[aria-pressed=true] span{color:#ff8a10}
+.lpr button.sel{border-color:#ff3b2f;border-style:dashed}
+.lphear{margin:12px 0 0!important;font-size:15.5px!important;display:flex;flex-wrap:wrap;gap:4px 12px}.lphear b{font-weight:700}.lphear span{color:var(--soft)}
+.lp.busy .cb.play{opacity:.6}
+@media(max-width:1399px) and (min-width:760px){.rig{grid-template-columns:minmax(0,1fr) minmax(0,360px) 60px 200px minmax(0,1fr);grid-template-areas:". cdj wire box ." "lv lv lv lv lv" "pre pre pre pre pre"}.lv{margin:22px 0 0}}
+@media(max-width:900px){.lpr{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:759px){.lphead{grid-template-columns:1fr}.rig{grid-template-columns:minmax(0,1fr) 128px;grid-template-areas:"cdj cdj" "pre box" "lv lv";gap:14px;padding:12px}.wire{display:none}
+ .lv{grid-template-columns:1fr;padding:12px;gap:16px}.lvpics{height:380px}.lvcurve{height:180px}.cjog{max-width:170px}
+ .lpres{grid-area:pre;margin:0;padding:0;border:0;background:none}.lpr{grid-template-columns:1fr;gap:6px}.lpr button{min-height:44px;padding:6px 10px;font-size:14px}.lphear{display:none}}
 </style>
 </head>
 <body>
@@ -593,23 +612,36 @@ footer p{margin:0;max-width:52em}
  <p class="intro">The same seven settings are in the plugin, in the PRESETS tab. Each one says what it does to the sound. Gentle warm is the everyday one: start there.</p>
 
  <div class="lp" id="listen" aria-label="Hear and see the presets">
-  <div class="lphead"><p class="kick">Hear it, see it</p><p class="lpsub">Pick a preset, press play, then flip DECK. Both versions play in sync at the same loudness, so you only hear what DULU changes.</p></div>
-  <div class="lpgrid">
-   <div class="lpctl">
-    <div class="lpbar">
-     <button type="button" class="lpplay" id="lpPlay" aria-label="Play"><svg class="pp" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l15-8.5z" fill="currentColor"/></svg><svg class="ps" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" fill="currentColor"/></svg></button>
-     <div><p class="lpname"><span id="lpNum">01</span><b id="lpName">Gentle warm</b></p><div class="lptrack" aria-hidden="true"><i id="lpProg"></i></div></div>
+  <div class="lphead"><p class="kick">Hear it, see it</p><p class="lpsub">Press play on the deck. Step through the presets on DULU with ▲ ▼ and press OK, like an old synth. Flip DECK to hear the bypass. Everything on the right is measured from what you hear, the same way the DULU app does it.</p></div>
+  <div class="rig">
+   <div class="cdj" aria-label="Deck">
+    <div class="cscr">
+     <div class="ct"><span>DECK 1</span><span>TRACK 01</span><span><b id="lpBpm">111.0</b> BPM</span></div>
+     <div class="ct ct2"><b id="lpTitle">Groove</b></div><div class="ct ct3"><span>TIME <i id="lpEl">00:00.0</i></span><span>REMAIN <i id="lpRem" class="rem">−00:21.6</i></span></div>
+     <canvas id="lpZoom" class="czoom" aria-hidden="true"></canvas>
+     <canvas id="lpOver" class="cover" role="slider" aria-label="Track position: click to jump"></canvas>
     </div>
-    <button type="button" class="lpdeck on" id="lpDeck" aria-pressed="true" aria-label="DECK: switch DULU on or bypass"><i></i><span>DECK</span><b id="lpState">ON · DULU</b></button>
-    <div class="lpchips" role="group" aria-label="Preset"><button type="button" data-p="0" aria-pressed="false"><span>01</span>Gentle warm</button><button type="button" data-p="1" aria-pressed="false"><span>02</span>Club classic</button><button type="button" data-p="2" aria-pressed="false"><span>03</span>80s punch</button><button type="button" data-p="3" aria-pressed="false"><span>04</span>Dusty 70s</button><button type="button" data-p="4" aria-pressed="false"><span>05</span>Vinyl warm-up</button><button type="button" data-p="5" aria-pressed="false"><span>06</span>Lift a loud master</button><button type="button" data-p="6" aria-pressed="false"><span>07</span>Pure valve</button></div>
+    <div class="cbody">
+     <div class="cbtns"><button type="button" class="cb cue" id="lpCue" aria-label="Cue: back to the start">CUE</button><button type="button" class="cb play" id="lpPlay" aria-label="Play" aria-pressed="false"><svg viewBox="0 0 30 14" aria-hidden="true"><path d="M2 1v12l9-6z" fill="currentColor"/><rect x="17" y="1" width="3.5" height="12" fill="currentColor"/><rect x="24" y="1" width="3.5" height="12" fill="currentColor"/></svg></button></div>
+     <canvas id="lpJog" class="cjog" aria-hidden="true"></canvas>
+    </div>
    </div>
-   <div class="lpview">
-    <p class="lpcap"><b>What DULU changes</b><span>live, against the original, at equal loudness</span></p>
-    <canvas id="lpChart" class="lpchart" role="img" aria-label="Chart of what DULU changes per frequency band, live"></canvas>
-    <p class="lpkey"><i class="k1"></i>now <i class="k2"></i>average for this preset</p>
-    <div class="lpfigs"><div class="lpf" id="fw"><span>Stereo width</span><b>0.0 dB</b><small></small><em><i></i></em></div><div class="lpf" id="fp"><span>Punch</span><b>0.0 dB</b><small></small><em><i></i></em></div><div class="lpf" id="ft"><span>Top end</span><b>0.0 dB</b><small></small><em><i></i></em></div><div class="lpf" id="fl"><span>Loudness</span><b>0.0 dB</b><small></small><em><i></i></em></div></div>
-    <p class="lphear"><b>Listen for</b><span id="lpHear"></span></p>
+   <div class="wire" aria-hidden="true"><svg viewBox="0 0 60 600" preserveAspectRatio="none"><path class="w0" d="M0 380 C 40 380, 20 300, 60 300"/><path class="w1" d="M0 380 C 40 380, 20 300, 60 300"/></svg></div>
+   <div class="dbox"><svg id="lpBox" viewBox="0 0 180 600" role="group" aria-label="DULU"></svg></div>
+   <div class="lv">
+    <div class="lvl">
+     <p class="lvcap">WHAT DULU CHANGES</p>
+     <canvas id="lpCurve" class="lvcurve" role="img" aria-label="What DULU changes per frequency, measured live"></canvas>
+     <div class="lvrows"><div><span>stereo separation</span><b>–</b></div><div><span>punch</span><b>–</b></div><div><span>top end</span><b>–</b></div><div><span>valve tone</span><b>–</b></div><div><span>loudness</span><b>–</b></div></div>
+     <button type="button" class="lpdeckb" id="lpDeckB" aria-pressed="true"><i></i><span>DECK</span><b>ON · DULU</b></button>
+    </div>
+    <div class="lvr">
+     <p class="lvcap c">WHAT DULU DOES: BEFORE / AFTER</p>
+     <canvas id="lpPics" class="lvpics" role="img" aria-label="Stereo grooves, top end and what the valve adds, measured live"></canvas>
+     <p class="lvkey"><i style="color:#78afeb">blue: L</i><i style="color:#eb7887">rose: R</i><i style="color:#f59e0b">orange: DULU</i></p>
+    </div>
    </div>
+   <div class="lpres"><div class="lpr" role="group" aria-label="Presets"><button type="button" data-p="0" aria-pressed="false"><span>P01</span>Gentle warm</button><button type="button" data-p="1" aria-pressed="false"><span>P02</span>Club classic</button><button type="button" data-p="2" aria-pressed="false"><span>P03</span>80s punch</button><button type="button" data-p="3" aria-pressed="false"><span>P04</span>Dusty 70s</button><button type="button" data-p="4" aria-pressed="false"><span>P05</span>Vinyl warm-up</button><button type="button" data-p="5" aria-pressed="false"><span>P06</span>Lift a loud master</button><button type="button" data-p="6" aria-pressed="false"><span>P07</span>Pure valve</button></div><p class="lphear"><b id="lpPName">Gentle warm</b><span id="lpHear"></span></p></div>
   </div>
   <p class="lpnote">Recorded straight from the 0.9.36 plugin. DECK OFF is a true bypass: the original, bit for bit. Headphones or good speakers help.</p>
  </div>
@@ -709,7 +741,7 @@ if(sw)sw.addEventListener('scroll',()=>{const cs=[...sw.children];let k=0,best=1
 </script>
 <script src="../signup.js?v=4"></script><script src="../ig.js?v=2"></script><script src="../unit.js?v=3"></script>
 <script src="../booths.js"></script>
-<script src="listen.js?v=2"></script>
+<script src="listen.js?v=3"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
