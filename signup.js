@@ -55,7 +55,7 @@
       try {
         const r = await fetch(URL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ email, os: plugin ? f.querySelector(`input[name=os${n}]:checked`).value : '', plugin, hardware, sessions, waitlist: hardware || sessions, consent: true, source: src + '-page' }) });
         if (!r.ok) throw new Error(r.status);
-        f.reset(); osr.hidden = false; say(plugin ? 'You are in. The plugin link comes by email, for your system.' : 'You are in. We will write to you about what you picked.');
+        f.reset(); osr.hidden = false; say(plugin ? 'You are in. We email you the plugin when the free release is out.' : 'You are in. We will write to you about what you picked.');
       } catch (err) { say('That did not go through. Check your connection and try again.', 'bad'); }
       b.disabled = false;
     });
