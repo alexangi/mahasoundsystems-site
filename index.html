@@ -275,5 +275,8 @@ U.apply({...DULU.base, d1: 1, d2: 1, era: 2, dyn1: 3, dyn2: 2.5, hv1: 1, warm: 3
 (function(){function f(){var c=document.createElement('canvas').getContext('2d');document.querySelectorAll('main h1, main h2, main .fit').forEach(function(e){var t=e.firstChild&&e.firstChild.nodeType===3?e.firstChild.textContent:e.textContent;t=(t||'').trim();if(!t)return;var s=getComputedStyle(e);if(parseFloat(s.fontSize)<40)return;c.font=s.fontStyle+' '+s.fontWeight+' '+s.fontStretch+' '+s.fontSize+' '+s.fontFamily;var m=c.measureText(t[0]);var off=-m.actualBoundingBoxLeft;if(off>0&&off<parseFloat(s.fontSize)*.15)e.style.marginLeft=(-off).toFixed(1)+'px';});}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);addEventListener('load',f);addEventListener('resize',f);})();</script>
 
+<script>/* less space between DERU and its lines (Alex 11 Dec): the row is shared with the taller DULU wordmark */
+(function(){function f(){var b=document.querySelector('.snd .brand'),u=document.querySelector('.snd .sub');if(!b||!u)return;u.style.marginTop='';if(innerWidth<900)return;var g=u.getBoundingClientRect().top-b.getBoundingClientRect().bottom,m=parseFloat(getComputedStyle(u).marginTop)||0;u.style.marginTop=(m-(g+2))+'px';}
+addEventListener('load',f);addEventListener('resize',f);document.fonts&&document.fonts.ready.then(f);})();</script>
 </body>
 </html>
