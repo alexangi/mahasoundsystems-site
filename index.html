@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MAHA Soundsystems</title>
+<link rel="canonical" href="https://mahasoundsystems.com/">
 <script>if (location.hash === '#get') location.replace('dulu/#get');</script>
 <meta name="claude:search" content="Home page of MAHA Soundsystems, an independent non-commercial sound project from Singapore. The first screen is split in two: Soundsystems on birch, with the drawing of the DERU Soundsystem stack, and Booth (DJ devices) on black, with the DULU DULU DULU strip standing upright with its valves lit. Below, what the project is and how to follow it.">
 <meta name="description" content="MAHA Soundsystems: an independent sound project from Singapore. Soundsystems and booth gear.">
@@ -157,6 +158,7 @@ footer p{margin:0;max-width:52em}
 .pb .snd .go{margin-top:10px!important}
 }
 </style><style>/* menu: JOIN THE PLUGIN BETA (Alex 10 Dec) */nav .links .jb span{white-space:nowrap}@media(max-width:600px){nav .links .jb span{display:block;font-size:9.5px;line-height:1.35;letter-spacing:0}}</style>
+<style>/* F2: phone menu words stay under their own name (review 3) */@media(max-width:899px){nav .links .nn small{font-size:8.5px!important;letter-spacing:.02em!important}}</style>
 </head>
 <body>
 <nav class="gut" aria-label="Main">
@@ -250,7 +252,7 @@ U.apply({...DULU.base, d1: 1, d2: 1, era: 2, dyn1: 3, dyn2: 2.5, hv1: 1, warm: 3
   }
 })();
 </script>
-<script src="ig.js"></script><script src="signup.js?v=2"></script>
+<script src="ig.js?v=2"></script><script src="signup.js?v=3"></script>
 <script>/* DERU drawing zooms like DULU's (Alex 10 Dec): pointer zoom on desktop, scroll zoom on phones */
 (() => { const side = document.querySelector('.side.snd'), pic = side && side.querySelector('.pic'), img = pic && pic.querySelector('img');
   if (!img || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -278,5 +280,12 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);addEventLis
 <script>/* less space between DERU and its lines (Alex 11 Dec): the row is shared with the taller DULU wordmark */
 (function(){function f(){var b=document.querySelector('.snd .brand'),u=document.querySelector('.snd .sub');if(!b||!u)return;u.style.marginTop='';if(innerWidth<900)return;var g=u.getBoundingClientRect().top-b.getBoundingClientRect().bottom,m=parseFloat(getComputedStyle(u).marginTop)||0;u.style.marginTop=(m-(g+2))+'px';}
 addEventListener('load',f);addEventListener('resize',f);document.fonts&&document.fonts.ready.then(f);})();</script>
+<style>/* F6: device labels never cut (review 3) */@media(max-width:860px){.ov .bg text.dv{display:none}}</style>
+<script>/* F6: keep CDJ 1 / MIXER / CDJ 2 labels inside the visible panel (review 3) */
+(()=>{const pic=document.querySelector('.dj .pic'),bg=document.querySelector('.ov .bg');if(!pic||!bg)return;
+const T=[...bg.querySelectorAll('text')].filter(t=>/^(CDJ \d|MIXER)$/.test(t.textContent.trim()));T.forEach(t=>t.classList.add('dv'));
+const fit=()=>{if(innerWidth<=860)return;const P=pic.getBoundingClientRect(),k=bg.getBoundingClientRect().width/820,m=18;
+T.forEach(t=>{t.setAttribute('dx',0);const r=t.getBoundingClientRect();let d=0;if(r.right>P.right-m)d=(P.right-m-r.right)/k;if(r.left+d*k<P.left+m)d=(P.left+m-r.left)/k;t.setAttribute('dx',d.toFixed(1));});};
+addEventListener('resize',fit);(document.fonts?document.fonts.ready:Promise.resolve()).then(fit);addEventListener('load',fit);})();</script>
 </body>
 </html>

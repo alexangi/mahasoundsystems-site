@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DERU Soundsystem · MAHA Soundsystems</title>
+<link rel="canonical" href="https://mahasoundsystems.com/deru/">
 <meta name="claude:search" content="Project page for the DERU Soundsystem by MAHA Soundsystems, an independent non-commercial sound project in Singapore: two M10-COAX coaxial tops and two M12-SUB subwoofers voiced as one four-box system designed for the kind of rooms we play in. It shows a numbered drawing of one stack, the key figures, a spec table, the calculated frequency response, why each part was chosen, the three modes and how to come to a listening session. Birch-coloured ground with near-black type and a rust accent, like a printed spec sheet.">
 <meta name="description" content="DERU Soundsystem: two coaxial tops and two 12 inch subs as one system. 30 Hz to 18 kHz. An independent sound project built in Singapore.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -184,6 +185,9 @@ footer p{margin:0;max-width:50em}
 <style>.nm{font-size:9.5px!important;font-weight:300!important;letter-spacing:.14em!important}@media(max-width:899px){.nm{font-size:8.5px!important}}</style>
 <style>/* numbers: front, side and chart on ONE line, tops and bottoms aligned (Alex 10 Dec) */@media(min-width:1101px){.drw{grid-template-columns:638fr 790fr 1250fr!important;align-items:stretch!important;gap:clamp(20px,2.2vw,44px)!important}.drw .elevfig .elev{height:auto!important;width:100%!important}.drw .resp.sm3{align-self:stretch!important;max-width:none!important;display:flex;flex-direction:column}.drw .resp.sm3 h3{margin-top:0}.drw .resp.sm3 img{flex:1 1 0;min-height:0;width:100%!important;height:0!important;object-fit:contain;object-position:left center}}</style>
 <style>/* name line close to DERU, drawings bigger (Alex 10 Dec) */.nm{top:.75em!important}@media(max-width:860px){.nm{top:-.9em!important}}@media(max-width:860px){section.hero>figure.fig{grid-template-columns:1fr!important}section.hero>figure.fig img{grid-row:1;width:100%!important;height:auto!important;max-height:none!important}section.hero>figure.fig .legend{grid-row:2;width:100%!important;grid-template-columns:1fr 1fr!important}}@media(min-width:861px){section.hero{padding-top:12px!important;padding-bottom:12px!important}section.hero>figure.fig{margin-top:0!important}.hero.al>div:first-child{min-height:0!important}section.hero>figure.fig img{height:min(calc(100svh - 190px),980px)!important}}</style>
+<style>/* F2: phone menu words stay under their own name (review 3) */@media(max-width:899px){nav .links .nn small{font-size:8.5px!important;letter-spacing:.02em!important}}</style>
+<style>/* F3: name line readable and clear of the title (review 3) */.nm{font-size:13px!important;font-weight:400!important;letter-spacing:.1em!important;top:-.6em!important}@media(max-width:860px){.nm{font-size:12px!important;top:-1.9em!important}}</style>
+<style>/* F6 reduced motion */@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}</style>
 </head>
 <body>
 <nav class="gut" aria-label="Main">
@@ -212,7 +216,7 @@ footer p{margin:0;max-width:50em}
 
 <section class="strip gut" aria-label="Key figures, full system">
  <div><b>30 Hz – 18 kHz</b><span>full system response</span></div>
- <div><b>130 dB</b><span>full system</span></div>
+ <div><b>130 dB</b><span>calculated peak</span></div>
  <div><b>1,560 W</b><span>full system, four DSP amps</span></div>
  <div><b>3 DSP modes</b><span>studio, party, venue</span></div>
 </section>
@@ -238,7 +242,7 @@ footer p{margin:0;max-width:50em}
    <h3>Frequency response</h3>
    <img src="response.svg" alt="Frequency response chart: the DERU stack with processing is flat from about 45 Hz to 18 kHz; the M12-SUB covers below 100 Hz and the M10-COAX above" width="418" height="250">
    <ul class="key"><li style="--c:#1e1d1b">Stack, processed</li><li style="--c:#9a4a1f">M10-COAX</li><li style="--c:#2e6b5e">M12-SUB</li></ul>
-   <p class="note sm">Flat 45 Hz to 18 kHz, −6 dB at 30 Hz. Top hands over to the sub at 100 Hz.</p>
+   <p class="note sm">Simulated response: flat 45 Hz to 18 kHz, −6 dB at 30 Hz. Top hands over to the sub at 100 Hz.</p>
   </div>
  </div>
  <div class="nums">
@@ -255,7 +259,7 @@ footer p{margin:0;max-width:50em}
     </tbody>
    </table></div>
    <p class="note sm">Calculated: both stacks, 1 m, half space, at the limiters. Room measurements to follow.</p>
-   <details class="perbox"><summary>Per box</summary>
+   <details class="perbox"><summary>Show the figures per box</summary>
    <div class="scroll per"><table>
     <thead><tr><th scope="col"></th><th scope="col">M10-COAX</th><th scope="col">M12-SUB</th></tr></thead>
     <tbody>
@@ -323,7 +327,7 @@ function fitDraw() { const hero = document.querySelector('.hero'), fig = hero &&
 const fit1 = fit; fit = function () { fit1(); fitDraw(); };
 fit(); addEventListener('resize', fit); document.fonts && document.fonts.ready.then(() => fit());
 </script>
-<script src="../ig.js"></script><script src="../signup.js?v=2"></script>
+<script src="../ig.js?v=2"></script><script src="../signup.js?v=3"></script>
 <script>/* optical left edge: big headings start their ink on the logo/content edge (Alex 10 Dec) */
 (function(){function f(){var c=document.createElement('canvas').getContext('2d');document.querySelectorAll('main h1, main h2, main .fit').forEach(function(e){var t=e.firstChild&&e.firstChild.nodeType===3?e.firstChild.textContent:e.textContent;t=(t||'').trim();if(!t)return;var s=getComputedStyle(e);if(parseFloat(s.fontSize)<40)return;c.font=s.fontStyle+' '+s.fontWeight+' '+s.fontStretch+' '+s.fontSize+' '+s.fontFamily;var m=c.measureText(t[0]);var off=-m.actualBoundingBoxLeft;if(off>0&&off<parseFloat(s.fontSize)*.15)e.style.marginLeft=(-off).toFixed(1)+'px';});}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);addEventListener('load',f);addEventListener('resize',f);})();</script>
