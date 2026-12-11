@@ -34,7 +34,7 @@
     const box = (k, t, d) => `<label><input type="checkbox" name="${k}" checked>${IC[k]}<span><b>${t}</b><small>${d}</small></span></label>`;
     el.innerHTML = `<h3>Share your interest.</h3><p>Tell us what you want to follow. We write to you only about that.</p>
 <form novalidate><fieldset><legend>I am interested in</legend>${box('plugin', 'The free plugin and app', 'Beta for your DAW or rekordbox')}${box('box', 'The prototype build', 'Follow the box being made')}${box('sessions', 'Listening sessions', 'Hear DERU and DULU in a room')}</fieldset>
-<div class="osp" role="radiogroup" aria-label="I make music on"><span>I make music on</span><label><input type="radio" name="os${n}" value="windows" checked>Windows</label><label><input type="radio" name="os${n}" value="mac">Mac</label></div>
+<div class="osp" role="radiogroup" aria-label="My computer is"><span>My computer is</span><label><input type="radio" name="os${n}" value="windows">Windows</label><label><input type="radio" name="os${n}" value="mac">Mac</label></div>
 <label class="tick"><input type="checkbox" name="consent"><span>Email me about what I picked. I can unsubscribe at any time.</span></label>
 <label class="sr-only" for="${id}e">Email</label><div class="row"><input id="${id}e" type="email" autocomplete="email" placeholder="you@example.com" required><button type="submit">Count me in</button></div>
 <p class="msg" role="status" aria-live="polite"></p></form>
@@ -48,6 +48,7 @@
       const q = k => f.querySelector(`input[name=${k}]`).checked;
       const email = f.querySelector('input[type=email]').value.trim(), plugin = q('plugin'), hardware = q('box'), sessions = q('sessions');
       if (!plugin && !hardware && !sessions) return say('Pick at least one thing to follow.', 'bad');
+      if (plugin && !f.querySelector(`input[name=os${n}]:checked`)) return say('Pick Windows or Mac so the right plugin comes to you.', 'bad');
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return say('That email does not look complete. Check it and try again.', 'bad');
       if (!q('consent')) return say('Tick the box so we are allowed to email you.', 'bad');
       b.disabled = true; say('Sending...');
