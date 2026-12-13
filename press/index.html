@@ -187,7 +187,7 @@ footer p{margin:0;max-width:52em}
 .nts .facts{list-style:none;padding:0;margin:0 0 18px}.nts .facts li{border-top:1px solid var(--line);padding:9px 0;margin:0}.nts .facts b{color:var(--led)}
 .nts .setw{grid-column:1/-1;background:var(--birch);color:var(--birch-ink);padding:18px 22px 20px}
 .nts .setw .num{color:var(--rust)!important;margin:0 0 4px}
-.acc{display:flex;gap:6px;height:min(58vh,520px);user-select:none;touch-action:pan-y}
+.acc{display:flex;gap:6px;height:min(74vh,660px);user-select:none;touch-action:pan-y}
 .acc-p{position:relative;flex:0 0 56px;display:flex;overflow:hidden;border-radius:4px;transition:flex-basis .55s cubic-bezier(.6,0,.2,1),flex-grow .55s cubic-bezier(.6,0,.2,1);background:var(--birch)}
 .acc-p.on{flex:1 1 auto}
 .acc-s{all:unset;cursor:pointer;position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;padding:14px 0}
@@ -210,6 +210,12 @@ footer p{margin:0;max-width:52em}
 .sc .acc-p:not(.on):hover{background:#2b2926}
 .sc .acc-p.on .acc-k{color:#9a4a1f}.sc .acc-p.on .acc-n{color:#9a4a1f}
 .sc .acc-p.on .acc-s{border-right:1px solid #1e1d1b22}
+@media(min-width:601px){.sc .acc-p:not(.on){flex:0 0 17%}
+.sc .acc-p:not(.on) .acc-b{opacity:.6;transition:opacity .3s}.sc .acc-p:not(.on):hover .acc-b{opacity:.75}
+.sc .acc-p:not(.on) .acc-b svg{left:50%;width:170%;transform:translateX(-50%)}
+.sc .acc-p:not(.on) .acc-s{background:linear-gradient(90deg,#1e1d1bcc 0,#1e1d1b00 70px)}
+.sc .acc-p:not(.on) .acc-s{align-items:flex-start;padding-left:14px}
+.sc .acc-p:not(.on) .acc-k{font-size:17px;text-shadow:0 1px 6px #000}}
 @media(max-width:600px){.acc{height:62vw;min-height:250px;gap:4px}.acc-p{flex-basis:40px}.acc-p.on .acc-s{width:40px}.acc-b svg{left:40px;width:calc(100% - 40px)}.acc-k{font-size:12px}.acc-n{font-size:9px}.sb .acc-p{flex-basis:56px}}
 @media(prefers-reduced-motion:reduce){.acc-p,.acc-b{transition:none}}
 .nts .dgw{grid-column:1/-1;background:#0f0f11;border:1px solid var(--line);padding:16px}.nts .dg{width:100%;height:auto;display:block}

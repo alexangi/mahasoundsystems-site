@@ -33,7 +33,7 @@
   }
   const P = SET.map(picture);
   // one frame size for all three, so the boxes are the same size whichever setup is open
-  const FW = Math.max(...P.map(p => p.bb[2] - p.bb[0])) + 160, FH = Math.max(...P.map(p => p.bb[3] - p.bb[1])) + 120;
+  const FW = Math.max(...P.map(p => p.bb[2] - p.bb[0])) + 60, FH = Math.max(...P.map(p => p.bb[3] - p.bb[1])) + 40;
   const style = (new URLSearchParams(location.search).get('acc') || 'c').toLowerCase();
   root.innerHTML = `<div class="acc s${style}" role="tablist" aria-label="DERU setups">${SET.map((s, i) => `
     <div class="acc-p" data-i="${i}">
@@ -43,7 +43,7 @@
     <p class="acc-cap"><b></b> <span></span></p>`;
   const panels = [...root.querySelectorAll('.acc-p')], cap = root.querySelector('.acc-cap');
   panels.forEach((p, i) => {
-    const b = P[i].bb, cx = (b[0] + b[2]) / 2, fy = b[3] + 60;
+    const b = P[i].bb, cx = (b[0] + b[2]) / 2, fy = b[3] + 20;
     const svg = el('svg', { viewBox: `${cx - FW / 2} ${fy - FH} ${FW} ${FH}`, role: 'img', 'aria-label': 'DERU, ' + SET[i].k.toLowerCase() + ': ' + SET[i].t.toLowerCase(), preserveAspectRatio: 'xMidYMax meet' });
     P[i].items.forEach(it => svg.appendChild(it[2]));
     p.querySelector('.acc-b').appendChild(svg);
