@@ -294,11 +294,12 @@
   (function () { if (!acc || !window.DULU) return; box.classList.add('real');
     var V = window.DULU.VIEW;
     acc.querySelectorAll('svg[data-y]').forEach(function (host) { var y = +host.getAttribute('data-y');
-      host.setAttribute('viewBox', '-2 ' + y + ' 48 74');
+      host.setAttribute('viewBox', '-2 ' + y + ' 48 72');
       var inner = document.createElementNS(SV, 'svg'); inner.setAttribute('x', V[0]); inner.setAttribute('y', V[1]); inner.setAttribute('width', V[2]); inner.setAttribute('height', V[3]); host.appendChild(inner);
       UB.push(window.DULU.draw(inner)); });
   })();
-  function unitSet() { var p = P[cur]; UB.forEach(function (u) { u.apply({ d1: dulu ? 1 : 0, d2: 0, era: p.era, worn: p.worn, dyn1: p.dyn, dyn2: 0, hv1: p.hv, hv2: 0, sn1: p.sn, sn2: 0, warm: p.warm, hot: p.hot, warmOk: 1 }); }); }
+  function unitSet() { var p = P[cur], st = { d1: dulu ? 1 : 0, d2: 0, era: p.era, worn: p.worn, dyn1: p.dyn, dyn2: 0, hv1: p.hv, hv2: 0, sn1: p.sn, sn2: 0, warm: p.warm, hot: p.hot, warmOk: 1 };
+    UB.forEach(function (u) { u.apply(st); }); window.duluState = st; try { dispatchEvent(new CustomEvent('dulustate', { detail: st })); } catch (e) {} }
   function setBox() { unitSet();
     var p = P[cur]; el.kw.style.transform = 'rotate(' + wAng(p.warm) + 'deg)'; el.kd.style.transform = 'rotate(' + (-150 + 300 / 4.5 * p.dyn) + 'deg)'; el.ke.style.transform = 'rotate(' + EANG[p.era] + 'deg)';
     var a = EANG[p.era] * Math.PI / 180, ex = K_ERA[0] + 12.9 * Math.sin(a) + 7.0, ey = K_ERA[1] - 12.9 * Math.cos(a) + (p.era - 1.5) * 0.35; el.era.setAttribute('transform', 'translate(' + ex + ' ' + ey + ')');
@@ -318,7 +319,7 @@
     setLamp(el.lPunch, live && !byp && p.dyn > 0 ? lv(Lv.liftNow, [0.3, 1.0, 2.0]) : 0);   // punch: the kick lift happening now, measured
     setLamp(el.lDulu, live && !byp && p.era > 0 ? lv(Lv.peakOut, [-30, -12, -4]) : 0);     // dulu level: how hard the music drives the cartridge stage
     setLamp(el.lPeak, live && Lv.peakOut > -0.3 ? 3 : 0);                                  // peak: the output near full scale
-    if (UB.length) { var bt = !!(live && !byp && p.dyn > 0 && Lv.liftNow > 0.6), pk = !!(live && Lv.peakOut > -0.3); if (bt !== uLive.beat || pk !== uLive.peak) { uLive = { beat: bt, peak: pk }; UB.forEach(function (u) { u.apply({ beat: bt ? 1 : 0, peak: pk ? 1 : 0 }); }); } }
+    if (UB.length) { var bt = !!(live && !byp && p.dyn > 0 && Lv.liftNow > 0.6), pk = !!(live && Lv.peakOut > -0.3); if (bt !== uLive.beat || pk !== uLive.peak) { uLive = { beat: bt, peak: pk }; var lv2 = { beat: bt ? 1 : 0, peak: pk ? 1 : 0 }; UB.forEach(function (u) { u.apply(lv2); }); if (window.duluState) { window.duluState.beat = lv2.beat; window.duluState.peak = lv2.peak; } try { dispatchEvent(new CustomEvent('dulustate', { detail: lv2 })); } catch (e) {} } }
   }
   // ---------- presets row ----------
   var chips = box.querySelectorAll('.lpres button');

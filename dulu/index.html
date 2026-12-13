@@ -360,7 +360,7 @@ footer p{margin:0;max-width:52em}
 
 <style>/* R12: 44 px tap areas */.labs summary,.perbox summary,.cart summary{min-height:44px;display:flex;align-items:center}footer p a{display:inline-block;padding:12px 2px;margin:-12px 0}@media(max-width:760px){.sdots button{width:44px!important;height:44px!important}.swd i{width:10px;height:10px}}</style>
 <style>/* R1: Hear it only when the player is on the page */.ex .hear{display:none!important}html.audio .ex .hear{display:inline-flex!important}</style>
-<script>document.addEventListener("DOMContentLoaded",function(){if(document.querySelector('script[src="listen.js?v=12"]'))document.documentElement.classList.add("audio")})</script>
+<script>document.addEventListener("DOMContentLoaded",function(){if(document.querySelector('script[src="listen.js?v=13"]'))document.documentElement.classList.add("audio")})</script>
 <style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.card .skip{display:inline-block;margin:18px 0 0 18px;font:400 11px Michroma,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);text-decoration:none;vertical-align:middle;padding:14px 0}.card .skip:hover{color:var(--led)}
 .chap{position:sticky;top:60px;z-index:15;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:10px;padding-bottom:10px;background:rgba(12,12,13,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}.chap::-webkit-scrollbar{display:none}.chap a{flex:none;min-height:36px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid #34343a;border-radius:999px;font:400 10.5px Michroma,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);text-decoration:none}.chap a.on{border-color:var(--led);color:var(--led)}.band{scroll-margin-top:42px}#get{scroll-margin-top:118px}@media(max-width:899px){.band{scroll-margin-top:90px}}</style>
 <style>/* R10 footer */nav .links .nn{display:inline-block;line-height:1}nav .links .nn small{display:block;font-size:9px;opacity:.6;letter-spacing:.06em;margin-top:4px;text-transform:uppercase;white-space:nowrap}nav .links{align-items:flex-start!important}nav .links a{line-height:1!important}nav .links a[aria-current]{text-decoration:none!important;opacity:1!important}nav .links a[aria-current] .nn{color:#ff9a2e}nav .links a:last-child{margin-left:6px}@media(max-width:380px){nav img{width:76px!important}nav .links{gap:8px!important;font-size:12px!important}}nav .links .nn{display:block;letter-spacing:.04em;line-height:1}@media(max-width:600px){nav{flex-wrap:nowrap!important}nav .links{gap:10px!important;font-size:12.5px!important}nav .links .nn small{white-space:normal;width:10.5em;font-size:7.5px;line-height:1.3;margin-top:3px}}footer>p:not(.fl){font-size:12px;line-height:1.6;opacity:.85}footer .fl{display:flex;flex-wrap:wrap;gap:0 16px;margin:8px 0 0}footer .fl a{white-space:nowrap}@media(max-width:600px){footer .fl{gap:0 12px;font-size:14px}}</style>
@@ -537,11 +537,19 @@ footer p{margin:0;max-width:52em}
 .lp.real .lpr button em{flex-basis:100%;padding-left:calc(1.3em + 7px);margin-top:-2px;font:400 8.5px Michroma,sans-serif;letter-spacing:.06em;color:#f59e0b;white-space:nowrap;font-style:normal}.lp.real .lpr button.byp{border-color:#6a6a70!important;background:#18181b!important;color:var(--soft)}.lp.real .lpr button.byp span{color:#5a1a14!important}.lp.real .lpr button.byp em{color:#e8e4da}
 .lp.real .lpr button[aria-pressed=true]{border-bottom-left-radius:0;border-bottom-right-radius:0}
 .lpacc{border:1px solid #f59e0b;border-top:0;border-radius:0 0 6px 6px;background:#0d0d0f;margin:-3px 0 2px;padding:8px 8px 9px}
-.lpparts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.lpparts svg{display:block;width:100%;height:auto;aspect-ratio:48/74;border-radius:3px;background:#161618}
+.lpparts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.lpparts svg{display:block;width:100%;height:auto;aspect-ratio:48/72;border-radius:3px;background:#161618}
 .lp.real .lpacc .lphear{margin:7px 0 0!important;font-size:12.5px!important;line-height:1.35;color:var(--soft);display:block}
 .lp.real .lv{margin:0;align-self:start;grid-template-columns:minmax(0,1fr);gap:8px;padding:10px 12px}.lp.real .lvcurve{height:140px}.lp.real .lvrows div{padding:2px 0}.lp.real .lvrows span{font-size:13px}.lp.real .lvrows b{font-size:15px}.lp.real .lvpics{height:clamp(250px,calc(100svh - 600px),380px)}.lp.real .lpdeckb{margin-top:4px;padding:6px 12px}
 @media(max-width:1179px){.lp.real .rig{grid-template-columns:minmax(0,1fr) minmax(0,1fr);justify-content:stretch;grid-template-areas:"cdj pre" "lv lv";row-gap:14px}.lp.real .cdj{max-width:300px}.lp.real .lvpics{height:330px}}
 @media(max-width:759px){.lp.real .rig{grid-template-columns:minmax(0,1fr);grid-template-areas:"cdj" "pre" "lv";gap:12px;padding:10px}.lp.real .cdj{max-width:none}.lp.real .lpr button{min-height:38px}}
+</style>
+<style>/* player as the last tour step (Alex 13 Dec): the whole box stays on the left, the player beside it */
+.card.play .lp{margin:0;border:0;background:none;padding:0;max-width:none!important}.card.play .lp .lphead{display:none}.card.play #lpSlot{display:none}
+.stage.pdesk .card.play .ponly{display:none}.stage.pdesk .card.play>.kick{margin:0 0 8px}
+.card.play .lp.real .rig{padding:0;justify-content:start}.card.play .lpnote{font-size:11.5px;margin:8px 0 0;max-width:none}
+.card.play .lp.real .rig{width:max-content;max-width:100%}
+@media(max-height:820px){.card.play .lp.real .lvcurve{height:105px}.card.play .lp.real .lvpics{height:215px}.card.play .lp.real .lv{gap:5px}.card.play .lp.real .lvrows div{padding:1px 0}.card.play .lpnote:not(.lpcred){display:none}}
+.stage.play .tag,.stage.play .preview,.stage.play.pdesk .tchap{opacity:0;pointer-events:none}
 </style>
 </head>
 <body>
@@ -609,7 +617,14 @@ footer p{margin:0;max-width:52em}
    <h2>Now hear it on your own tracks.</h2>
    <p>The box arrives mid to late 2027. Until then, use the plugin on your own tracks: the same model as the box, one deck per instance. VST3 and CLAP, plus AU on Mac. Free.</p>
    <div class="row"><a class="btn" href="#get">Join the plugin beta</a></div>
-   <a class="scrollhint only" href="#settings" aria-label="Next: where to start"><span aria-hidden="true">↓</span></a>
+   <a class="scrollhint only" href="#settings" data-go="7" aria-label="Next: hear it"><span aria-hidden="true">↓</span></a>
+  </article>
+  <article class="card play" data-step="7" aria-label="Hear it">
+   <p class="kick">Hear it, see it</p>
+   <h2 class="ponly">Eight presets, real tracks.</h2>
+   <p class="ponly">Press play, pick a preset. Tap it again to bypass.</p>
+   <div class="row ponly"><a class="btn" href="#listen">Listen ↓</a></div>
+   <div id="lpSlot"></div>
   </article>
 
   <div class="rail" role="navigation" aria-label="Tour steps"><button type="button" class="ar" id="rUp" aria-label="Previous step">↑</button><div class="dots" id="dots"></div><button type="button" class="ar" id="rDn" aria-label="Next step">↓</button></div>
@@ -631,6 +646,7 @@ footer p{margin:0;max-width:52em}
  <h2>Where to start.</h2>
  <p class="intro">The same eight settings are in the plugin, in the PRESETS tab. Each one says what it does to the sound. Dancing shoes is the everyday one: start there.</p>
 
+ <div id="lpHome"></div>
  <div class="lp" id="listen" aria-label="Hear and see the presets">
   <div class="lphead"><p class="kick">Hear it, see it</p><p class="lpsub">Press play, pick a preset. Tap it again to bypass.</p></div>
   <div class="rig">
@@ -662,7 +678,7 @@ footer p{margin:0;max-width:52em}
      <p class="lvkey"><i style="color:#78afeb">blue: L</i><i style="color:#eb7887">rose: R</i><i style="color:#f59e0b">orange: DULU</i></p>
     </div>
    </div>
-   <div class="lpres"><div class="lpr" role="group" aria-label="Presets"><button type="button" data-p="0" aria-pressed="false"><span>01</span>Dancing shoes</button><div class="lpacc" id="lpAcc"><div class="lpparts"><svg data-y="318" role="img" aria-label="CARTRIDGE: ERA and WORN"></svg><svg data-y="242" role="img" aria-label="DYNAMICS: PEAK LIFT, HEAVIER, SNAPPIER"></svg><svg data-y="104" role="img" aria-label="WARMTH: valve tone blend and HOTTER"></svg></div><p class="lphear"><b id="lpPName" hidden></b><span id="lpHear"></span></p></div><button type="button" data-p="1" aria-pressed="false"><span>02</span>Smiley</button><button type="button" data-p="2" aria-pressed="false"><span>03</span>Bump</button><button type="button" data-p="3" aria-pressed="false"><span>04</span>Disco biscuit</button><button type="button" data-p="4" aria-pressed="false"><span>05</span>Loved up</button><button type="button" data-p="5" aria-pressed="false"><span>06</span>Sorted</button><button type="button" data-p="6" aria-pressed="false"><span>07</span>Rush</button><button type="button" data-p="7" aria-pressed="false"><span>08</span>Afters</button></div></div>
+   <div class="lpres"><div class="lpr" role="group" aria-label="Presets"><button type="button" data-p="0" aria-pressed="false"><span>01</span>Dancing shoes</button><div class="lpacc" id="lpAcc"><div class="lpparts"><svg data-y="318" role="img" aria-label="CARTRIDGE: ERA and WORN"></svg><svg data-y="242" role="img" aria-label="DYNAMICS: PEAK LIFT, HEAVIER, SNAPPIER"></svg><svg data-y="107" role="img" aria-label="WARMTH: valve tone blend and HOTTER"></svg></div><p class="lphear"><b id="lpPName" hidden></b><span id="lpHear"></span></p></div><button type="button" data-p="1" aria-pressed="false"><span>02</span>Smiley</button><button type="button" data-p="2" aria-pressed="false"><span>03</span>Bump</button><button type="button" data-p="3" aria-pressed="false"><span>04</span>Disco biscuit</button><button type="button" data-p="4" aria-pressed="false"><span>05</span>Loved up</button><button type="button" data-p="5" aria-pressed="false"><span>06</span>Sorted</button><button type="button" data-p="6" aria-pressed="false"><span>07</span>Rush</button><button type="button" data-p="7" aria-pressed="false"><span>08</span>Afters</button></div></div>
   </div>
   <p class="lpnote">Rendered straight through the 0.9.36 plugin, matched in loudness. DECK OFF is a true bypass: the original, bit for bit. Headphones or good speakers help. Use ◀◀ ▶▶ on the deck for more tracks.</p>
   <p class="lpnote lpcred" id="lpCred"></p>
@@ -763,12 +779,14 @@ if(sw)sw.addEventListener('scroll',()=>{const cs=[...sw.children];let k=0,best=1
 </script>
 <script src="../signup.js?v=5"></script><script src="../ig.js?v=2"></script><script src="../unit.js?v=3"></script>
 <script src="../booths.js"></script>
-<script src="listen.js?v=12"></script>
+<script src="listen.js?v=13"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
 const stage = $('stage'), tour = $('tour'), ubox = $('ubox'), svg = $('unit'), lead = $('lead'), tagsEl = $('tags');
 const U = DULU.draw(svg), base = DULU.base;
+let tourActive = () => -1;
+addEventListener('dulustate', e => { if (STEPS[tourActive()] && STEPS[tourActive()].play) U.apply(e.detail); });
 const VIEW = DULU.VIEW;
 const cards = [...document.querySelectorAll('.card')];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -786,7 +804,8 @@ const STEPS = [
    t: [[0, {d1: 1, d2: 1, beat: 0, hot: 0, warm: 0}], [450, {warm: 150}], [1200, {warm: 300}], [2100, {warm: 500}], [2900, {hot: 1}]]},
   {band: [74, 106], rings: [[14.1, 81.5, 3.8], [25.9, 81.5, 3.8]], at: [25.9, 81.5, 3.8], tag: ['OUT', 84],
    t: [[0, {d1: 1, d2: 1, warm: 400, hot: 0, warmOk: 'wait', peak: 0}], [1700, {warmOk: 1}], [2500, {peak: 1}], [3300, {peak: 0}], [4100, {peak: 1}], [4500, {peak: 0}]]},
-  {t: [[0, {...base, d1: 1, d2: 1, era: 3, dyn1: 2, dyn2: 2, warm: 300, beat: 1}], [600, {hv1: 1}], [1000, {sn1: 1}], [1400, {hv2: 1}], [1800, {sn2: 1}]]}
+  {t: [[0, {...base, d1: 1, d2: 1, era: 3, dyn1: 2, dyn2: 2, warm: 300, beat: 1}], [600, {hv1: 1}], [1000, {sn1: 1}], [1400, {hv2: 1}], [1800, {sn2: 1}]]},
+  {play: 1, lab: 'Hear it', t: [[0, {...base, d1: 1, d2: 0, ...(window.duluState || {})}]]}  // the player, beside the whole box (Alex 13 Dec)
 ];
 const N = STEPS.length;
 // a step with scrub takes four steps' worth of scrolling: the scroll itself turns ERA, one needle at a time
@@ -797,7 +816,7 @@ tour.style.setProperty('--n', TOT);
 STEPS.forEach((s, i) => { if (s.tag) { const e = document.createElement('div'); e.className = 'tag'; e.textContent = s.tag[0]; e.dataset.i = i; tagsEl.appendChild(e); } });
 const tagEls = [...tagsEl.children];
 // jump dots
-STEPS.forEach((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', i ? (s.tag ? s.tag[0] : 'The whole strip') : 'Start'); b.onclick = () => goTo(i); $('dots').appendChild(b); });
+STEPS.forEach((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', i ? (s.tag ? s.tag[0] : (s.lab || 'The whole strip')) : 'Start'); b.onclick = () => goTo(i); $('dots').appendChild(b); });
 const dots = [...$('dots').children];
 const rUp = $('rUp'), rDn = $('rDn');
 // re-place the active card when its content changes height (needle text, symbols)
@@ -820,6 +839,7 @@ function layout() {
   L = {vw, vh, desk, top, uh, uw, ux, cl, cw, k: uh / VIEW[3], Z: L.Z || 1, oy: L.oy || 0};
   // tags sit left of the strip at their section's height
   tagEls.forEach(e => { const y = toScreen(0, STEPS[e.dataset.i].tag[1])[1]; e.style.top = (y - 7) + 'px'; e.style.right = (vw - toScreen(0, 0)[0] + 8) + 'px'; e.style.setProperty('--tl', '34px'); });
+  const lpE = $('listen'), slot = $('lpSlot'), home = $('lpHome'); if (lpE && slot && home) { const want = desk ? slot : home; if (lpE.parentNode !== want) want.after(lpE); stage.classList.toggle('pdesk', desk); }
   zoom(); place(true);
 }
 const toScreen = (x, y) => [L.ux + (L.ox || 0) + (x - VIEW[0]) * L.k * L.Z, L.top + L.oy + (y - VIEW[1]) * L.k * L.Z];
@@ -828,6 +848,7 @@ const PADT = -1.5, PADB = 8;  // window margin round each section, in strip unit
 function zoom() {
   const s = STEPS[active] || {};
   if (!L.desk && s.band && L.mz) { L.Z = L.mz.Z; L.oy = L.mz.oy; L.ox = L.mz.ox; }
+  else if (s.play && L.desk) { L.Z = 1; L.oy = 0; L.ox = Math.min(0, Math.max(28, L.vw * .035) - L.ux); }
   else if (!s.band) { L.Z = 1; L.oy = 0; L.ox = 0; }
   else {
     // Alex 10 Dec: closer than 2.4, but the whole window (section + its title + margin) always fits
@@ -879,7 +900,7 @@ function drawRows(s, c, y) {
   });
   rowG.innerHTML = html; return !!any;
 }
-let active = -1, timers = [];
+let active = -1, timers = []; tourActive = () => active;
 function place(now) {
   if (active < 0) return;
   const s = STEPS[active], c = cards[active];
@@ -906,6 +927,7 @@ function place(now) {
     zoom(); lead.classList.remove('on');
     return;
   }
+  if (s.play && L.desk) { const bx = L.ux + L.ox + L.uw + 34, w = L.vw - bx - 64; c.style.left = bx + 'px'; c.style.width = w + 'px'; const hh = c.offsetHeight; c.style.top = Math.max(L.top - 4, Math.round(L.top + (L.vh - L.top - hh) / 2)) + 'px'; lead.classList.remove('on'); rowG.innerHTML = ''; winG.innerHTML = ''; return; }
   L.mz = null;
   let y;
   if (!s.at) y = L.desk ? (heroD ? L.top + (L.vh - L.top - h) / 2 : (L.vh - h) / 2 + 10) : Math.max(L.top + 16, Math.round((L.vh + L.top - h) / 2));
@@ -931,8 +953,10 @@ function go(i) {
   tagEls.forEach(e => e.classList.toggle('on', +e.dataset.i < i || i === N - 1));
   lead.classList.remove('on');
   U.spot(s.band || null); U.rings(s.rings);
+  stage.classList.toggle('play', !!s.play);
   if (s.scrub) { eraLine(U.apply(s.t[0][1])); sub = -1; }
   else for (const [ms, st] of s.t) timers.push(setTimeout(() => { const c = U.apply(st); eraLine(c); }, reduce ? 0 : ms));
+  if (s.play) timers.push(setTimeout(() => { if (window.duluState) U.apply(window.duluState); }, 20));
   if (L.desk) { zoom(); requestAnimationFrame(() => place()); } else { L.mz = null; requestAnimationFrame(() => { place(); if (!(STEPS[active] || {}).band) zoom(); }); }
 }
 const ERA_TXT = [['Cartridge model bypassed.', 'Hear what each needle adds.'], ['A touch of record. Still bright.', 'Any set. The lightest step.'], ['Clearly vinyl. Softer top.', 'Music that should sound pressed.'], ['An old record. Dirty on the hats.', 'Edits, funk, dug-out finds.']];
