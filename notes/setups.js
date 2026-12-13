@@ -43,8 +43,8 @@
     <p class="acc-cap"><b></b> <span></span></p>`;
   const panels = [...root.querySelectorAll('.acc-p')], cap = root.querySelector('.acc-cap');
   panels.forEach((p, i) => {
-    const b = P[i].bb, cx = (b[0] + b[2]) / 2, fy = b[3] + 20;
-    const svg = el('svg', { viewBox: `${cx - FW / 2} ${fy - FH} ${FW} ${FH}`, role: 'img', 'aria-label': 'DERU, ' + SET[i].k.toLowerCase() + ': ' + SET[i].t.toLowerCase(), preserveAspectRatio: 'xMidYMax meet' });
+    const b = P[i].bb, cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2;
+    const svg = el('svg', { viewBox: `${cx - FW / 2} ${cy - FH / 2} ${FW} ${FH}`, role: 'img', 'aria-label': 'DERU, ' + SET[i].k.toLowerCase() + ': ' + SET[i].t.toLowerCase(), preserveAspectRatio: 'xMidYMid meet' });
     P[i].items.forEach(it => svg.appendChild(it[2]));
     p.querySelector('.acc-b').appendChild(svg);
     p.querySelector('.acc-s').addEventListener('click', () => open(i));
