@@ -10,18 +10,19 @@
     { n: '04', f: '04-dusty-70s', name: 'Disco biscuit', era: 3, worn: 0, dyn: 2.0, hv: 1, sn: 1, warm: 300, hot: 0, vk: 0.2953, hear: 'The oldest needle: narrow, soft and dusty, and still punching.' },
     { n: '05', f: '05-vinyl-warm-up', name: 'Loved up', era: 1, worn: 0, dyn: 3.5, hv: 0, sn: 0, warm: 400, hot: 0, vk: 0.3954, hear: 'A soft record wrapped in a thick valve. For openings and slow builds.' },
     { n: '06', f: '06-loud-master', name: 'Sorted', era: 0, worn: 0, dyn: 4.5, hv: 1, sn: 0, warm: 0, hot: 0, vk: 0, hear: 'No colour, only lift: kicks come back on loud, flat masters.' },
-    { n: '07', f: '07-pure-valve', name: 'Rush', era: 0, worn: 0, dyn: 0, hv: 0, sn: 0, warm: 500, hot: 1, vk: 0.5073, hear: 'Effect, not a warming: the valve pushed into distortion. In for the breakdown, out for the drop.' }
+    { n: '07', f: '07-pure-valve', name: 'Rush', era: 0, worn: 0, dyn: 0, hv: 0, sn: 0, warm: 500, hot: 1, vk: 0.5073, hear: 'Effect, not a warming: the valve pushed into distortion. In for the breakdown, out for the drop.' },
+    { n: '08', f: '08-afters', name: 'Afters', era: 3, worn: 1, dyn: 1.0, hv: 0, sn: 0, warm: 400, hot: 1, vk: 0.4, hear: 'Effect, not a warming: a worn 70s needle into a hot valve. For the last record, not the whole set.' }
   ];
   // the tracks on the deck: a page can bring its own (window.DULU_TRACKS); each has its renders in dir: NN-slug-on/off/valve.mp3, vk = valve layer scale per preset
   // rights-cleared tracks only (CC BY / CC0 from Free Music Archive, licence pages checked 13 Dec 2026); 8-bar excerpts, off.mp3 = the original, one per track
   var FMA = function (u) { return '<a href="https://freemusicarchive.org/music/' + u + '" rel="noopener" target="_blank">Free Music Archive</a>'; };
   var BY4 = '<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a>', CC0 = '<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener" target="_blank">CC0</a>', CH = '. 8-bar excerpt; DECK ON processed by DULU 0.9.36.';
   var TRACKS = window.DULU_TRACKS || [
-    { title: 'Single Lane Tunnel \u00b7 Nihilore', artist: 'Nihilore', credit: 'Nihilore, \u201cSingle Lane Tunnel\u201d, from ' + FMA('Nihilore/best-of-2020-2024/single-lane-tunnel/') + ', ' + BY4 + CH, bpm: 122.0, L: 15.73771, dir: '/dulu/audio/nihilore/', off: 'off.mp3', vk: [0.10996, 0.19733, 0.20463, 0.26879, 0.36976, 0, 0.33393] },
-    { title: 'Nightrise \u00b7 Jens East', artist: 'Jens East', credit: 'Jens East, \u201cNightrise\u201d, from ' + FMA('Jens_East_ft_Henk/Nightrise_1702/Jens_East_-_Nightrise/') + ', ' + BY4 + CH, bpm: 125.0, L: 15.36, dir: '/dulu/audio/jens-east/', off: 'off.mp3', vk: [0.09873, 0.13756, 0.14402, 0.19237, 0.33111, 0, 0.37909] },
-    { title: 'Atlantide \u00b7 Keith Jars', artist: 'Keith Jars', credit: 'Keith Jars, \u201cAtlantide\u201d, from ' + FMA('Keith_Jars/Huesca_ep1_1801/02Keith_Jars-Atlantide/') + ', ' + CC0 + CH, bpm: 124.98, L: 15.362449, dir: '/dulu/audio/keith-jars/', off: 'off.mp3', vk: [0.09939, 0.11426, 0.11172, 0.16068, 0.2622, 0, 0.39442] },
-    { title: 'Dimension \u00b7 Creo', artist: 'Creo', credit: 'Creo, \u201cDimension\u201d, from ' + FMA('Creo/Dimension/Dimension/') + ', ' + BY4 + CH, bpm: 115.0, L: 16.695646, dir: '/dulu/audio/creo/', off: 'off.mp3', vk: [0.10285, 0.13223, 0.13623, 0.22247, 0.32336, 0, 0.38526] },
-    { title: 'pvc \u00b7 voide', artist: 'voide', credit: 'voide, \u201cpvc\u201d, from ' + FMA('voide/soft-retaliation/pvc/') + ', ' + BY4 + CH, bpm: 130.01, L: 14.768095, dir: '/dulu/audio/voide/', off: 'off.mp3', vk: [0.09398, 0.09133, 0.10845, 0.17594, 0.2908, 0, 0.36722] }
+    { title: 'Single Lane Tunnel \u00b7 Nihilore', artist: 'Nihilore', credit: 'Nihilore, \u201cSingle Lane Tunnel\u201d, from ' + FMA('Nihilore/best-of-2020-2024/single-lane-tunnel/') + ', ' + BY4 + CH, bpm: 122.0, L: 15.73771, dir: '/dulu/audio/nihilore/', off: 'off.mp3', vk: [0.10996, 0.19733, 0.20463, 0.26879, 0.36976, 0, 0.33393, 0.4852] },
+    { title: 'Nightrise \u00b7 Jens East', artist: 'Jens East', credit: 'Jens East, \u201cNightrise\u201d, from ' + FMA('Jens_East_ft_Henk/Nightrise_1702/Jens_East_-_Nightrise/') + ', ' + BY4 + CH, bpm: 125.0, L: 15.36, dir: '/dulu/audio/jens-east/', off: 'off.mp3', vk: [0.09873, 0.13756, 0.14402, 0.19237, 0.33111, 0, 0.37909, 0.39821] },
+    { title: 'Atlantide \u00b7 Keith Jars', artist: 'Keith Jars', credit: 'Keith Jars, \u201cAtlantide\u201d, from ' + FMA('Keith_Jars/Huesca_ep1_1801/02Keith_Jars-Atlantide/') + ', ' + CC0 + CH, bpm: 124.98, L: 15.362449, dir: '/dulu/audio/keith-jars/', off: 'off.mp3', vk: [0.09939, 0.11426, 0.11172, 0.16068, 0.2622, 0, 0.39442, 0.31848] },
+    { title: 'Dimension \u00b7 Creo', artist: 'Creo', credit: 'Creo, \u201cDimension\u201d, from ' + FMA('Creo/Dimension/Dimension/') + ', ' + BY4 + CH, bpm: 115.0, L: 16.695646, dir: '/dulu/audio/creo/', off: 'off.mp3', vk: [0.10285, 0.13223, 0.13623, 0.22247, 0.32336, 0, 0.38526, 0.72305] },
+    { title: 'pvc \u00b7 voide', artist: 'voide', credit: 'voide, \u201cpvc\u201d, from ' + FMA('voide/soft-retaliation/pvc/') + ', ' + BY4 + CH, bpm: 130.01, L: 14.768095, dir: '/dulu/audio/voide/', off: 'off.mp3', vk: [0.09398, 0.09133, 0.10845, 0.17594, 0.2908, 0, 0.36722, 0.40778] }
   ];
   var tr = 0, TRACK = TRACKS[0];
   var VK = function (i) { return TRACK.vk[i] || 0; };
@@ -288,16 +289,16 @@
   function setDigits(nstr, dim) { for (var d = 0; d < 2; d++) { var on = DIG[+nstr[d]]; for (var s in SEG) el.seg[d][s].setAttribute('stroke', on.indexOf(s) >= 0 && !dim ? '#ff3b2f' : '#2a0806'); } }
   function wAng(w) { for (var k = 1; k < 6; k++) if (w <= WPCT[k]) return WANG[k - 1] + (WANG[k] - WANG[k - 1]) * (w - WPCT[k - 1]) / 100; return 150; }
   // the real box (Alex 13 Dec): the page's own drawing of the unit, standing upright on the left, deck 1 in use
-  var UB = null, uLive = {};
-  (function () { var host = $('lpUnit'); if (!host || !window.DULU) return; box.classList.add('real');
-    var g = document.createElementNS(SV, 'g');  host.appendChild(g);
-    var inner = document.createElementNS(SV, 'svg'); var V = window.DULU.VIEW; inner.setAttribute('x', V[0]); inner.setAttribute('y', V[1]); inner.setAttribute('width', V[2]); inner.setAttribute('height', V[3]); g.appendChild(inner);
-    host.setAttribute('viewBox', V.join(' '));
-    UB = window.DULU.draw(inner);
-    var d1 = inner.querySelector('#deck1'); if (d1) { d1.style.cursor = 'pointer'; d1.setAttribute('role', 'button'); d1.setAttribute('tabindex', '0'); d1.setAttribute('aria-label', 'DECK 1: DULU on or bypass');
-      d1.addEventListener('click', function () { toggle(); }); d1.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } }); }
+  // presets accordion (Alex 13 Dec): the open preset shows the three parts of the box it sets (CARTRIDGE, DYNAMICS deck 1, WARMTH) + its one-liner
+  var UB = [], uLive = {}, acc = $('lpAcc');
+  (function () { if (!acc || !window.DULU) return; box.classList.add('real');
+    var V = window.DULU.VIEW;
+    acc.querySelectorAll('svg[data-y]').forEach(function (host) { var y = +host.getAttribute('data-y');
+      host.setAttribute('viewBox', '-2 ' + y + ' 48 74');
+      var inner = document.createElementNS(SV, 'svg'); inner.setAttribute('x', V[0]); inner.setAttribute('y', V[1]); inner.setAttribute('width', V[2]); inner.setAttribute('height', V[3]); host.appendChild(inner);
+      UB.push(window.DULU.draw(inner)); });
   })();
-  function unitSet() { if (!UB) return; var p = P[cur]; UB.apply({ d1: dulu ? 1 : 0, d2: 0, era: p.era, worn: p.worn, dyn1: p.dyn, dyn2: 0, hv1: p.hv, hv2: 0, sn1: p.sn, sn2: 0, warm: p.warm, hot: p.hot, warmOk: 1 }); }
+  function unitSet() { var p = P[cur]; UB.forEach(function (u) { u.apply({ d1: dulu ? 1 : 0, d2: 0, era: p.era, worn: p.worn, dyn1: p.dyn, dyn2: 0, hv1: p.hv, hv2: 0, sn1: p.sn, sn2: 0, warm: p.warm, hot: p.hot, warmOk: 1 }); }); }
   function setBox() { unitSet();
     var p = P[cur]; el.kw.style.transform = 'rotate(' + wAng(p.warm) + 'deg)'; el.kd.style.transform = 'rotate(' + (-150 + 300 / 4.5 * p.dyn) + 'deg)'; el.ke.style.transform = 'rotate(' + EANG[p.era] + 'deg)';
     var a = EANG[p.era] * Math.PI / 180, ex = K_ERA[0] + 12.9 * Math.sin(a) + 7.0, ey = K_ERA[1] - 12.9 * Math.cos(a) + (p.era - 1.5) * 0.35; el.era.setAttribute('transform', 'translate(' + ex + ' ' + ey + ')');
@@ -317,11 +318,11 @@
     setLamp(el.lPunch, live && !byp && p.dyn > 0 ? lv(Lv.liftNow, [0.3, 1.0, 2.0]) : 0);   // punch: the kick lift happening now, measured
     setLamp(el.lDulu, live && !byp && p.era > 0 ? lv(Lv.peakOut, [-30, -12, -4]) : 0);     // dulu level: how hard the music drives the cartridge stage
     setLamp(el.lPeak, live && Lv.peakOut > -0.3 ? 3 : 0);                                  // peak: the output near full scale
-    if (UB) { var bt = !!(live && !byp && p.dyn > 0 && Lv.liftNow > 0.6), pk = !!(live && Lv.peakOut > -0.3); if (bt !== uLive.beat || pk !== uLive.peak) { uLive = { beat: bt, peak: pk }; UB.apply({ beat: bt ? 1 : 0, peak: pk ? 1 : 0 }); } }
+    if (UB.length) { var bt = !!(live && !byp && p.dyn > 0 && Lv.liftNow > 0.6), pk = !!(live && Lv.peakOut > -0.3); if (bt !== uLive.beat || pk !== uLive.peak) { uLive = { beat: bt, peak: pk }; UB.forEach(function (u) { u.apply({ beat: bt ? 1 : 0, peak: pk ? 1 : 0 }); }); } }
   }
   // ---------- presets row ----------
   var chips = box.querySelectorAll('.lpres button');
-  function chipState() { for (var k = 0; k < chips.length; k++) { chips[k].setAttribute('aria-pressed', k === cur ? 'true' : 'false'); chips[k].classList.toggle('sel', k === sel && sel !== cur); chips[k].classList.toggle('byp', k === cur && !dulu); var em = chips[k].querySelector('em'); if (em) em.textContent = k === cur ? (dulu ? 'ON · tap for bypass' : 'BYPASS · tap for DULU') : ''; } $('lpHear').textContent = P[sel].hear; $('lpPName').textContent = P[sel].name + (sel !== cur ? '  ·  press OK' : ''); }
+  function chipState() { for (var k = 0; k < chips.length; k++) { chips[k].setAttribute('aria-pressed', k === cur ? 'true' : 'false'); chips[k].classList.toggle('sel', k === sel && sel !== cur); chips[k].classList.toggle('byp', k === cur && !dulu); var em = chips[k].querySelector('em'); if (em) em.textContent = k === cur ? (dulu ? 'ON · tap for bypass' : 'BYPASS · tap for DULU') : ''; } $('lpHear').textContent = P[cur].hear; if (acc && chips[cur] && acc.previousElementSibling !== chips[cur]) chips[cur].after(acc); $('lpPName').textContent = P[sel].name + (sel !== cur ? '  ·  press OK' : ''); }
 
   // ---------- audio ----------
   function decode(b) { return new Promise(function (res, rej) { var q = ctx.decodeAudioData(b, res, rej); if (q && q.then) q.then(res, rej); }); }
