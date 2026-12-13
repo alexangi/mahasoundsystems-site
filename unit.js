@@ -51,11 +51,11 @@ window.PRINT = function ({T, scale, led, btn, deck, pt, f, EA, DL, WL, INK}) {
   else s += T(20, base(150.0, P.cap), 'VALVE TONE', 'cap', {ls: .15}) + T(20, base(150.0 + P.cap * .75 * k + 1.2, P.cap), 'BLEND, %', 'cap', {ls: .15});
   s += led('ledW', 6.2, 112.6, 'uO') + T(9.4, base(112.6, P.li), 'valve tone', 'li', {a: 'start'});
   s += btn('hot', P.colx ? 40 - P.colx : 30.5, 162.1, 'HOTTER', 'l');
-  { const L = P.logo || 12.3, cy = 91.4 + (P.sm - 1.6) * .6 + 6.15; s += `<image href="/dulu-word.png" x="${f(20 - L / 2)}" y="${f(cy - L / 2)}" width="${L}" height="${L}" preserveAspectRatio="none"/>`; }
+  { const L = P.logo || 12.3, cy = 91.4 + (P.sm - 1.6) * .6 + 6.15; const LW = 16, LH = LW * 0.2441; s += `<image href="/dulu-one.png" x="${f(20 - LW / 2)}" y="${f(cy - LH / 2)}" width="${LW}" height="${f(LH)}"/>`; }
   s += led('ledWarm', 14.1, 81.5, 'uG') + led('ledPeak', 25.9, 81.5, 'uO') + T(14.1, base(85.3 + P.sm * .38 * k, P.sm), 'warm', 'sm') + T(25.9, base(85.3 + P.sm * .38 * k, P.sm), 'peak', 'sm');
   return s + `</g>`;
 };
-/* DULU DULU DULU, the 425 x 40 mm strip, drawn standing up from the build spec (0.3.3).
+/* DULU, the 425 x 40 mm strip, drawn standing up from the build spec (0.3.3).
    Units are millimetres. x runs across the 40 mm top plate (0 = left edge), y along its 425 mm
    (0 = the far end with the valves, 425 = the DJ's end with the DECK buttons). Height above the
    plate is drawn as a small shift up and to the left, so the body shows its right side and its

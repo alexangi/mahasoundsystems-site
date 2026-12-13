@@ -25,7 +25,7 @@
 .su .osp{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.su .osp[hidden]{display:none}.su .osp>span{font:400 11px Michroma,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--rust,#9a4a1f);margin-right:4px;flex-basis:100%}
 .su .osp label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid #c4b99f;border-radius:999px;background:rgba(255,255,255,.35);font-weight:700;cursor:pointer}.su .osp label:has(input:checked){border-color:var(--rust,#9a4a1f);background:#fff;box-shadow:0 0 0 1px var(--rust,#9a4a1f)}.su .osp input{width:18px;height:18px;margin:0;accent-color:var(--rust,#9a4a1f)}
 .su .msg{min-height:1.2em;margin:0;font-size:14px}.su .msg:empty{display:none}.su form>.sr-only{position:absolute}.su .msg.bad{color:#a12a12}
-.su .alt{margin:12px 0 0;font-size:14px}.su .alt a{color:inherit}
+.su .alt{margin:12px 0 0;font-size:14px}.su .pv{margin:8px 0 0;font-size:12.5px;line-height:1.45;opacity:.8!important}.su .alt a{color:inherit}
 .su p,.su .alt,.su span{color:var(--birch-ink,#1e1d1b)!important;opacity:1!important}.su .msg.bad{color:#a12a12!important}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   document.querySelectorAll('.su').forEach((el, n) => {
@@ -38,7 +38,8 @@
 <label class="tick"><input type="checkbox" name="consent"><span>Email me about what I picked. I can unsubscribe at any time.</span></label>
 <label class="sr-only" for="${id}e">Email</label><div class="row"><input id="${id}e" type="email" autocomplete="email" placeholder="you@example.com" required><button type="submit">Count me in</button></div>
 <p class="msg" role="status" aria-live="polite"></p></form>
-<p class="alt">Or follow on Instagram: <a href="https://instagram.com/mahasoundsystems">@mahasoundsystems</a></p>`;
+<p class="alt">Or follow on Instagram: <a href="https://instagram.com/mahasoundsystems">@mahasoundsystems</a></p>
+<p class="pv">We keep only your email and what you ticked, to write to you about that. Nothing is shared or sold. Reply to any email, or DM us, and we delete it.</p>`;
     const f = el.querySelector('form'), m = el.querySelector('.msg'), b = el.querySelector('button');
     const say = (t, c) => { m.textContent = t; m.className = 'msg ' + (c || ''); };
     const osr = el.querySelector('.osp');
