@@ -322,7 +322,7 @@
     if (UB.length) { var bt = !!(live && !byp && p.dyn > 0 && Lv.liftNow > 0.6), pk = !!(live && Lv.peakOut > -0.3); if (bt !== uLive.beat || pk !== uLive.peak) { uLive = { beat: bt, peak: pk }; var lv2 = { beat: bt ? 1 : 0, peak: pk ? 1 : 0 }; UB.forEach(function (u) { u.apply(lv2); }); if (window.duluState) { window.duluState.beat = lv2.beat; window.duluState.peak = lv2.peak; } try { dispatchEvent(new CustomEvent('dulustate', { detail: lv2 })); } catch (e) {} } }
   }
   // ---------- presets row ----------
-  var chips = box.querySelectorAll('.lpres button');
+  var chips = box.querySelectorAll('.lpr button');
   function chipState() { for (var k = 0; k < chips.length; k++) { chips[k].setAttribute('aria-pressed', k === cur ? 'true' : 'false'); chips[k].classList.toggle('sel', k === sel && sel !== cur); chips[k].classList.toggle('byp', k === cur && !dulu); var em = chips[k].querySelector('em'); if (em) em.textContent = k === cur ? (dulu ? 'ON · tap for bypass' : 'BYPASS · tap for DULU') : ''; } $('lpHear').textContent = P[cur].hear; if (acc && chips[cur] && acc.previousElementSibling !== chips[cur]) chips[cur].after(acc); $('lpPName').textContent = P[sel].name + (sel !== cur ? '  ·  press OK' : ''); }
 
   // ---------- audio ----------
