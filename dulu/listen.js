@@ -13,7 +13,15 @@
     { n: '07', f: '07-pure-valve', name: 'Pure valve', era: 0, worn: 0, dyn: 0, hv: 0, sn: 0, warm: 500, hot: 1, vk: 0.5073, hear: 'Only the valve: a thicker, rounder body. Stereo, top and punch stay put.' }
   ];
   // the tracks on the deck: a page can bring its own (window.DULU_TRACKS); each has its renders in dir: NN-slug-on/off/valve.mp3, vk = valve layer scale per preset
-  var TRACKS = window.DULU_TRACKS || [{ title: 'Groove 01 \u00b7 MAHA', bpm: 111.0, L: 21.621633, dir: '/dulu/audio/', vk: [0.1837, 0.2104, 0.2041, 0.2953, 0.3954, 0, 0.5073] }];
+  // rights-cleared tracks only (CC BY / CC0 from Free Music Archive, licence pages checked 13 Dec 2026); 8-bar excerpts, off.mp3 = the original, one per track
+  var FMA = function (u) { return '<a href="https://freemusicarchive.org/music/' + u + '" rel="noopener" target="_blank">Free Music Archive</a>'; };
+  var BY4 = '<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a>', CC0 = '<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener" target="_blank">CC0</a>', CH = '. 8-bar excerpt; DECK ON processed by DULU 0.9.36.';
+  var TRACKS = window.DULU_TRACKS || [
+    { title: 'Single Lane Tunnel \u00b7 Nihilore', artist: 'Nihilore', credit: 'Nihilore, \u201cSingle Lane Tunnel\u201d, from ' + FMA('Nihilore/best-of-2020-2024/single-lane-tunnel/') + ', ' + BY4 + CH, bpm: 122.0, L: 15.73771, dir: '/dulu/audio/nihilore/', off: 'off.mp3', vk: [0.10996, 0.19733, 0.20463, 0.26879, 0.36976, 0, 0.33393] },
+    { title: 'Nightrise \u00b7 Jens East', artist: 'Jens East', credit: 'Jens East, \u201cNightrise\u201d, from ' + FMA('Jens_East_ft_Henk/Nightrise_1702/Jens_East_-_Nightrise/') + ', ' + BY4 + CH, bpm: 125.0, L: 15.36, dir: '/dulu/audio/jens-east/', off: 'off.mp3', vk: [0.09873, 0.13756, 0.14402, 0.19237, 0.33111, 0, 0.37909] },
+    { title: 'Atlantide \u00b7 Keith Jars', artist: 'Keith Jars', credit: 'Keith Jars, \u201cAtlantide\u201d, from ' + FMA('Keith_Jars/Huesca_ep1_1801/02Keith_Jars-Atlantide/') + ', ' + CC0 + CH, bpm: 124.98, L: 15.362449, dir: '/dulu/audio/keith-jars/', off: 'off.mp3', vk: [0.09939, 0.11426, 0.11172, 0.16068, 0.2622, 0, 0.39442] },
+    { title: 'Dimension \u00b7 Creo', artist: 'Creo', credit: 'Creo, \u201cDimension\u201d, from ' + FMA('Creo/Dimension/Dimension/') + ', ' + BY4 + CH, bpm: 115.0, L: 16.695646, dir: '/dulu/audio/creo/', off: 'off.mp3', vk: [0.10285, 0.13223, 0.13623, 0.22247, 0.32336, 0, 0.38526] }
+  ];
   var tr = 0, TRACK = TRACKS[0];
   var VK = function (i) { return TRACK.vk[i] || 0; };
   var PAD = 0.5, XF = 0.012, NF = 16384, NB = 120, B0 = 104;
@@ -111,7 +119,7 @@
     var zr = 4.5, ym = 0.5 * (sy0 + sy1), hh = 0.5 * (sy1 - sy0 - 12), Z = function (d) { return ym - hh * Math.min(1, Math.max(-1, d / zr)); };
     g.textAlign = 'right'; g.textBaseline = 'middle'; g.font = '9.5px ' + MI;
     for (var k = -3; k <= 3; k++) { var v = 1.5 * k, y = Math.round(Z(v)) + 0.5; g.strokeStyle = k ? cr(0.07) : cr(0.9); g.lineWidth = k ? 1 : 1.4; g.beginPath(); g.moveTo(sx0, y); g.lineTo(sx1, y); g.stroke(); g.fillStyle = cr(k ? 0.4 : 0.9); g.fillText(k ? (v > 0 ? '+' : '−') + Math.abs(v).toFixed(1) : '0 dB', sx0 - 5, y); }
-    g.font = '9px ' + MI; g.fillStyle = cr(0.9); g.textAlign = 'left'; g.textBaseline = 'bottom'; g.fillText('YOUR DIGITAL TRACK', sx0 + 4, Z(0) - 3);
+    g.font = '9px ' + MI; g.fillStyle = cr(0.9); g.textAlign = 'left'; g.textBaseline = 'bottom'; var lw = g.measureText('YOUR DIGITAL TRACK').width; g.fillStyle = 'rgba(14,14,14,.82)'; g.fillRect(sx0 + 1, Z(0) - 15, lw + 6, 11); g.fillStyle = cr(0.9); g.fillText('YOUR DIGITAL TRACK', sx0 + 4, Z(0) - 3);
     g.fillStyle = cr(0.5); g.textAlign = 'right'; g.fillText('at equal loudness', sx1 - 4, sy1 - 2);
     if (!Lv.primed) return;
     var lv = Lv.levelOut - Lv.levelIn, raw = new Float32Array(NB), live = on();
@@ -123,7 +131,7 @@
     line(hiEnv); g.strokeStyle = cr(0.35); g.lineWidth = 0.8; g.stroke(); line(loEnv); g.stroke();
     for (var h = histN - 1; h >= 1; h--) { line(hist[(histPos - h + NH) % NH]); g.strokeStyle = 'rgba(245,158,11,' + (0.32 * (1 - h / NH)) + ')'; g.lineWidth = 0.9; g.stroke(); }
     line(dShow); g.strokeStyle = 'rgba(245,158,11,.18)'; g.lineWidth = 5; g.stroke(); line(dShow); g.strokeStyle = ORANGE; g.lineWidth = 1.8; g.stroke();
-    var ye = Z(dShow[NB - 12]); g.font = '9px ' + MI; g.fillStyle = ORANGE; g.textAlign = 'right'; g.textBaseline = 'bottom'; g.fillText(dulu ? 'DULU' : 'DECK OFF · BYPASS', sx1 - 4, ye < Z(0) - 14 || ye > Z(0) + 14 ? ye - 3 : Z(0) + 16);
+    var ye = Z(dShow[NB - 12]); g.font = '9px ' + MI; g.fillStyle = ORANGE; g.textAlign = 'right'; g.textBaseline = 'bottom'; g.fillText(dulu ? 'DULU' : 'DECK OFF · BYPASS', sx1 - 4, ye < Z(0) - 14 || ye > Z(0) + 14 ? ye - 3 : Z(0) + 16); g.textAlign = 'left'; var lw2 = g.measureText('YOUR DIGITAL TRACK').width; g.fillStyle = 'rgba(14,14,14,.82)'; g.fillRect(sx0 + 1, Z(0) - 15, lw2 + 6, 11); g.fillStyle = cr(0.9); g.fillText('YOUR DIGITAL TRACK', sx0 + 4, Z(0) - 3);
   }
 
   // BEFORE / AFTER: stereo grooves, top end, what the valve adds (the app's livePics)
@@ -302,7 +310,7 @@
     if (ti == null) ti = tr; var T = TRACKS[ti], key = ti + ':' + i;
     if (!cache[key]) cache[key] = Promise.all(['on', 'off', 'valve'].map(function (t) {
       if (t === 'valve' && !(T.vk[i] > 0)) return null;
-      return fetch(T.dir + P[i].f + '-' + t + '.mp3').then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(decode);
+      return fetch(t === 'off' ? offUrl(T, i) : T.dir + P[i].f + '-' + t + '.mp3').then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(decode);
     })).catch(function (e) { delete cache[key]; throw e; });
     return cache[key];
   }
@@ -335,10 +343,15 @@
       prefetch((i + 1) % P.length); prefetch((i + P.length - 1) % P.length);
     }, function () { if (my !== token) return; box.classList.remove('busy'); playing = false; setUi(); $('lpPName').textContent = 'Could not load the track. Try again.'; });
   }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function showTrack() {
+    $('lpTitle').textContent = TRACK.title; $('lpBpm').textContent = TRACK.bpm.toFixed(1); $('lpTn').textContent = (tr < 9 ? '0' : '') + (tr + 1);
+    var a = $('lpArtist'); if (a) a.textContent = TRACK.artist || '';
+    var c = $('lpCred'); if (c) c.innerHTML = TRACK.credit ? 'Track ' + (tr + 1) + ': ' + TRACK.credit : '';
+  }
+  function offUrl(T, i) { return T.dir + (T.off || P[i].f + '-off.mp3'); }
   function setTrack(d) { tr = (tr + d + TRACKS.length) % TRACKS.length; TRACK = TRACKS[tr]; wave = null; Lv.primed = false;
-    $('lpTitle').textContent = TRACK.title; $('lpBpm').textContent = TRACK.bpm.toFixed(1); $('lpTn').textContent = '01';
-  $('lpTp').addEventListener('click', function () { setTrack(-1); }); $('lpTnx').addEventListener('click', function () { setTrack(1); });
-  if (TRACKS.length < 2) box.classList.add('one'); $('lpTn').textContent = (tr < 9 ? '0' : '') + (tr + 1);
+    showTrack();
     pausedAt = 0; if (playing) start(cur, 0); else { setUi(); preWave(); } }
   function load(i) { if (playing) start(i, pos()); else { cur = i; sel = i; blinkT = 0; setDigits(P[i].n); setBox(); chipState(); if (ctx) prefetch(i); } }
   function play() { start(cur, pausedAt); }
@@ -378,12 +391,12 @@
   for (var h = 0; h < hear.length; h++) (function (b) { b.addEventListener('click', function () { var i = +b.getAttribute('data-p'); cur = sel = i; start(i, playing ? pos() : pausedAt); box.scrollIntoView({ behavior: 'smooth', block: 'center' }); }); })(hear[h]);
   document.addEventListener('visibilitychange', function () { if (document.hidden && playing) pause(); });
   if (window.ResizeObserver) new ResizeObserver(function () { if (!raf) tick(performance.now()); }).observe(box);
-  $('lpTitle').textContent = TRACK.title; $('lpBpm').textContent = TRACK.bpm.toFixed(1); $('lpTn').textContent = '01';
+  showTrack();
   $('lpTp').addEventListener('click', function () { setTrack(-1); }); $('lpTnx').addEventListener('click', function () { setTrack(1); });
   if (TRACKS.length < 2) box.classList.add('one');
   setDigits(P[0].n); setBox(); chipState(); setUi(); tick(performance.now());
   // the overview shows before the first play: decode the original once, quietly
-  function preWave() { var my = tr; fetch(TRACK.dir + P[cur].f + '-off.mp3').then(function (r) { return r.arrayBuffer(); }).then(function (ab) {
+  function preWave() { var my = tr; fetch(offUrl(TRACK, cur)).then(function (r) { return r.arrayBuffer(); }).then(function (ab) {
     var AC = window.OfflineAudioContext || window.webkitOfflineAudioContext; var oc = new AC(2, 44100, 44100); return new Promise(function (res, rej) { var q = oc.decodeAudioData(ab, res, rej); if (q && q.then) q.then(res, rej); }); })
     .then(function (b) { if (my === tr && !wave) { wave = buildWave(b); wave.tr = tr; if (!raf) tick(performance.now()); } }).catch(function () {}); }
   if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); preWave(); } }); io.observe(box); }
