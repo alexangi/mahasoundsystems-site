@@ -135,7 +135,7 @@ input[type=email]:focus{outline:none;border-color:var(--birch)}
     if (!document.getElementById('ok').checked) return say('Tick the box so we can email you the plugin.', 'bad');
     go.disabled = true; say('Sending...');
     fetch('https://formspree.io/f/xpprqayq', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ email: email, os: os.value, plugin: true, hardware: false, sessions: false, consent: true, source: 'beta-invite' }) })
+      body: JSON.stringify({ email: email, os: os.value, plugin: true, hardware: false, sessions: false, consent: true, source: 'beta-page' }) })
       .then(function (r) { if (!r.ok) throw 0; document.querySelector('main').classList.add('sent'); })
       .catch(function () { say('That did not go through. Check your connection and try again.', 'bad'); go.disabled = false; });
   });
