@@ -20,7 +20,8 @@
     { title: 'Single Lane Tunnel \u00b7 Nihilore', artist: 'Nihilore', credit: 'Nihilore, \u201cSingle Lane Tunnel\u201d, from ' + FMA('Nihilore/best-of-2020-2024/single-lane-tunnel/') + ', ' + BY4 + CH, bpm: 122.0, L: 15.73771, dir: '/dulu/audio/nihilore/', off: 'off.mp3', vk: [0.10996, 0.19733, 0.20463, 0.26879, 0.36976, 0, 0.33393] },
     { title: 'Nightrise \u00b7 Jens East', artist: 'Jens East', credit: 'Jens East, \u201cNightrise\u201d, from ' + FMA('Jens_East_ft_Henk/Nightrise_1702/Jens_East_-_Nightrise/') + ', ' + BY4 + CH, bpm: 125.0, L: 15.36, dir: '/dulu/audio/jens-east/', off: 'off.mp3', vk: [0.09873, 0.13756, 0.14402, 0.19237, 0.33111, 0, 0.37909] },
     { title: 'Atlantide \u00b7 Keith Jars', artist: 'Keith Jars', credit: 'Keith Jars, \u201cAtlantide\u201d, from ' + FMA('Keith_Jars/Huesca_ep1_1801/02Keith_Jars-Atlantide/') + ', ' + CC0 + CH, bpm: 124.98, L: 15.362449, dir: '/dulu/audio/keith-jars/', off: 'off.mp3', vk: [0.09939, 0.11426, 0.11172, 0.16068, 0.2622, 0, 0.39442] },
-    { title: 'Dimension \u00b7 Creo', artist: 'Creo', credit: 'Creo, \u201cDimension\u201d, from ' + FMA('Creo/Dimension/Dimension/') + ', ' + BY4 + CH, bpm: 115.0, L: 16.695646, dir: '/dulu/audio/creo/', off: 'off.mp3', vk: [0.10285, 0.13223, 0.13623, 0.22247, 0.32336, 0, 0.38526] }
+    { title: 'Dimension \u00b7 Creo', artist: 'Creo', credit: 'Creo, \u201cDimension\u201d, from ' + FMA('Creo/Dimension/Dimension/') + ', ' + BY4 + CH, bpm: 115.0, L: 16.695646, dir: '/dulu/audio/creo/', off: 'off.mp3', vk: [0.10285, 0.13223, 0.13623, 0.22247, 0.32336, 0, 0.38526] },
+    { title: 'pvc \u00b7 voide', artist: 'voide', credit: 'voide, \u201cpvc\u201d, from ' + FMA('voide/soft-retaliation/pvc/') + ', ' + BY4 + CH, bpm: 130.01, L: 14.768095, dir: '/dulu/audio/voide/', off: 'off.mp3', vk: [0.09398, 0.09133, 0.10845, 0.17594, 0.2908, 0, 0.36722] }
   ];
   var tr = 0, TRACK = TRACKS[0];
   var VK = function (i) { return TRACK.vk[i] || 0; };
@@ -119,7 +120,7 @@
     var zr = 4.5, ym = 0.5 * (sy0 + sy1), hh = 0.5 * (sy1 - sy0 - 12), Z = function (d) { return ym - hh * Math.min(1, Math.max(-1, d / zr)); };
     g.textAlign = 'right'; g.textBaseline = 'middle'; g.font = '9.5px ' + MI;
     for (var k = -3; k <= 3; k++) { var v = 1.5 * k, y = Math.round(Z(v)) + 0.5; g.strokeStyle = k ? cr(0.07) : cr(0.9); g.lineWidth = k ? 1 : 1.4; g.beginPath(); g.moveTo(sx0, y); g.lineTo(sx1, y); g.stroke(); g.fillStyle = cr(k ? 0.4 : 0.9); g.fillText(k ? (v > 0 ? '+' : '−') + Math.abs(v).toFixed(1) : '0 dB', sx0 - 5, y); }
-    g.font = '9px ' + MI; g.fillStyle = cr(0.9); g.textAlign = 'left'; g.textBaseline = 'bottom'; var lw = g.measureText('YOUR DIGITAL TRACK').width; g.fillStyle = 'rgba(14,14,14,.82)'; g.fillRect(sx0 + 1, Z(0) - 15, lw + 6, 11); g.fillStyle = cr(0.9); g.fillText('YOUR DIGITAL TRACK', sx0 + 4, Z(0) - 3);
+    g.font = '7px ' + MI; g.fillStyle = cr(0.9); g.textAlign = 'left'; g.textBaseline = 'bottom'; var lw = g.measureText('YOUR DIGITAL TRACK').width; g.fillStyle = 'rgba(14,14,14,.82)'; g.fillRect(sx0 + 1, Z(0) - 12, lw + 6, 9); g.fillStyle = cr(0.9); g.fillText('YOUR DIGITAL TRACK', sx0 + 4, Z(0) - 3);
     g.fillStyle = cr(0.5); g.textAlign = 'right'; g.fillText('at equal loudness', sx1 - 4, sy1 - 2);
     if (!Lv.primed) return;
     var lv = Lv.levelOut - Lv.levelIn, raw = new Float32Array(NB), live = on();
@@ -131,7 +132,7 @@
     line(hiEnv); g.strokeStyle = cr(0.35); g.lineWidth = 0.8; g.stroke(); line(loEnv); g.stroke();
     for (var h = histN - 1; h >= 1; h--) { line(hist[(histPos - h + NH) % NH]); g.strokeStyle = 'rgba(245,158,11,' + (0.32 * (1 - h / NH)) + ')'; g.lineWidth = 0.9; g.stroke(); }
     line(dShow); g.strokeStyle = 'rgba(245,158,11,.18)'; g.lineWidth = 5; g.stroke(); line(dShow); g.strokeStyle = ORANGE; g.lineWidth = 1.8; g.stroke();
-    var ye = Z(dShow[NB - 12]); g.font = '9px ' + MI; g.fillStyle = ORANGE; g.textAlign = 'right'; g.textBaseline = 'bottom'; g.fillText(dulu ? 'DULU' : 'DECK OFF · BYPASS', sx1 - 4, ye < Z(0) - 14 || ye > Z(0) + 14 ? ye - 3 : Z(0) + 16); g.textAlign = 'left'; var lw2 = g.measureText('YOUR DIGITAL TRACK').width; g.fillStyle = 'rgba(14,14,14,.82)'; g.fillRect(sx0 + 1, Z(0) - 15, lw2 + 6, 11); g.fillStyle = cr(0.9); g.fillText('YOUR DIGITAL TRACK', sx0 + 4, Z(0) - 3);
+    var ye = Z(dShow[NB - 12]); g.font = '9px ' + MI; g.fillStyle = ORANGE; g.textAlign = 'right'; g.textBaseline = 'bottom'; g.fillText(dulu ? 'DULU' : 'DECK OFF · BYPASS', sx1 - 4, ye < Z(0) - 14 || ye > Z(0) + 14 ? ye - 3 : Z(0) + 16); g.textAlign = 'left'; g.font = '7px ' + MI; var lw2 = g.measureText('YOUR DIGITAL TRACK').width; g.fillStyle = 'rgba(14,14,14,.82)'; g.fillRect(sx0 + 1, Z(0) - 12, lw2 + 6, 9); g.fillStyle = cr(0.9); g.fillText('YOUR DIGITAL TRACK', sx0 + 4, Z(0) - 3);
   }
 
   // BEFORE / AFTER: stereo grooves, top end, what the valve adds (the app's livePics)
@@ -260,6 +261,12 @@
     for (var c = 1; c <= 4; c++) { var q = LC[c]; d += '<radialGradient id="lh' + c + '"><stop offset=".23" stop-color="' + q + '" stop-opacity=".8"/><stop offset="1" stop-color="' + q + '" stop-opacity="0"/></radialGradient><radialGradient id="lc' + c + '" cx=".4" cy=".38" r=".62"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="' + q + '"/></radialGradient>'; }
     mk('defs', {}).innerHTML = d + '<filter id="sg" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation=".35" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>';
     mk('image', { href: (window.DULU_IMG != null ? window.DULU_IMG : '/dulu/') + 'box-face.jpg', x: 0, y: 0, width: 72, height: 226, preserveAspectRatio: 'none' });
+    // spacing (Alex 13 Dec): the DULU name sits 3 mm higher so MAHA mark, name and PRESET are evenly spaced.
+    // Paint over the name with the empty brushed strip from between mark and name, then draw the name 3 mm up.
+    var FACE = (window.DULU_IMG != null ? window.DULU_IMG : '/dulu/') + 'box-face.jpg';
+    var crop = function (sx, sy, w, h, dx, dy) { var v = mk('svg', { x: dx, y: dy, width: w, height: h, viewBox: sx + ' ' + sy + ' ' + w + ' ' + h, preserveAspectRatio: 'none', overflow: 'hidden' }); mk('image', { href: FACE, x: 0, y: 0, width: 72, height: 226, preserveAspectRatio: 'none' }, v); };
+    for (var yy = 27.5; yy < 46.5; yy += 3.8) crop(1.5, 24.4, 27.5, 3.8, 1.5, yy);
+    crop(1.5, 29.5, 27.5, 16.4, 1.5, 26.5);
     el.hot = mk('image', { href: (window.DULU_IMG != null ? window.DULU_IMG : '/dulu/') + 'box-face-hot.jpg', x: 26, y: 0, width: 46, height: 62, preserveAspectRatio: 'none', opacity: 0.3 });
     el.kw = ptrEl(K_WARM, 12); el.kd = ptrEl(K_DYN, 11); el.ke = ptrEl(K_ERA, 11);
     el.era = mk('g', {}); mk('circle', { cx: 0, cy: 0, r: 1.7, fill: 'url(#ed)' }, el.era); mk('circle', { cx: 0, cy: 0, r: 0.55, fill: '#ffd98a' }, el.era);
@@ -280,7 +287,18 @@
   }
   function setDigits(nstr, dim) { for (var d = 0; d < 2; d++) { var on = DIG[+nstr[d]]; for (var s in SEG) el.seg[d][s].setAttribute('stroke', on.indexOf(s) >= 0 && !dim ? '#ff3b2f' : '#2a0806'); } }
   function wAng(w) { for (var k = 1; k < 6; k++) if (w <= WPCT[k]) return WANG[k - 1] + (WANG[k] - WANG[k - 1]) * (w - WPCT[k - 1]) / 100; return 150; }
-  function setBox() {
+  // the real box (Alex 13 Dec): the page's own drawing of the unit, lying on its side, deck 1 in use
+  var UB = null, uLive = {};
+  (function () { var host = $('lpUnit'); if (!host || !window.DULU) return; box.classList.add('real');
+    var g = document.createElementNS(SV, 'g'); g.setAttribute('transform', 'rotate(90)'); host.appendChild(g);
+    var inner = document.createElementNS(SV, 'svg'); var V = window.DULU.VIEW; inner.setAttribute('x', V[0]); inner.setAttribute('y', V[1]); inner.setAttribute('width', V[2]); inner.setAttribute('height', V[3]); g.appendChild(inner);
+    host.setAttribute('viewBox', (-(V[1] + V[3])) + ' ' + V[0] + ' ' + V[3] + ' ' + V[2]);
+    UB = window.DULU.draw(inner);
+    var d1 = inner.querySelector('#deck1'); if (d1) { d1.style.cursor = 'pointer'; d1.setAttribute('role', 'button'); d1.setAttribute('tabindex', '0'); d1.setAttribute('aria-label', 'DECK 1: DULU on or bypass');
+      d1.addEventListener('click', function () { toggle(); }); d1.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } }); }
+  })();
+  function unitSet() { if (!UB) return; var p = P[cur]; UB.apply({ d1: dulu ? 1 : 0, d2: 0, era: p.era, worn: p.worn, dyn1: p.dyn, dyn2: 0, hv1: p.hv, hv2: 0, sn1: p.sn, sn2: 0, warm: p.warm, hot: p.hot, warmOk: 1 }); }
+  function setBox() { unitSet();
     var p = P[cur]; el.kw.style.transform = 'rotate(' + wAng(p.warm) + 'deg)'; el.kd.style.transform = 'rotate(' + (-150 + 300 / 4.5 * p.dyn) + 'deg)'; el.ke.style.transform = 'rotate(' + EANG[p.era] + 'deg)';
     var a = EANG[p.era] * Math.PI / 180, ex = K_ERA[0] + 12.9 * Math.sin(a) + 7.0, ey = K_ERA[1] - 12.9 * Math.cos(a) + (p.era - 1.5) * 0.35; el.era.setAttribute('transform', 'translate(' + ex + ' ' + ey + ')');
     el.hv.setAttribute('opacity', p.hv ? 1 : 0); el.sn.setAttribute('opacity', p.sn ? 1 : 0); el.wn.setAttribute('opacity', p.worn ? 1 : 0); el.ht.setAttribute('opacity', p.hot ? 1 : 0);
@@ -299,6 +317,7 @@
     setLamp(el.lPunch, live && !byp && p.dyn > 0 ? lv(Lv.liftNow, [0.3, 1.0, 2.0]) : 0);   // punch: the kick lift happening now, measured
     setLamp(el.lDulu, live && !byp && p.era > 0 ? lv(Lv.peakOut, [-30, -12, -4]) : 0);     // dulu level: how hard the music drives the cartridge stage
     setLamp(el.lPeak, live && Lv.peakOut > -0.3 ? 3 : 0);                                  // peak: the output near full scale
+    if (UB) { var bt = !!(live && !byp && p.dyn > 0 && Lv.liftNow > 0.6), pk = !!(live && Lv.peakOut > -0.3); if (bt !== uLive.beat || pk !== uLive.peak) { uLive = { beat: bt, peak: pk }; UB.apply({ beat: bt ? 1 : 0, peak: pk ? 1 : 0 }); } }
   }
   // ---------- presets row ----------
   var chips = box.querySelectorAll('.lpres button');
