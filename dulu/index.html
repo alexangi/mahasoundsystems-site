@@ -998,6 +998,15 @@ function progress() {
   go(i);
   if (STEPS[i].scrub) scrub((u - ST[i]) / WT[i]);
 }
+/* share links: one address per tour step (Alex 13 Dec) */
+const HN=['top','in','cartridge','dynamics','warmth','out','strip','listen'];
+(function(){const want=location.hash.slice(1),k=HN.indexOf(want);
+ if(k>0){const jump=()=>{const top=tour.getBoundingClientRect().top+scrollY,span=tour.offsetHeight-innerHeight;scrollTo({top:top+span*(ST[k]+(STEPS[k].scrub?.25:.35))/TOT,behavior:'auto'});};
+  if(document.readyState==='complete')setTimeout(jump,60);else addEventListener('load',()=>setTimeout(jump,60));setTimeout(jump,700);}
+ let t=0;addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const r=tour.getBoundingClientRect();let n='';
+  if(r.top<=2&&r.bottom>=innerHeight-2){const c=document.querySelector('article.card.on[data-step]');const s=c?+c.dataset.step:0;n=s?HN[s]||'':'';}
+  else if(r.bottom<innerHeight){for(const id of ['settings','specs','plugin','get']){const e=document.getElementById(id);if(e){const b=e.getBoundingClientRect();if(b.top<innerHeight*.5&&b.bottom>innerHeight*.3)n=id;}}}
+  const cur=location.hash.slice(1);if(n!==cur)history.replaceState(null,'',n?'#'+n:location.pathname+location.search);},150);},{passive:true});})();
 function goTo(i) {
   const top = tour.getBoundingClientRect().top + scrollY, span = tour.offsetHeight - innerHeight;
   scrollTo({top: top + span * (ST[i] + (STEPS[i].scrub ? .25 : .35)) / TOT, behavior: reduce ? 'auto' : 'smooth'});
