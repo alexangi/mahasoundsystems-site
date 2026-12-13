@@ -1,0 +1,63 @@
+/* DERU: three setups, one set of boxes (Alex 13 Dec). Accordion: one setup open, the other two folded into
+   narrow strips with their names written vertically. Tap a strip (or swipe / arrow keys) to open it.
+   Drawings: the site's own DERU top and sub (cut from deru/stack-pole.svg); positions in that drawing's units x3.
+   ?acc=a|b|c picks the strip style while Alex chooses (a plain names, b picture sliver, c record spines). */
+(function () {
+  const root = document.getElementById('setups'); if (!root) return;
+  const SK = 0.2084, NS = 'http://www.w3.org/2000/svg';
+  const TOP = { x: 1525, y: 26, w: 744, h: 720 }, SUB = { x: 1525, y: 1597, w: 970, h: 1274 };
+  const POLE_X = 1897, CUP_Y = 1858, TOP_FOOT = 700, FLOOR = 2764;
+  const SET = [
+    { k: 'Listening', t: 'Tops on their subs', d: 'Each top sits on its sub, at seated ear height. For a studio desk or a listening session.', u: [{ s: -560, top: 1193 }, { s: 560, top: 1193 }] },
+    { k: 'Party', t: 'Tops on poles', d: 'The tops clear the crowd’s heads. For bars and house parties.', u: [{ s: -600, top: 0, pole: 1 }, { s: 600, top: 0, pole: 1 }] },
+    { k: 'Club', t: 'Subs coupled, tops on tripods', d: 'Side by side, the subs play as one for more bass from the same boxes. For a compact club.', u: [{ s: -250.5, ts: -850, top: -120, tri: 1 }, { s: 250.5, ts: 850, top: -120, tri: 1 }] }
+  ];
+  const el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  function picture(S) {
+    const items = [], bb = [1e9, 1e9, -1e9, -1e9], grow = (x0, y0, x1, y1) => { bb[0] = Math.min(bb[0], x0); bb[1] = Math.min(bb[1], y0); bb[2] = Math.max(bb[2], x1); bb[3] = Math.max(bb[3], y1); };
+    S.u.forEach(p => {
+      const ts = p.ts === undefined ? p.s : p.ts, sy = p.s * SK, tyy = p.top + ts * SK, head = TOP_FOOT + tyy;
+      items.push([p.s, 0, el('image', { href: 'deru-sub.png', x: SUB.x + p.s, y: SUB.y + sy, width: SUB.w, height: SUB.h })]); grow(SUB.x + p.s, SUB.y + sy, SUB.x + p.s + SUB.w, SUB.y + sy + SUB.h);
+      if (p.pole) items.push([p.s, 1, el('rect', { x: POLE_X - 27 + p.s, y: head, width: 54, height: CUP_Y + sy - head, rx: 6, fill: '#1f1e1c' })]);
+      if (p.tri) {
+        const mx = POLE_X + ts, fy = FLOOR + ts * SK, knee = fy - 520, g = el('g', { stroke: '#1f1e1c', 'stroke-width': 30, 'stroke-linecap': 'round', fill: 'none' });
+        g.appendChild(el('line', { x1: mx, y1: head + 10, x2: mx, y2: knee }));
+        [[-420, 70], [430, 40], [40, -120]].forEach(f => { g.appendChild(el('line', { x1: mx, y1: knee, x2: mx + f[0], y2: fy + f[1] })); grow(mx + f[0], fy + f[1], mx + f[0], fy + f[1]); });
+        g.appendChild(el('circle', { cx: mx, cy: knee, r: 26, fill: '#1f1e1c', stroke: 'none' }));
+        items.push([ts, 1, g]);
+      }
+      items.push([ts, 2, el('image', { href: 'deru-top.png', x: TOP.x + ts, y: TOP.y + tyy, width: TOP.w, height: TOP.h })]); grow(TOP.x + ts, TOP.y + tyy, TOP.x + ts + TOP.w, TOP.y + tyy + TOP.h);
+    });
+    items.sort((a, b) => (a[1] === 2) - (b[1] === 2) || a[0] - b[0] || a[1] - b[1]);
+    return { items, bb };
+  }
+  const P = SET.map(picture);
+  // one frame size for all three, so the boxes are the same size whichever setup is open
+  const FW = Math.max(...P.map(p => p.bb[2] - p.bb[0])) + 60, FH = Math.max(...P.map(p => p.bb[3] - p.bb[1])) + 40;
+  const style = (new URLSearchParams(location.search).get('acc') || 'c').toLowerCase();
+  root.innerHTML = `<div class="acc s${style}" role="tablist" aria-label="DERU setups">${SET.map((s, i) => `
+    <div class="acc-p" data-i="${i}">
+      <button class="acc-s" type="button" role="tab" aria-controls="acc${i}"><span class="acc-n">${String(i + 1).padStart(2, '0')}</span><span class="acc-k">${s.k}</span></button>
+      <div class="acc-b" id="acc${i}" role="tabpanel"></div>
+    </div>`).join('')}</div>
+    <p class="acc-cap"><b></b> <span></span></p>`;
+  const panels = [...root.querySelectorAll('.acc-p')], cap = root.querySelector('.acc-cap');
+  panels.forEach((p, i) => {
+    const b = P[i].bb, cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2;
+    const svg = el('svg', { viewBox: `${cx - FW / 2} ${cy - FH / 2} ${FW} ${FH}`, role: 'img', 'aria-label': 'DERU, ' + SET[i].k.toLowerCase() + ': ' + SET[i].t.toLowerCase(), preserveAspectRatio: 'xMidYMid meet' });
+    P[i].items.forEach(it => svg.appendChild(it[2]));
+    p.querySelector('.acc-b').appendChild(svg);
+    p.querySelector('.acc-s').addEventListener('click', () => open(i));
+  });
+  let cur = -1;
+  function open(i) {
+    cur = (i + 3) % 3;
+    panels.forEach((p, j) => { p.classList.toggle('on', j === cur); p.querySelector('.acc-s').setAttribute('aria-selected', j === cur); p.querySelector('.acc-s').tabIndex = j === cur ? 0 : -1; });
+    cap.querySelector('b').textContent = SET[cur].k + ': ' + SET[cur].t + '.'; cap.querySelector('span').textContent = SET[cur].d;
+  }
+  root.querySelector('.acc').addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; open(cur + d); panels[cur].querySelector('.acc-s').focus(); e.preventDefault(); });
+  let x0 = null; const acc = root.querySelector('.acc');
+  acc.addEventListener('pointerdown', e => x0 = e.clientX);
+  acc.addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) open(cur + (dx < 0 ? 1 : -1)); });
+  open(0);
+})();

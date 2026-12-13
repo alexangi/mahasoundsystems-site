@@ -163,6 +163,7 @@ footer p{margin:0;max-width:52em}
 .doc th,.doc td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .doc th{font:400 11px Michroma,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
 .doc td{color:var(--ink)}.doc td small{display:block;color:var(--soft);font-size:14px}
+.doc .ways{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;border-top:1px solid var(--line)}.doc .way{padding:4px 0 8px}.doc .way+.way{border-left:1px solid var(--line);padding-left:48px}.doc .way .say{color:var(--ink);font-size:18px}.doc .way figure{margin:16px 0}@media(max-width:860px){.doc .ways{grid-template-columns:1fr}.doc .way+.way{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:24px}}
 .doc .fig td+td,.doc .fig th+th{white-space:nowrap}
 .doc .fine{font-size:14px;opacity:.8}
 .doc a{color:var(--ink);font-weight:700}
@@ -184,6 +185,39 @@ footer p{margin:0;max-width:52em}
 .nts .note h2{font-size:clamp(28px,3.4vw,46px);margin-bottom:12px}
 .nts .say{font-size:clamp(18px,1.5vw,21px);color:var(--ink)!important;line-height:1.45;margin:0 0 18px}
 .nts .facts{list-style:none;padding:0;margin:0 0 18px}.nts .facts li{border-top:1px solid var(--line);padding:9px 0;margin:0}.nts .facts b{color:var(--led)}
+.nts .setw{grid-column:1/-1;background:var(--birch);color:var(--birch-ink);padding:18px 22px 20px}
+.nts .setw .num{color:var(--rust)!important;margin:0 0 4px}
+.acc{display:flex;gap:6px;height:min(74vh,660px);user-select:none;touch-action:pan-y}
+.acc-p{position:relative;flex:0 0 56px;display:flex;overflow:hidden;border-radius:4px;transition:flex-basis .55s cubic-bezier(.6,0,.2,1),flex-grow .55s cubic-bezier(.6,0,.2,1);background:var(--birch)}
+.acc-p.on{flex:1 1 auto}
+.acc-s{all:unset;cursor:pointer;position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;padding:14px 0}
+.acc-p.on .acc-s{inset:auto auto 0 0;width:56px;height:100%;pointer-events:none}
+.acc-s:focus-visible{outline:3px solid #ff8a10;outline-offset:-3px}
+.acc-k{writing-mode:vertical-rl;transform:rotate(180deg);font:400 15px Michroma,sans-serif;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.acc-n{font:400 11px Michroma,sans-serif;letter-spacing:.1em;order:2}
+.acc-b{position:absolute;inset:0;opacity:0;transition:opacity .35s}
+.acc-p.on .acc-b{opacity:1;transition-delay:.2s}
+.acc-b svg{position:absolute;left:56px;right:0;bottom:0;width:calc(100% - 56px);height:100%}
+.acc-cap{margin:12px 0 0!important;font-size:15px;line-height:1.45;max-width:62ch;color:#1e1d1b!important;opacity:1!important}.acc-cap b{font-weight:700;color:#9a4a1f!important}
+/* a: plain names on birch */
+.sa .acc-p{background:#e9e0cc}.sa .acc-p:not(.on){background:#d8ccb2}.sa .acc-k,.sa .acc-n{color:#1e1d1b}.sa .acc-p.on .acc-k{color:#9a4a1f}
+/* b: closed strips show a sliver of their own picture */
+.sb .acc-p{flex-basis:96px}.sb .acc-p:not(.on) .acc-b{opacity:.55}.sb .acc-p:not(.on) .acc-b svg{left:-60%;width:220%}
+.sb .acc-k,.sb .acc-n{color:#1e1d1b;background:#e9e0ccdd;padding:6px 3px;border-radius:3px}.sb .acc-p.on .acc-k{color:#9a4a1f}
+.sb .acc-p.on .acc-s{width:auto;left:8px;bottom:8px;height:auto}
+/* c: record spines, dark strips with orange names, open one is the sleeve pulled out */
+.sc .acc-p:not(.on){background:#1e1d1b}.sc .acc-p:not(.on) .acc-k{color:#ff9a2e}.sc .acc-p:not(.on) .acc-n{color:#8a857b}
+.sc .acc-p:not(.on):hover{background:#2b2926}
+.sc .acc-p.on .acc-k{color:#9a4a1f}.sc .acc-p.on .acc-n{color:#9a4a1f}
+.sc .acc-p.on .acc-s{border-right:1px solid #1e1d1b22}
+@media(min-width:601px){.sc .acc-p:not(.on){flex:0 0 17%}
+.sc .acc-p:not(.on) .acc-b{opacity:.6;transition:opacity .3s}.sc .acc-p:not(.on):hover .acc-b{opacity:.75}
+.sc .acc-p:not(.on) .acc-b svg{left:50%;width:170%;transform:translateX(-50%)}
+.sc .acc-p:not(.on) .acc-s{background:linear-gradient(90deg,#1e1d1bcc 0,#1e1d1b00 70px)}
+.sc .acc-p:not(.on) .acc-s{align-items:flex-start;padding-left:14px}
+.sc .acc-p:not(.on) .acc-k{font-size:17px;text-shadow:0 1px 6px #000}}
+@media(max-width:600px){.acc{height:62vw;min-height:250px;gap:4px}.acc-p{flex-basis:40px}.acc-p.on .acc-s{width:40px}.acc-b svg{left:40px;width:calc(100% - 40px)}.acc-k{font-size:12px}.acc-n{font-size:9px}.sb .acc-p{flex-basis:56px}}
+@media(prefers-reduced-motion:reduce){.acc-p,.acc-b{transition:none}}
 .nts .dgw{grid-column:1/-1;background:#0f0f11;border:1px solid var(--line);padding:16px}.nts .dg{width:100%;height:auto;display:block}
 .nts figure img{border:1px solid var(--line)}.nts figure.birch img{max-height:440px;object-fit:contain}
 .doc.nts{max-width:1240px}
@@ -210,14 +244,14 @@ footer p{margin:0;max-width:52em}
 </section>
 <section><p class="num">Facts</p><h2>Key facts</h2>
 <ul><li><b>Name:</b> MAHA Soundsystems. DERU is Malay for roar.</li>
-<li><b>DULU:</b> analogue soul for the digital booth. Plugin 0.9.36 for Windows (VST3, CLAP) and Mac (VST3, AU, CLAP), free, closed beta. Box: mid to late 2027.</li>
+<li><b>DULU:</b> analogue soul for the digital booth. Plugin 0.9.37 for Windows (VST3, CLAP) and Mac (VST3, AU, CLAP), free, closed beta. Box: mid to late 2027.</li>
 <li><b>DERU:</b> 2 × 10 inch coaxial tops, 2 × 12 inch subs, 1,560 W in four DSP amps, 30 Hz to 18 kHz (theoretical).</li>
 <li><b>Where:</b> designed and built in Singapore.</li>
 <li><b>Not for sale:</b> no prices, no orders. The plugin and the sessions are free.</li></ul>
 </section>
 <section><p class="num">Files</p><h2>Logos, drawings, screens</h2>
 <p>Click to download. Please do not redraw or recolour the logos. Drawings are MAHA's own.</p>
-<div class="assets"><a class="dk" href="../maha.png" download><img src="../maha.png" alt="" loading="lazy"><b>MAHA logo</b><small>PNG, white on transparent</small></a><a class="dk" href="../dulu-logo.png" download><img src="../dulu-logo.png" alt="" loading="lazy"><b>DULU logo</b><small>PNG</small></a><a class="" href="../deru/stack-pair.svg" download><img src="../deru/stack-pair.svg" alt="" loading="lazy"><b>DERU pair, drawing</b><small>SVG, scales to any size</small></a><a class="" href="../deru/stack-pole.svg" download><img src="../deru/stack-pole.svg" alt="" loading="lazy"><b>DERU stack and pole, drawing</b><small>SVG</small></a><a class="dk" href="../dulu/plugin-live.jpg" download><img src="../dulu/plugin-live.jpg" alt="" loading="lazy"><b>Plugin, LIVE page</b><small>JPG, 523 × 840</small></a><a class="dk" href="../dulu/plugin-presets.jpg" download><img src="../dulu/plugin-presets.jpg" alt="" loading="lazy"><b>Plugin, PRESETS page</b><small>JPG, 523 × 840</small></a><a class="dk" href="../dulu/plugin-help.jpg" download><img src="../dulu/plugin-help.jpg" alt="" loading="lazy"><b>Plugin, HELP page</b><small>JPG, 523 × 840</small></a><a class="dk" href="../og-deru.jpg" download><img src="../og-deru.jpg" alt="" loading="lazy"><b>DERU banner</b><small>JPG, 1200 × 630</small></a></div>
+<div class="assets"><a class="dk" href="../maha.png" download><img src="../maha.png" alt="" loading="lazy"><b>MAHA logo</b><small>PNG, white on transparent</small></a><a class="dk" href="../dulu-logo.png" download><img src="../dulu-logo.png" alt="" loading="lazy"><b>DULU logo</b><small>PNG</small></a><a class="" href="../deru/stack-pair.svg" download><img src="../deru/stack-pair.svg" alt="" loading="lazy"><b>DERU pair, drawing</b><small>SVG, scales to any size</small></a><a class="" href="../deru/stack-pole.svg" download><img src="../deru/stack-pole.svg" alt="" loading="lazy"><b>DERU stack and pole, drawing</b><small>SVG</small></a><a class="dk" href="../dulu/plugin-live.jpg" download><img src="../dulu/plugin-live.jpg" alt="" loading="lazy"><b>Plugin, LIVE page</b><small>JPG, 523 × 840</small></a><a class="dk" href="../dulu/plugin-box.jpg" download><img src="../dulu/plugin-box.jpg" alt="" loading="lazy"><b>Plugin, box face</b><small>JPG, 261 × 840</small></a><a class="dk" href="../dulu/plugin-presets.jpg?v=37" download><img src="../dulu/plugin-presets.jpg?v=37" alt="" loading="lazy"><b>Plugin, PRESETS page</b><small>JPG, 523 × 840</small></a><a class="dk" href="../dulu/plugin-help.jpg?v=37" download><img src="../dulu/plugin-help.jpg?v=37" alt="" loading="lazy"><b>Plugin, HELP page</b><small>JPG, 523 × 840</small></a><a class="dk" href="../og-deru.jpg" download><img src="../og-deru.jpg" alt="" loading="lazy"><b>DERU banner</b><small>JPG, 1200 × 630</small></a></div>
 </section>
 <section><p class="num">Contact</p><h2>Ask us</h2>
 <p>DM <a href="https://instagram.com/mahasoundsystems">@mahasoundsystems</a> on Instagram for interviews, a listening session or more pictures. More: <a href="../about/">about MAHA</a>, <a href="../notes/">design notes</a>, <a href="../log/">build log</a>.</p>
