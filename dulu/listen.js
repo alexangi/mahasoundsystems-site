@@ -4,13 +4,13 @@
 // the same way the app's LIVE page measures it (src/live.h): nothing is drawn from stored numbers.
 (function () {
   var P = [
-    { n: '01', f: '01-gentle-warm', name: 'Dancing shoes', era: 1, worn: 0, dyn: 1.0, hv: 0, sn: 0, warm: 200, hot: 0, vk: 0.1837, hear: 'A touch of record and a little valve body. Subtle on purpose: the everyday one.' },
-    { n: '02', f: '02-club-classic', name: 'Smiley', era: 2, worn: 0, dyn: 2.5, hv: 1, sn: 0, warm: 200, hot: 0, vk: 0.2104, hear: 'A more solid centre, a slightly softer top, and each kick lands with more weight.' },
-    { n: '03', f: '03-80s-punch', name: 'Bump', era: 2, worn: 0, dyn: 2.7, hv: 1, sn: 1, warm: 200, hot: 0, vk: 0.2041, hear: 'Kicks land harder and sharper, with the middle era’s softer top.' },
-    { n: '04', f: '04-dusty-70s', name: 'Disco biscuit', era: 3, worn: 0, dyn: 2.0, hv: 1, sn: 1, warm: 300, hot: 0, vk: 0.2953, hear: 'The narrowest stereo and the softest top, while the groove keeps punching.' },
-    { n: '05', f: '05-vinyl-warm-up', name: 'Loved up', era: 1, worn: 0, dyn: 3.5, hv: 0, sn: 0, warm: 400, hot: 0, vk: 0.3954, hear: 'A thicker low end from the valve, kicks a little forward, the stereo drawn in a touch.' },
-    { n: '06', f: '06-loud-master', name: 'Sorted', era: 0, worn: 0, dyn: 4.5, hv: 1, sn: 0, warm: 0, hot: 0, vk: 0, hear: 'Only the kicks move: more contrast against the bass, same loudness, same tone.' },
-    { n: '07', f: '07-pure-valve', name: 'Rush', era: 0, worn: 0, dyn: 0, hv: 0, sn: 0, warm: 500, hot: 1, vk: 0.5073, hear: 'Only the valve: a thicker, rounder body. Stereo, top and punch stay put.' }
+    { n: '01', f: '01-gentle-warm', name: 'Dancing shoes', era: 1, worn: 0, dyn: 1.0, hv: 0, sn: 0, warm: 200, hot: 0, vk: 0.1837, hear: 'A light warming for any track. Put it on and leave it on.' },
+    { n: '02', f: '02-club-classic', name: 'Smiley', era: 2, worn: 0, dyn: 2.5, hv: 1, sn: 0, warm: 200, hot: 0, vk: 0.2104, hear: 'Clearly vinyl: a solid centre, a softer top, kicks with weight.' },
+    { n: '03', f: '03-80s-punch', name: 'Bump', era: 2, worn: 0, dyn: 2.7, hv: 1, sn: 1, warm: 200, hot: 0, vk: 0.2041, hear: 'Both punch buttons: every kick lands harder and sharper.' },
+    { n: '04', f: '04-dusty-70s', name: 'Disco biscuit', era: 3, worn: 0, dyn: 2.0, hv: 1, sn: 1, warm: 300, hot: 0, vk: 0.2953, hear: 'The oldest needle: narrow, soft and dusty, and still punching.' },
+    { n: '05', f: '05-vinyl-warm-up', name: 'Loved up', era: 1, worn: 0, dyn: 3.5, hv: 0, sn: 0, warm: 400, hot: 0, vk: 0.3954, hear: 'A soft record wrapped in a thick valve. For openings and slow builds.' },
+    { n: '06', f: '06-loud-master', name: 'Sorted', era: 0, worn: 0, dyn: 4.5, hv: 1, sn: 0, warm: 0, hot: 0, vk: 0, hear: 'No colour, only lift: kicks come back on loud, flat masters.' },
+    { n: '07', f: '07-pure-valve', name: 'Rush', era: 0, worn: 0, dyn: 0, hv: 0, sn: 0, warm: 500, hot: 1, vk: 0.5073, hear: 'Effect, not a warming: the valve pushed into distortion. In for the breakdown, out for the drop.' }
   ];
   // the tracks on the deck: a page can bring its own (window.DULU_TRACKS); each has its renders in dir: NN-slug-on/off/valve.mp3, vk = valve layer scale per preset
   // rights-cleared tracks only (CC BY / CC0 from Free Music Archive, licence pages checked 13 Dec 2026); 8-bar excerpts, off.mp3 = the original, one per track
