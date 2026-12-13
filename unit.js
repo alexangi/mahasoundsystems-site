@@ -55,7 +55,7 @@ window.PRINT = function ({T, scale, led, btn, deck, pt, f, EA, DL, WL, INK}) {
   s += led('ledWarm', 14.1, 81.5, 'uG') + led('ledPeak', 25.9, 81.5, 'uO') + T(14.1, base(85.3 + P.sm * .38 * k, P.sm), 'warm', 'sm') + T(25.9, base(85.3 + P.sm * .38 * k, P.sm), 'peak', 'sm');
   return s + `</g>`;
 };
-/* DULU DULU DULU, the 425 x 40 mm strip, drawn standing up from the build spec (0.3.3).
+/* DULU, the 425 x 40 mm strip, drawn standing up from the build spec (0.3.3).
    Units are millimetres. x runs across the 40 mm top plate (0 = left edge), y along its 425 mm
    (0 = the far end with the valves, 425 = the DJ's end with the DECK buttons). Height above the
    plate is drawn as a small shift up and to the left, so the body shows its right side and its
