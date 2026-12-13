@@ -10,7 +10,7 @@
     { n: '04', f: '04-dusty-70s', name: 'Disco biscuit', era: 3, worn: 0, dyn: 2.0, hv: 1, sn: 1, warm: 300, hot: 0, vk: 0.2953, hear: 'The oldest needle: narrow, soft and dusty, and still punching.' },
     { n: '05', f: '05-vinyl-warm-up', name: 'Loved up', era: 1, worn: 0, dyn: 3.5, hv: 0, sn: 0, warm: 400, hot: 0, vk: 0.3954, hear: 'A soft record wrapped in a thick valve. For openings and slow builds.' },
     { n: '06', f: '06-loud-master', name: 'Sorted', era: 0, worn: 0, dyn: 4.5, hv: 1, sn: 0, warm: 0, hot: 0, vk: 0, hear: 'No colour, only lift: kicks come back on loud, flat masters.' },
-    { n: '07', f: '07-pure-valve', name: 'Rush', era: 0, worn: 0, dyn: 0, hv: 0, sn: 0, warm: 500, hot: 1, vk: 0.5073, hear: 'The valve pushed into distortion. In for the breakdown, out for the drop.' }
+    { n: '07', f: '07-pure-valve', name: 'Rush', era: 0, worn: 0, dyn: 0, hv: 0, sn: 0, warm: 500, hot: 1, vk: 0.5073, hear: 'Effect, not a warming: the valve pushed into distortion. In for the breakdown, out for the drop.' }
   ];
   // the tracks on the deck: a page can bring its own (window.DULU_TRACKS); each has its renders in dir: NN-slug-on/off/valve.mp3, vk = valve layer scale per preset
   // rights-cleared tracks only (CC BY / CC0 from Free Music Archive, licence pages checked 13 Dec 2026); 8-bar excerpts, off.mp3 = the original, one per track
