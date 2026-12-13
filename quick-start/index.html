@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quick start · DULU DULU DULU plugin · MAHA Soundsystems</title>
+<title>Quick start · DULU plugin · MAHA Soundsystems</title>
 <meta name="description" content="MAHA Soundsystems build log: DULU plugin versions, DERU build and measurements, site changes, dated.">
 <link rel="canonical" href="https://mahasoundsystems.com/quick-start/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -135,7 +135,7 @@ footer p{margin:0;max-width:52em}
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MAHA Soundsystems">
-<meta property="og:title" content="Quick start · DULU DULU DULU plugin · MAHA Soundsystems">
+<meta property="og:title" content="Quick start · DULU plugin · MAHA Soundsystems">
 <meta property="og:description" content="MAHA Soundsystems build log: DULU plugin versions, DERU build and measurements, site changes, dated.">
 <meta property="og:url" content="https://mahasoundsystems.com/quick-start/">
 <meta property="og:image" content="https://mahasoundsystems.com/og-dulu.jpg">
@@ -173,6 +173,13 @@ footer p{margin:0;max-width:52em}
 .doc .assets b{display:block;color:var(--ink)}.doc .assets small{color:var(--soft)}
 .doc blockquote{margin:12px 0;padding:14px 18px;border-left:3px solid var(--led);background:#141416;color:var(--ink);max-width:40em}
 .doc .toc{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 8px;padding:0;list-style:none}
+.doc section.two{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px 48px;align-items:start}
+.doc section.two>div>h2:first-child{margin-top:0}
+.doc figure{margin:0}.doc figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.doc figure figcaption{font-size:13px;color:var(--soft);margin-top:8px}
+.doc figure.wide{margin:18px 0 8px;max-width:900px}
+.doc figure.birch img{background:var(--birch);padding:18px}
+@media(max-width:860px){.doc section.two{grid-template-columns:1fr}.doc section.two>figure{max-width:340px}}
 @media(max-width:600px){.doc table{font-size:14px}.doc th,.doc td{padding-right:8px}}</style>
 </head>
 <body>
@@ -183,7 +190,7 @@ footer p{margin:0;max-width:52em}
 
 <main>
 <header class="ab-hero gut">
- <p class="kick">DULU DULU DULU plugin · quick start</p>
+ <p class="kick">DULU plugin · quick start</p>
  <h1>From the email to your first track.</h1>
  <p class="lead">Install it, put it on a channel, follow five steps. Everything here matches the plugin's own HELP page, version 0.9.36.</p>
 </header>
@@ -200,28 +207,28 @@ footer p{margin:0;max-width:52em}
 <li>The beta build is not notarised by Apple yet, so macOS blocks it the first time. The <b>INSTALL-MAC.txt</b> in the download has the one Terminal line that lets it open.</li>
 <li>In Ableton Live: Settings, Plug-Ins, turn on the system folders (VST3 and Audio Units), then Rescan.</li></ol>
 </section>
-<section><p class="num">02</p><h2>Put it on a channel</h2>
+<section class="two"><div><p class="num">02</p><h2>Put it on a channel</h2>
 <p>DULU is one deck: one stereo input. Put it on the channel your track plays through, or on the master to hear a whole mix through it. For two decks, use two copies, one per channel, as the box has one strip per deck.</p>
 <p><b>rekordbox</b> does not load plug-ins. The DULU app is on the way for that: it adds a DULU sound device that rekordbox plays into. Tick "The free plugin and app" in the sign-up to hear when it opens.</p>
-</section>
-<section><p class="num">03</p><h2>Five steps</h2>
+</div><figure class=""><img src="../dulu/app-sound.jpg" alt="The DULU app, SOUND page" loading="lazy"><figcaption>The DULU app, coming: rekordbox plays into its sound device.</figcaption></figure></section>
+<section class="two"><div><p class="num">03</p><h2>Five steps</h2>
 <ol><li><b>DECK lit, all at zero: clean.</b> Nothing changes yet.</li>
 <li><b>Pick an ERA.</b> 90s, 80s or 70s: the needle and the cut. 00s is clean.</li>
 <li><b>Add PEAK LIFT for punch.</b> Up to +4.5 dB on the kicks. HEAVIER holds it longer, SNAPPIER brings it to hats and snares.</li>
 <li><b>Add WARMTH for body.</b> The valve's tone, blended in from 0 to 500 %. HOTTER drives it harder.</li>
 <li><b>Click DECK to compare.</b> DECK dark is the untouched track, bit for bit. The level lock keeps the loudness the same, so you hear the colour, not a volume jump.</li></ol>
-</section>
-<section><p class="num">04</p><h2>The seven presets</h2>
+</div><figure class=""><img src="../dulu/plugin-help.jpg" alt="The plugin HELP page with the five steps" loading="lazy"><figcaption>HELP: the same five steps, in the plugin.</figcaption></figure></section>
+<section class="two"><div><p class="num">04</p><h2>The seven presets</h2>
 <p>In the PRESETS page, one click each, from the lightest to the strongest. Save five of your own beside them, with a name.</p>
 <table><thead><tr><th>#</th><th>Preset</th><th>Era</th><th>Peak lift</th><th>Warmth</th></tr></thead><tbody><tr><td>01</td><td><b>Gentle warm</b><small>A light warming that suits almost any track. The everyday one: start here.</small></td><td>90s</td><td>+1</td><td>200 %</td></tr><tr><td>02</td><td><b>Club classic</b><small>Clearly vinyl, a more solid centre, a slightly softer top. Kicks land with weight. House, disco, edits.</small></td><td>80s</td><td>+2.5 · HEAVIER</td><td>200 %</td></tr><tr><td>03</td><td><b>80s punch</b><small>Both punch buttons: every kick lands harder and sharper.</small></td><td>80s</td><td>+2.7 · HEAVIER, SNAPPIER</td><td>200 %</td></tr><tr><td>04</td><td><b>Dusty 70s</b><small>The oldest needle: narrowest stereo, softest top, a few harmonics on bright hats. Funk, breaks, rare grooves.</small></td><td>70s</td><td>+2 · HEAVIER, SNAPPIER</td><td>300 %</td></tr><tr><td>05</td><td><b>Vinyl warm-up</b><small>A soft record feel with a thick valve body. Openings, deep house, slow builds.</small></td><td>90s</td><td>+3.5</td><td>400 %</td></tr><tr><td>06</td><td><b>Lift a loud master</b><small>No colour, only lift: kicks get some contrast back on loud, flat masters. Techno, peak time.</small></td><td>00s</td><td>+4.5 · HEAVIER</td><td>off</td></tr><tr><td>07</td><td><b>Pure valve</b><small>Only the valve, driven hard. Thin or harsh files, or in for a breakdown and out for the drop.</small></td><td>00s</td><td>0</td><td>500 %, HOTTER</td></tr></tbody></table>
-</section>
-<section><p class="num">05</p><h2>The rest of the window</h2>
+</div><figure class=""><img src="../dulu/plugin-presets.jpg" alt="The plugin PRESETS page" loading="lazy"><figcaption>PRESETS: the seven, then your own five.</figcaption></figure></section>
+<section class="two"><div><p class="num">05</p><h2>The rest of the window</h2>
 <ul><li><b>LIVE</b> draws what DULU changes in your track, at equal loudness, only where the track has sound.</li>
 <li><b>IN LEVEL</b>, in the footer: 0 to +12 dB in 3 dB steps, the same as the switch on the back of the box. The same amount comes off at the output. Raise it if your track is quiet and the effects feel light.</li>
 <li><b>tips</b>, in the footer: turn it ON, then rest on any control for a one-line tip.</li>
 <li><b>PAGES</b> closed gives you the box face alone.</li></ul>
 <p class="fine">Something odd, a crash or a host that will not load it? DM <a href="https://instagram.com/mahasoundsystems">@mahasoundsystems</a> with your computer, your DAW and the plugin version. Notes from beta DJs shape every version. See also <a href="../dulu/">how DULU works</a> and the <a href="../log/">build log</a>.</p>
-</section>
+</div><figure class=""><img src="../dulu/plugin-live.jpg" alt="The plugin LIVE page" loading="lazy"><figcaption>LIVE: what DULU changes, drawn only where the track has sound. IN LEVEL and tips are in the footer.</figcaption></figure></section>
 </div>
 <section class="follow gut" id="follow" aria-label="Follow the project">
  <div><h2>Follow the build.</h2><div class="igm"></div></div>

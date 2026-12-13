@@ -173,7 +173,21 @@ footer p{margin:0;max-width:52em}
 .doc .assets b{display:block;color:var(--ink)}.doc .assets small{color:var(--soft)}
 .doc blockquote{margin:12px 0;padding:14px 18px;border-left:3px solid var(--led);background:#141416;color:var(--ink);max-width:40em}
 .doc .toc{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 8px;padding:0;list-style:none}
-@media(max-width:600px){.doc table{font-size:14px}.doc th,.doc td{padding-right:8px}}</style>
+.doc section.two{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px 48px;align-items:start}
+.doc section.two>div>h2:first-child{margin-top:0}
+.doc figure{margin:0}.doc figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.doc figure figcaption{font-size:13px;color:var(--soft);margin-top:8px}
+.doc figure.wide{margin:18px 0 8px;max-width:900px}
+.doc figure.birch img{background:var(--birch);padding:18px}
+@media(max-width:860px){.doc section.two{grid-template-columns:1fr}.doc section.two>figure{max-width:340px}}
+@media(max-width:600px){.doc table{font-size:14px}.doc th,.doc td{padding-right:8px}}.nts .note{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:start;padding:40px 0}
+.nts .note h2{font-size:clamp(28px,3.4vw,46px);margin-bottom:12px}
+.nts .say{font-size:clamp(18px,1.5vw,21px);color:var(--ink)!important;line-height:1.45;margin:0 0 18px}
+.nts .facts{list-style:none;padding:0;margin:0 0 18px}.nts .facts li{border-top:1px solid var(--line);padding:9px 0;margin:0}.nts .facts b{color:var(--led)}
+.nts .dgw{grid-column:1/-1;background:#0f0f11;border:1px solid var(--line);padding:16px}.nts .dg{width:100%;height:auto;display:block}
+.nts figure img{border:1px solid var(--line)}.nts figure.birch img{max-height:440px;object-fit:contain}
+.doc.nts{max-width:1240px}
+@media(max-width:860px){.nts .note{grid-template-columns:1fr}.nts .dgw{padding:4px;margin:0 -8px}.nts .dg{min-width:0}}</style>
 </head>
 <body>
 <nav class="gut" aria-label="Main">
@@ -185,33 +199,32 @@ footer p{margin:0;max-width:52em}
 <header class="ab-hero gut">
  <p class="kick">Design notes</p>
  <h1>Why it is built this way.</h1>
- <p class="lead">Three short notes on the choices behind DULU and DERU, with the figures that drove them. The <a href="../log/" style="color:inherit">build log</a> says what changed; these say why.</p>
+ <p class="lead">Three choices behind DULU and DERU, and the numbers that made them.</p>
 </header>
-<div class="doc gut">
-<ul class="toc"><li><a href="#needles">Three needles, three decades</a></li><li><a href="#valve">One valve per deck, blended</a></li><li><a href="#deru">Sized for the rooms we play in</a></li></ul>
-<section id="needles"><p class="num">Note 01 · DULU</p><h2>Three needles, three decades.</h2>
-<p>Records are usually cut with the low bass pulled to the centre. A DJ cartridge then brings left and right a little closer, takes a touch off the top and adds harmonics on bright sounds as it ages. That is the needle and the cut, and it is what DULU's ERA gives your files.</p>
-<p>We did not invent the amounts. Each era is voiced after a classic DJ cartridge: the 90s after a Stanton 680HP, the 80s after an Ortofon Concorde Nightclub, the 70s after a Shure SC35C. Their published figures, and a 1979 magazine test of the 70s needle, set the targets.</p>
-<p>Then one decision kept it simple: there is <b>one</b> cartridge circuit, blended in at three strengths, 24 %, 57 % and 80 %. Each strength meets its cartridge's figures as new. On the box each era sits a little past that, like a needle a few months in use, and WORN pushes it half as far again. 00s is clean.</p>
-<table class="fig"><thead><tr><th>As new, circuit model</th><th>90s</th><th>80s</th><th>70s</th></tr></thead><tbody>
+<div class="doc gut nts">
+<ul class="toc"><li><a href="#needles">01 Three needles</a></li><li><a href="#valve">02 One valve, blended</a></li><li><a href="#deru">03 DERU's size</a></li></ul>
+
+<section id="needles" class="note"><div class="nt"><p class="num">01 · DULU</p><h2>Three needles, one circuit.</h2>
+<p class="say">Each ERA copies a real DJ cartridge's published figures. Older era: narrower stereo, softer top, more harmonics.</p>
+<ul class="facts"><li><b>3</b> cartridges: Stanton 680HP, Ortofon Concorde Nightclub, Shure SC35C</li><li><b>1</b> circuit, blended at 24, 57 and 80 %</li><li><b>WORN</b> pushes it half as far again</li></ul>
+<table class="fig"><thead><tr><th>Model, as new</th><th>90s</th><th>80s</th><th>70s</th></tr></thead><tbody>
 <tr><td>Stereo separation</td><td>30.9 dB</td><td>23.0 dB</td><td>19.8 dB</td></tr>
-<tr><td>Top end at 20 kHz</td><td>−0.3 dB</td><td>−0.9 dB</td><td>−1.2 dB</td></tr>
-<tr><td>Harmonics at 10 kHz</td><td>2.6 %</td><td>6.7 %</td><td>10.0 %</td></tr></tbody></table>
-<p class="fine">Bass level is untouched in every era. Cartridge names only say what each era is voiced after; MAHA is not affiliated with the makers.</p>
-</section>
-<section id="valve"><p class="num">Note 02 · DULU</p><h2>One valve per deck, blended.</h2>
-<p>Each deck has its own 12AU7, one triode for each channel. The music does not have to pass through the valve to get its tone. A difference stage takes only what the valve adds, and VALVE TONE BLEND mixes that back in, from none to five times the valve's own contribution. HOTTER drives the valve 3 dB harder and takes the same off after it.</p>
-<p>Blending means the dry track is always there underneath. The added tone stops below about 30 Hz, so the valve adds no rumble, and your track's own sub goes through as it was: in the model, within half a dB from 10 to 31 Hz at full warmth. Two small film capacitors per channel do that.</p>
-<p>Two more rules came with it. A <b>level lock</b>, always on, keeps the loudness at the output close to the input, so turning a knob never just makes it louder. And when a deck is switched off, the power is cut, the valves warm up or a valve dies, a relay joins RCA in to RCA out: the music keeps playing.</p>
-<p>The free plugin runs a model of the same circuit, with the same values, so what you hear in the beta is what the box is built to do.</p>
-</section>
-<section id="deru"><p class="num">Note 03 · DERU</p><h2>Sized for the rooms we play in.</h2>
-<p>For DERU the driver decides the box, not the other way round. The first question was what a 10 inch coaxial driver can do on its own.</p>
-<p>The answer is clear in the numbers. At 40 Hz, the cone runs out of travel about 24 dB below the level it reaches at 200 Hz. No cabinet fixes that: low bass needs moving air, and moving air needs a bigger cone. Cone travel and heat meet at about 160 Hz, so the top hands over to its sub at <b>100 Hz</b> and never runs alone.</p>
-<p>With the sub taking everything under 100 Hz, the top's box size no longer changes its output: in simulation, from 9 to 25 litres, the level at 120 Hz stayed the same. So the top is sized for its twin ports, tuned to 70 Hz, and the sub for one full-width slot at 34.6 Hz.</p>
-<p>The coaxial driver sends highs and lows from one point, so the sound stays even across 90° and in the booth. Every driver has its own limiter in the DSP amps, set from its datasheet. The result: two 10 inch tops on two 12 inch subs that fill a café, a bar or a small venue without the harsh edge.</p>
-<p class="fine">Figures from the design simulation. The first pair is built and playing in Singapore; room measurements are in progress.</p>
-</section>
+<tr><td>Top end, 20 kHz</td><td>−0.3 dB</td><td>−0.9 dB</td><td>−1.2 dB</td></tr>
+<tr><td>Harmonics, 10 kHz</td><td>2.6 %</td><td>6.7 %</td><td>10.0 %</td></tr></tbody></table></div>
+<figure><img src="needles.jpg" alt="The DULU tour, cartridge step: the three needles and their figures" loading="lazy"><figcaption>On the DULU page: the 70s needle lit.</figcaption></figure></section>
+
+<section id="valve" class="note"><div class="nt"><p class="num">02 · DULU</p><h2>One valve per deck, blended.</h2>
+<p class="say">The track never has to pass through the valve. DULU adds only the valve's own tone, as much as you want.</p>
+<ul class="facts"><li><b>0 to 500 %</b> of the valve's tone</li><li><b>No rumble:</b> nothing added below 30 Hz, your sub goes through</li><li><b>Level lock:</b> colour, not volume</li></ul></div>
+<figure><img src="warmth.jpg" alt="The DULU tour, warmth step: the valve and the blend knob" loading="lazy"><figcaption>On the DULU page: the warmth step.</figcaption></figure>
+<div class="dgw"><svg class="dg" viewBox="0 0 640 250" role="img" aria-label="Signal path: the track splits; the dry track goes straight to the mix, the valve adds only its own tone, blended 0 to 500 percent, then the level lock; a relay joins in to out when the deck is off" font-family="Archivo,system-ui,sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b9b4a9"/></marker></defs><rect x="10" y="95" width="90" height="50" rx="6" fill="#141416" stroke="#b9b4a9" stroke-width="1.5"/><text x="55.0" y="113.0" text-anchor="middle" fill="#f1ede4" font-size="14" font-weight="700">Track</text><text x="55.0" y="133.0" text-anchor="middle" fill="#b9b4a9" font-size="11.5">RCA in</text><line x1="100" y1="120" x2="150" y2="120" stroke="#b9b4a9" stroke-width="1.6" marker-end="url(#ah)" /><circle cx="156" cy="120" r="5" fill="#b9b4a9"/><path d="M156 120 V60 H400" fill="none" stroke="#f1ede4" stroke-width="2"/><text x="270" y="52" text-anchor="middle" fill="#f1ede4" font-size="12.5">dry track, always there</text><path d="M156 120 H190" stroke="#b9b4a9" stroke-width="1.6"/><rect x="190" y="95" width="110" height="50" rx="6" fill="#141416" stroke="#ff8a10" stroke-width="1.5"/><text x="245.0" y="113.0" text-anchor="middle" fill="#f1ede4" font-size="14" font-weight="700">12AU7</text><text x="245.0" y="133.0" text-anchor="middle" fill="#b9b4a9" font-size="11.5">one per deck</text><line x1="300" y1="120" x2="330" y2="120" stroke="#b9b4a9" stroke-width="1.6" marker-end="url(#ah)" /><rect x="330" y="95" width="120" height="50" rx="6" fill="#141416" stroke="#b9b4a9" stroke-width="1.5"/><text x="390.0" y="113.0" text-anchor="middle" fill="#f1ede4" font-size="14" font-weight="700">Valve tone</text><text x="390.0" y="133.0" text-anchor="middle" fill="#b9b4a9" font-size="11.5">only what it adds</text><line x1="450" y1="120" x2="470" y2="120" stroke="#b9b4a9" stroke-width="1.6" marker-end="url(#ah)" /><rect x="470" y="95" width="70" height="50" rx="6" fill="#141416" stroke="#ff8a10" stroke-width="1.5"/><text x="505.0" y="113.0" text-anchor="middle" fill="#f1ede4" font-size="14" font-weight="700">×0–5</text><text x="505.0" y="133.0" text-anchor="middle" fill="#b9b4a9" font-size="11.5">BLEND</text><path d="M400 60 H580 V90" fill="none" stroke="#f1ede4" stroke-width="2" marker-end="url(#ah)"/><path d="M540 120 H560" stroke="#b9b4a9" stroke-width="1.6"/><circle cx="580" cy="120" r="16" fill="#141416" stroke="#ff8a10" stroke-width="1.5"/><text x="580" y="125" text-anchor="middle" fill="#f1ede4" font-size="16">+</text><line x1="580" y1="136" x2="580" y2="170" stroke="#b9b4a9" stroke-width="1.6" marker-end="url(#ah)" /><rect x="530" y="170" width="100" height="50" rx="6" fill="#141416" stroke="#b9b4a9" stroke-width="1.5"/><text x="580.0" y="188.0" text-anchor="middle" fill="#f1ede4" font-size="14" font-weight="700">Level lock</text><text x="580.0" y="208.0" text-anchor="middle" fill="#b9b4a9" font-size="11.5">then RCA out</text><path d="M55 145 V235 H580 V222" fill="none" stroke="#ff8a10" stroke-width="1.6" stroke-dasharray="5 4"/><text x="300" y="230" text-anchor="middle" fill="#ff8a10" font-size="12">relay: deck off, power cut or dead valve = straight through</text></svg></div></section>
+
+<section id="deru" class="note"><div class="nt"><p class="num">03 · DERU</p><h2>Why every top has a sub.</h2>
+<p class="say">A 10 inch cone runs out of travel in deep bass. No box fixes that, so the sub plays everything under 100 Hz.</p>
+<ul class="facts"><li><b>24 dB</b> less at 40 Hz than at 200 Hz</li><li><b>100 Hz</b> handover, top to sub</li><li><b>70 / 34.6 Hz</b> port tuning, top / sub</li></ul></div>
+<figure class="birch"><img src="../deru/stack-pole.svg" alt="DERU drawing: the top on its sub, and a top on a pole" loading="lazy"><figcaption>DERU, to scale. The first pair is built and playing.</figcaption></figure>
+<div class="dgw"><svg class="dg" viewBox="0 0 640 260" role="img" aria-label="Most a 10 inch cone can play: 97 dB at 40 Hz, 104 at 60, 109 at 80, 113 at 100, 121 at 160 Hz; heat limit 121 dB" font-family="Archivo,system-ui,sans-serif"><line x1="40" x2="620" y1="210.0" y2="210.0" stroke="#3a3a3e"/><text x="34" y="214.0" text-anchor="end" fill="#b9b4a9" font-size="11">90</text><line x1="40" x2="620" y1="154.0" y2="154.0" stroke="#3a3a3e"/><text x="34" y="158.0" text-anchor="end" fill="#b9b4a9" font-size="11">100</text><line x1="40" x2="620" y1="98.0" y2="98.0" stroke="#3a3a3e"/><text x="34" y="102.0" text-anchor="end" fill="#b9b4a9" font-size="11">110</text><line x1="40" x2="620" y1="42.0" y2="42.0" stroke="#3a3a3e"/><text x="34" y="46.0" text-anchor="end" fill="#b9b4a9" font-size="11">120</text><text x="34" y="20" text-anchor="end" fill="#b9b4a9" font-size="11">dB</text><rect x="44" y="169.12" width="52" height="40.879999999999995" fill="#ff8a10" opacity="0.9"/><text x="70" y="161.12" text-anchor="middle" fill="#f1ede4" font-size="13" font-weight="700">97</text><text x="70" y="228" text-anchor="middle" fill="#b9b4a9" font-size="12">40 Hz</text><rect x="154" y="129.35999999999996" width="52" height="80.64000000000004" fill="#ff8a10" opacity="0.9"/><text x="180" y="121.35999999999996" text-anchor="middle" fill="#f1ede4" font-size="13" font-weight="700">104</text><text x="180" y="228" text-anchor="middle" fill="#b9b4a9" font-size="12">60 Hz</text><rect x="264" y="101.35999999999997" width="52" height="108.64000000000003" fill="#ff8a10" opacity="0.9"/><text x="290" y="93.35999999999997" text-anchor="middle" fill="#f1ede4" font-size="13" font-weight="700">109</text><text x="290" y="228" text-anchor="middle" fill="#b9b4a9" font-size="12">80 Hz</text><rect x="374" y="79.52000000000001" width="52" height="130.48" fill="#b9b4a9" opacity="0.5"/><text x="400" y="71.52000000000001" text-anchor="middle" fill="#f1ede4" font-size="13" font-weight="700">113</text><text x="400" y="228" text-anchor="middle" fill="#b9b4a9" font-size="12">100 Hz</text><rect x="484" y="34.15999999999997" width="52" height="175.84000000000003" fill="#b9b4a9" opacity="0.5"/><text x="510" y="26.159999999999968" text-anchor="middle" fill="#f1ede4" font-size="13" font-weight="700">121</text><text x="510" y="228" text-anchor="middle" fill="#b9b4a9" font-size="12">160 Hz</text><line x1="40" x2="620" y1="37.52000000000004" y2="37.52000000000004" stroke="#f1ede4" stroke-dasharray="6 4"/><text x="46" y="31.52000000000004" fill="#f1ede4" font-size="12">heat limit 121 dB</text><line x1="353.0" x2="353.0" y1="30" y2="215" stroke="#ff8a10" stroke-width="2"/><text x="347.0" y="64.4" text-anchor="end" fill="#ff8a10" font-size="12.5" font-weight="700">sub takes over below 100 Hz</text><text x="330" y="252" text-anchor="middle" fill="#b9b4a9" font-size="11.5">Loudest a 10 inch cone can play before it runs out of travel (simulation, 1 m)</text></svg></div></section>
+<p class="fine">Figures from the circuit model and the design simulation. Cartridge names say what each era is voiced after; MAHA is not affiliated with the makers.</p>
 </div>
 <section class="follow gut" id="follow" aria-label="Follow the project">
  <div><h2>Follow the build.</h2><div class="igm"></div></div>
