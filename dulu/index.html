@@ -660,6 +660,42 @@ html[data-pl="5"] .card.play .lp.real .rig{grid-template-columns:330px 560px;gri
  <p class="intro">The same eight settings are in the plugin, in the PRESETS tab. Each one says what it does to the sound. Dancing shoes is the everyday one: start there.</p>
 
  <div id="lpHome"></div>
+ <div class="lp" id="listen" aria-label="Hear and see the presets">
+  <div class="lphead"><p class="kick">Hear it, see it</p><p class="lpsub">Press play, pick a preset. Tap it again to bypass.</p></div>
+  <div class="rig">
+   <div class="cdj" aria-label="Deck">
+    <div class="cscr">
+     <div class="ct"><span>DECK 1</span><span>TRACK <b id="lpTn">01</b></span><span><b id="lpBpm">111.0</b> BPM</span></div>
+     <div class="ct ct2"><b id="lpTitle">Groove</b></div><div class="ct ct3"><span>TIME <i id="lpEl">00:00.0</i></span><span>REMAIN <i id="lpRem" class="rem">−00:21.6</i></span></div>
+     <canvas id="lpZoom" class="czoom" aria-hidden="true"></canvas>
+     <canvas id="lpOver" class="cover" role="slider" aria-label="Track position: click to jump"></canvas>
+    </div>
+    <div class="cbody">
+     <div class="cbtns"><div class="ctr"><button type="button" class="tb" id="lpTp" aria-label="Previous track">◀◀</button><button type="button" class="tb" id="lpTnx" aria-label="Next track">▶▶</button><span>TRACK</span></div><button type="button" class="cb cue" id="lpCue" aria-label="Cue: back to the start">CUE</button><button type="button" class="cb play" id="lpPlay" aria-label="Play" aria-pressed="false"><svg viewBox="0 0 30 14" aria-hidden="true"><path d="M2 1v12l9-6z" fill="currentColor"/><rect x="17" y="1" width="3.5" height="12" fill="currentColor"/><rect x="24" y="1" width="3.5" height="12" fill="currentColor"/></svg></button></div>
+     <canvas id="lpJog" class="cjog" aria-hidden="true"></canvas>
+    </div>
+   </div>
+   <div class="wire" aria-hidden="true"><svg viewBox="0 0 60 600" preserveAspectRatio="none"><path class="w0" d="M0 300 C 40 300, 20 170, 60 170"/><path class="w1" d="M0 300 C 40 300, 20 170, 60 170"/></svg></div>
+   <div class="dbox"><svg id="lpBox" viewBox="0 0 72 226" role="group" aria-label="DULU"></svg></div>
+   
+   <div class="lv">
+    <div class="lvl">
+     <p class="lvcap">WHAT DULU CHANGES</p>
+     <canvas id="lpCurve" class="lvcurve" role="img" aria-label="What DULU changes per frequency, measured live"></canvas>
+     <div class="lvrows"><div><span>stereo separation</span><b>–</b></div><div><span>punch</span><b>–</b></div><div><span>top end</span><b>–</b></div><div><span>valve tone</span><b>–</b></div><div><span>loudness</span><b>–</b></div></div>
+     <button type="button" class="lpdeckb" id="lpDeckB" aria-pressed="true"><i></i><span>DECK</span><b>ON · DULU</b></button>
+    </div>
+    <div class="lvr">
+     <p class="lvcap c">WHAT DULU DOES: BEFORE / AFTER</p>
+     <canvas id="lpPics" class="lvpics" role="img" aria-label="Stereo grooves, top end and what the valve adds, measured live"></canvas>
+     <p class="lvkey"><i style="color:#78afeb">blue: L</i><i style="color:#eb7887">rose: R</i><i style="color:#f59e0b">orange: DULU</i></p>
+    </div>
+   </div>
+   <div class="lpres"><div class="lpr" role="group" aria-label="Presets"><button type="button" data-p="0" aria-pressed="false"><span>01</span>Dancing shoes</button><div class="lpacc" id="lpAcc"><div class="lpparts"><svg data-y="318" role="img" aria-label="CARTRIDGE: ERA and WORN"></svg><svg data-y="242" role="img" aria-label="DYNAMICS: PEAK LIFT, HEAVIER, SNAPPIER"></svg><svg data-y="107" role="img" aria-label="WARMTH: valve tone blend and HOTTER"></svg></div><p class="lphear"><b id="lpPName" hidden></b><span id="lpHear"></span></p></div><button type="button" data-p="1" aria-pressed="false"><span>02</span>Smiley</button><button type="button" data-p="2" aria-pressed="false"><span>03</span>Bump</button><button type="button" data-p="3" aria-pressed="false"><span>04</span>Disco biscuit</button><button type="button" data-p="4" aria-pressed="false"><span>05</span>Loved up</button><button type="button" data-p="5" aria-pressed="false"><span>06</span>Sorted</button><button type="button" data-p="6" aria-pressed="false"><span>07</span>Rush</button><button type="button" data-p="7" aria-pressed="false"><span>08</span>Afters</button></div><button type="button" class="plt" onclick="this.closest('.lp').classList.toggle('show')">What DULU changes ▸</button></div>
+  </div>
+  <p class="lpnote">Rendered straight through the 0.9.36 plugin, matched in loudness. DECK OFF is a true bypass: the original, bit for bit. Headphones or good speakers help. Use ◀◀ ▶▶ on the deck for more tracks.</p>
+  <p class="lpnote lpcred" id="lpCred"></p>
+ </div>
  <ol><li><p class="n">01</p><h3>Dancing shoes</h3><dl><div><dt>ERA</dt><dd><span class="mini"><i class="sym" data-k="w" data-e="1"></i><i class="sym" data-k="t" data-e="1"></i><i class="sym" data-k="g" data-e="1"></i></span>90s</dd></div><div><dt>PEAK LIFT</dt><dd>+1</dd></div><div><dt>WARMTH</dt><dd>200 %</dd></div></dl><p>A light warming for any track. Put it on and leave it on.</p><p class="for"><b>For</b>Everyday play, any style.</p><button type="button" class="hear" data-p="0"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v10l9-5z"/></svg>Hear it</button></li><li><p class="n">02</p><h3>Smiley</h3><dl><div><dt>ERA</dt><dd><span class="mini"><i class="sym" data-k="w" data-e="2"></i><i class="sym" data-k="t" data-e="2"></i><i class="sym" data-k="g" data-e="2"></i></span>80s</dd></div><div><dt>PEAK LIFT</dt><dd>+2.5 <small>HEAVIER</small></dd></div><div><dt>WARMTH</dt><dd>200 %</dd></div></dl><p>Clearly vinyl: a solid centre, a softer top, kicks with weight.</p><p class="for"><b>For</b>House, disco and edits.</p><button type="button" class="hear" data-p="1"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v10l9-5z"/></svg>Hear it</button></li><li><p class="n">03</p><h3>Bump</h3><dl><div><dt>ERA</dt><dd><span class="mini"><i class="sym" data-k="w" data-e="2"></i><i class="sym" data-k="t" data-e="2"></i><i class="sym" data-k="g" data-e="2"></i></span>80s</dd></div><div><dt>PEAK LIFT</dt><dd>+2.7 <small>HEAVIER · SNAPPIER</small></dd></div><div><dt>WARMTH</dt><dd>200 %</dd></div></dl><p>Both punch buttons: every kick lands harder and sharper.</p><p class="for"><b>For</b>Kicks that need to hit harder.</p><button type="button" class="hear" data-p="2"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v10l9-5z"/></svg>Hear it</button></li><li><p class="n">04</p><h3>Disco biscuit</h3><dl><div><dt>ERA</dt><dd><span class="mini"><i class="sym" data-k="w" data-e="3"></i><i class="sym" data-k="t" data-e="3"></i><i class="sym" data-k="g" data-e="3"></i></span>70s</dd></div><div><dt>PEAK LIFT</dt><dd>+2 <small>HEAVIER · SNAPPIER</small></dd></div><div><dt>WARMTH</dt><dd>300 %</dd></div></dl><p>The oldest needle: narrow, soft and vintage, and still punching.</p><p class="for"><b>For</b>Funk, breaks, rare grooves.</p><button type="button" class="hear" data-p="3"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v10l9-5z"/></svg>Hear it</button></li><li><p class="n">05</p><h3>Loved up</h3><dl><div><dt>ERA</dt><dd><span class="mini"><i class="sym" data-k="w" data-e="1"></i><i class="sym" data-k="t" data-e="1"></i><i class="sym" data-k="g" data-e="1"></i></span>90s</dd></div><div><dt>PEAK LIFT</dt><dd>+3.5</dd></div><div><dt>WARMTH</dt><dd>400 %</dd></div></dl><p>A soft record wrapped in a thick valve. For openings and slow builds.</p><p class="for"><b>For</b>Openings, deep house, slow builds.</p><button type="button" class="hear" data-p="4"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v10l9-5z"/></svg>Hear it</button></li><li><p class="n">06</p><h3>Sorted</h3><dl><div><dt>ERA</dt><dd><span class="mini"><i class="sym" data-k="w" data-e="0"></i><i class="sym" data-k="t" data-e="0"></i><i class="sym" data-k="g" data-e="0"></i></span>00s</dd></div><div><dt>PEAK LIFT</dt><dd>+4.5 <small>HEAVIER</small></dd></div><div><dt>WARMTH</dt><dd>off</dd></div></dl><p>No colour, only lift: kicks come back on loud, flat masters.</p><p class="for"><b>For</b>Techno and peak-time tracks that feel flat.</p><button type="button" class="hear" data-p="5"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v10l9-5z"/></svg>Hear it</button></li><li><p class="n">07</p><h3>Rush</h3><dl><div><dt>ERA</dt><dd><span class="mini"><i class="sym" data-k="w" data-e="0"></i><i class="sym" data-k="t" data-e="0"></i><i class="sym" data-k="g" data-e="0"></i></span>00s</dd></div><div><dt>PEAK LIFT</dt><dd>0</dd></div><div><dt>WARMTH</dt><dd>500 % · HOTTER</dd></div></dl><p>Effect, not a warming: the valve pushed into distortion. In for the breakdown, out for the drop.</p><p class="for"><b>For</b>Thin or harsh files, breakdowns.</p><button type="button" class="hear" data-p="6"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v10l9-5z"/></svg>Hear it</button></li><li><p class="n">08</p><h3>Afters</h3><dl><div><dt>ERA</dt><dd><span class="mini"><i class="sym" data-k="w" data-e="3"></i><i class="sym" data-k="t" data-e="3"></i><i class="sym" data-k="g" data-e="3"></i></span>70s <small>WORN</small></dd></div><div><dt>PEAK LIFT</dt><dd>+1</dd></div><div><dt>WARMTH</dt><dd>400 % · HOTTER</dd></div></dl><p>Effect, not a warming: a worn 70s needle into a hot valve. For the last record, not the whole set.</p><p class="for"><b>For</b>The last record at sunrise.</p></li></ol>
 </section>
 
@@ -756,7 +792,7 @@ if(sw)sw.addEventListener('scroll',()=>{const cs=[...sw.children];let k=0,best=1
 </script>
 <script src="../signup.js?v=5"></script><script src="../ig.js?v=2"></script><script src="../unit.js?v=3"></script>
 <script src="../booths.js"></script>
-
+<script src="listen.js?v=14"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
