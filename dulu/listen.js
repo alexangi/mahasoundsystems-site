@@ -287,12 +287,12 @@
   }
   function setDigits(nstr, dim) { for (var d = 0; d < 2; d++) { var on = DIG[+nstr[d]]; for (var s in SEG) el.seg[d][s].setAttribute('stroke', on.indexOf(s) >= 0 && !dim ? '#ff3b2f' : '#2a0806'); } }
   function wAng(w) { for (var k = 1; k < 6; k++) if (w <= WPCT[k]) return WANG[k - 1] + (WANG[k] - WANG[k - 1]) * (w - WPCT[k - 1]) / 100; return 150; }
-  // the real box (Alex 13 Dec): the page's own drawing of the unit, lying on its side, deck 1 in use
+  // the real box (Alex 13 Dec): the page's own drawing of the unit, standing upright on the left, deck 1 in use
   var UB = null, uLive = {};
   (function () { var host = $('lpUnit'); if (!host || !window.DULU) return; box.classList.add('real');
-    var g = document.createElementNS(SV, 'g'); g.setAttribute('transform', 'rotate(90)'); host.appendChild(g);
+    var g = document.createElementNS(SV, 'g');  host.appendChild(g);
     var inner = document.createElementNS(SV, 'svg'); var V = window.DULU.VIEW; inner.setAttribute('x', V[0]); inner.setAttribute('y', V[1]); inner.setAttribute('width', V[2]); inner.setAttribute('height', V[3]); g.appendChild(inner);
-    host.setAttribute('viewBox', (-(V[1] + V[3])) + ' ' + V[0] + ' ' + V[3] + ' ' + V[2]);
+    host.setAttribute('viewBox', V.join(' '));
     UB = window.DULU.draw(inner);
     var d1 = inner.querySelector('#deck1'); if (d1) { d1.style.cursor = 'pointer'; d1.setAttribute('role', 'button'); d1.setAttribute('tabindex', '0'); d1.setAttribute('aria-label', 'DECK 1: DULU on or bypass');
       d1.addEventListener('click', function () { toggle(); }); d1.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } }); }
@@ -321,7 +321,7 @@
   }
   // ---------- presets row ----------
   var chips = box.querySelectorAll('.lpres button');
-  function chipState() { for (var k = 0; k < chips.length; k++) { chips[k].setAttribute('aria-pressed', k === cur ? 'true' : 'false'); chips[k].classList.toggle('sel', k === sel && sel !== cur); } $('lpHear').textContent = P[sel].hear; $('lpPName').textContent = P[sel].name + (sel !== cur ? '  ·  press OK' : ''); }
+  function chipState() { for (var k = 0; k < chips.length; k++) { chips[k].setAttribute('aria-pressed', k === cur ? 'true' : 'false'); chips[k].classList.toggle('sel', k === sel && sel !== cur); chips[k].classList.toggle('byp', k === cur && !dulu); var em = chips[k].querySelector('em'); if (em) em.textContent = k === cur ? (dulu ? 'ON · tap for bypass' : 'BYPASS · tap for DULU') : ''; } $('lpHear').textContent = P[sel].hear; $('lpPName').textContent = P[sel].name + (sel !== cur ? '  ·  press OK' : ''); }
 
   // ---------- audio ----------
   function decode(b) { return new Promise(function (res, rej) { var q = ctx.decodeAudioData(b, res, rej); if (q && q.then) q.then(res, rej); }); }
@@ -380,7 +380,7 @@
     dulu = !dulu; setBox(); setUi(); Lv.primed = false; if (!ctx) return; var t = ctx.currentTime;
     [[gOn, dulu ? 1 : 0], [gOff, dulu ? 0 : 1]].forEach(function (g) { g[0].gain.cancelScheduledValues(t); g[0].gain.setValueAtTime(g[0].gain.value, t); g[0].gain.linearRampToValueAtTime(g[1], t + XF); });
   }
-  function setUi() {
+  function setUi() { chipState();
     box.classList.toggle('playing', playing); $('lpPlay').setAttribute('aria-label', playing ? 'Pause' : 'Play'); $('lpPlay').setAttribute('aria-pressed', playing ? 'true' : 'false');
     $('lpCue').classList.toggle('at', !playing && pausedAt === 0);
     $('lpDeckB').setAttribute('aria-pressed', dulu ? 'true' : 'false'); $('lpDeckB').querySelector('b').textContent = dulu ? 'ON · DULU' : 'OFF · BYPASS';
@@ -405,7 +405,9 @@
   $('lpCue').addEventListener('click', cue);
   $('lpDeckB').addEventListener('click', toggle);
   $('lpOver').addEventListener('click', function (e) { var r = this.getBoundingClientRect(), t = Math.max(0, Math.min(0.999, (e.clientX - r.left) / r.width)) * TRACK.L; if (playing) start(cur, t); else { pausedAt = t; setUi(); drawDeck(); } });
-  for (var c = 0; c < chips.length; c++) (function (k) { chips[k].addEventListener('click', function () { load(k); if (!playing) play(); }); })(c);
+  // bypass on the preset button itself (Alex 13 Dec): tap the playing preset again for DECK OFF, again for DULU; another preset turns DULU back on
+  for (var c = 0; c < chips.length; c++) (function (k) { var em = document.createElement('em'); chips[k].appendChild(em); chips[k].addEventListener('click', function () {
+    if (k === cur && playing) { toggle(); return; } if (!dulu) toggle(); load(k); if (!playing) play(); }); })(c);
   var hear = document.querySelectorAll('.ex .hear');
   for (var h = 0; h < hear.length; h++) (function (b) { b.addEventListener('click', function () { var i = +b.getAttribute('data-p'); cur = sel = i; start(i, playing ? pos() : pausedAt); box.scrollIntoView({ behavior: 'smooth', block: 'center' }); }); })(hear[h]);
   document.addEventListener('visibilitychange', function () { if (document.hidden && playing) pause(); });
