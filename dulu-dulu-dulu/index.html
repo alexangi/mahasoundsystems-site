@@ -526,21 +526,22 @@ footer p{margin:0;max-width:52em}
 @media(max-width:759px){.lphead{grid-template-columns:1fr}.rig{grid-template-columns:minmax(0,1fr) 128px;grid-template-areas:"cdj cdj" "pre box" "lv lv";gap:14px;padding:12px}.wire{display:none}
  .lv{grid-template-columns:1fr;padding:12px;gap:16px;margin:0}.lvpics{height:430px}.lvcurve{height:180px}.cjog{max-width:170px}.lpres{margin:0}.lpr button{min-height:42px;font-size:13.5px}.lphear{display:none}}
 </style>
-<style>/* the real box in the player (Alex 13 Dec): upright on the left, the rest squeezed beside it */
+<style>/* the real box in the player (Alex 13 Dec): upright on the left, whole player fits one screen at 100% (check 1880x950) */
 .lpunit{display:none}.lp.real .dbox{display:none}.lp.real .wire{display:none}.ucap{display:none}
-.lp.real .rig{grid-template-columns:clamp(150px,13vw,190px) minmax(190px,230px) minmax(0,1fr);grid-template-areas:"unit cdj lv" "unit pre lv";grid-template-rows:auto 1fr;column-gap:16px;row-gap:12px;align-items:start;padding:14px}
+#listen{scroll-margin-top:112px}
+.lp.real{padding-top:14px;padding-bottom:14px}.lp.real .lphead{margin-bottom:6px}
+.lp.real .rig{grid-template-columns:auto minmax(230px,290px) minmax(0,440px);justify-content:center;grid-template-areas:"unit cdj lv" "unit pre lv";grid-template-rows:auto 1fr;column-gap:26px;row-gap:12px;align-items:start;padding:10px}
 .lp.real .lpunit{display:block;grid-area:unit;align-self:start}
-#lpUnit{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 12px 22px #000b)}
+#lpUnit{display:block;height:clamp(560px,calc(100svh - 190px),1000px);width:auto;aspect-ratio:68/460;overflow:visible;filter:drop-shadow(0 12px 22px #000b)}
 .lp.real .cdj{padding:10px}.lp.real .czoom{height:46px}.lp.real .cover{height:20px}.lp.real .cbody{grid-template-columns:50px minmax(0,1fr);gap:8px;margin-top:8px}.lp.real .cb{width:46px;height:46px}.lp.real .cjog{max-width:150px}.lp.real .ct{font-size:7.5px;letter-spacing:.04em;white-space:nowrap}
 .lp.real .lpres{grid-area:pre;margin:0;align-self:start;max-width:none!important}
 .lp.real .lpr{grid-template-columns:1fr;gap:3px}
 .lp.real .lpr button{min-height:30px;padding:3px 8px;font-size:12.5px;gap:7px;border-radius:6px}.lp.real .lpr button span{font-size:14px;min-width:1.3em}
 .lp.real .lphear{margin-top:8px!important;font-size:12px!important;line-height:1.35}
-.lp.real .lv{margin:0;align-self:start;grid-template-columns:minmax(0,1fr);gap:10px;padding:12px 14px}.lp.real .lvcurve{height:150px}.lp.real .lvrows div{padding:3px 0}.lp.real .lvrows span{font-size:13.5px}.lp.real .lvrows b{font-size:16px}.lp.real .lvpics{height:330px}.lp.real .lpdeckb{margin-top:6px;padding:7px 12px}
-@media(min-width:1500px){.lp.real .lv{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lp.real .lvpics{height:400px}}
+.lp.real .lv{margin:0;align-self:start;grid-template-columns:minmax(0,1fr);gap:8px;padding:10px 12px}.lp.real .lvcurve{height:140px}.lp.real .lvrows div{padding:2px 0}.lp.real .lvrows span{font-size:13px}.lp.real .lvrows b{font-size:15px}.lp.real .lvpics{height:clamp(250px,calc(100svh - 600px),380px)}.lp.real .lpdeckb{margin-top:4px;padding:6px 12px}
 .lp.real .lpr button{flex-wrap:wrap}.lp.real .lpr button em{flex-basis:100%;padding-left:calc(1.3em + 7px);margin-top:-2px;font:400 8.5px Michroma,sans-serif;letter-spacing:.06em;color:#f59e0b;white-space:nowrap;font-style:normal}.lp.real .lpr button.byp{border-color:#6a6a70!important;background:#18181b!important;color:var(--soft)}.lp.real .lpr button.byp span{color:#5a1a14!important}.lp.real .lpr button.byp em{color:#e8e4da}
-@media(max-width:1179px){.lp.real .rig{grid-template-columns:clamp(130px,17vw,170px) minmax(0,1fr);grid-template-areas:"unit cdj" "unit pre" "lv lv";grid-template-rows:auto 1fr auto}.lp.real .cdj{max-width:260px}.lp.real .lpr{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:759px){.lp.real .rig{grid-template-columns:108px minmax(0,1fr);gap:10px;padding:10px}.lp.real .cdj{max-width:none}.lp.real .lpr{grid-template-columns:1fr}.lp.real .lpr button{min-height:36px}.lp.real .lphear{display:grid}}
+@media(max-width:1179px){.lp.real .rig{grid-template-columns:auto minmax(0,1fr);justify-content:stretch;grid-template-areas:"unit cdj" "unit pre" "lv lv";grid-template-rows:auto 1fr auto}#lpUnit{height:clamp(520px,calc(100svh - 190px),760px)}.lp.real .cdj{max-width:260px}.lp.real .lpr{grid-template-columns:repeat(2,minmax(0,1fr))}.lp.real .lvpics{height:330px}}
+@media(max-width:759px){.lp.real .rig{grid-template-columns:108px minmax(0,1fr);gap:10px;padding:10px}#lpUnit{width:100%;height:auto}.lp.real .cdj{max-width:none}.lp.real .lpr{grid-template-columns:1fr}.lp.real .lpr button{min-height:36px}.lp.real .lphear{display:grid}}
 </style>
 </head>
 <body>
