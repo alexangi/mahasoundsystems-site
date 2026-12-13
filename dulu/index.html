@@ -556,14 +556,14 @@ html[data-pl] .card.play>.kick,html[data-pl] .lpparts,html[data-pl] .lpnote:not(
 html[data-pl] .lp.real .lvr{display:none}html[data-pl] .lp.real .lv{grid-template-columns:1fr!important}
 html[data-pl] .lpacc{padding:7px 10px}html[data-pl] .lp.real .lpacc .lphear{margin:0!important;font-size:13px!important}
 .plt{display:none}
-html[data-pl="1"] .card.play .lp.real .rig{grid-template-columns:280px 300px 380px;grid-template-areas:"cdj pre lv"}
+html[data-pl="1"] .card.play .lp.real .rig{grid-template-columns:300px 330px 460px;grid-template-areas:"cdj pre lv";column-gap:26px}html[data-pl="1"] .lp.real .lpr button{min-height:38px;font-size:14px}html[data-pl="1"] .lp.real .lpr button span{font-size:15px}html[data-pl="1"] .lp.real .lvcurve{height:230px}html[data-pl="1"] .lp.real .lvrows span{font-size:14.5px}html[data-pl="1"] .lp.real .lvrows b{font-size:17px}html[data-pl="1"] .lp.real .lvrows div{padding:4px 0}
 html[data-pl="2"] .card.play .lp.real .rig{grid-template-columns:300px 330px;grid-template-areas:"cdj pre" "lv pre";row-gap:14px}html[data-pl="2"] .lp.real .lvcurve,html[data-pl="2"] .lp.real .lvcap{display:none}html[data-pl="2"] .lp.real .lv{grid-area:lv}
 html[data-pl="3"] .card.play .lp.real .rig{grid-template-columns:300px 520px;grid-template-areas:"pre pre" "cdj lv";row-gap:16px}html[data-pl="3"] .lp.real .lpr{flex-direction:row;flex-wrap:wrap;gap:6px}html[data-pl="3"] .lp.real .lpr button{flex:1 1 0;min-width:0;white-space:nowrap;flex-wrap:nowrap}html[data-pl="3"] .lp.real .lpr button em{display:none}html[data-pl="3"] .lpacc{order:9;flex-basis:100%;border:0;background:none;margin:2px 0 0;padding:0}html[data-pl="3"] .lp.real .lpr button[aria-pressed=true]{border-radius:6px}html[data-pl="3"] .lp.real .lvcurve{height:200px}
 html[data-pl="4"] .card.play .lp.real .rig{grid-template-columns:300px 330px;grid-template-areas:"cdj pre" "cdj lv"}html[data-pl="4"] .lp.real .lv{display:none}html[data-pl="4"] .lp.show .lv{display:grid}html[data-pl="4"] .card.play .lp.show .rig{grid-template-columns:300px 330px 380px;grid-template-areas:"cdj pre lv"}
 html[data-pl="4"] .plt{display:block;margin-top:10px;width:100%;padding:9px 12px;border:1px solid #3a3a40;border-radius:6px;background:#141416;color:var(--ink);font:400 11px Michroma,sans-serif;letter-spacing:.1em;text-align:left;cursor:pointer}html[data-pl="4"] .lp.show .plt{border-color:var(--led);color:var(--led)}
 html[data-pl="5"] .card.play .lp.real .rig{grid-template-columns:330px 560px;grid-template-areas:"cdj lv" "pre lv";row-gap:12px}html[data-pl="5"] .lp.real .lpr{display:grid;grid-template-columns:1fr 1fr}html[data-pl="5"] .lpacc{grid-column:1/-1;order:9;border-radius:6px;border-top:1px solid #f59e0b;margin:2px 0 0}html[data-pl="5"] .lp.real .lpr button[aria-pressed=true]{border-radius:6px}html[data-pl="5"] .lp.real .lvcurve{height:330px}html[data-pl="5"] .lp.real .lvrows span{font-size:15px}html[data-pl="5"] .lp.real .lvrows b{font-size:18px}
 </style>
-<script>(function(){var m=location.search.match(/[?&]pl=([1-5])/);if(m)document.documentElement.dataset.pl=m[1];})();</script>
+<script>(function(){var m=location.search.match(/[?&]pl=([1-5])/);document.documentElement.dataset.pl=m?m[1]:'1';})();</script>
 </head>
 <body>
 <nav class="gut" aria-label="Main">
