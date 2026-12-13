@@ -1,62 +1,63 @@
-/* DERU: three setups, one set of boxes (Alex 13 Dec). A carousel of three pictures that slide between each other:
-   1 one top on its sub (listening), 2 tops on poles above their subs (party), 3 subs coupled, tops on tripods (club).
-   Drawings: the site's own DERU top and sub (cut from deru/stack-pole.svg); positions in that drawing's units x3. */
+/* DERU: three setups, one set of boxes (Alex 13 Dec). Accordion: one setup open, the other two folded into
+   narrow strips with their names written vertically. Tap a strip (or swipe / arrow keys) to open it.
+   Drawings: the site's own DERU top and sub (cut from deru/stack-pole.svg); positions in that drawing's units x3.
+   ?acc=a|b|c picks the strip style while Alex chooses (a plain names, b picture sliver, c record spines). */
 (function () {
   const root = document.getElementById('setups'); if (!root) return;
   const SK = 0.2084, NS = 'http://www.w3.org/2000/svg';
   const TOP = { x: 1525, y: 26, w: 744, h: 720 }, SUB = { x: 1525, y: 1597, w: 970, h: 1274 };
   const POLE_X = 1897, CUP_Y = 1858, TOP_FOOT = 700, FLOOR = 2764;
   const SET = [
-    { k: 'Listening', t: 'Tops on their subs', d: 'Each top sits on its sub, at seated ear height, for a studio desk or a listening session.', u: [{ s: -560, top: 978 }, { s: 560, top: 978 }], vb: '400 -500 3200 3650' },
-    { k: 'Party', t: 'Tops on poles', d: 'Clear of the crowd’s heads, for bars and house parties.', u: [{ s: -600, top: 0, pole: 1 }, { s: 600, top: 0, pole: 1 }], vb: '400 -500 3200 3650' },
-    { k: 'Club', t: 'Subs coupled, tops on tripods', d: 'Side by side, the subs play as one for more bass from the same boxes. For a compact club.', u: [{ s: -250.5, ts: -850, top: -120, tri: 1 }, { s: 250.5, ts: 850, top: -120, tri: 1 }], vb: '150 -620 3700 3780' }
+    { k: 'Listening', t: 'Tops on their subs', d: 'Each top sits on its sub, at seated ear height. For a studio desk or a listening session.', u: [{ s: -560, top: 1193 }, { s: 560, top: 1193 }] },
+    { k: 'Party', t: 'Tops on poles', d: 'The tops clear the crowd’s heads. For bars and house parties.', u: [{ s: -600, top: 0, pole: 1 }, { s: 600, top: 0, pole: 1 }] },
+    { k: 'Club', t: 'Subs coupled, tops on tripods', d: 'Side by side, the subs play as one for more bass from the same boxes. For a compact club.', u: [{ s: -250.5, ts: -850, top: -120, tri: 1 }, { s: 250.5, ts: 850, top: -120, tri: 1 }] }
   ];
   const el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
   function picture(S) {
-    const svg = el('svg', { viewBox: S.vb, role: 'img', 'aria-label': 'DERU, ' + S.k.toLowerCase() + ': ' + S.t.toLowerCase() }), items = [];
+    const items = [], bb = [1e9, 1e9, -1e9, -1e9], grow = (x0, y0, x1, y1) => { bb[0] = Math.min(bb[0], x0); bb[1] = Math.min(bb[1], y0); bb[2] = Math.max(bb[2], x1); bb[3] = Math.max(bb[3], y1); };
     S.u.forEach(p => {
       const ts = p.ts === undefined ? p.s : p.ts, sy = p.s * SK, tyy = p.top + ts * SK, head = TOP_FOOT + tyy;
-      items.push([p.s, 0, el('image', { href: 'deru-sub.png', x: SUB.x + p.s, y: SUB.y + sy, width: SUB.w, height: SUB.h })]);
+      items.push([p.s, 0, el('image', { href: 'deru-sub.png', x: SUB.x + p.s, y: SUB.y + sy, width: SUB.w, height: SUB.h })]); grow(SUB.x + p.s, SUB.y + sy, SUB.x + p.s + SUB.w, SUB.y + sy + SUB.h);
       if (p.pole) items.push([p.s, 1, el('rect', { x: POLE_X - 27 + p.s, y: head, width: 54, height: CUP_Y + sy - head, rx: 6, fill: '#1f1e1c' })]);
-      if (p.tri) {      // tripod: mast to a wide three-leg base on the floor under the top
+      if (p.tri) {
         const mx = POLE_X + ts, fy = FLOOR + ts * SK, knee = fy - 520, g = el('g', { stroke: '#1f1e1c', 'stroke-width': 30, 'stroke-linecap': 'round', fill: 'none' });
         g.appendChild(el('line', { x1: mx, y1: head + 10, x2: mx, y2: knee }));
-        [[-420, 70], [430, 40], [40, -120]].forEach(f => g.appendChild(el('line', { x1: mx, y1: knee, x2: mx + f[0], y2: fy + f[1] })));
+        [[-420, 70], [430, 40], [40, -120]].forEach(f => { g.appendChild(el('line', { x1: mx, y1: knee, x2: mx + f[0], y2: fy + f[1] })); grow(mx + f[0], fy + f[1], mx + f[0], fy + f[1]); });
         g.appendChild(el('circle', { cx: mx, cy: knee, r: 26, fill: '#1f1e1c', stroke: 'none' }));
         items.push([ts, 1, g]);
       }
-      items.push([ts, 2, el('image', { href: 'deru-top.png', x: TOP.x + ts, y: TOP.y + tyy, width: TOP.w, height: TOP.h })]);
+      items.push([ts, 2, el('image', { href: 'deru-top.png', x: TOP.x + ts, y: TOP.y + tyy, width: TOP.w, height: TOP.h })]); grow(TOP.x + ts, TOP.y + tyy, TOP.x + ts + TOP.w, TOP.y + tyy + TOP.h);
     });
-    items.sort((a, b) => (a[1] === 2) - (b[1] === 2) || a[0] - b[0] || a[1] - b[1]).forEach(i => svg.appendChild(i[2]));
-    return svg;
+    items.sort((a, b) => (a[1] === 2) - (b[1] === 2) || a[0] - b[0] || a[1] - b[1]);
+    return { items, bb };
   }
-  const VB = '150 -330 3700 3490';
-  SET.forEach(S => S.vb = VB);
-  root.innerHTML = `<div class="ba" style="--a:31%;--b:63%">${SET.map((s, i) => `<div class="ba-l l${i}"><span class="ba-t">${s.k}</span></div>`).join('')}
-    <button class="ba-h ha" type="button" role="slider" aria-label="Divider between listening and party" aria-valuemin="0" aria-valuemax="100"></button>
-    <button class="ba-h hb" type="button" role="slider" aria-label="Divider between party and club" aria-valuemin="0" aria-valuemax="100"></button></div>
-  <div class="su-names">${SET.map((s, i) => `<button type="button" data-i="${i}"><b>${String(i + 1).padStart(2, '0')} · ${s.k}</b><span>${s.t}. ${s.d}</span></button>`).join('')}</div><p class="su-d" aria-live="polite"></p>`;
-  const ba = root.querySelector('.ba'), L = [...root.querySelectorAll('.ba-l')], H = [root.querySelector('.ha'), root.querySelector('.hb')], names = [...root.querySelectorAll('.su-names button')];
-  L.forEach((l, i) => l.insertBefore(picture(SET[i]), l.firstChild));
-  const FW = [57, 59, 69];   // width of each setup's drawing, % of the frame
-  let A = 31, B = 63, anim = 0;
-  function set(a, b) { A = Math.max(0, Math.min(100, a)); B = Math.max(A, Math.min(100, b)); ba.style.setProperty('--a', A + '%'); ba.style.setProperty('--b', B + '%');
-    H[0].setAttribute('aria-valuenow', Math.round(A)); H[1].setAttribute('aria-valuenow', Math.round(B));
-    const w = [A, B - A, 100 - B], k = w.indexOf(Math.max(...w)); names.forEach((n, i) => n.classList.toggle('on', i === k)); root.querySelector('.su-d').textContent = SET[k].t + '. ' + SET[k].d;
-    // one scale for all three (same box size everywhere), set by the tightest open strip
-    const sc = Math.max(.38, Math.min(1, ...w.map((v, i) => v > 6 ? v / FW[i] : 9)));
-    L.forEach((l, i) => { l.querySelector('.ba-t').style.opacity = w[i] > (innerWidth < 600 ? 24 : 12) ? 1 : 0;
-      const lo = [0, A, B][i], hi = [A, B, 100][i];
-      l.querySelector('svg').style.transform = `translateX(${(lo + hi) / 2 - 50}%) scale(${sc})`; }); }
-  function glide(a, b) { cancelAnimationFrame(anim); const a0 = A, b0 = B, t0 = performance.now(), ms = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 700;
-    const st = t => { const f = Math.min(1, (t - t0) / ms), e = f < .5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2; set(a0 + (a - a0) * e, b0 + (b - b0) * e); if (f < 1) anim = requestAnimationFrame(st); }; anim = requestAnimationFrame(st); }
-  H.forEach((h, j) => {
-    h.addEventListener('pointerdown', e => { h.setPointerCapture(e.pointerId); cancelAnimationFrame(anim); const r = ba.getBoundingClientRect();
-      const mv = ev => { const x = (ev.clientX - r.left) / r.width * 100; j ? set(A, Math.max(x, A)) : set(Math.min(x, B), B); };
-      const up = () => { h.removeEventListener('pointermove', mv); h.removeEventListener('pointerup', up); };
-      h.addEventListener('pointermove', mv); h.addEventListener('pointerup', up); e.preventDefault(); });
-    h.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 4 : e.key === 'ArrowLeft' ? -4 : 0; if (!d) return; j ? set(A, B + d) : set(A + d, B); e.preventDefault(); });
+  const P = SET.map(picture);
+  // one frame size for all three, so the boxes are the same size whichever setup is open
+  const FW = Math.max(...P.map(p => p.bb[2] - p.bb[0])) + 160, FH = Math.max(...P.map(p => p.bb[3] - p.bb[1])) + 120;
+  const style = (new URLSearchParams(location.search).get('acc') || 'c').toLowerCase();
+  root.innerHTML = `<div class="acc s${style}" role="tablist" aria-label="DERU setups">${SET.map((s, i) => `
+    <div class="acc-p" data-i="${i}">
+      <button class="acc-s" type="button" role="tab" aria-controls="acc${i}"><span class="acc-n">${String(i + 1).padStart(2, '0')}</span><span class="acc-k">${s.k}</span></button>
+      <div class="acc-b" id="acc${i}" role="tabpanel"></div>
+    </div>`).join('')}</div>
+    <p class="acc-cap"><b></b> <span></span></p>`;
+  const panels = [...root.querySelectorAll('.acc-p')], cap = root.querySelector('.acc-cap');
+  panels.forEach((p, i) => {
+    const b = P[i].bb, cx = (b[0] + b[2]) / 2, fy = b[3] + 60;
+    const svg = el('svg', { viewBox: `${cx - FW / 2} ${fy - FH} ${FW} ${FH}`, role: 'img', 'aria-label': 'DERU, ' + SET[i].k.toLowerCase() + ': ' + SET[i].t.toLowerCase(), preserveAspectRatio: 'xMidYMax meet' });
+    P[i].items.forEach(it => svg.appendChild(it[2]));
+    p.querySelector('.acc-b').appendChild(svg);
+    p.querySelector('.acc-s').addEventListener('click', () => open(i));
   });
-  names.forEach((n, i) => n.addEventListener('click', () => glide(...[[100, 100], [0, 100], [0, 0]][i])));
-  set(A, B);
+  let cur = -1;
+  function open(i) {
+    cur = (i + 3) % 3;
+    panels.forEach((p, j) => { p.classList.toggle('on', j === cur); p.querySelector('.acc-s').setAttribute('aria-selected', j === cur); p.querySelector('.acc-s').tabIndex = j === cur ? 0 : -1; });
+    cap.querySelector('b').textContent = SET[cur].k + ': ' + SET[cur].t + '.'; cap.querySelector('span').textContent = SET[cur].d;
+  }
+  root.querySelector('.acc').addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; open(cur + d); panels[cur].querySelector('.acc-s').focus(); e.preventDefault(); });
+  let x0 = null; const acc = root.querySelector('.acc');
+  acc.addEventListener('pointerdown', e => x0 = e.clientX);
+  acc.addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) open(cur + (dx < 0 ? 1 : -1)); });
+  open(0);
 })();
