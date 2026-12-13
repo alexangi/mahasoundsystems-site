@@ -7,9 +7,9 @@
   const TOP = { x: 1525, y: 26, w: 744, h: 720 }, SUB = { x: 1525, y: 1597, w: 970, h: 1274 };
   const POLE_X = 1897, CUP_Y = 1858, TOP_FOOT = 700, FLOOR = 2764;
   const SET = [
-    { k: 'Listening', t: 'Top on its sub', d: 'At seated ear height, for a studio desk or a listening session.', u: [{ s: 0, top: 978 }], vb: '400 -500 3200 3650' },
-    { k: 'Party', t: 'Tops on poles', d: 'Clear of the crowd’s heads, for bars and house parties.', u: [{ s: -700, top: 0, pole: 1 }, { s: 700, top: 0, pole: 1 }], vb: '400 -500 3200 3650' },
-    { k: 'Club', t: 'Subs coupled, tops on tripods', d: 'Side by side, the subs play as one for more bass from the same boxes. For a compact club.', u: [{ s: -250.5, ts: -1150, top: -120, tri: 1 }, { s: 250.5, ts: 1150, top: -120, tri: 1 }], vb: '150 -620 3700 3780' }
+    { k: 'Listening', t: 'Tops on their subs', d: 'Each top sits on its sub, at seated ear height, for a studio desk or a listening session.', u: [{ s: -560, top: 978 }, { s: 560, top: 978 }], vb: '400 -500 3200 3650' },
+    { k: 'Party', t: 'Tops on poles', d: 'Clear of the crowd’s heads, for bars and house parties.', u: [{ s: -600, top: 0, pole: 1 }, { s: 600, top: 0, pole: 1 }], vb: '400 -500 3200 3650' },
+    { k: 'Club', t: 'Subs coupled, tops on tripods', d: 'Side by side, the subs play as one for more bass from the same boxes. For a compact club.', u: [{ s: -250.5, ts: -850, top: -120, tri: 1 }, { s: 250.5, ts: 850, top: -120, tri: 1 }], vb: '150 -620 3700 3780' }
   ];
   const el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
   function picture(S) {
@@ -30,23 +30,24 @@
     items.sort((a, b) => (a[1] === 2) - (b[1] === 2) || a[0] - b[0] || a[1] - b[1]).forEach(i => svg.appendChild(i[2]));
     return svg;
   }
-  const VB = '150 -620 3700 3780';
+  const VB = '150 -330 3700 3490';
   SET.forEach(S => S.vb = VB);
-  root.innerHTML = `<div class="ba" style="--a:33.3%;--b:66.7%">${SET.map((s, i) => `<div class="ba-l l${i}"><span class="ba-t">${s.k}</span></div>`).join('')}
+  root.innerHTML = `<div class="ba" style="--a:31%;--b:63%">${SET.map((s, i) => `<div class="ba-l l${i}"><span class="ba-t">${s.k}</span></div>`).join('')}
     <button class="ba-h ha" type="button" role="slider" aria-label="Divider between listening and party" aria-valuemin="0" aria-valuemax="100"></button>
     <button class="ba-h hb" type="button" role="slider" aria-label="Divider between party and club" aria-valuemin="0" aria-valuemax="100"></button></div>
   <div class="su-names">${SET.map((s, i) => `<button type="button" data-i="${i}"><b>${String(i + 1).padStart(2, '0')} · ${s.k}</b><span>${s.t}. ${s.d}</span></button>`).join('')}</div><p class="su-d" aria-live="polite"></p>`;
   const ba = root.querySelector('.ba'), L = [...root.querySelectorAll('.ba-l')], H = [root.querySelector('.ha'), root.querySelector('.hb')], names = [...root.querySelectorAll('.su-names button')];
   L.forEach((l, i) => l.insertBefore(picture(SET[i]), l.firstChild));
-  const FW = [34, 72, 92];   // width of each setup's drawing, % of the frame
-  let A = 33.3, B = 66.7, anim = 0;
+  const FW = [57, 59, 69];   // width of each setup's drawing, % of the frame
+  let A = 31, B = 63, anim = 0;
   function set(a, b) { A = Math.max(0, Math.min(100, a)); B = Math.max(A, Math.min(100, b)); ba.style.setProperty('--a', A + '%'); ba.style.setProperty('--b', B + '%');
     H[0].setAttribute('aria-valuenow', Math.round(A)); H[1].setAttribute('aria-valuenow', Math.round(B));
     const w = [A, B - A, 100 - B], k = w.indexOf(Math.max(...w)); names.forEach((n, i) => n.classList.toggle('on', i === k)); root.querySelector('.su-d').textContent = SET[k].t + '. ' + SET[k].d;
+    // one scale for all three (same box size everywhere), set by the tightest open strip
+    const sc = Math.max(.38, Math.min(1, ...w.map((v, i) => v > 6 ? v / FW[i] : 9)));
     L.forEach((l, i) => { l.querySelector('.ba-t').style.opacity = w[i] > (innerWidth < 600 ? 24 : 12) ? 1 : 0;
-      // each picture follows its own strip: centred in it, shrunk to fit when the strip is narrow
-      const lo = [0, A, B][i], hi = [A, B, 100][i], k = Math.max(.4, Math.min(1, (hi - lo) / FW[i]));
-      l.querySelector('svg').style.transform = `translateX(${(lo + hi) / 2 - 50}%) scale(${k})`; }); }
+      const lo = [0, A, B][i], hi = [A, B, 100][i];
+      l.querySelector('svg').style.transform = `translateX(${(lo + hi) / 2 - 50}%) scale(${sc})`; }); }
   function glide(a, b) { cancelAnimationFrame(anim); const a0 = A, b0 = B, t0 = performance.now(), ms = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 700;
     const st = t => { const f = Math.min(1, (t - t0) / ms), e = f < .5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2; set(a0 + (a - a0) * e, b0 + (b - b0) * e); if (f < 1) anim = requestAnimationFrame(st); }; anim = requestAnimationFrame(st); }
   H.forEach((h, j) => {
