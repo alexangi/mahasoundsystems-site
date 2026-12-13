@@ -53,7 +53,7 @@ function build(svg,items){
   items.forEach(k=>{const [W,D]=SIZE[k], y=Dmax-D;
     if(k==='dulu') units.push([x,y]);
     else out.push(k==='cdj'?cdj(x,y,0):k==='cdjx'?cdj(x,y,1):k==='a9'?a9(x,y):k==='v10'?v10(x,y):xone(x,y));
-    out.push(k==='dulu'?`<image href="/dulu-one.png" x="${x+W/2-30}" y="${Dmax+24}" width="60" height="14.6"/>`:`<text x="${x+W/2}" y="${Dmax+44}" stroke="none" fill="#86817a">${NAME[k]}</text>`);
+    out.push(k==='dulu'?`<image href="/dulu-word.png" x="${x+W/2-27}" y="${Dmax+12}" width="54" height="47"/>`:`<text x="${x+W/2}" y="${Dmax+44}" stroke="none" fill="#86817a">${NAME[k]}</text>`);
     x+=W+G+(k==='dulu'?14:0);});  // the strip's drawn side adds 14, so both gaps look equal
   x-=G;
   svg.setAttribute('preserveAspectRatio','xMidYMax meet');
