@@ -74,7 +74,7 @@ input[type=email]:focus{outline:none;border-color:var(--birch)}
   <p class="lead">Everything a vinyl deck into a valve amp does to your music, in one box for the digital booth. The box is still being built. <b>The plugin is ready, for 20 DJs first.</b></p>
 
   <div class="deck idle" id="deck">
-    <button class="valve" id="valve" aria-label="Play and switch DULU on or off"><img src="/dulu/box-face-hot.jpg" alt="The DULU valve, design preview"></button>
+    <button class="valve" id="valve" aria-label="Play and switch DULU on or off"><img src="valve.jpg" alt="The DULU valve, design preview"></button>
     <div class="ctl">
       <b>Tap the valve.</b>
       <p>Same track, same loudness. One side is the file, the other is DULU.</p>
@@ -98,7 +98,7 @@ input[type=email]:focus{outline:none;border-color:var(--birch)}
 </main>
 <script>
 (function () {
-  var DIR = '/dulu/audio/jens-east/', ON = DIR + '03-80s-punch-on.mp3', OFF = DIR + 'off.mp3';
+  var ON = 'on.mp3', OFF = 'off.mp3';
   var deck = document.getElementById('deck'), bOn = document.getElementById('on'), bOff = document.getElementById('off');
   var ctx, gOn, gOff, started = false, loading = false, wantOn = true;
   function set(on) {
