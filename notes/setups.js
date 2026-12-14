@@ -8,9 +8,9 @@
   const TOP = { x: 1525, y: 26, w: 744, h: 720 }, SUB = { x: 1525, y: 1597, w: 970, h: 1274 };
   const POLE_X = 1897, CUP_Y = 1858, TOP_FOOT = 700, FLOOR = 2764;
   const SET = [
-    { k: 'Listening', t: 'Tops on their subs', d: 'Seated ear height, for a desk or a listening session.', u: [{ s: -560, top: 1193 }, { s: 560, top: 1193 }] },
-    { k: 'Party', t: 'Tops on poles', d: 'Above the crowd, for bars and house parties.', u: [{ s: -600, top: 0, pole: 1 }, { s: 600, top: 0, pole: 1 }] },
-    { k: 'Club', t: 'Subs coupled, tops on tripods', d: 'More bass, for a compact club.', u: [{ s: -250.5, ts: -850, top: -330, tri: 1, tilt: 10 }, { s: 250.5, ts: 850, top: -330, tri: 1, tilt: 10 }] }
+    { k: 'Monitoring/Listening', t: 'Tops on their subs', d: 'Ear height, for a desk or a listening session.', u: [{ s: -560, top: 1193 }, { s: 560, top: 1193 }] },
+    { k: 'Intimate party', t: 'Tops on poles', d: 'Above the crowd, for bars and house parties.', u: [{ s: -600, top: 0, pole: 1 }, { s: 600, top: 0, pole: 1 }] },
+    { k: 'Compact club', t: 'Subs coupled, tops on tripods', d: 'The most bass, for a full dance floor.', u: [{ s: -250.5, ts: -1150, top: -330, tri: 1, tilt: 10 }, { s: 250.5, ts: 1150, top: -330, tri: 1, tilt: 10 }] }
   ];
   const el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
   function picture(S) {
@@ -27,7 +27,7 @@
         items.push([ts, 1, g]);
       }
       { const im = el('image', { href: '/notes/deru-top.png', x: TOP.x + ts, y: TOP.y + tyy, width: TOP.w, height: TOP.h });
-        if (p.tilt) { const g2 = el('g', { transform: `rotate(${-p.tilt} ${POLE_X + ts} ${head})` }); g2.appendChild(im); items.push([ts, 2, g2]); } else items.push([ts, 2, im]); } grow(TOP.x + ts, TOP.y + tyy, TOP.x + ts + TOP.w, TOP.y + tyy + TOP.h);
+        if (p.tilt) { const px = POLE_X + ts, t = Math.tan(p.tilt * Math.PI / 180), c = Math.cos(p.tilt * Math.PI / 180); const g2 = el('g', { transform: `translate(${px} ${head}) matrix(1 0 ${(-t * .55).toFixed(4)} ${c.toFixed(4)} 0 0) translate(${-px} ${-head})` }); g2.appendChild(im); items.push([ts, 2, g2]); } else items.push([ts, 2, im]); } grow(TOP.x + ts, TOP.y + tyy, TOP.x + ts + TOP.w, TOP.y + tyy + TOP.h);
     });
     items.sort((a, b) => (a[1] === 2) - (b[1] === 2) || a[0] - b[0] || a[1] - b[1]);
     return { items, bb };
