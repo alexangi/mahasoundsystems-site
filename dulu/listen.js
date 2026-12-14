@@ -4,14 +4,14 @@
 // the same way the app's LIVE page measures it (src/live.h): nothing is drawn from stored numbers.
 (function () {
   var P = [
-    { n: '01', f: '01-gentle-warm', name: 'Dancing shoes', era: 1, worn: 0, dyn: 1.0, hv: 0, sn: 0, warm: 200, hot: 0, vk: 0.1837, hear: 'A light warming for any track. Put it on and leave it on.' },
-    { n: '02', f: '02-club-classic', name: 'Smiley', era: 2, worn: 0, dyn: 2.5, hv: 1, sn: 0, warm: 200, hot: 0, vk: 0.2104, hear: 'Clearly vinyl: a solid centre, a softer top, kicks with weight.' },
-    { n: '03', f: '03-80s-punch', name: 'Bump', era: 2, worn: 0, dyn: 2.7, hv: 1, sn: 1, warm: 200, hot: 0, vk: 0.2041, hear: 'Both punch buttons: every kick lands harder and sharper.' },
-    { n: '04', f: '04-dusty-70s', name: 'Disco biscuit', era: 3, worn: 0, dyn: 2.0, hv: 1, sn: 1, warm: 300, hot: 0, vk: 0.2953, hear: 'The oldest needle: narrow, soft and dusty, and still punching.' },
-    { n: '05', f: '05-vinyl-warm-up', name: 'Loved up', era: 1, worn: 0, dyn: 3.5, hv: 0, sn: 0, warm: 400, hot: 0, vk: 0.3954, hear: 'A soft record wrapped in a thick valve. For openings and slow builds.' },
-    { n: '06', f: '06-loud-master', name: 'Sorted', era: 0, worn: 0, dyn: 4.5, hv: 1, sn: 0, warm: 0, hot: 0, vk: 0, hear: 'No colour, only lift: kicks come back on loud, flat masters.' },
-    { n: '07', f: '07-pure-valve', name: 'Rush', era: 0, worn: 0, dyn: 0, hv: 0, sn: 0, warm: 500, hot: 1, vk: 0.5073, hear: 'Effect, not a warming: the valve pushed into distortion. In for the breakdown, out for the drop.' },
-    { n: '08', f: '08-afters', name: 'Afters', era: 3, worn: 1, dyn: 1.0, hv: 0, sn: 0, warm: 400, hot: 1, vk: 0.4, hear: 'Effect, not a warming: a worn 70s needle into a hot valve. For the last record, not the whole set.' }
+    { n: '01', f: '01-gentle-warm', name: 'Dancing shoes', era: 1, worn: 0, dyn: 1.0, hv: 0, sn: 0, warm: 200, hot: 0, vk: 0.1837, pts: ["A touch of record, still bright.", "The lightest needle, a small lift, a little valve.", "Leave it on all night."], hear: 'A light warming for any track. Put it on and leave it on.' },
+    { n: '02', f: '02-club-classic', name: 'Smiley', era: 2, worn: 0, dyn: 2.5, hv: 1, sn: 0, warm: 200, hot: 0, vk: 0.2104, pts: ["Pressed, solid in the middle.", "Softer top, kicks held longer.", "House and disco that sound too clean."], hear: 'Clearly vinyl: a solid centre, a softer top, kicks with weight.' },
+    { n: '03', f: '03-80s-punch', name: 'Bump', era: 2, worn: 0, dyn: 2.7, hv: 1, sn: 1, warm: 200, hot: 0, vk: 0.2041, pts: ["Kicks land harder and sharper.", "Both punch buttons on: weight plus snap.", "Tracks that lack hit next to loud ones."], hear: 'Both punch buttons: every kick lands harder and sharper.' },
+    { n: '04', f: '04-dusty-70s', name: 'Disco biscuit', era: 3, worn: 0, dyn: 2.0, hv: 1, sn: 1, warm: 300, hot: 0, vk: 0.2953, pts: ["Vintage, narrow, still punching.", "The oldest needle, plus more valve.", "Funk, breaks, edits, rare grooves."], hear: 'The oldest needle: narrow, soft and vintage, and still punching.' },
+    { n: '05', f: '05-vinyl-warm-up', name: 'Loved up', era: 1, worn: 0, dyn: 3.5, hv: 0, sn: 0, warm: 400, hot: 0, vk: 0.3954, pts: ["Soft and wrapped in valve.", "A light needle with a lot of valve.", "Openings, deep house, slow builds."], hear: 'A soft record wrapped in a thick valve. For openings and slow builds.' },
+    { n: '06', f: '06-loud-master', name: 'Sorted', era: 0, worn: 0, dyn: 4.5, hv: 1, sn: 0, warm: 0, hot: 0, vk: 0, pts: ["Loud masters breathe again.", "No colour, only the biggest lift.", "Peak-time techno that feels flat."], hear: 'No colour, only lift: kicks come back on loud, flat masters.' },
+    { n: '07', f: '07-pure-valve', name: 'Rush', era: 0, worn: 0, dyn: 0, hv: 0, sn: 0, warm: 500, hot: 1, vk: 0.5073, pts: ["The valve pushed into distortion.", "Full valve, run hot.", "In for the breakdown, out for the drop."], hear: 'Effect, not a warming: the valve pushed into distortion. In for the breakdown, out for the drop.' },
+    { n: '08', f: '08-afters', name: 'Afters', era: 3, worn: 1, dyn: 1.0, hv: 0, sn: 0, warm: 400, hot: 1, vk: 0.4, pts: ["A dusty old record into a hot valve.", "Worn 70s needle, valve run hot.", "The last record at sunrise."], hear: 'Effect, not a warming: a worn 70s needle into a hot valve. For the last record, not the whole set.' }
   ];
   // the tracks on the deck: a page can bring its own (window.DULU_TRACKS); each has its renders in dir: NN-slug-on/off/valve.mp3, vk = valve layer scale per preset
   // rights-cleared tracks only (CC BY / CC0 from Free Music Archive, licence pages checked 13 Dec 2026); 8-bar excerpts, off.mp3 = the original, one per track
@@ -323,7 +323,7 @@
   }
   // ---------- presets row ----------
   var chips = box.querySelectorAll('.lpr button');
-  function chipState() { for (var k = 0; k < chips.length; k++) { chips[k].setAttribute('aria-pressed', k === cur ? 'true' : 'false'); chips[k].classList.toggle('sel', k === sel && sel !== cur); chips[k].classList.toggle('byp', k === cur && !dulu); var em = chips[k].querySelector('em'); if (em) em.textContent = k === cur ? (dulu ? 'ON · tap for bypass' : 'BYPASS · tap for DULU') : ''; } $('lpHear').textContent = P[cur].hear; if (acc && chips[cur] && acc.previousElementSibling !== chips[cur]) chips[cur].after(acc); $('lpPName').textContent = P[sel].name + (sel !== cur ? '  ·  press OK' : ''); }
+  function chipState() { for (var k = 0; k < chips.length; k++) { chips[k].setAttribute('aria-pressed', k === cur ? 'true' : 'false'); chips[k].classList.toggle('sel', k === sel && sel !== cur); chips[k].classList.toggle('byp', k === cur && !dulu); var em = chips[k].querySelector('em'); if (em) em.textContent = k === cur ? (dulu ? 'ON · tap for bypass' : 'BYPASS · tap for DULU') : ''; } (function (e, p) { if (!p.pts) { e.textContent = p.hear; return; } e.innerHTML = '<ul class="lpts">' + ['Feel', 'Why', 'Set'].map(function (l, q) { return '<li><b>' + l + '</b>' + p.pts[q] + '</li>'; }).join('') + '</ul>'; })($('lpHear'), P[cur]); if (acc && chips[cur] && acc.previousElementSibling !== chips[cur]) chips[cur].after(acc); $('lpPName').textContent = P[sel].name + (sel !== cur ? '  ·  press OK' : ''); }
 
   // ---------- audio ----------
   function decode(b) { return new Promise(function (res, rej) { var q = ctx.decodeAudioData(b, res, rej); if (q && q.then) q.then(res, rej); }); }
@@ -369,6 +369,7 @@
     $('lpTitle').textContent = TRACK.title; $('lpBpm').textContent = TRACK.bpm.toFixed(1); $('lpTn').textContent = (tr < 9 ? '0' : '') + (tr + 1);
     var a = $('lpArtist'); if (a) a.textContent = TRACK.artist || '';
     var c = $('lpCred'); if (c) c.innerHTML = TRACK.credit ? 'Track ' + (tr + 1) + ': ' + TRACK.credit : '';
+    var pl = document.querySelector('.lppl'); if (pl) [].forEach.call(pl.children, function (li, k) { li.classList.toggle('on', k === tr); var b = li.firstChild; if (b) b.setAttribute('aria-current', k === tr ? 'true' : 'false'); });
   }
   function offUrl(T, i) { return T.dir + (T.off || P[i].f + '-off.mp3'); }
   function setTrack(d) { tr = (tr + d + TRACKS.length) % TRACKS.length; TRACK = TRACKS[tr]; wave = null; Lv.primed = false;
@@ -414,6 +415,13 @@
   for (var h = 0; h < hear.length; h++) (function (b) { b.addEventListener('click', function () { var i = +b.getAttribute('data-p'); cur = sel = i; start(i, playing ? pos() : pausedAt); box.scrollIntoView({ behavior: 'smooth', block: 'center' }); }); })(hear[h]);
   document.addEventListener('visibilitychange', function () { if (document.hidden && playing) pause(); });
   if (window.ResizeObserver) new ResizeObserver(function () { if (!raf) tick(performance.now()); }).observe(box);
+  // playlist under the deck, so changing track is obvious (Alex 14 Dec)
+  (function () { var cdj = document.querySelector('.lp .cdj'); if (!cdj || TRACKS.length < 2 || document.querySelector('.lppl')) return;
+    var ol = document.createElement('ol'); ol.className = 'lppl'; ol.setAttribute('aria-label', 'Tracks');
+    TRACKS.forEach(function (T, k) { var li = document.createElement('li'), bt = document.createElement('button'); bt.type = 'button';
+      var parts = T.title.split(' \u00b7 '); bt.innerHTML = '<i>' + (k < 9 ? '0' : '') + (k + 1) + '</i><span><b>' + parts[0] + '</b>' + (parts[1] ? ' \u00b7 ' + parts[1] : '') + '</span><em>' + Math.round(T.bpm) + '</em>';
+      bt.addEventListener('click', function () { if (k !== tr) setTrack(k - tr); }); li.appendChild(bt); ol.appendChild(li); });
+    cdj.appendChild(ol); })();
   showTrack();
   $('lpTp').addEventListener('click', function () { setTrack(-1); }); $('lpTnx').addEventListener('click', function () { setTrack(1); });
   if (TRACKS.length < 2) box.classList.add('one');
