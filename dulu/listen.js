@@ -369,6 +369,7 @@
     $('lpTitle').textContent = TRACK.title; $('lpBpm').textContent = TRACK.bpm.toFixed(1); $('lpTn').textContent = (tr < 9 ? '0' : '') + (tr + 1);
     var a = $('lpArtist'); if (a) a.textContent = TRACK.artist || '';
     var c = $('lpCred'); if (c) c.innerHTML = TRACK.credit ? 'Track ' + (tr + 1) + ': ' + TRACK.credit : '';
+    var pl = document.querySelector('.lppl'); if (pl) [].forEach.call(pl.children, function (li, k) { li.classList.toggle('on', k === tr); var b = li.firstChild; if (b) b.setAttribute('aria-current', k === tr ? 'true' : 'false'); });
   }
   function offUrl(T, i) { return T.dir + (T.off || P[i].f + '-off.mp3'); }
   function setTrack(d) { tr = (tr + d + TRACKS.length) % TRACKS.length; TRACK = TRACKS[tr]; wave = null; Lv.primed = false;
@@ -414,6 +415,13 @@
   for (var h = 0; h < hear.length; h++) (function (b) { b.addEventListener('click', function () { var i = +b.getAttribute('data-p'); cur = sel = i; start(i, playing ? pos() : pausedAt); box.scrollIntoView({ behavior: 'smooth', block: 'center' }); }); })(hear[h]);
   document.addEventListener('visibilitychange', function () { if (document.hidden && playing) pause(); });
   if (window.ResizeObserver) new ResizeObserver(function () { if (!raf) tick(performance.now()); }).observe(box);
+  // playlist under the deck, so changing track is obvious (Alex 14 Dec)
+  (function () { var cdj = document.querySelector('.lp .cdj'); if (!cdj || TRACKS.length < 2 || document.querySelector('.lppl')) return;
+    var ol = document.createElement('ol'); ol.className = 'lppl'; ol.setAttribute('aria-label', 'Tracks');
+    TRACKS.forEach(function (T, k) { var li = document.createElement('li'), bt = document.createElement('button'); bt.type = 'button';
+      var parts = T.title.split(' \u00b7 '); bt.innerHTML = '<i>' + (k < 9 ? '0' : '') + (k + 1) + '</i><span><b>' + parts[0] + '</b>' + (parts[1] ? ' \u00b7 ' + parts[1] : '') + '</span><em>' + Math.round(T.bpm) + '</em>';
+      bt.addEventListener('click', function () { if (k !== tr) setTrack(k - tr); }); li.appendChild(bt); ol.appendChild(li); });
+    cdj.appendChild(ol); })();
   showTrack();
   $('lpTp').addEventListener('click', function () { setTrack(-1); }); $('lpTnx').addEventListener('click', function () { setTrack(1); });
   if (TRACKS.length < 2) box.classList.add('one');
