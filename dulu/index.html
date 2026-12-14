@@ -6,7 +6,7 @@
 <title>DULU · Free vinyl and valve warmth plugin for DJs · MAHA Soundsystems</title>
 <link rel="canonical" href="https://mahasoundsystems.com/dulu/">
 <meta name="claude:search" content="Project page for DULU by MAHA Soundsystems, an analogue strip with vinyl cartridge colour, peak lift and the warmth of a valve per deck that sits between two digital DJ decks and the mixer. The whole 425 mm unit stands upright and stays pinned on screen while the page scrolls; each feature lights up its section of the unit with a callout beside it, knobs turn and lights come on. Then three line drawings of the cartridges each era is voiced after, and an email sign-up for the free plugin. Dark studio look with birch bands.">
-<meta name="description" content="DULU: analogue soul for the digital booth. The needle, the cut, the valve, between two CDJs and the mixer. Free plugin now. A MAHA Soundsystems project, Singapore.">
+<meta name="description" content="DULU: analogue soul for the digital booth. A needle model, a kick lift and a valve per deck, between two CDJs and the mixer. Free plugin now. A MAHA Soundsystems project, Singapore.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Michroma&display=swap" rel="stylesheet">
@@ -42,7 +42,7 @@ nav .links a:hover,nav .links a[aria-current]{opacity:1;text-decoration:underlin
 
 /* ---------- the tour ---------- */
 .tour{position:relative;height:calc(var(--n) * 72svh + 100svh)}
-.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(42% 60% at var(--glow,30%) 56%,#202024 0%,#141416 45%,#0c0c0d 100%)}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#0e0e0f}
 .ubox{position:absolute;top:66px}
 .ubox svg{display:block;width:100%;height:100%;overflow:visible}
 .glow{opacity:0;transition:opacity .45s}
@@ -54,7 +54,7 @@ nav .links a:hover,nav .links a[aria-current]{opacity:1;text-decoration:underlin
 @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:.15}}
 #uDim{transition:opacity .5s}
 #uHoleR{transition:transform .7s cubic-bezier(.3,.7,.2,1)}
-.ring{stroke-opacity:.95;animation:ring 1.6s ease-in-out infinite}
+.ring{stroke-opacity:.95;animation:none}
 @keyframes ring{50%{stroke-opacity:.35}}
 .heat,.spill{transition:opacity .8s}
 #lead{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
@@ -77,7 +77,7 @@ nav .links a:hover,nav .links a[aria-current]{opacity:1;text-decoration:underlin
 .card .now .say{display:block;color:var(--soft);font-size:14px;margin-top:2px}
 .card .pts{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:7px}.card .pts li{color:var(--soft);display:grid;grid-template-columns:7em 1fr;gap:12px;line-height:1.4}.card .pts b{color:var(--ink);font-weight:700}
 @media(max-width:899px){.card .pts li{font-size:14px;grid-template-columns:1fr;gap:0}.card .pts{gap:5px}}
-.card .scrollhint{display:inline-flex;align-items:center;gap:10px;font:400 12px Michroma,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--birch);text-decoration:none;margin-top:26px;opacity:.85}.card .scrollhint span{display:inline-block;color:var(--led);font-size:16px;animation:bob 1.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(5px)}}
+.card .scrollhint{display:inline-flex;align-items:center;gap:10px;font:400 12px Michroma,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--birch);text-decoration:none;margin-top:26px;opacity:.85}.card .scrollhint span{display:inline-block;color:var(--led);font-size:16px;animation:none}@keyframes bob{50%{transform:translateY(5px)}}
 .card .scrollhint.only{width:48px;height:48px;justify-content:center;border:1.5px solid #3a3a40;border-radius:50%;margin-top:30px;opacity:1}.card .scrollhint.only span{font-size:20px}.card .scrollhint.only:hover{border-color:var(--led)}
 .card .hlogo{display:block;height:clamp(70px,8vw,120px);width:auto;margin:0 0 22px}
 .ubox{transform-origin:0 0;transition:transform .9s cubic-bezier(.45,0,.2,1)}
@@ -197,7 +197,7 @@ nav .links a:hover,nav .links a[aria-current]{opacity:1;text-decoration:underlin
 .road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:12px;border-top:1px solid var(--line)}
 .road div{padding:16px 16px 0 0;position:relative}
 .road div::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:#444}
-.road div.now::before{background:var(--led);box-shadow:0 0 12px var(--led)}
+.road div.now::before{background:var(--led);box-shadow:none}
 .road b{display:block;font-stretch:112%}
 .road span{font-size:15px;color:var(--soft)}
 .note{font-size:15px;color:var(--dim);margin-top:22px}
@@ -271,7 +271,7 @@ footer p{margin:0;max-width:52em}
 .lpdeck{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;color:var(--ink);cursor:pointer;padding:0;font:400 11px Michroma,sans-serif;letter-spacing:.14em}
 .lpdeck i{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 50% 42%,#3a3a3f,#1b1b1e 70%);box-shadow:inset 0 -3px 0 #0006,0 0 0 2px #2e2e33;position:relative;transition:transform .08s}
 .lpdeck i:after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#3b2612;transition:background .12s,box-shadow .12s}
-.lpdeck.on i:after{background:var(--led);box-shadow:0 0 14px 3px #ff8a1099}
+.lpdeck.on i:after{background:var(--led);box-shadow:none}
 .lpdeck:active i{transform:scale(.94)}
 .lpdeck b{font:inherit;color:var(--dim);font-size:10px;letter-spacing:.1em;min-width:8.5em;text-align:center}.lpdeck.on b{color:var(--led)}
 .lptrack{height:3px;background:#26262a;border-radius:2px;margin:20px 0 0;overflow:hidden}.lptrack i{display:block;height:100%;background:var(--led);transform-origin:0 50%;transform:scaleX(0)}
@@ -351,7 +351,7 @@ footer p{margin:0;max-width:52em}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MAHA Soundsystems">
 <meta property="og:title" content="DULU · Analogue soul for the digital booth · MAHA Soundsystems">
-<meta property="og:description" content="DULU: analogue soul for the digital booth. The needle, the cut, the valve, between two CDJs and the mixer. Free plugin now. A MAHA Soundsystems project, Singapore.">
+<meta property="og:description" content="DULU: analogue soul for the digital booth. A needle model, a kick lift and a valve per deck, between two CDJs and the mixer. Free plugin now. A MAHA Soundsystems project, Singapore.">
 <meta property="og:url" content="https://mahasoundsystems.com/dulu/">
 <meta property="og:image" content="https://mahasoundsystems.com/og-dulu.jpg">
 <meta property="og:image:width" content="1200">
@@ -362,10 +362,10 @@ footer p{margin:0;max-width:52em}
 <style>/* R1: Hear it only when the player is on the page */.ex .hear{display:none!important}html.audio .ex .hear{display:inline-flex!important}</style>
 <script>document.addEventListener("DOMContentLoaded",function(){if(document.querySelector('script[src="listen.js?v=18"]'))document.documentElement.classList.add("audio")})</script>
 <style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.card .skip{display:inline-block;margin:18px 0 0 18px;font:400 11px Michroma,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);text-decoration:none;vertical-align:middle;padding:14px 0}.card .skip:hover{color:var(--led)}
-.chap{position:sticky;top:60px;z-index:15;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:10px;padding-bottom:10px;background:rgba(12,12,13,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}.chap::-webkit-scrollbar{display:none}.chap a{flex:none;min-height:36px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid #34343a;border-radius:999px;font:400 10.5px Michroma,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);text-decoration:none}.chap a.on{border-color:var(--led);color:var(--led)}.band{scroll-margin-top:42px}#get{scroll-margin-top:118px}@media(max-width:899px){.band{scroll-margin-top:90px}}</style>
+.chap{position:sticky;top:60px;z-index:15;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:10px;padding-bottom:10px;background:rgba(12,12,13,.94);backdrop-filter:none;border-bottom:1px solid var(--line)}.chap::-webkit-scrollbar{display:none}.chap a{flex:none;min-height:36px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid #34343a;border-radius:999px;font:400 10.5px Michroma,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);text-decoration:none}.chap a.on{border-color:var(--led);color:var(--led)}.band{scroll-margin-top:42px}#get{scroll-margin-top:118px}@media(max-width:899px){.band{scroll-margin-top:90px}}</style>
 <style>/* R10 footer */nav .links .nn{display:inline-block;line-height:1}nav .links .nn small{display:block;font-size:9px;opacity:.6;letter-spacing:.06em;margin-top:4px;text-transform:uppercase;white-space:nowrap}nav .links{align-items:flex-start!important}nav .links a{line-height:1!important}nav .links a[aria-current]{text-decoration:none!important;opacity:1!important}nav .links a[aria-current] .nn{color:#ff9a2e}nav .links a:last-child{margin-left:6px}@media(max-width:380px){nav img{width:76px!important}nav .links{gap:8px!important;font-size:12px!important}}nav .links .nn{display:block;letter-spacing:.04em;line-height:1}@media(max-width:600px){nav{flex-wrap:nowrap!important}nav .links{gap:10px!important;font-size:12.5px!important}nav .links .nn small{white-space:normal;width:10.5em;font-size:7.5px;line-height:1.3;margin-top:3px}}footer>p:not(.fl){font-size:12px;line-height:1.6;opacity:.85}footer .fl{display:flex;flex-wrap:wrap;gap:0 16px;margin:8px 0 0}footer .fl a{white-space:nowrap}@media(max-width:600px){footer .fl{gap:0 12px;font-size:14px}}</style>
 <style>/* tour rail: dots + arrows (9 Dec) */
-.rail{position:absolute;right:18px;top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 0;background:rgba(12,12,13,.72);border:1px solid #2b2b2e;border-radius:999px;backdrop-filter:blur(6px)}
+.rail{position:absolute;right:18px;top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 0;background:#0c0c0d;border:1px solid #2b2b2e;border-radius:999px;backdrop-filter:none}
 .rail .dots{position:static;transform:none;display:flex;flex-direction:column;gap:0}
 .rail .dots button{width:30px;height:24px;border:0;border-radius:0;background:radial-gradient(circle,transparent 0 3.6px,#6c6a66 4px 5px,transparent 5.5px)}
 .rail .dots button.on{background:radial-gradient(circle,var(--led) 0 5px,transparent 5.5px)}
@@ -450,7 +450,7 @@ footer p{margin:0;max-width:52em}
 <style>/* hero scroll cue, more obvious (Alex 10 Dec) */
 .card .scrollhint.only{position:relative;width:64px;height:64px;border:1.5px solid var(--led);margin-top:34px;overflow:visible}
 .card .scrollhint.only span{font-size:26px}
-.card .scrollhint.only::after{content:"";position:absolute;inset:-1.5px;border-radius:50%;border:1.5px solid var(--led);animation:cuePulse 2s ease-out infinite;pointer-events:none}
+.card .scrollhint.only::after{content:"";position:absolute;inset:-1.5px;border-radius:50%;border:1.5px solid var(--led);display:none;pointer-events:none}
 .card .scrollhint.only em{position:absolute;left:80px;top:50%;transform:translateY(-50%);font:400 12px Michroma,sans-serif;font-style:normal;letter-spacing:.16em;color:var(--birch);white-space:nowrap}
 @keyframes cuePulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.55);opacity:0}}
 @media(prefers-reduced-motion:reduce){.card .scrollhint.only::after{animation:none}}
@@ -488,9 +488,9 @@ footer p{margin:0;max-width:52em}
 .cbtns{display:flex;flex-direction:column;gap:14px;align-items:center}
 .cb{width:58px;height:58px;border-radius:50%;border:0;background:radial-gradient(circle at 50% 40%,#3a3a3f,#1c1c1f 70%);color:#ddd;font:400 10px Michroma,sans-serif;letter-spacing:.08em;cursor:pointer;box-shadow:0 0 0 3px #111,0 0 0 5px #4a3a2a;display:grid;place-items:center}
 .cb svg{width:28px;height:13px}.ctr{display:grid;grid-template-columns:1fr 1fr;gap:4px;text-align:center}.ctr span{grid-column:1/-1;font:400 7.5px Michroma,sans-serif;letter-spacing:.1em;color:var(--dim)}.tb{width:28px;height:20px;border-radius:4px;border:0;background:#2a2a2e;color:#ddd;font-size:8px;cursor:pointer;box-shadow:inset 0 1px 0 #ffffff14}.tb:hover{background:#38383d}.lp.one .ctr{display:none}
-.cb.cue.at{box-shadow:0 0 0 3px #111,0 0 0 5px #ff8a10,0 0 14px #ff8a1055}
+.cb.cue.at{box-shadow:0 0 0 3px #111,0 0 0 5px #ff8a10}
 .cb.play{box-shadow:0 0 0 3px #111,0 0 0 5px #1f5e33;animation:blk 1s steps(2) infinite}
-.lp.playing .cb.play{animation:none;box-shadow:0 0 0 3px #111,0 0 0 5px #3ccf6a,0 0 18px #3ccf6a66}
+.lp.playing .cb.play{animation:none;box-shadow:0 0 0 3px #111,0 0 0 5px #3ccf6a}
 @keyframes blk{50%{box-shadow:0 0 0 3px #111,0 0 0 5px #3ccf6a}}
 .cb:focus-visible,.lpdeckb:focus-visible,.lpr button:focus-visible{outline:2px solid #ff8a10;outline-offset:3px}
 .cjog{display:block;width:100%;aspect-ratio:1;max-width:220px;justify-self:center}
@@ -500,7 +500,7 @@ footer p{margin:0;max-width:52em}
 .dbox{grid-area:box}#lpBox{display:block;width:100%;height:auto;border-radius:6px;filter:drop-shadow(0 10px 24px #000a)}
 #lpBox text{fill:#e8e0ce}#lpBox .bl{font:400 1.75px Michroma,sans-serif;letter-spacing:.08em}#lpBox .bk{font:400 1.7px Michroma,sans-serif}
 #lpBox .kn{transition:transform .45s cubic-bezier(.3,1.4,.5,1)}#lpBox .bb{cursor:pointer;outline:none}#lpBox .bb:hover circle:last-child{stroke:#8a857b}#lpBox .bb:focus-visible circle:first-child{stroke:#ff8a10;stroke-width:2}#lpBox .bb:active{transform:translateY(.6px)}
-#lpBox .led.lit{filter:drop-shadow(0 0 3px #ff8a10)}
+#lpBox .led.lit{filter:none}
 .lv{grid-area:lv;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;margin-left:16px;background:#0e0e10;border:1px solid #26262a;border-radius:12px;padding:16px 18px;align-self:stretch}
 .lvcap{margin:0 0 6px;font:400 10.5px Michroma,sans-serif;letter-spacing:.1em;color:var(--soft)}.lvcap.c{text-align:center}
 .lvcurve{display:block;width:100%;height:190px}.lvpics{display:block;width:100%;height:430px}
@@ -508,12 +508,12 @@ footer p{margin:0;max-width:52em}
 .lvrows span{color:rgba(232,224,206,.85);font-size:15px}.lvrows b{font:800 18px Archivo,sans-serif;font-stretch:115%;font-variant-numeric:tabular-nums;color:#f5eede}.lvrows .hot b{color:#f59e0b}
 .lvkey{margin:4px 0 0;display:flex;justify-content:center;gap:16px;font:400 9px Michroma,sans-serif;letter-spacing:.06em}.lvkey i{font-style:normal}
 .lpdeckb{margin-top:12px;width:100%;display:flex;align-items:center;gap:12px;padding:11px 14px;border:1px solid #2e2e33;border-radius:12px;background:#121214;color:var(--ink);cursor:pointer;font:inherit}
-.lpdeckb i{width:10px;height:10px;border-radius:50%;background:#3a2410}.lpdeckb[aria-pressed=true] i{background:#ff8a10;box-shadow:0 0 8px #ff8a10}.lpdeckb span{font:400 11px Michroma,sans-serif;letter-spacing:.1em}.lpdeckb b{font:400 11px Michroma,sans-serif;letter-spacing:.08em;color:#f59e0b}.lpdeckb[aria-pressed=false] b{color:var(--soft)}
+.lpdeckb i{width:10px;height:10px;border-radius:50%;background:#3a2410}.lpdeckb[aria-pressed=true] i{background:#ff8a10;box-shadow:none}.lpdeckb span{font:400 11px Michroma,sans-serif;letter-spacing:.1em}.lpdeckb b{font:400 11px Michroma,sans-serif;letter-spacing:.08em;color:#f59e0b}.lpdeckb[aria-pressed=false] b{color:var(--soft)}
 .lpres{grid-area:pre;margin-left:14px;align-self:center}
 .lpr{display:grid;grid-template-columns:1fr;gap:5px}
 .lpr button{display:flex;align-items:center;gap:10px;border:1px solid #2e2e33;border-radius:8px;padding:6px 10px;background:#111113;color:var(--soft);text-align:left;font:inherit;font-size:14px;line-height:1.2;cursor:pointer;min-height:44px}
 .lpr button span{flex:none;font:italic 700 20px/1 Archivo,sans-serif;font-stretch:62%;color:#5a1a14;letter-spacing:.04em;min-width:1.4em}
-.lpr button:hover{color:var(--ink);border-color:#55555c}.lpr button[aria-pressed=true]{border-color:#ff8a10;background:#2a1806;color:var(--ink)}.lpr button[aria-pressed=true] span{color:#ff3b2f;text-shadow:0 0 8px #ff3b2f88}
+.lpr button:hover{color:var(--ink);border-color:#55555c}.lpr button[aria-pressed=true]{border-color:#ff8a10;background:#2a1806;color:var(--ink)}.lpr button[aria-pressed=true] span{color:#ff3b2f;text-shadow:none}
 .lpr button.sel{border-color:#ff3b2f;border-style:dashed;color:var(--ink);animation:selb .56s steps(2) infinite}.lpr button.sel span{color:#ff3b2f}@keyframes selb{50%{border-color:#5a1a14}}
 .lphear{margin:10px 0 0!important;font-size:13.5px!important;line-height:1.4;display:grid;gap:2px}.lphear b{font-weight:700}.lphear span{color:var(--soft)}
 .lp.busy .cb.play{opacity:.6}
@@ -611,7 +611,7 @@ html .stage.pdesk .card.play .lp.real .rig{grid-template-columns:250px 120px 320
    <p class="kick">Design preview</p>
    <h1>Analogue soul for the digital booth.</h1>
    <div class="hlamp"><button type="button" class="hlb" id="hBtn" aria-label="Play a track through DULU" aria-pressed="false"><svg id="hLamp" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12.6" fill="#050505" stroke="#e8e0ce" stroke-width=".45"/><circle cx="13" cy="13" r="11.9" fill="#000" stroke="#2c2c30" stroke-width=".3"/><circle cx="13" cy="13" r="11.4" fill="#070708"/><g class="lp"></g></svg></button><p><b id="hSt">MP3 · straight through</b><span id="hHint">Tap the lamp to hear it</span></p></div>
-   <p class="hl">The needle, the cut, the valve.<br>Controls for two decks, between your CDJs and mixer.<br>No crackle, no wow, no rumble.<br>Your USB sets, with the weight of vinyl.</p>
+   <p class="hl">Two decks, between your CDJs and mixer.<br>Each gets a needle model, a kick lift and its own 12AU7.<br>Your USB sets, with the weight of vinyl.</p>
    <a class="scrollhint only" href="#tour" data-go="1" aria-label="Scroll to see how it works"><span aria-hidden="true">↓</span><em>Scroll</em></a>
   </article>
   <article class="card" data-step="1">
@@ -649,7 +649,7 @@ html .stage.pdesk .card.play .lp.real .rig{grid-template-columns:250px 120px 320
   </article>
   <article class="card" data-step="5">
    <p class="kick">05 / 06 · OUT</p>
-   <h2>Colour, not volume.</h2>
+   <h2>The level stays put.</h2>
    <svg class="fx" viewBox="0 0 440 70" role="img" aria-label="Level meters: the output level matches the input level."><defs><linearGradient id="mg"><stop offset="0" stop-color="#3fae5a"/><stop offset=".75" stop-color="#c9b13a"/><stop offset="1" stop-color="#ff8a10"/></linearGradient></defs><text x="0" y="22" fill="#86817a" font-family="Michroma,sans-serif" font-size="11" letter-spacing="1.5">IN</text><rect x="44" y="12" width="396" height="12" rx="2" fill="#1d1d20"/><rect class="mt" x="44" y="12" width="396" height="12" rx="2" fill="url(#mg)"/><text x="0" y="56" fill="#86817a" font-family="Michroma,sans-serif" font-size="11" letter-spacing="1.5">OUT</text><rect x="44" y="46" width="396" height="12" rx="2" fill="#1d1d20"/><rect class="mt" x="44" y="46" width="396" height="12" rx="2" fill="url(#mg)"/></svg>
    <ul class="pts"><li><b>Level lock</b>Always on. Output loudness within 0.05 LU of the dry deck in simulation: you compare tone, not level.</li><li><b>Peaks</b>The lock follows loudness, not peaks. Kicks keep their lift.</li><li><b>Switch on</b>The lamp grows from its middle, ring by ring, while the valves heat, 15 to 45 s.</li><li><b>Red rim</b>Steady: too hot inside, IN LEVEL too high. Blinking: a dead valve, that deck bypasses.</li></ul>
   </article>
@@ -1136,11 +1136,11 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);addEventLis
 .tchap{position:absolute;z-index:7;left:max(5vw,16px);bottom:22px}
 .tchap .tcb{display:none}
 .tchap .tcl{display:flex;gap:8px}
-.tchap a{min-height:36px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid #34343a;border-radius:999px;font:400 10.5px Michroma,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);text-decoration:none;background:rgba(12,12,13,.72);backdrop-filter:blur(6px)}
+.tchap a{min-height:36px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid #34343a;border-radius:999px;font:400 10.5px Michroma,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);text-decoration:none;background:#0c0c0d;backdrop-filter:none}
 .tchap a:hover,.tchap a:focus-visible{border-color:var(--led);color:var(--led)}
 .tchap a[href="#tour"]{border-color:var(--led);color:var(--led)}
 @media(max-width:900px){.tchap{left:auto;right:10px;bottom:auto;top:64px}
-.tchap .tcb{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;width:44px;height:36px;border:1px solid #2b2b2e;border-radius:999px;background:rgba(12,12,13,.72);backdrop-filter:blur(6px);cursor:pointer;padding:0}
+.tchap .tcb{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;width:44px;height:36px;border:1px solid #2b2b2e;border-radius:999px;background:#0c0c0d;backdrop-filter:none;cursor:pointer;padding:0}
 .tchap .tcb i{display:block;width:14px;height:1.5px;background:var(--ink)}
 .tchap .tcl{display:none;position:absolute;right:0;top:44px;flex-direction:column;gap:6px;padding:8px;background:#0c0c0d;border:1px solid #2b2b2e;border-radius:14px;min-width:150px}
 .tchap.open .tcl{display:flex}.tchap a{min-height:44px;justify-content:flex-start}}
