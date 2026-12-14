@@ -112,10 +112,10 @@ window.PRINT = function ({T, scale, led, btn, deck, pt, f, EA, DL, WL, INK}) {
 <radialGradient id="uCap" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#4a4a4f"/><stop offset=".4" stop-color="#202023"/><stop offset="1" stop-color="#0c0c0d"/></radialGradient>
 <linearGradient id="uBezel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d3d5da"/><stop offset=".5" stop-color="#4a4b50"/><stop offset="1" stop-color="#9fa1a7"/></linearGradient>
 <radialGradient id="uLens" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#3d3d40"/><stop offset="1" stop-color="#060606"/></radialGradient>
-<radialGradient id="uO"><stop offset="0" stop-color="#fff1df"/><stop offset=".28" stop-color="#ff8a10"/><stop offset="1" stop-color="#ff8a10" stop-opacity="0"/></radialGradient>
-<radialGradient id="uG"><stop offset="0" stop-color="#e2ffe9"/><stop offset=".28" stop-color="#22c55e"/><stop offset="1" stop-color="#22c55e" stop-opacity="0"/></radialGradient>
-<radialGradient id="uY"><stop offset="0" stop-color="#fffbe0"/><stop offset=".28" stop-color="#f5cf0b"/><stop offset="1" stop-color="#f5cf0b" stop-opacity="0"/></radialGradient>
-<radialGradient id="uW"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#eef4ff" stop-opacity=".9"/><stop offset="1" stop-color="#eef4ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="uO" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#ff8a10" stop-opacity=".75"/><stop offset=".5" stop-color="#ff8a10"/><stop offset="1" stop-color="#ff8a10"/></radialGradient>
+<radialGradient id="uG" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#22c55e" stop-opacity=".75"/><stop offset=".5" stop-color="#22c55e"/><stop offset="1" stop-color="#22c55e"/></radialGradient>
+<radialGradient id="uY" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#f5cf0b" stop-opacity=".75"/><stop offset=".5" stop-color="#f5cf0b"/><stop offset="1" stop-color="#f5cf0b"/></radialGradient>
+<radialGradient id="uW" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#e6e9ef"/><stop offset="1" stop-color="#b9bec8"/></radialGradient>
 <radialGradient id="uSpill"><stop offset="0" stop-color="#ff8a1e" stop-opacity=".55"/><stop offset=".45" stop-color="#ff6a00" stop-opacity=".16"/><stop offset="1" stop-color="#ff6a00" stop-opacity="0"/></radialGradient>
 <linearGradient id="uGlass" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#4a4540"/><stop offset=".22" stop-color="#1d1a17"/><stop offset=".6" stop-color="#110f0d"/><stop offset=".86" stop-color="#2a2622"/><stop offset="1" stop-color="#4f4a44"/></linearGradient>
 <radialGradient id="uHeat"><stop offset="0" stop-color="#fff0c9"/><stop offset=".3" stop-color="#ffad4a"/><stop offset=".7" stop-color="#ff6a00" stop-opacity=".5"/><stop offset="1" stop-color="#ff6a00" stop-opacity="0"/></radialGradient>
@@ -164,10 +164,10 @@ window.PRINT = function ({T, scale, led, btn, deck, pt, f, EA, DL, WL, INK}) {
       (label ? T(side === 'l' ? x - 4.4 : x + 4.4, y + (window.OPT.lg||1.75) * .37 * (window.OPT.stretch||1), label, 'lg', {a: side === 'l' ? 'end' : 'start', ls: .12}) : '');
   }
   function led(id, x, y, g) {
-    return `<g id="${id}"><circle cx="${f(x)}" cy="${f(y)}" r="2.15" fill="url(#uBezel)"/><circle cx="${f(x)}" cy="${f(y)}" r="1.6" fill="url(#uLens)"/><circle cx="${f(x - .5)}" cy="${f(y - .55)}" r=".4" fill="#fff" opacity=".25"/>${glow(x, y, 5.2, g || 'uO')}</g>`;
+    return `<g id="${id}"><circle cx="${f(x)}" cy="${f(y)}" r="2.15" fill="url(#uBezel)"/><circle cx="${f(x)}" cy="${f(y)}" r="1.6" fill="url(#uLens)"/><circle cx="${f(x - .5)}" cy="${f(y - .55)}" r=".4" fill="#fff" opacity=".25"/>${glow(x, y, 1.6, g || 'uO')}</g>`;
   }
   function deck(id, x, y, n) {
-    return `<g id="${id}">${shadowOf(x, y, 5.8, 3, .65)}<circle cx="${f(x)}" cy="${f(y)}" r="5.8" fill="url(#uBezel)"/><circle class="cap" cx="${f(x - .4)}" cy="${f(y - .5)}" r="4.7" fill="url(#uCap)"/>${glow(x - .4, y - .5, 8.5, 'uW')}<circle cx="${f(x - .4)}" cy="${f(y - .5)}" r="1" fill="#d5d9e0"/><circle class="rip" cx="${f(x - .4)}" cy="${f(y - .5)}" r="5.8" fill="none" stroke="#f3f1ea" stroke-width=".4"/></g>` +
+    return `<g id="${id}">${shadowOf(x, y, 5.8, 3, .65)}<circle cx="${f(x)}" cy="${f(y)}" r="5.8" fill="url(#uBezel)"/><circle class="cap" cx="${f(x - .4)}" cy="${f(y - .5)}" r="4.7" fill="url(#uCap)"/>${glow(x - .4, y - .5, 4.7, 'uW')}<circle cx="${f(x - .4)}" cy="${f(y - .5)}" r="1" fill="#d5d9e0"/><circle class="rip" cx="${f(x - .4)}" cy="${f(y - .5)}" r="5.8" fill="none" stroke="#f3f1ea" stroke-width=".4"/></g>` +
       T(x, y + 9.6 + (window.OPT.dk||1.9) * .75 * (window.OPT.stretch||1), 'DECK ' + n, 'dk', {ls: .15});
   }
   // a 12AU7 seen from above in its 23 mm hole: the glass with its sealed tip, the silvered getter patch inside the dome,
