@@ -78,7 +78,7 @@
 .acc.v2{height:auto}
 .acc.v2 .acc-p{flex:0 0 120px!important}.acc.v2 .acc-p.on{flex:1 1 auto!important}
 .acc.v2 .acc-b svg{bottom:0;top:auto;height:calc(100% - 110px)}
-.acc.v2 .acc-t{position:absolute;left:84px;top:22px;z-index:1;max-width:46%;pointer-events:none;opacity:0;transition:opacity .3s .25s}
+.acc.v2 .acc-t{position:absolute;left:22px;top:22px;z-index:1;max-width:46%;pointer-events:none;opacity:0;transition:opacity .3s .25s}
 .acc.v2 .acc-p.on .acc-t{opacity:1}
 .acc.v2 .acc-p.on .acc-k{visibility:hidden}
 .acc.v2 .acc-p:not(.on) .acc-b svg{left:0!important;width:100%!important;transform:none!important}
@@ -86,9 +86,10 @@
 .acc.v2 .acc-t span{display:block;margin-top:8px;font:400 14px/1.4 'IBM Plex Mono',ui-monospace,monospace;color:#9a4a1f}
 .acc.v2 .acc-t i{display:block;margin-top:4px;font:400 15px/1.45 inherit;font-style:normal;color:#1e1d1bcc}
 .acc.v2+.acc-cap{display:none}
-.acc.v2.fill .acc-p{flex:0 0 84px!important}.acc.v2.fill .acc-t{left:76px;top:14px;max-width:calc(100% - 96px)}.acc.v2.fill .acc-t b{font-size:clamp(20px,1.7vw,28px)}.acc.v2.fill .acc-t i{font-size:13px}.acc.v2.fill .acc-p.on{flex:1 1 auto!important}
+.acc.v2 .acc-p.on .acc-s{display:none}.acc.v2 .acc-p.on .acc-b svg{left:0;width:100%}
+.acc.v2.fill .acc-p{flex:0 0 84px!important}.acc.v2.fill .acc-t{left:18px;top:14px;max-width:calc(100% - 36px)}.acc.v2.fill .acc-t b{font-size:clamp(20px,1.7vw,28px)}.acc.v2.fill .acc-t i{font-size:13px}.acc.v2.fill .acc-p.on{flex:1 1 auto!important}
 .acc.v2 .acc-t .dsp{font-style:normal;display:inline-block;padding:1px 6px;margin-right:6px;border:1px solid currentColor;border-radius:3px;font-weight:600}
-@media(max-width:600px){.acc.v2 .acc-b svg{height:calc(100% - 124px)}.acc.v2 .acc-p{flex:0 0 36px!important}.acc.v2 .acc-t{left:52px;top:12px;max-width:calc(100% - 64px)}.acc.v2 .acc-t b{font-size:20px}.acc.v2 .acc-t span{font-size:11.5px;margin-top:4px}.acc.v2 .acc-t i{font-size:13px}}`; document.head.appendChild(st); }
+@media(max-width:600px){.acc.v2 .acc-b svg{height:calc(100% - 124px)}.acc.v2 .acc-p{flex:0 0 36px!important}.acc.v2 .acc-t{left:12px;top:12px;max-width:calc(100% - 24px)}.acc.v2 .acc-t b{font-size:20px}.acc.v2 .acc-t span{font-size:11.5px;margin-top:4px}.acc.v2 .acc-t i{font-size:13px}}`; document.head.appendChild(st); }
   const style = (new URLSearchParams(location.search).get('acc') || 'c').toLowerCase();
   root.innerHTML = `<div class="acc v2 s${style}" role="tablist" aria-label="DERU setups">${SET.map((s, i) => `
     <div class="acc-p" data-i="${i}">
@@ -118,16 +119,23 @@
   acc.addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) open(cur + (dx < 0 ? 1 : -1)); });
   // size the row so the open panel has the drawing's own shape (+ room for the name above on phones)
   function size() {
-    const W = acc.clientWidth, cs = getComputedStyle(panels[0]), strip = innerWidth <= 600 ? 40 : 56, gap = parseFloat(getComputedStyle(acc).columnGap) || 6;
-    const closed = innerWidth <= 600 ? 36 : root.dataset.fill ? 84 : 120, w = W - 2 * (closed + gap) - strip, top = innerWidth <= 600 ? 124 : root.dataset.fill ? 150 : 110;
+    const W = acc.clientWidth, cs = getComputedStyle(panels[0]), strip = 0, gap = parseFloat(getComputedStyle(acc).columnGap) || 6;
+    const closed = innerWidth <= 600 ? 36 : root.dataset.fill ? 84 : 120, w = W - 2 * (closed + gap) - strip, top = innerWidth <= 600 ? 124 : root.dataset.fill ? 118 : 104;
     panels.forEach(p => p.querySelector('svg').style.height = 'calc(100% - ' + top + 'px)');
     const H = root.dataset.fill ? root.clientHeight : Math.round(Math.max(280, Math.min(innerHeight * .74, w * FH / FW + top)));
     acc.style.height = H + 'px'; acc.classList.toggle('fill', !!root.dataset.fill);
     // each setup fills the open panel's real shape, floor at the bottom, never cropped
-    const asp = w / (H - top), shift = innerWidth <= 600 ? 0 : .06;
-    panels.forEach((p, i) => { const b = P[i].bb, bw = b[2] - b[0] + 80, bh = b[3] - b[1] + 60, fw = Math.max(bw, bh * asp) / (1 - shift), fh = fw / asp, cx = (b[0] + b[2]) / 2;
-      p.querySelector('svg').setAttribute('viewBox', `${(cx - fw / 2 + fw * shift / 2).toFixed(1)} ${(b[3] + 30 - fh).toFixed(1)} ${fw.toFixed(1)} ${fh.toFixed(1)}`); });
+    const asp = w / (H - top), shift = 0;
+    panels.forEach((p, i) => { const b = P[i].bb, bw = b[2] - b[0] + 36, bh = b[3] - b[1] + 34, fw = Math.max(bw, bh * asp) / (1 - shift), fh = fw / asp, cx = (b[0] + b[2]) / 2;
+      p.querySelector('svg').setAttribute('viewBox', `${(cx - fw / 2 + fw * shift / 2).toFixed(1)} ${(b[3] + 20 - fh).toFixed(1)} ${fw.toFixed(1)} ${fh.toFixed(1)}`); });
   }
   size(); addEventListener('resize', size);
   open(0);
+  // first view: peek at setup 2, then back to 1, so people see it changes (Alex 14 Dec)
+  let touched = false; acc.addEventListener('pointerdown', () => touched = true); acc.addEventListener('keydown', () => touched = true);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; io.disconnect();
+      setTimeout(() => { if (touched) return; open(1); setTimeout(() => { if (!touched) open(0); }, 1100); }, 700); }, { threshold: .5 });
+    io.observe(acc);
+  }
 })();

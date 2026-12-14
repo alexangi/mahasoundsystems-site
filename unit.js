@@ -11,11 +11,12 @@ window.PRINT = function ({T, scale, led, btn, deck, pt, f, EA, DL, WL, INK}) {
   s += `<path d="M11.2 397.6V394.6H38.6V387.6" marker-end="url(#uArr)"/><path d="M28.8 397.6V394.6"/><path d="M38.6 388V384.5H${f(20 + c)}"/>`;
   s += `<path d="M${f(20 - c)} 384.5H1.4V318" marker-end="url(#uArr)"/><path d="M1.4 318.5V308.4H${f(20 - d)}"/>`;
   s += `<path d="M${f(20 + d)} 308.4H38.6V300" marker-end="url(#uArr)"/><path d="M38.6 300.5V170.2H${f(20 + w)}"/>`;
-  s += `<path d="M${f(20 - w)} 170.2H1.4V64.5Q1.4 62 3.9 62H6.4" marker-end="url(#uArr)"/><path d="M1.4 64.5V34.5Q1.4 32 3.9 32H6.4" marker-end="url(#uArr)"/>`;
-  s += `<path d="M33 62H35.9Q38.4 62 38.4 59.5V7.2" marker-end="url(#uArr)"/><path d="M33 32H38.4"/></g>`;
+  // up the middle between the warm and peak lights, through both valves and out at the top: no line runs under a guard rail (Alex, 14 Dec)
+  s += `<path d="M${f(20 - w)} 170.2H1.4V91.3Q1.4 88.8 3.9 88.8H17.5Q20 88.8 20 86.3V76.2" marker-end="url(#uArr)"/><path d="M20 49V45"/>`;
+  s += `<path d="M20 18.2V8.6" marker-end="url(#uArr)"/></g>`;
   s += `<g font-family="Michroma,Archivo,sans-serif" fill="currentColor" color="${INK}">`;
   s += T(20, base(384.5, P.ti), 'CARTRIDGE', 'ti', {c: 'ti'}) + T(20, base(308.4, P.ti), 'DYNAMICS', 'ti', {c: 'ti'}) + T(20, base(170.2, P.ti), 'WARMTH', 'ti', {c: 'ti'});
-  s += T(20, base(P.iny || 397.6, P.sm), 'IN', 'sm', {ls: .2, c: 'mi'}) + T(33.4, base(7.6, P.sm), 'OUT', 'sm', {ls: .2, c: 'mi'});
+  s += T(20, base(P.iny || 397.6, P.sm), 'IN', 'sm', {ls: .2, c: 'mi'}) + T(20, base(4.9, P.sm), 'OUT', 'sm', {ls: .2, c: 'mi'});
   s += deck('deck1', 11.2, 404, 1) + deck('deck2', 28.8, 404, 2);
   // CARTRIDGE
   s += scale(15.1, 338.8, 9, EA.map(a => [a, '', 1]));
@@ -124,6 +125,9 @@ window.PRINT = function ({T, scale, led, btn, deck, pt, f, EA, DL, WL, INK}) {
 <linearGradient id="uGlass" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#4a4540"/><stop offset=".22" stop-color="#1d1a17"/><stop offset=".6" stop-color="#110f0d"/><stop offset=".86" stop-color="#2a2622"/><stop offset="1" stop-color="#4f4a44"/></linearGradient>
 <radialGradient id="uHeat"><stop offset="0" stop-color="#fff0c9"/><stop offset=".3" stop-color="#ffad4a"/><stop offset=".7" stop-color="#ff6a00" stop-opacity=".5"/><stop offset="1" stop-color="#ff6a00" stop-opacity="0"/></radialGradient>
 <radialGradient id="uGetter" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#e4e6ea"/><stop offset=".4" stop-color="#7c8087"/><stop offset=".8" stop-color="#2c2d30"/><stop offset="1" stop-color="#2c2d30" stop-opacity="0"/></radialGradient>
+<radialGradient id="uFlash" cx=".4" cy=".36" r=".72"><stop offset="0" stop-color="#f4f5f7" stop-opacity=".97"/><stop offset=".2" stop-color="#b9bcc2" stop-opacity=".93"/><stop offset=".42" stop-color="#7b7e85" stop-opacity=".78"/><stop offset=".62" stop-color="#50525a" stop-opacity=".5"/><stop offset=".8" stop-color="#3c3a3a" stop-opacity=".24"/><stop offset=".92" stop-color="#3a2c20" stop-opacity=".08"/><stop offset="1" stop-color="#3a2c20" stop-opacity="0"/></radialGradient>
+<radialGradient id="uTip" cx=".42" cy=".4" r=".6"><stop offset="0" stop-color="#fbfbfc" stop-opacity=".95"/><stop offset=".22" stop-color="#d9dadd" stop-opacity=".7"/><stop offset=".5" stop-color="#77797f" stop-opacity=".42"/><stop offset=".78" stop-color="#2c2c30" stop-opacity=".2"/><stop offset="1" stop-color="#2c2c30" stop-opacity="0"/></radialGradient>
+<filter id="uSoft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation=".45"/></filter>
 <linearGradient id="uPlate" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a5650"/><stop offset=".5" stop-color="#2f2d2a"/><stop offset="1" stop-color="#47433e"/></linearGradient>
 <linearGradient id="uHole" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".06" stop-color="#000"/><stop offset=".94" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient>
 <marker id="uArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="1.5" markerHeight="1.5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="${INK}"/></marker>
@@ -171,23 +175,41 @@ window.PRINT = function ({T, scale, led, btn, deck, pt, f, EA, DL, WL, INK}) {
     return `<g id="${id}">${shadowOf(x, y, 5.8, 3, .65)}<circle cx="${f(x)}" cy="${f(y)}" r="5.8" fill="url(#uBezel)"/><circle class="cap" cx="${f(x - .4)}" cy="${f(y - .5)}" r="4.7" fill="url(#uCap)"/>${glow(x - .4, y - .5, 8.5, 'uW')}<circle cx="${f(x - .4)}" cy="${f(y - .5)}" r="1" fill="#d5d9e0"/><circle class="rip" cx="${f(x - .4)}" cy="${f(y - .5)}" r="5.8" fill="none" stroke="#f3f1ea" stroke-width=".4"/></g>` +
       T(x, y + 9.6 + (window.OPT.dk||1.9) * .75 * (window.OPT.stretch||1), 'DECK ' + n, 'dk', {ls: .15});
   }
-  // a 12AU7 in its 23 mm hole: glass, the two triodes, mica, the getter at the top
+  // a 12AU7 seen from above in its 23 mm hole: the glass with its sealed tip, the silvered getter patch inside the dome,
+  // and under it the toothed mica with the two plates end-on (heater slots glowing) and the getter ring on its post
   function valve(id, x, y) {
-    const r = 10.3, [mx, my] = up(x, y, 11), [px, py] = up(x, y, 15), [ix, iy] = up(x, y, 20), [gx, gy] = up(x, y, 28), [cx, cy] = up(x, y, 24);
+    const r = 10.3, V = 'a', [mx, my] = up(x, y, 15), [hx, hy] = up(x, y, 20), [cx, cy] = up(x, y, 24);
     let s = `<g id="${id}"><circle class="spill" cx="${f(x)}" cy="${f(y)}" r="26" fill="url(#uSpill)" opacity="0"/>`;
     s += `<circle cx="${f(x)}" cy="${f(y)}" r="13" fill="#050505" stroke="${INK}" stroke-width=".45"/><circle cx="${f(x)}" cy="${f(y)}" r="11.4" fill="#000"/>`;
     s += `<path d="${hull(x, y, r * 1.02, 22)}" transform="translate(${f(SX * 9)} ${f(SY * 9)})" fill="#000" opacity=".5" filter="url(#uBlur)"/>`;
     s += `<path d="${hull(x, y, r, 24)}" fill="url(#uGlass)" opacity=".93" stroke="#a49d93" stroke-opacity=".3" stroke-width=".25"/>`;
-    s += `<circle class="heat" cx="${f(mx)}" cy="${f(my)}" r="9.5" fill="url(#uHeat)" opacity=".2"/>`;
-    for (const sgn of [-1, 1]) {                       // the two plates, seen through the glass
-      const ox = sgn * 3.7;
-      s += `<path d="${hull(mx + ox, my + 1.2, 1.6, 6)}" fill="#1a1816" opacity=".9"/>`;
-      s += `<rect x="${f(px + ox - 1.8)}" y="${f(py - 4.2)}" width="3.6" height="8.4" rx=".6" fill="url(#uPlate)" stroke="#a39c91" stroke-width=".16" stroke-opacity=".75"/>`;
-      s += `<rect class="heat" x="${f(px + ox - .38)}" y="${f(py - 3.4)}" width=".76" height="6.8" rx=".38" fill="#ffc070" opacity=".2"/>`;
+    s += `<circle class="heat" cx="${f(mx)}" cy="${f(my)}" r="9.6" fill="url(#uHeat)" opacity=".2"/>`;
+    // the top mica: a pale disc, its teeth holding it against the glass
+    { let d = ''; const n = 20; for (let i = 0; i < n * 2; i++) { const [tx, ty] = pt(mx, my, i % 2 ? 7.9 : 8.8, i * 180 / n); d += (i ? 'L' : 'M') + f(tx) + ' ' + f(ty); }
+      s += `<path d="${d}Z" fill="#cfc6b3" fill-opacity=".2" stroke="#efe6d2" stroke-opacity=".45" stroke-width=".16" stroke-linejoin="round"/>`; }
+    for (const sgn of [-1, 1]) {                       // the two plates end-on: a flat box each, its seams, the grid posts and the heater inside
+      const ox = mx + sgn * 4.15;
+      s += `<path d="M${f(ox - 3.75)} ${f(my)}H${f(ox + 3.75)}" stroke="#8f887d" stroke-width=".32" stroke-linecap="round"/>`;
+      s += `<rect x="${f(ox - 3.2)}" y="${f(my - 1.8)}" width="6.4" height="3.6" rx=".85" fill="url(#uPlate)" stroke="#b3ab9f" stroke-width=".18" stroke-opacity=".85"/>`;
+      s += `<rect x="${f(ox - 2.55)}" y="${f(my - 1.15)}" width="5.1" height="2.3" rx=".7" fill="#0b0908"/>`;
+      s += `<rect class="heat" x="${f(ox - 1.25)}" y="${f(my - .5)}" width="2.5" height="1" rx=".5" fill="#ffb45c" opacity=".2"/>`;
+      s += `<circle cx="${f(ox - 1.95)}" cy="${f(my)}" r=".3" fill="#c08a58"/><circle cx="${f(ox + 1.95)}" cy="${f(my)}" r=".3" fill="#c08a58"/>`;
     }
-    s += `<circle cx="${f(ix)}" cy="${f(iy)}" r="8.3" fill="#e8dfcb" fill-opacity=".1" stroke="#efe6d2" stroke-opacity=".32" stroke-width=".18"/>`;
+    // the getter ring on its post, above the mica
+    { const [p1x, p1y] = pt(hx, hy, 4.3, 115), [p2x, p2y] = pt(mx, my, 7.2, 112);
+      s += `<path d="M${f(p1x)} ${f(p1y)}L${f(p2x)} ${f(p2y)}" stroke="#77797f" stroke-width=".3" stroke-linecap="round"/>`;
+      s += `<circle cx="${f(hx)}" cy="${f(hy)}" r="4.3" fill="none" stroke="#2a2b2e" stroke-width=".6"/><circle cx="${f(hx)}" cy="${f(hy)}" r="4.3" fill="none" stroke="#8e9198" stroke-width=".3"/>`;
+      const [q1x, q1y] = pt(hx, hy, 4.3, -150), [q2x, q2y] = pt(hx, hy, 4.3, -70);
+      s += `<path d="M${f(q1x)} ${f(q1y)}A4.3 4.3 0 0 1 ${f(q2x)} ${f(q2y)}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".16" stroke-linecap="round"/>`; }
+    if (V === 'a') {                                   // the getter's silver patch on the inside of the dome: a mirror from above
+      s += `<circle cx="${f(cx)}" cy="${f(cy)}" r="8.8" fill="url(#uFlash)"/>`;
+      const [b1x, b1y] = pt(cx, cy, 5.6, 150), [b2x, b2y] = pt(cx, cy, 5.6, 40);
+      s += `<path d="M${f(b1x)} ${f(b1y)}A5.6 5.6 0 0 0 ${f(b2x)} ${f(b2y)}" fill="none" stroke="#0e0e10" stroke-opacity=".18" stroke-width="1.3" stroke-linecap="round" filter="url(#uSoft)"/>`;
+      s += `<circle class="heat" cx="${f(cx)}" cy="${f(cy)}" r="8.5" fill="none" stroke="#ff9632" stroke-opacity=".55" stroke-width=".9" opacity=".2" filter="url(#uSoft)"/>`;
+    }
+    // the sealed tip in the middle of the dome
+    s += `<circle cx="${f(cx)}" cy="${f(cy)}" r="2.6" fill="url(#uTip)"/>`;      // a soft swelling of the glass, no hard edge (Alex, 14 Dec)
     s += `<circle cx="${f(cx)}" cy="${f(cy)}" r="${r}" fill="none" stroke="#8a857e" stroke-opacity=".55" stroke-width=".22"/>`;
-    s += `<circle cx="${f(gx)}" cy="${f(gy)}" r="4.6" fill="url(#uGetter)" opacity=".7"/>`;
     const [a1x, a1y] = pt(cx, cy, r - 1.1, -120), [a2x, a2y] = pt(cx, cy, r - 1.1, -35);
     s += `<path d="M${f(a1x)} ${f(a1y)}A${r - 1.1} ${r - 1.1} 0 0 1 ${f(a2x)} ${f(a2y)}" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width=".75" stroke-linecap="round"/>`;
     const [l1x, l1y] = pt(x, y, r - .9, -125), [l2x, l2y] = pt(cx, cy, r - .9, -125);
