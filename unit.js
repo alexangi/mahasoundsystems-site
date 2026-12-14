@@ -1,4 +1,5 @@
-/* Panel lettering = box spec 0.3.6 section 8 (Alex, 10 Dec). Generated from the box thread's tools (box/panel-lettering/tools: unit2.js + print.js, jobs-pick.json); keep identical to the box. */
+/* LAMP VERSION (Alex 14 Dec 2026): valves, guard rails and the meter/warm/peak lights removed by tools-dec14/lamp-unit.py; needs /lamp.js loaded first.
+   Panel lettering = box spec 0.3.6 section 8 (Alex, 10 Dec). Generated from the box thread's tools (box/panel-lettering/tools: unit2.js + print.js, jobs-pick.json); keep identical to the box. */
 window.OPT = {"ti": 3.8, "lg": 2.67, "cap": 2.67, "sc": 2.0, "key": 1.9, "li": 2.67, "dk": 2.4, "sm": 2.2, "bold": 0.015, "lw": 0.2, "capBold": 0.06, "plus": 1, "dx": 0, "half": 1, "fit": 1, "colx": 9.8, "ex": 6.6, "logo": 14.5, "iny": 392.2};
 // The panel print, parameterised by window.OPT (sizes are font sizes in mm; Michroma cap height = 0.75 x size)
 window.PRINT = function ({T, scale, led, btn, deck, pt, f, EA, DL, WL, INK}) {
@@ -27,21 +28,17 @@ window.PRINT = function ({T, scale, led, btn, deck, pt, f, EA, DL, WL, INK}) {
     const sp = Math.max(3.15, P.key * .75 * k + 1.3);
     s += ['00s = clean', '90s = dulu', '80s = dulu-dulu', '70s = dulu-dulu-dulu'].map((e, i) => T(P.ex || 3.2, base(357.4 + P.key * .4 + i * sp, P.key), e, 'key', {a: 'start', c: 'mi'})).join('');
   }
-  s += led('ledC', P.colx || 7.2, 323, 'uG') + T((P.colx || 7.2) + 3.4, base(323, P.li), 'dulu level', 'li', {a: 'start'});
   s += btn('worn', 9.8, 376.2, 'WORN');
   // DYNAMICS
   const cap = few ? 'PEAK LIFT dB' : 'PEAK LIFT, dB';
   s += scale(15.1 + (P.dx || 0), 267.1, 9, DL) + T(20, base(284.6, P.cap), cap, 'cap', {ls: .1});
-  s += led('ledD1', P.colx || 4.2, 249, 'uG') + T((P.colx || 4.2) + 3.4 - (P.colx ? 0 : .4), base(249, P.li), 'punch', 'li', {a: 'start'});
   s += T(30.6, 253.2, '1', 7.7, {c: 'ti'});
   s += btn('hv1', P.colx || 9.5, 292.8, 'HEAVIER') + btn('sn1', P.colx || 9.5, 300.1, 'SNAPPIER');
   if (P.copy) {
     s += T(30.6, 188.8, '2', 7.7, {c: 'ti'}) + scale(17.1, 203.1, 9, DL) + T(20, base(220.6, P.cap), cap, 'cap', {ls: .1});
-    s += led('ledD2', 4.2, 184.9, 'uG') + T(7.2, base(184.9, P.li), 'punch', 'li', {a: 'start'});
     s += btn('hv2', 9.5, 228.8, 'HEAVIER') + btn('sn2', 9.5, 236.1, 'SNAPPIER');
   } else {
     s += T(P.colx ? 9.4 : 9.6, 188.8, '2', 7.7, {c: 'ti'}) + scale(24.9 - (P.dx || 0), 203.1, 9, P.fit ? DL.map(m => m[1] === '+3.5' ? [m[0], '', 1] : m) : DL) + T(20, base(220.6, P.cap), cap, 'cap', {ls: .1});
-    s += led('ledD2', P.colx ? 40 - P.colx : 35.8, 184.9, 'uG') + T(P.colx ? 36.6 - P.colx : 32.8, base(184.9, P.li), 'punch', 'li', {a: 'end'});
     s += btn('hv2', P.colx ? 40 - P.colx : 30.5, 228.8, 'HEAVIER', 'l') + btn('sn2', P.colx ? 40 - P.colx : 30.5, 236.1, 'SNAPPIER', 'l');
   }
   // WARMTH
@@ -50,10 +47,8 @@ window.PRINT = function ({T, scale, led, btn, deck, pt, f, EA, DL, WL, INK}) {
   s += `<path d="M${f(o1x)} ${f(o1y)}A12.6 12.6 0 0 1 ${f(o2x)} ${f(o2y)}" fill="none" stroke="${INK}" class="mi" stroke-width=".22"/>`;
   if (few) s += T(20, base(152.6, P.cap), 'BLEND %', 'cap', {ls: .15});
   else s += T(20, base(150.0, P.cap), 'VALVE TONE', 'cap', {ls: .15}) + T(20, base(150.0 + P.cap * .75 * k + 1.2, P.cap), 'BLEND, %', 'cap', {ls: .15});
-  s += led('ledW', 6.2, 112.6, 'uO') + T(9.4, base(112.6, P.li), 'valve tone', 'li', {a: 'start'});
   s += btn('hot', P.colx ? 40 - P.colx : 30.5, 162.1, 'HOTTER', 'l');
   { const L = P.logo || 12.3, cy = 91.4 + (P.sm - 1.6) * .6 + 6.15; s += `<image href="/dulu-word.png" x="${f(20 - L / 2)}" y="${f(cy - L / 2)}" width="${L}" height="${L}" preserveAspectRatio="none"/>`; }
-  s += led('ledWarm', 14.1, 81.5, 'uG') + led('ledPeak', 25.9, 81.5, 'uO') + T(14.1, base(85.3 + P.sm * .38 * k, P.sm), 'warm', 'sm') + T(25.9, base(85.3 + P.sm * .38 * k, P.sm), 'peak', 'sm');
   return s + `</g>`;
 };
 /* DULU, the 425 x 40 mm strip, drawn standing up from the build spec (0.3.3).
@@ -217,6 +212,14 @@ window.PRINT = function ({T, scale, led, btn, deck, pt, f, EA, DL, WL, INK}) {
     return s + `</g>`;
   }
   // a black 5 mm steel guard rail: a flat U, 32 mm high, feet 13 and 81 mm from the far end
+  // the lamp's window (plugin thread's art, box-face-panel-one-deck.js lampWindow)
+  function lampWindow(x, y) {
+    let s = `<circle cx="${f(x)}" cy="${f(y)}" r="13" fill="#050505" stroke="${INK}" stroke-width=".45"/><circle cx="${f(x)}" cy="${f(y)}" r="11.9" fill="#000" stroke="#2c2c30" stroke-width=".3"/>`;
+    s += `<circle cx="${f(x)}" cy="${f(y)}" r="11.4" fill="#070708"/>`;
+    const [a1x, a1y] = pt(x, y, 10.6, -62), [a2x, a2y] = pt(x, y, 10.6, -20);
+    s += `<path d="M${f(a1x)} ${f(a1y)}A10.6 10.6 0 0 1 ${f(a2x)} ${f(a2y)}" fill="none" stroke="#fff" stroke-opacity=".10" stroke-width=".5" stroke-linecap="round"/>`;
+    return s;
+  }
   function rail(x) {
     const h = 32, [ax, ay] = up(x, 13, h), [bx, by] = up(x, 81, h), d = `M${x} 13L${f(ax)} ${f(ay)}L${f(bx)} ${f(by)}L${x} 81`;
     const sd = `M${x} 13L${f(x + SX * h)} ${f(13 + SY * h)}L${f(x + SX * h)} ${f(81 + SY * h)}L${x} 81`;
@@ -244,7 +247,8 @@ window.PRINT = function ({T, scale, led, btn, deck, pt, f, EA, DL, WL, INK}) {
     // the knobs stand on the print
     s += knob('dyn2', (window.OPT || {}).copy ? 17.1 : 24.9 - ((window.OPT || {}).dx || 0), 203.1, 9, 11) + knob('dyn1', 15.1 + ((window.OPT || {}).dx || 0), 267.1, 9, 11) + knob('era', 15.1, 338.8, 9, 11) + knob('warm', 20, 132.1, 11, 12);
     // valves behind the near rail, the far rail behind them
-    s += rail(5.5) + valve('v1', 20, 32) + valve('v2', 20, 62) + rail(34.5);
+    // one lamp per deck in the valve's 23 mm hole: no valve and no guard rails on top any more (Alex, 14 Dec 2026, concept B); lit by /lamp.js
+    s += lampWindow(20, 32) + lampWindow(20, 62) + '<g id="lamp1"></g><g id="lamp2"></g>';
     // spotlight: dims the strip outside the section being explained
     s += `<clipPath id="uClip"><rect x="-3.2" y="2" width="44" height="${L - 1}" rx="1.5"/><path d="M${W - 1} 0L${f(W + bx + .4)} ${f(by)}L${f(W + bx + .4)} ${f(L + by + .4)}L${f(bx)} ${f(L + by + .4)}L0 ${L - 1}Z"/></clipPath>`;
     s += `<rect id="uDim" x="-14" y="-10" width="86" height="470" fill="#09090a" mask="url(#uSpot)" clip-path="url(#uClip)" opacity="0"/>`;
@@ -274,19 +278,14 @@ window.PRINT = function ({T, scale, led, btn, deck, pt, f, EA, DL, WL, INK}) {
         const c = cur = {...cur, ...s}, on = c.d1 || c.d2;
         lit('deck1', c.d1); lit('deck2', c.d2);
         setKnob('era', EA[c.era]); lit('worn', c.worn);
-        lit('ledC', c.era > 0 && on, c.worn || c.era === 3 ? 'uO' : c.era === 2 ? 'uY' : 'uG');
         for (const n of [1, 2]) {
           const v = c['dyn' + n], go = v > 0 && c['d' + n];
           setKnob('dyn' + n, DA(v)); lit('hv' + n, c['hv' + n]); lit('sn' + n, c['sn' + n]);
-          lit('ledD' + n, go, v > 3 ? 'uO' : v > 1.5 ? 'uY' : 'uG'); $('ledD' + n).classList.toggle('beat', !!(c.beat && go));
         }
         setKnob('warm', WA(c.warm)); lit('hot', c.hot);
-        lit('ledW', c.warm > 0 && on, c.warm > 300 ? 'uO' : c.warm > 150 ? 'uY' : 'uG');
         const h = on ? Math.min(1, .35 + .65 * c.warm / 500 + (c.hot ? .12 : 0)) : .12;
         svg.querySelectorAll('.heat').forEach(e => e.setAttribute('opacity', (e.tagName === 'rect' ? .25 + .75 * h : .15 + .7 * h).toFixed(2)));
         svg.querySelectorAll('.spill').forEach(e => e.setAttribute('opacity', (h * .95).toFixed(2)));
-        lit('ledWarm', c.warmOk, c.warmOk === 'wait' ? 'uO' : 'uG'); $('ledWarm').classList.toggle('blink', c.warmOk === 'wait');
-        lit('ledPeak', c.peak);
         return c;
       };
       // dim everything but the band y0 to y1 (mm); null lights the whole strip
@@ -300,6 +299,7 @@ window.PRINT = function ({T, scale, led, btn, deck, pt, f, EA, DL, WL, INK}) {
         $('uRings').innerHTML = (list || []).map(([x, y, r]) => `<circle class="ring" cx="${x}" cy="${y}" r="${r}"/>`).join('');
       };
       apply({});
+      if (window.DULU_LAMP && !svg.closest('.lpacc')) [1, 2].forEach(n => window.DULU_LAMP.add(svg, $('lamp' + n), 20, n === 1 ? 32 : 62, () => window.DULU_LAMP.fromBox(cur, n), n));
       return {apply, spot, rings, get state() { return cur; }};
     }
   };

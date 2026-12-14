@@ -437,8 +437,8 @@
     if (k === cur && playing) { toggle(); return; } if (!dulu) toggle(); load(k); if (!playing) play(); }); })(c);
   var hear = document.querySelectorAll('.ex .hear');
   for (var h = 0; h < hear.length; h++) (function (b) { b.addEventListener('click', function () { var i = +b.getAttribute('data-p'); cur = sel = i; start(i, playing ? pos() : pausedAt); box.scrollIntoView({ behavior: 'smooth', block: 'center' }); }); })(hear[h]);
-  // deck dot on the hero (Alex 14 Dec): state for the dot, tap = play with DULU on, then DECK on/off
-  window.duluDeck = { st: function () { return { playing: playing, dulu: dulu, t: playing ? pos() : 0, bpm: TRACK.bpm }; }, tap: function () { if (!playing) { if (!dulu) toggle(); play(); } else toggle(); } };
+  // the lamp on the hero (Alex 14 Dec): state for it (playing, DULU in, beat, the loaded preset), tap = play with DULU on, then DECK on/off
+  window.duluDeck = { st: function () { var p = P[cur]; return { playing: playing, dulu: dulu, t: playing ? pos() : 0, bpm: TRACK.bpm, p: { name: p.name, era: p.era, worn: p.worn, dyn: p.dyn, warm: p.warm, hot: p.hot } }; }, tap: function () { if (!playing) { if (!dulu) toggle(); play(); } else toggle(); } };
   document.addEventListener('visibilitychange', function () { if (document.hidden && playing) pause(); });
   if (window.ResizeObserver) new ResizeObserver(function () { if (!raf) tick(performance.now()); }).observe(box);
   // playlist under the deck, so changing track is obvious (Alex 14 Dec)
