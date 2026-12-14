@@ -10,13 +10,13 @@ window.PRINT = function ({T, scale, led, btn, deck, pt, f, EA, DL, WL, INK}) {
   let s = `<g fill="none" stroke="${P.lineInk || INK}" stroke-width="${P.lw || .32}" stroke-linejoin="round">`;
   const c = hw('CARTRIDGE'), d = hw('DYNAMICS'), w = hw('WARMTH');
   s += `<path d="M11.2 397.6V394.6H38.6V387.6" marker-end="url(#uArr)"/><path d="M28.8 397.6V394.6"/><path d="M38.6 388V384.5H${f(20 + c)}"/>`;
-  s += `<path d="M${f(20 - c)} 384.5H1.4V318" marker-end="url(#uArr)"/><path d="M1.4 318.5V308.4H${f(20 - d)}"/>`;
-  s += `<path d="M${f(20 + d)} 308.4H38.6V300" marker-end="url(#uArr)"/><path d="M38.6 300.5V170.2H${f(20 + w)}"/>`;
+  s += `<path d="M${f(20 - c)} 384.5H1.4V322.5" marker-end="url(#uArr)"/><path d="M1.4 323V312.9H${f(20 - d)}"/>`;
+  s += `<path d="M${f(20 + d)} 312.9H38.6V304.5" marker-end="url(#uArr)"/><path d="M38.6 305V174.7H${f(20 + w)}"/>`;
   // up the middle between the warm and peak lights, through both valves and out at the top: no line runs under a guard rail (Alex, 14 Dec)
-  s += `<path d="M${f(20 - w)} 170.2H1.4V91.3Q1.4 88.8 3.9 88.8H17.5Q20 88.8 20 86.3V76.2" marker-end="url(#uArr)"/><path d="M20 49V45"/>`;
+  s += `<path d="M${f(20 - w)} 174.7H1.4V84Q1.4 81.5 3.9 81.5H17.5Q20 81.5 20 79V76.2" marker-end="url(#uArr)"/><path d="M20 49V45"/>`;
   s += `<path d="M20 18.2V8.6" marker-end="url(#uArr)"/></g>`;
   s += `<g font-family="Michroma,Archivo,sans-serif" fill="currentColor" color="${INK}">`;
-  s += T(20, base(384.5, P.ti), 'CARTRIDGE', 'ti', {c: 'ti'}) + T(20, base(308.4, P.ti), 'DYNAMICS', 'ti', {c: 'ti'}) + T(20, base(170.2, P.ti), 'WARMTH', 'ti', {c: 'ti'});
+  s += T(20, base(384.5, P.ti), 'CARTRIDGE', 'ti', {c: 'ti'}) + T(20, base(312.9, P.ti), 'DYNAMICS', 'ti', {c: 'ti'}) + T(20, base(174.7, P.ti), 'WARMTH', 'ti', {c: 'ti'});
   s += T(20, base(P.iny || 397.6, P.sm), 'IN', 'sm', {ls: .2, c: 'mi'}) + T(20, base(4.9, P.sm), 'OUT', 'sm', {ls: .2, c: 'mi'});
   s += deck('deck1', 11.2, 404, 1) + deck('deck2', 28.8, 404, 2);
   // CARTRIDGE
@@ -31,24 +31,24 @@ window.PRINT = function ({T, scale, led, btn, deck, pt, f, EA, DL, WL, INK}) {
   s += btn('worn', 9.8, 376.2, 'WORN');
   // DYNAMICS
   const cap = few ? 'PEAK LIFT dB' : 'PEAK LIFT, dB';
-  s += scale(15.1 + (P.dx || 0), 267.1, 9, DL) + T(20, base(284.6, P.cap), cap, 'cap', {ls: .1});
-  s += T(30.6, 253.2, '1', 7.7, {c: 'ti'});
-  s += btn('hv1', P.colx || 9.5, 292.8, 'HEAVIER') + btn('sn1', P.colx || 9.5, 300.1, 'SNAPPIER');
+  s += scale(15.1 + (P.dx || 0), 271.6, 9, DL) + T(20, base(289.1, P.cap), cap, 'cap', {ls: .1});
+  s += T(30.6, 257.7, '1', 7.7, {c: 'ti'});
+  s += btn('hv1', P.colx || 9.5, 297.3, 'HEAVIER') + btn('sn1', P.colx || 9.5, 304.6, 'SNAPPIER');
   if (P.copy) {
-    s += T(30.6, 188.8, '2', 7.7, {c: 'ti'}) + scale(17.1, 203.1, 9, DL) + T(20, base(220.6, P.cap), cap, 'cap', {ls: .1});
-    s += btn('hv2', 9.5, 228.8, 'HEAVIER') + btn('sn2', 9.5, 236.1, 'SNAPPIER');
+    s += T(30.6, 193.3, '2', 7.7, {c: 'ti'}) + scale(17.1, 207.6, 9, DL) + T(20, base(225.1, P.cap), cap, 'cap', {ls: .1});
+    s += btn('hv2', 9.5, 233.3, 'HEAVIER') + btn('sn2', 9.5, 240.6, 'SNAPPIER');
   } else {
-    s += T(P.colx ? 9.4 : 9.6, 188.8, '2', 7.7, {c: 'ti'}) + scale(24.9 - (P.dx || 0), 203.1, 9, P.fit ? DL.map(m => m[1] === '+3.5' ? [m[0], '', 1] : m) : DL) + T(20, base(220.6, P.cap), cap, 'cap', {ls: .1});
-    s += btn('hv2', P.colx ? 40 - P.colx : 30.5, 228.8, 'HEAVIER', 'l') + btn('sn2', P.colx ? 40 - P.colx : 30.5, 236.1, 'SNAPPIER', 'l');
+    s += T(P.colx ? 9.4 : 9.6, 193.3, '2', 7.7, {c: 'ti'}) + scale(24.9 - (P.dx || 0), 207.6, 9, P.fit ? DL.map(m => m[1] === '+3.5' ? [m[0], '', 1] : m) : DL) + T(20, base(225.1, P.cap), cap, 'cap', {ls: .1});
+    s += btn('hv2', P.colx ? 40 - P.colx : 30.5, 233.3, 'HEAVIER', 'l') + btn('sn2', P.colx ? 40 - P.colx : 30.5, 240.6, 'SNAPPIER', 'l');
   }
   // WARMTH
-  s += scale(20, 132.1, 11, WL);
-  const [o1x, o1y] = pt(20, 132.1, 12.6, -150), [o2x, o2y] = pt(20, 132.1, 12.6, -100);
+  s += scale(20, 136.6, 11, WL);
+  const [o1x, o1y] = pt(20, 136.6, 12.6, -150), [o2x, o2y] = pt(20, 136.6, 12.6, -100);
   s += `<path d="M${f(o1x)} ${f(o1y)}A12.6 12.6 0 0 1 ${f(o2x)} ${f(o2y)}" fill="none" stroke="${INK}" class="mi" stroke-width=".22"/>`;
-  if (few) s += T(20, base(152.6, P.cap), 'BLEND %', 'cap', {ls: .15});
-  else s += T(20, base(150.0, P.cap), 'VALVE TONE', 'cap', {ls: .15}) + T(20, base(150.0 + P.cap * .75 * k + 1.2, P.cap), 'BLEND, %', 'cap', {ls: .15});
-  s += btn('hot', P.colx ? 40 - P.colx : 30.5, 162.1, 'HOTTER', 'l');
-  { const L = P.logo || 12.3, cy = 91.4 + (P.sm - 1.6) * .6 + 6.15; s += `<image href="/dulu-word.png" x="${f(20 - L / 2)}" y="${f(cy - L / 2)}" width="${L}" height="${L}" preserveAspectRatio="none"/>`; }
+  if (few) s += T(20, base(157.1, P.cap), 'BLEND %', 'cap', {ls: .15});
+  else s += T(20, base(154.5, P.cap), 'VALVE TONE', 'cap', {ls: .15}) + T(20, base(154.5 + P.cap * .75 * k + 1.2, P.cap), 'BLEND, %', 'cap', {ls: .15});
+  s += btn('hot', P.colx ? 40 - P.colx : 30.5, 166.6, 'HOTTER', 'l');
+  { const L = P.logo || 12.3, cy = 99.75; s += `<image href="/dulu-word.png" x="${f(20 - L / 2)}" y="${f(cy - L / 2)}" width="${L}" height="${L}" preserveAspectRatio="none"/>`; }
   return s + `</g>`;
 };
 /* DULU, the 425 x 40 mm strip, drawn standing up from the build spec (0.3.3).
@@ -245,7 +245,7 @@ window.PRINT = function ({T, scale, led, btn, deck, pt, f, EA, DL, WL, INK}) {
 
     s += window.PRINT({T, scale, led, btn, deck, pt, f, EA, DL, WL, INK});
     // the knobs stand on the print
-    s += knob('dyn2', (window.OPT || {}).copy ? 17.1 : 24.9 - ((window.OPT || {}).dx || 0), 203.1, 9, 11) + knob('dyn1', 15.1 + ((window.OPT || {}).dx || 0), 267.1, 9, 11) + knob('era', 15.1, 338.8, 9, 11) + knob('warm', 20, 132.1, 11, 12);
+    s += knob('dyn2', (window.OPT || {}).copy ? 17.1 : 24.9 - ((window.OPT || {}).dx || 0), 207.6, 9, 11) + knob('dyn1', 15.1 + ((window.OPT || {}).dx || 0), 271.6, 9, 11) + knob('era', 15.1, 338.8, 9, 11) + knob('warm', 20, 136.6, 11, 12);
     // valves behind the near rail, the far rail behind them
     // one lamp per deck in the valve's 23 mm hole: no valve and no guard rails on top any more (Alex, 14 Dec 2026, concept B); lit by /lamp.js
     s += lampWindow(20, 32) + lampWindow(20, 62) + '<g id="lamp1"></g><g id="lamp2"></g>';
