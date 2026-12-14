@@ -857,7 +857,7 @@ function layout() {
   const top = desk ? 70 : 110, uh = vh - top - (desk ? 18 : 10), uw = uh * VIEW[2] / VIEW[3];
   const ux = desk ? Math.max(170, Math.round(vw * .3 - uw / 2)) : Math.round(Math.max(16, vw * .05));
   const ZM = desk ? 2.4 : 1.35;
-  const cl = desk ? ux + uw * ZM + 56 : ux + uw * ZM + 8;
+  const cl = desk ? ux + uw * ZM + 56 : ux + uw + 16;  /* phones: text closer to the box (Alex 14 Dec) */
   const cw = desk ? Math.min(520, vw - cl - Math.max(vw * .05 + 30, 50)) : vw - cl - 12;
   Object.assign(ubox.style, {left: ux + 'px', top: top + 'px', width: uw + 'px', height: uh + 'px'});
   stage.style.setProperty('--glow', ((ux + uw * .4) / vw * 100).toFixed(1) + '%');
@@ -938,8 +938,8 @@ function place(now) {
   if (heroD) { const sr = L.ux + L.uw, w = Math.min(640, L.vw - sr - 160); c.style.width = w + 'px'; c.style.left = Math.round(sr + (L.vw - 70 - sr - w) / 2) + 'px'; }
   const h = c.offsetHeight;
   stage.classList.remove('nounit');
-  if (mob && s.full) {
-    // phone, wiring step: the whole box stays in view on the right, the text beside it (Alex 14 Dec)
+  if (mob) {
+    // phone, every tour step: the whole box stays in view on the right, the text beside it (Alex 14 Dec)
     const Zs = Math.min(1, L.vw * .19 / L.uw), uw = L.uw * Zs, ox = 0, oy = (L.vh - L.top - L.uh * Zs) / 2 - 4;
     c.classList.add('side'); c.style.left = Math.round(L.ux + uw + 4) + 'px'; c.style.width = Math.round(L.vw - L.ux - uw - 8) + 'px';
     const h2 = c.offsetHeight;
