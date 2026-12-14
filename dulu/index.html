@@ -582,6 +582,8 @@ html .stage.pdesk .card.play .lp.real .rig{grid-template-columns:250px 120px 320
 .lp .cscr .lppl li button{min-height:24px;font-size:11.5px;padding:2px 4px}
 .card.play .lp.real .cjog{max-width:120px!important}
 </style><style>/* name meaning to the right of the logo, small, on its bottom line (Alex 14 Dec) */.hname{flex-wrap:nowrap!important;align-items:flex-end!important;gap:14px!important}.hname ol.mean{flex:1 1 auto!important;display:block!important;margin:0 0 .15em!important;padding:0!important;min-width:0!important;max-width:17em!important;font-size:10px!important;line-height:1.35!important;letter-spacing:.08em!important}.hname ol.mean li{position:static!important;white-space:normal!important}.hname ol.mean li::before{display:none!important}</style>
+<style>/* phone step 01: text beside the box (Alex 14 Dec) */@media(max-width:899px){.card.sheet.side{padding:14px 10px 10px 16px!important;background:none!important;box-shadow:none!important}.card.sheet.side h2{font-size:22px!important}.card.sheet.side .pts li{font-size:13px!important;line-height:1.35!important}.card.sheet.side .booth{margin:6px 0 2px!important}}</style>
+<style>/* phone player: presets beside the box, under the deck (Alex 14 Dec) */@media(max-width:899px){html .lp.real .rig{grid-template-columns:minmax(0,1fr) 74px!important;grid-template-areas:"cdj cdj" "pre ubx" "lv lv"!important;column-gap:10px!important;align-items:start}.lp.real .ubx{display:block!important;grid-area:ubx;position:relative;align-self:stretch;pointer-events:none}.lp.real .ubx .ubxs{height:100%;max-height:none;width:100%;object-fit:contain}.lp.real .ubx .ulens{display:none!important}.lp.real .ubx::before{content:"DULU";position:absolute;top:-14px;left:0;right:0;text-align:center;font:400 8.5px Michroma,sans-serif;letter-spacing:.14em;color:#ff8a10}.lp.real .lpres{max-width:none!important}}</style>
 </head>
 <body>
 <nav class="gut" aria-label="Main">
@@ -935,13 +937,17 @@ function place(now) {
   const heroD = L.desk && active === 0;  // hero: centred in the space beside the strip (Alex 10 Dec)
   if (heroD) { const sr = L.ux + L.uw, w = Math.min(640, L.vw - sr - 160); c.style.width = w + 'px'; c.style.left = Math.round(sr + (L.vw - 70 - sr - w) / 2) + 'px'; }
   const h = c.offsetHeight;
-  stage.classList.toggle('nounit', mob && !!s.full);
+  stage.classList.remove('nounit');
   if (mob && s.full) {
-    // phone, wiring step: the booth drawing is the picture, full width; the strip steps aside
-    c.style.top = Math.max(L.top + 2, Math.round(L.top + (L.vh - L.top - h) / 2)) + 'px';
-    L.mz = {Z: 1, ox: 0, oy: 0}; zoom(); lead.classList.remove('on');
+    // phone, wiring step: the whole box stays in view on the right, the text beside it (Alex 14 Dec)
+    const Zs = Math.min(1, L.vw * .19 / L.uw), uw = L.uw * Zs, ox = L.vw - 8 - L.ux - uw, oy = (L.vh - L.top - L.uh * Zs) / 2 - 4;
+    c.classList.add('side'); c.style.left = '0px'; c.style.width = Math.round(L.vw - uw - 14) + 'px';
+    const h2 = c.offsetHeight;
+    c.style.top = Math.max(L.top + 2, Math.round(L.top + (L.vh - L.top - h2) / 2)) + 'px';
+    L.mz = {Z: Zs, ox, oy}; zoom(); lead.classList.remove('on');
     return;
   }
+  c.classList.remove('side');
   if (mob) {
     const y = Math.max(L.top + 80, L.vh - h);
     c.style.top = y + 'px';
