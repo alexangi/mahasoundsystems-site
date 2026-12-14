@@ -81,6 +81,8 @@
   }
 
   // ---- one lamp: law state + an SVG drawing in millimetres ----
+  // CRISP (Alex 15 Dec: nothing may look AI-made): no haze on the panel, no bloom round the lights; each light is a clean dot behind the glass
+  var CRISP = true;
   var SVGNS = 'http://www.w3.org/2000/svg', uid = 0;
   function el(n, a, p) { var e = document.createElementNS(SVGNS, n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
   function Lamp(g, x, y, get, deck) {   // g: an <svg> or <g> drawn in mm; get(): {lit, era, cart, warm, hotter, lift, hot, state, warm01}
@@ -114,7 +116,7 @@
       var gg = b[1] / 255, sum = 0, top = [0, 0, 0], tm = 0;
       for (var m = 0; m < 81; m++) { var mm = Math.max(rgb[3 * m], rgb[3 * m + 1], rgb[3 * m + 2]); sum += mm; if (mm > tm) { tm = mm; top = [rgb[3 * m], rgb[3 * m + 1], rgb[3 * m + 2]]; } }
       var lvl = sum / (69 * 255);
-      if (gg > 0.03 && lvl > 0.02) { var r2 = 13 + 16 * gg * lvl; spill.setAttribute('r', r2.toFixed(2)); sp.setAttribute('r', r2.toFixed(2)); sp0.setAttribute('offset', (12 / r2).toFixed(3)); sp0.setAttribute('stop-opacity', (0.30 * gg * Math.min(1, 2 * lvl)).toFixed(3)); spill.setAttribute('opacity', 1);
+      if (CRISP) { spill.setAttribute('opacity', 0); inner.setAttribute('opacity', 0); } else if (gg > 0.03 && lvl > 0.02) { var r2 = 13 + 16 * gg * lvl; spill.setAttribute('r', r2.toFixed(2)); sp.setAttribute('r', r2.toFixed(2)); sp0.setAttribute('offset', (12 / r2).toFixed(3)); sp0.setAttribute('stop-opacity', (0.30 * gg * Math.min(1, 2 * lvl)).toFixed(3)); spill.setAttribute('opacity', 1);
         var tc = 'rgb(' + top.join(',') + ')'; ig0.setAttribute('stop-color', tc); ig1.setAttribute('stop-color', tc); ig0.setAttribute('stop-opacity', (0.32 * gg).toFixed(3)); ig1.setAttribute('stop-opacity', (0.06 * gg).toFixed(3)); inner.setAttribute('opacity', 1); }
       else { spill.setAttribute('opacity', 0); inner.setAttribute('opacity', 0); }
       blur.setAttribute('stdDeviation', (p * (0.25 + 0.35 * gg)).toFixed(3));
@@ -122,7 +124,7 @@
         if (mx < 3) { e.setAttribute('fill', '#fff'); e.setAttribute('fill-opacity', .035); B[z].setAttribute('opacity', 0); continue; }
         var v = mx / 255, kk = 255 / mx, full = 'rgb(' + Math.round(r * kk) + ',' + Math.round(gn * kk) + ',' + Math.round(bu * kk) + ')';
         e.setAttribute('fill', full); e.setAttribute('fill-opacity', (0.10 + 0.90 * v).toFixed(3));
-        if (gg > 0.03) { B[z].setAttribute('fill', full); B[z].setAttribute('opacity', (0.42 * v * gg).toFixed(3)); } else B[z].setAttribute('opacity', 0); }
+        if (gg > 0.03 && !CRISP) { B[z].setAttribute('fill', full); B[z].setAttribute('opacity', (0.42 * v * gg).toFixed(3)); } else B[z].setAttribute('opacity', 0); }
     }
     return { step: step, el: g };
   }
