@@ -349,6 +349,6 @@ const fit=()=>{if(innerWidth<=860)return;const P=pic.getBoundingClientRect(),k=b
 T.forEach(t=>{t.setAttribute('dx',0);const r=t.getBoundingClientRect();let d=0;if(r.right>P.right-m)d=(P.right-m-r.right)/k;if(r.left+d*k<P.left+m)d=(P.left+m-r.left)/k;t.setAttribute('dx',d.toFixed(1));});};
 addEventListener('resize',fit);(document.fonts?document.fonts.ready:Promise.resolve()).then(fit);addEventListener('load',fit);})();</script>
 
-<script src="/notes/setups.js?v=21" defer></script>
+<script src="/notes/setups.js?v=22" defer></script>
 </body>
 </html>

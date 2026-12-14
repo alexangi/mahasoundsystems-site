@@ -3,7 +3,7 @@
    Drawings: the site's own DERU top and sub (cut from deru/stack-pole.svg); positions in that drawing's units x3.
    ?acc=a|b|c picks the strip style while Alex chooses (a plain names, b picture sliver, c record spines). */
 (function () {
-  const root = document.getElementById('setups'); if (!root) return;
+  const root = document.getElementById('setups'), statics = [...document.querySelectorAll('.setpic[data-i]')]; if (!root && !statics.length) return;
   const SK = 0.2084, NS = 'http://www.w3.org/2000/svg';
   const TOP = { x: 1525, y: 26, w: 744, h: 720 }, SUB = { x: 1525, y: 1597, w: 970, h: 1274 };
   const POLE_X = 1897, CUP_Y = 1858, TOP_FOOT = 700, FLOOR = 2764;
@@ -64,6 +64,11 @@
     return { items, bb };
   }
   const P = SET.map(picture);
+  // static pictures (DERU rooms section: one drawing per room card, Alex 14 Dec)
+  statics.forEach(box => { const i = +box.dataset.i, b = picture(SET[i]).bb, it = picture(SET[i]).items, pad = 40;
+    const s = el('svg', { viewBox: `${b[0] - pad} ${b[1] - pad} ${b[2] - b[0] + 2 * pad} ${b[3] - b[1] + 2 * pad}`, role: 'img', 'aria-label': 'DERU, ' + SET[i].k.toLowerCase() + ': ' + SET[i].t.toLowerCase(), preserveAspectRatio: 'xMidYMax meet' });
+    it.forEach(x => s.appendChild(x[2])); box.appendChild(s); });
+  if (!root) return;
   // one frame size for all three, so the boxes are the same size whichever setup is open
   const FLOOR_Y = Math.max(...P.map(p => p.bb[3])) + 30, TOP_Y = Math.min(...P.map(p => p.bb[1])) - 30;
   const FW = Math.max(...P.map(p => p.bb[2] - p.bb[0])) + 60, FH = FLOOR_Y - TOP_Y;
