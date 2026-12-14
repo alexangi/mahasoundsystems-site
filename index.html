@@ -195,6 +195,7 @@ footer p{margin:0;max-width:52em}
 <style>/* F2: phone menu words stay under their own name (review 3) */@media(max-width:899px){nav .links .nn small{font-size:8.5px!important;letter-spacing:.02em!important}}</style>
 <style>/* DERU drawing higher and bigger (Alex 13 Dec) */@media(min-width:861px){.split .snd .pic{overflow:visible!important}.split.pb .snd .pic>img,.split .snd .pic>img{height:auto!important;left:56%!important;right:auto!important;bottom:0!important;top:auto!important;transform:translateX(-50%)!important}}</style>
 <style>/* booth drawing zoomed on the box (Alex 14 Dec): labels at the top of the picture row, CDJ labels and the sides cropped, the unit whole */@media(min-width:861px){.split .dj .pic{overflow:hidden}.split .dj .ov{top:10px!important;bottom:auto!important;width:calc((100cqh - 10px) / .935 * 820 / 570)!important;max-width:none!important;transform:translateX(-44%)!important}}</style>
+<style>/* DERU lines beside the wordmark (Alex 14 Dec) */@media(min-width:861px){.snd .hd{display:grid;grid-template-columns:auto 1fr;column-gap:clamp(20px,2.2vw,40px);align-items:end;align-content:start}.snd .hd .lbl{grid-column:1/-1}.snd>.pic{grid-row:3}.snd>.go{grid-row:4}.snd .hd .sub{margin:0 0 .35em;align-self:end}.snd .hd .sub p{font-size:clamp(15px,1.05vw,19px);line-height:1.35;max-width:none}.snd .hd .sub small{display:block;font:400 11px Michroma,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--led,#c2532b);margin-bottom:.5em}}</style>
 </head>
 <body>
 <nav class="gut" aria-label="Main">
@@ -208,8 +209,8 @@ footer p{margin:0;max-width:52em}
 <section class="split pb" aria-label="The two sides of MAHA">
  <a class="side snd" href="deru/">
   <div class="hd"><p class="lbl"><span>01 · Soundsystems</span><span>In the room</span></p>
-  <h2 class="brand"><span class="wd"><span class="w1">DERU</span></span><span class="sr-only"> Soundsystem</span></h2></div>
-  <p class="m">One system<br>2x 10 inch coax<br>+ 2x 12 inch subs<br>Sized to add punch to intimate rooms</p><div class="sub"><p>One system<br>2x 10 inch coax + 2x 12 inch subs<br>Sized to add punch to intimate rooms</p></div>
+  <h2 class="brand"><span class="wd"><span class="w1">DERU</span></span><span class="sr-only"> Soundsystem</span></h2><div class="sub"><p><small>One system</small>2x 10 inch coax<br>+ 2x 12 inch subs<br>Sized to add punch to the rooms we play in</p></div></div>
+  <p class="m">One system<br>2x 10 inch coax<br>+ 2x 12 inch subs<br>Sized to add punch to the rooms we play in</p>
   <div class="pic"><img src="deru/stack-pair.svg?v=27" alt="Line drawing of the DERU Soundsystem: one side stacked, the other side with the top on a pole" width="808" height="966"></div>
   <span class="go">See the<br class="pbr"> system</span>
  </a>
@@ -331,7 +332,7 @@ g.innerHTML=(v==='b'?'<p class="ghd"><span>Latest posts</span><span>updates itse
 <script>/* DERU text right under the title, whole drawing shown (Alex 10 Dec) */
 (() => { const side = document.querySelector('.side.snd'); if (!side) return; const sub = side.querySelector('.sub'), w = side.querySelector('.w1'), pic = side.querySelector('.pic'), img = pic && pic.querySelector('img');
   function fitHome() { if (!sub || !w || !img) return; sub.style.transform = ''; pic.style.marginTop = ''; img.style.removeProperty('width'); img.style.removeProperty('left'); if (innerWidth <= 860) return;
-    const gap = sub.getBoundingClientRect().top - (w.getBoundingClientRect().bottom + 26); if (gap > 0) sub.style.transform = 'translateY(' + (-gap).toFixed(1) + 'px)';
+    const gap = sub.getBoundingClientRect().top - (w.getBoundingClientRect().bottom + 26); if (gap > 0 && !sub.closest('.hd')) sub.style.transform = 'translateY(' + (-gap).toFixed(1) + 'px)';
     const pr = pic.getBoundingClientRect(), lift = pr.top - (sub.getBoundingClientRect().bottom + 18); if (lift > 0) pic.style.marginTop = (parseFloat(getComputedStyle(pic).marginTop) - lift) + 'px';
     const r = pic.getBoundingClientRect(); const iw = Math.min(r.width - 8, r.height * 1.4 * 808 / 966); img.style.setProperty('width', iw.toFixed(1) + 'px', 'important'); img.style.setProperty('left', Math.min(r.width * .56, r.width - iw / 2 - 4).toFixed(1) + 'px', 'important'); }      /* 1.26: bigger and higher, the top on its pole rises beside the lines (Alex 13 Dec) */
   fitHome(); addEventListener('resize', fitHome); document.fonts && document.fonts.ready.then(fitHome); })();</script>
@@ -340,7 +341,7 @@ g.innerHTML=(v==='b'?'<p class="ghd"><span>Latest posts</span><span>updates itse
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);addEventListener('load',f);addEventListener('resize',f);})();</script>
 
 <script>/* less space between DERU and its lines (Alex 11 Dec): the row is shared with the taller DULU wordmark */
-(function(){function f(){var b=document.querySelector('.snd .brand'),u=document.querySelector('.snd .sub');if(!b||!u)return;u.style.marginTop='';if(innerWidth<900)return;var g=u.getBoundingClientRect().top-b.getBoundingClientRect().bottom,m=parseFloat(getComputedStyle(u).marginTop)||0;u.style.marginTop=(m-(g+2))+'px';}
+(function(){function f(){var b=document.querySelector('.snd .brand'),u=document.querySelector('.snd .sub');if(!b||!u)return;u.style.marginTop='';if(innerWidth<900||u.closest('.hd'))return;var g=u.getBoundingClientRect().top-b.getBoundingClientRect().bottom,m=parseFloat(getComputedStyle(u).marginTop)||0;u.style.marginTop=(m-(g+2))+'px';}
 addEventListener('load',f);addEventListener('resize',f);document.fonts&&document.fonts.ready.then(f);})();</script>
 <style>/* F6: device labels never cut (review 3) */@media(max-width:860px){.ov .bg text.dv{display:none}}</style>
 <script>/* F6: keep CDJ 1 / MIXER / CDJ 2 labels inside the visible panel (review 3) */
@@ -352,7 +353,7 @@ addEventListener('resize',fit);(document.fonts?document.fonts.ready:Promise.reso
 
 <script>/* home: on laptops the setups accordion takes the DERU drawing's place in the top half (Alex 14 Dec); phones keep the band */
 (()=>{if(innerWidth<=860)return;const s=document.getElementById('setups'),pic=document.querySelector('.snd .pic'),band=document.querySelector('.setb');if(!s||!pic)return;
-pic.querySelectorAll(':scope>img').forEach(i=>i.style.display='none');s.dataset.fill='1';s.style.cssText='position:absolute;inset:0;margin:0';pic.style.overflow='visible';pic.appendChild(s);if(band)band.remove();})();</script>
+pic.querySelectorAll(':scope>img').forEach(i=>i.style.display='none');s.dataset.fill='1';s.style.cssText='position:absolute;inset:0;margin:0';pic.style.overflow='visible';pic.appendChild(s);if(band)band.remove();let lh=0;new ResizeObserver(()=>{const h=Math.round(s.clientHeight);if(h!==lh){lh=h;dispatchEvent(new Event('resize'));}}).observe(s);})();</script>
 <script src="/notes/setups.js?v=24" defer></script>
 </body>
 </html>
