@@ -13,7 +13,7 @@ window.PRINT = function ({T, scale, led, btn, deck, pt, f, EA, DL, WL, INK}) {
   s += `<path d="M${f(20 - c)} 384.5H1.4V322.5" marker-end="url(#uArr)"/><path d="M1.4 323V312.9H${f(20 - d)}"/>`;
   s += `<path d="M${f(20 + d)} 312.9H38.6V304.5" marker-end="url(#uArr)"/><path d="M38.6 305V174.7H${f(20 + w)}"/>`;
   // up the middle between the warm and peak lights, through both valves and out at the top: no line runs under a guard rail (Alex, 14 Dec)
-  s += `<path d="M${f(20 - w)} 174.7H1.4V84Q1.4 81.5 3.9 81.5H17.5Q20 81.5 20 79V76.2" marker-end="url(#uArr)"/><path d="M20 49V45"/>`;
+  s += `<path d="M${f(20 - w)} 174.7H1.4V89.5Q1.4 87 3.9 87H17.5Q20 87 20 84.5V76.2" marker-end="url(#uArr)"/><path d="M20 49V45.3" marker-end="url(#uArr)"/><path d="M1.4 376.6V376.1" marker-end="url(#uArr)"/><path d="M38.6 249.7V249.2" marker-end="url(#uArr)"/><path d="M38.6 184.8V184.3" marker-end="url(#uArr)"/><path d="M1.4 166.8V166.3" marker-end="url(#uArr)"/>`;
   s += `<path d="M20 18.2V8.6" marker-end="url(#uArr)"/></g>`;
   s += `<g font-family="Michroma,Archivo,sans-serif" fill="currentColor" color="${INK}">`;
   s += T(20, base(384.5, P.ti), 'CARTRIDGE', 'ti', {c: 'ti'}) + T(20, base(312.9, P.ti), 'DYNAMICS', 'ti', {c: 'ti'}) + T(20, base(174.7, P.ti), 'WARMTH', 'ti', {c: 'ti'});
@@ -48,7 +48,7 @@ window.PRINT = function ({T, scale, led, btn, deck, pt, f, EA, DL, WL, INK}) {
   if (few) s += T(20, base(157.1, P.cap), 'BLEND %', 'cap', {ls: .15});
   else s += T(20, base(154.5, P.cap), 'VALVE TONE', 'cap', {ls: .15}) + T(20, base(154.5 + P.cap * .75 * k + 1.2, P.cap), 'BLEND, %', 'cap', {ls: .15});
   s += btn('hot', P.colx ? 40 - P.colx : 30.5, 166.6, 'HOTTER', 'l');
-  { const L = P.logo || 12.3, cy = 99.75; s += `<image href="/dulu-word.png" x="${f(20 - L / 2)}" y="${f(cy - L / 2)}" width="${L}" height="${L}" preserveAspectRatio="none"/>`; }
+  { const L = P.logo || 12.3, cy = 103.6; s += `<image href="/dulu-word.png" x="${f(20 - L / 2)}" y="${f(cy - L / 2)}" width="${L}" height="${L}" preserveAspectRatio="none"/>`; }
   return s + `</g>`;
 };
 /* DULU, the 425 x 40 mm strip, drawn standing up from the build spec (0.3.3).
