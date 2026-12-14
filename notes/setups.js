@@ -130,4 +130,11 @@
   }
   size(); addEventListener('resize', size);
   open(0);
+  // first view: peek at setup 2, then back to 1, so people see it changes (Alex 14 Dec)
+  let touched = false; acc.addEventListener('pointerdown', () => touched = true); acc.addEventListener('keydown', () => touched = true);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; io.disconnect();
+      setTimeout(() => { if (touched) return; open(1); setTimeout(() => { if (!touched) open(0); }, 1100); }, 700); }, { threshold: .5 });
+    io.observe(acc);
+  }
 })();
