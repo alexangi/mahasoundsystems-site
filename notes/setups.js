@@ -10,7 +10,7 @@
   const SET = [
     { k: 'Monitoring/Listening', t: 'Tops on their subs', d: 'Ear height, for a desk or a listening session.', u: [{ s: -560, top: 1193 }, { s: 560, top: 1193 }] },
     { k: 'Intimate party', t: 'Tops on poles', d: 'Above the crowd, for bars and house parties.', u: [{ s: -600, top: 0, pole: 1 }, { s: 600, top: 0, pole: 1 }] },
-    { k: 'Compact club', t: 'Subs coupled, tops on tripods', d: 'The most bass, for a full dance floor.', u: [{ s: -250.5, ts: -1150, top: -330, tri: 1, tilt: 10 }, { s: 250.5, ts: 1150, top: -330, tri: 1, tilt: 10 }] }
+    { k: 'Compact club', t: 'Subs coupled, tops on tripods', d: 'The most bass, for a full dance floor.', u: [{ s: -250.5, ts: -1150, top: -330, tri: 1, tilt: 6 }, { s: 250.5, ts: 1150, top: -330, tri: 1, tilt: 6 }] }
   ];
   const el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
   // Tops pitched down toward the floor (Alex 14 Dec: "they only tilt 10 deg towards the floor").
