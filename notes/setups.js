@@ -65,18 +65,35 @@
   }
   const P = SET.map(picture);
   // one frame size for all three, so the boxes are the same size whichever setup is open
-  const FW = Math.max(...P.map(p => p.bb[2] - p.bb[0])) + 60, FH = Math.max(...P.map(p => p.bb[3] - p.bb[1])) + 40;
+  const FLOOR_Y = Math.max(...P.map(p => p.bb[3])) + 30, TOP_Y = Math.min(...P.map(p => p.bb[1])) - 30;
+  const FW = Math.max(...P.map(p => p.bb[2] - p.bb[0])) + 60, FH = FLOOR_Y - TOP_Y;
+  // layout v2 (Alex 14 Dec: "too big of a space, too small a drawing"): open panel sized to the drawing's shape,
+  // narrow closed strips, setup name and line inside the open panel (no caption under it)
+  if (!document.getElementById('accv2')) { const st = document.createElement('style'); st.id = 'accv2'; st.textContent = `
+.acc.v2{height:auto}
+.acc.v2 .acc-p{flex:0 0 120px!important}.acc.v2 .acc-p.on{flex:1 1 auto!important}
+.acc.v2 .acc-b svg{bottom:0;height:100%}
+.acc.v2 .acc-t{position:absolute;left:84px;top:22px;z-index:1;max-width:46%;pointer-events:none;opacity:0;transition:opacity .3s .25s}
+.acc.v2 .acc-p.on .acc-t{opacity:1}
+.acc.v2 .acc-p.on .acc-k{visibility:hidden}
+.acc.v2 .acc-p:not(.on) .acc-b svg{left:0!important;width:100%!important;transform:none!important}
+.acc.v2 .acc-t b{display:block;font:900 clamp(22px,2.2vw,36px)/1 Archivo,sans-serif;font-stretch:115%;letter-spacing:-.02em;color:#1e1d1b}
+.acc.v2 .acc-t span{display:block;margin-top:8px;font:400 14px/1.4 'IBM Plex Mono',ui-monospace,monospace;color:#9a4a1f}
+.acc.v2 .acc-t i{display:block;margin-top:4px;font:400 15px/1.45 inherit;font-style:normal;color:#1e1d1bcc}
+.acc.v2+.acc-cap{display:none}
+@media(max-width:600px){.acc.v2 .acc-b svg{height:calc(100% - 96px)}.acc.v2 .acc-p{flex:0 0 36px!important}.acc.v2 .acc-t{left:52px;top:12px;max-width:calc(100% - 64px)}.acc.v2 .acc-t b{font-size:20px}.acc.v2 .acc-t span{font-size:11.5px;margin-top:4px}.acc.v2 .acc-t i{font-size:13px}}`; document.head.appendChild(st); }
   const style = (new URLSearchParams(location.search).get('acc') || 'c').toLowerCase();
-  root.innerHTML = `<div class="acc s${style}" role="tablist" aria-label="DERU setups">${SET.map((s, i) => `
+  root.innerHTML = `<div class="acc v2 s${style}" role="tablist" aria-label="DERU setups">${SET.map((s, i) => `
     <div class="acc-p" data-i="${i}">
       <button class="acc-s" type="button" role="tab" aria-controls="acc${i}"><span class="acc-n">${String(i + 1).padStart(2, '0')}</span><span class="acc-k">${s.k}</span></button>
-      <div class="acc-b" id="acc${i}" role="tabpanel"></div>
+      <div class="acc-b" id="acc${i}" role="tabpanel"><div class="acc-t"><b>${s.k.replace('/', '/<wbr>')}</b><span>${s.t}</span><i>${s.d}</i></div></div>
     </div>`).join('')}</div>
     <p class="acc-cap"><b></b> <span></span></p>`;
   const panels = [...root.querySelectorAll('.acc-p')], cap = root.querySelector('.acc-cap');
   panels.forEach((p, i) => {
-    const b = P[i].bb, cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2;
-    const svg = el('svg', { viewBox: `${cx - FW / 2} ${cy - FH / 2} ${FW} ${FH}`, role: 'img', 'aria-label': 'DERU, ' + SET[i].k.toLowerCase() + ': ' + SET[i].t.toLowerCase(), preserveAspectRatio: 'xMidYMid meet' });
+    const b = P[i].bb, cx = (b[0] + b[2]) / 2;
+    // all three stand on the same floor line, so the boxes keep one scale and one ground
+    const svg = el('svg', { viewBox: `${cx - FW / 2} ${FLOOR_Y - FH} ${FW} ${FH}`, role: 'img', 'aria-label': 'DERU, ' + SET[i].k.toLowerCase() + ': ' + SET[i].t.toLowerCase(), preserveAspectRatio: 'xMidYMax meet' });
     P[i].items.forEach(it => svg.appendChild(it[2]));
     p.querySelector('.acc-b').appendChild(svg);
     p.querySelector('.acc-s').addEventListener('click', () => open(i));
@@ -84,12 +101,19 @@
   let cur = -1;
   function open(i) {
     cur = (i + 3) % 3;
-    panels.forEach((p, j) => { p.classList.toggle('on', j === cur); p.querySelector('.acc-s').setAttribute('aria-selected', j === cur); p.querySelector('.acc-s').tabIndex = j === cur ? 0 : -1; });
+    panels.forEach((p, j) => { p.querySelector('svg').setAttribute('preserveAspectRatio', j === cur ? 'xMidYMax meet' : 'xMidYMax slice'); p.classList.toggle('on', j === cur); p.querySelector('.acc-s').setAttribute('aria-selected', j === cur); p.querySelector('.acc-s').tabIndex = j === cur ? 0 : -1; });
     cap.querySelector('b').textContent = SET[cur].k + ': ' + SET[cur].t + '.'; cap.querySelector('span').textContent = SET[cur].d;
   }
   root.querySelector('.acc').addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; open(cur + d); panels[cur].querySelector('.acc-s').focus(); e.preventDefault(); });
   let x0 = null; const acc = root.querySelector('.acc');
   acc.addEventListener('pointerdown', e => x0 = e.clientX);
   acc.addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) open(cur + (dx < 0 ? 1 : -1)); });
+  // size the row so the open panel has the drawing's own shape (+ room for the name above on phones)
+  function size() {
+    const W = acc.clientWidth, cs = getComputedStyle(panels[0]), strip = innerWidth <= 600 ? 40 : 56, gap = parseFloat(getComputedStyle(acc).columnGap) || 6;
+    const closed = innerWidth <= 600 ? 36 : 120, w = W - 2 * (closed + gap) - strip, top = innerWidth <= 600 ? 96 : 0;
+    acc.style.height = Math.round(Math.max(280, Math.min(innerHeight * .74, w * FH / FW + top))) + 'px';
+  }
+  size(); addEventListener('resize', size);
   open(0);
 })();
