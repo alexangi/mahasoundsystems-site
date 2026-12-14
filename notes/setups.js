@@ -17,7 +17,7 @@
     const items = [], bb = [1e9, 1e9, -1e9, -1e9], grow = (x0, y0, x1, y1) => { bb[0] = Math.min(bb[0], x0); bb[1] = Math.min(bb[1], y0); bb[2] = Math.max(bb[2], x1); bb[3] = Math.max(bb[3], y1); };
     S.u.forEach(p => {
       const ts = p.ts === undefined ? p.s : p.ts, sy = p.s * SK, tyy = p.top + ts * SK, head = TOP_FOOT + tyy;
-      items.push([p.s, 0, el('image', { href: 'deru-sub.png', x: SUB.x + p.s, y: SUB.y + sy, width: SUB.w, height: SUB.h })]); grow(SUB.x + p.s, SUB.y + sy, SUB.x + p.s + SUB.w, SUB.y + sy + SUB.h);
+      items.push([p.s, 0, el('image', { href: '/notes/deru-sub.png', x: SUB.x + p.s, y: SUB.y + sy, width: SUB.w, height: SUB.h })]); grow(SUB.x + p.s, SUB.y + sy, SUB.x + p.s + SUB.w, SUB.y + sy + SUB.h);
       if (p.pole) items.push([p.s, 1, el('rect', { x: POLE_X - 27 + p.s, y: head, width: 54, height: CUP_Y + sy - head, rx: 6, fill: '#1f1e1c' })]);
       if (p.tri) {
         const mx = POLE_X + ts, fy = FLOOR + ts * SK, knee = fy - 520, g = el('g', { stroke: '#1f1e1c', 'stroke-width': 30, 'stroke-linecap': 'round', fill: 'none' });
@@ -26,7 +26,7 @@
         g.appendChild(el('circle', { cx: mx, cy: knee, r: 26, fill: '#1f1e1c', stroke: 'none' }));
         items.push([ts, 1, g]);
       }
-      { const im = el('image', { href: 'deru-top.png', x: TOP.x + ts, y: TOP.y + tyy, width: TOP.w, height: TOP.h });
+      { const im = el('image', { href: '/notes/deru-top.png', x: TOP.x + ts, y: TOP.y + tyy, width: TOP.w, height: TOP.h });
         if (p.tilt) { const g2 = el('g', { transform: `rotate(${-p.tilt} ${POLE_X + ts} ${head})` }); g2.appendChild(im); items.push([ts, 2, g2]); } else items.push([ts, 2, im]); } grow(TOP.x + ts, TOP.y + tyy, TOP.x + ts + TOP.w, TOP.y + tyy + TOP.h);
     });
     items.sort((a, b) => (a[1] === 2) - (b[1] === 2) || a[0] - b[0] || a[1] - b[1]);
