@@ -192,6 +192,7 @@ footer p{margin:0;max-width:52em}
 <section class="follow gut" id="follow" aria-label="Follow the project">
  <div class="su on-birch" data-src="home" data-pick="plugin"></div>
  <div class="fb"><h2>Follow the build.</h2><a class="ig" href="https://instagram.com/mahasoundsystems" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg><span>@mahasoundsystems</span></a></div>
+ <div class="igg" aria-label="Recent Instagram posts"></div>
 </section>
 </main>
 
@@ -253,6 +254,30 @@ U.apply({...DULU.base, d1: 1, d2: 1, era: 2, dyn1: 3, dyn2: 2.5, hv1: 1, warm: 3
   }
 })();
 </script>
+<style>/* Instagram grid, third column (Alex 14 Dec: nice, not the official embed). ?ig=a hand-picked, ?ig=b feed */
+@media(min-width:1101px){.follow:has(.igg){grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1.05fr)!important;align-items:center!important}}
+@media(min-width:761px) and (max-width:1100px){.follow:has(.igg){grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.follow .igg{grid-column:1/-1}}
+@media(min-width:1101px){.follow:has(.igg) .fb h2{font-size:clamp(44px,4.6vw,88px)!important;line-height:.95}}
+.igg .cap{background:linear-gradient(#0000,#000d 45%)!important}
+.igg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0}
+.igg a{position:relative;display:block;aspect-ratio:1;overflow:hidden;border-radius:4px;background:#d8ccb2;color:#fff;text-decoration:none}
+.igg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.3,1),filter .4s}
+.igg a:hover img,.igg a:focus-visible img{transform:scale(1.06)}
+.igg .cap{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;font:400 10px/1.3 Michroma,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:linear-gradient(#0000,#000c);opacity:0;transition:opacity .3s}
+.igg a:hover .cap,.igg a:focus-visible .cap{opacity:1}
+.igg.a{grid-template-columns:repeat(3,1fr);gap:10px}.igg.a .cap{opacity:1}
+.igg.a a{box-shadow:0 0 0 1px #1e1d1b1f}
+.igg.b{gap:3px}.igg.b a{border-radius:0}.igg.b .cap{font:500 12px/1.35 inherit;text-transform:none;letter-spacing:0;font-family:inherit}
+.igg .ghd{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;font:400 11px Michroma,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--rust);margin-bottom:4px}
+.igg .ghd span:last-child{color:#1e1d1b99}
+@media(max-width:760px){.follow .fb{order:0!important}.follow .igg{order:1!important}.follow .su{order:2!important}.igg .cap{font-size:8px!important;padding:16px 6px 6px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.igg.b .cap{display:none}}
+</style>
+<script>(function(){const g=document.querySelector('.igg');if(!g)return;const v=(new URLSearchParams(location.search).get('ig')||'a').toLowerCase();g.classList.add(v==='b'?'b':'a');
+const U='https://instagram.com/mahasoundsystems';
+const A=[['t1','DULU · Beta invite'],['t2','DERU · The pair'],['t3','DULU · The valve'],['t4','DULU · Three needles'],['t5','Behind the decks'],['t6','DULU · The box face']];
+const B=[['t1','20 DJs. One secret box. You in?','2d'],['t3','Tap the valve.','3d'],['t7','Plugin 0.9.38: eight presets.','5d'],['t2','DERU, finished and playing.','1w'],['t4','00s, 90s, 80s, 70s.','1w'],['t5','Sunday set.','2w'],['t6','The box face.','2w'],['t8','Warmth you can dial in.','3w'],['t9','Analogue soul for the digital booth.','3w']];
+const L=v==='b'?B:A;
+g.innerHTML=(v==='b'?'<p class="ghd"><span>Latest posts</span><span>updates itself</span></p>':'<p class="ghd"><span>From the build</span><span>picked by Alex</span></p>')+L.map(t=>'<a href="'+U+'" target="_blank" rel="noopener"><img src="ig/'+t[0]+'.jpg" alt="'+t[1]+'" loading="lazy" width="480" height="480"><span class="cap">'+t[1]+(t[2]?' · '+t[2]:'')+'</span></a>').join('');})();</script>
 <script src="ig.js?v=2"></script><script src="signup.js?v=5"></script>
 <script>/* DERU drawing zooms like DULU's (Alex 10 Dec): pointer zoom on desktop, scroll zoom on phones */
 (() => { const side = document.querySelector('.side.snd'), pic = side && side.querySelector('.pic'), img = pic && pic.querySelector('img');
