@@ -126,7 +126,7 @@ window.PRINT = function ({T, scale, led, btn, deck, pt, f, EA, DL, WL, INK}) {
 <radialGradient id="uHeat"><stop offset="0" stop-color="#fff0c9"/><stop offset=".3" stop-color="#ffad4a"/><stop offset=".7" stop-color="#ff6a00" stop-opacity=".5"/><stop offset="1" stop-color="#ff6a00" stop-opacity="0"/></radialGradient>
 <radialGradient id="uGetter" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#e4e6ea"/><stop offset=".4" stop-color="#7c8087"/><stop offset=".8" stop-color="#2c2d30"/><stop offset="1" stop-color="#2c2d30" stop-opacity="0"/></radialGradient>
 <radialGradient id="uFlash" cx=".4" cy=".36" r=".72"><stop offset="0" stop-color="#f4f5f7" stop-opacity=".97"/><stop offset=".2" stop-color="#b9bcc2" stop-opacity=".93"/><stop offset=".42" stop-color="#7b7e85" stop-opacity=".78"/><stop offset=".62" stop-color="#50525a" stop-opacity=".5"/><stop offset=".8" stop-color="#3c3a3a" stop-opacity=".24"/><stop offset=".92" stop-color="#3a2c20" stop-opacity=".08"/><stop offset="1" stop-color="#3a2c20" stop-opacity="0"/></radialGradient>
-<radialGradient id="uTip" cx=".38" cy=".34" r=".75"><stop offset="0" stop-color="#8d8a85"/><stop offset=".5" stop-color="#3b3936"/><stop offset="1" stop-color="#141312"/></radialGradient>
+<radialGradient id="uTip" cx=".42" cy=".4" r=".6"><stop offset="0" stop-color="#fbfbfc" stop-opacity=".95"/><stop offset=".22" stop-color="#d9dadd" stop-opacity=".7"/><stop offset=".5" stop-color="#77797f" stop-opacity=".42"/><stop offset=".78" stop-color="#2c2c30" stop-opacity=".2"/><stop offset="1" stop-color="#2c2c30" stop-opacity="0"/></radialGradient>
 <filter id="uSoft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation=".45"/></filter>
 <linearGradient id="uPlate" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a5650"/><stop offset=".5" stop-color="#2f2d2a"/><stop offset="1" stop-color="#47433e"/></linearGradient>
 <linearGradient id="uHole" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".06" stop-color="#000"/><stop offset=".94" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient>
@@ -208,7 +208,7 @@ window.PRINT = function ({T, scale, led, btn, deck, pt, f, EA, DL, WL, INK}) {
       s += `<circle class="heat" cx="${f(cx)}" cy="${f(cy)}" r="8.5" fill="none" stroke="#ff9632" stroke-opacity=".55" stroke-width=".9" opacity=".2" filter="url(#uSoft)"/>`;
     }
     // the sealed tip in the middle of the dome
-    s += `<circle cx="${f(cx)}" cy="${f(cy)}" r="1.5" fill="url(#uTip)" stroke="#d9d4ca" stroke-opacity=".5" stroke-width=".14"/><circle cx="${f(cx - .5)}" cy="${f(cy - .55)}" r=".42" fill="#fff" opacity=".8"/>`;
+    s += `<circle cx="${f(cx)}" cy="${f(cy)}" r="2.6" fill="url(#uTip)"/>`;      // a soft swelling of the glass, no hard edge (Alex, 14 Dec)
     s += `<circle cx="${f(cx)}" cy="${f(cy)}" r="${r}" fill="none" stroke="#8a857e" stroke-opacity=".55" stroke-width=".22"/>`;
     const [a1x, a1y] = pt(cx, cy, r - 1.1, -120), [a2x, a2y] = pt(cx, cy, r - 1.1, -35);
     s += `<path d="M${f(a1x)} ${f(a1y)}A${r - 1.1} ${r - 1.1} 0 0 1 ${f(a2x)} ${f(a2y)}" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width=".75" stroke-linecap="round"/>`;
