@@ -1,6 +1,6 @@
 /* DULU, the lamp, for the website. The law is a line-for-line port of the plugin's dulu_lamp.h (build after 0.9.38; Alex's pick, 14 Dec 2026):
    one lamp per deck in the valve's hole, 69 lights in a 9 x 9 window. Plain MP3 / DECK off: a cold white 3 x 3 square that ticks on the kick.
-   CARTRIDGE rounds it, WARMTH turns it amber and makes it glow, PEAK LIFT makes it wider on the kick. Red outer ring = too hot inside.
+   CARTRIDGE rounds it, WARMTH turns it amber, PEAK LIFT makes it wider on the kick. Red outer ring = too hot inside.
    The site has no kick detector (the box and plugin use dulu_dot.h on the kick band): here the kick comes from the beat grid of the track that
    is playing (window.duluDeck), or from an idle 122 BPM clock, and the tick and swell follow dulu_dot.h's timings (60 ms tick, 0.16 s fall).
    Drawing follows the plugin's lampDraw (MDuluUI): window radius 11.4 mm, pitch 2*R*0.86/9, dot radius 0.36 pitch, unlit dots white at 3.5 %. */

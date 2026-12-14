@@ -7,7 +7,7 @@
   var WALK = [
     { say: 'MP3 · straight through', s: { lit: 0, era: 0, cart: 0, warm: 0, hotter: 0, lift: 0 } },
     { say: '+ CARTRIDGE · rounder', s: { lit: 1, era: 2, cart: 57, warm: 0, hotter: 0, lift: 0 } },
-    { say: '+ WARMTH · it glows', s: { lit: 1, era: 2, cart: 57, warm: 300, hotter: 0, lift: 0 } },
+    { say: '+ WARMTH · amber', s: { lit: 1, era: 2, cart: 57, warm: 300, hotter: 0, lift: 0 } },
     { say: '+ DYNAMICS · wider on the kick', s: { lit: 1, era: 3, cart: 80, warm: 400, hotter: 0, lift: 4.5 } }];
   var t0 = performance.now(), lastSay = '', lastHint = '';
   function say(a, h, playing, on) { if (a !== lastSay) st.textContent = lastSay = a; if (h !== lastHint) { hint.textContent = lastHint = h; b.setAttribute('aria-label', playing ? h : 'Play a track through DULU'); b.setAttribute('aria-pressed', playing && on ? 'true' : 'false'); } }
