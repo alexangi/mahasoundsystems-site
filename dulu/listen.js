@@ -298,8 +298,32 @@
       var inner = document.createElementNS(SV, 'svg'); inner.setAttribute('x', V[0]); inner.setAttribute('y', V[1]); inner.setAttribute('width', V[2]); inner.setAttribute('height', V[3]); host.appendChild(inner);
       UB.push(window.DULU.draw(inner)); });
   })();
+  // the box between the deck and the presets, set like the chosen preset; a lens zooms on what changes (Alex 14 Dec)
+  var UBX = null, lens = null, lensT = 0, lensQ = [], prevSt = null, hoverY = null;
+  (function () { var rig = box.querySelector('.rig'); if (!rig || !window.DULU) return;
+    var V = window.DULU.VIEW, col = document.createElement('div'); col.className = 'ubx'; col.setAttribute('aria-label', 'The DULU box, set like the chosen preset');
+    var s = document.createElementNS(SV, 'svg'); s.setAttribute('viewBox', V.join(' ')); s.setAttribute('class', 'ubxs'); col.appendChild(s);
+    var L = document.createElement('div'); L.className = 'ulens'; var ls = document.createElementNS(SV, 'svg'); ls.setAttribute('viewBox', V[0] + ' 0 ' + V[2] + ' ' + V[2]); L.appendChild(ls); var lb = document.createElement('b'); L.appendChild(lb); col.appendChild(L);
+    var pre = rig.querySelector('.lpres'); rig.insertBefore(col, pre && pre.parentNode === rig ? pre : null);
+    UBX = window.DULU.draw(s); UB.push(UBX); UB.push(window.DULU.draw(ls));
+    lens = { el: L, svg: ls, lab: lb, col: col, V: V };
+    col.addEventListener('mousemove', function (e) { var r = s.getBoundingClientRect(); hoverY = V[1] + (e.clientY - r.top) / r.height * V[3]; showLens(hoverY, ''); });
+    col.addEventListener('mouseleave', function () { hoverY = null; if (!lensQ.length) hideLens(); });
+  })();
+  function showLens(y, label) { if (!lens) return; var V = lens.V, h = V[2], y0 = Math.max(V[1], Math.min(V[1] + V[3] - h, y - h / 2));
+    lens.svg.setAttribute('viewBox', V[0] + ' ' + y0 + ' ' + V[2] + ' ' + h); lens.lab.textContent = label || '';
+    var r = lens.col.querySelector('.ubxs').getBoundingClientRect(), cr = lens.col.getBoundingClientRect(), py = r.top - cr.top + (y - V[1]) / V[3] * r.height;
+    lens.el.style.top = Math.max(0, Math.min(cr.height - lens.el.offsetHeight, py - lens.el.offsetHeight / 2)) + 'px'; lens.el.classList.add('on'); lens.col.classList.add('zoom'); }
+  function hideLens() { if (!lens) return; lens.el.classList.remove('on'); lens.col.classList.remove('zoom'); }
+  function lensNext() { clearTimeout(lensT); if (hoverY !== null) return; var q = lensQ.shift(); if (!q) { lensT = setTimeout(hideLens, 300); return; } showLens(q[0], q[1]); lensT = setTimeout(lensNext, 1500); }
+  function lensFor(a, b) { if (!a) return; var q = [];
+    if (a.d1 !== b.d1) q.push([404, b.d1 ? 'DECK · DULU' : 'DECK · BYPASS']);
+    if (a.era !== b.era || a.worn !== b.worn) q.push([352, 'CARTRIDGE']);
+    if (a.dyn1 !== b.dyn1 || a.hv1 !== b.hv1 || a.sn1 !== b.sn1) q.push([272, 'DYNAMICS']);
+    if (a.warm !== b.warm || a.hot !== b.hot) q.push([142, 'WARMTH']);
+    if (q.length) { lensQ = q; lensNext(); } }
   function unitSet() { var p = P[cur], st = { d1: dulu ? 1 : 0, d2: 0, era: p.era, worn: p.worn, dyn1: p.dyn, dyn2: 0, hv1: p.hv, hv2: 0, sn1: p.sn, sn2: 0, warm: p.warm, hot: p.hot, warmOk: 1 };
-    UB.forEach(function (u) { u.apply(st); }); window.duluState = st; try { dispatchEvent(new CustomEvent('dulustate', { detail: st })); } catch (e) {} }
+    UB.forEach(function (u) { u.apply(st); }); lensFor(prevSt, st); prevSt = st; window.duluState = st; try { dispatchEvent(new CustomEvent('dulustate', { detail: st })); } catch (e) {} }
   function setBox() { unitSet();
     var p = P[cur]; el.kw.style.transform = 'rotate(' + wAng(p.warm) + 'deg)'; el.kd.style.transform = 'rotate(' + (-150 + 300 / 4.5 * p.dyn) + 'deg)'; el.ke.style.transform = 'rotate(' + EANG[p.era] + 'deg)';
     var a = EANG[p.era] * Math.PI / 180, ex = K_ERA[0] + 12.9 * Math.sin(a) + 7.0, ey = K_ERA[1] - 12.9 * Math.cos(a) + (p.era - 1.5) * 0.35; el.era.setAttribute('transform', 'translate(' + ex + ' ' + ey + ')');
@@ -416,7 +440,7 @@
   document.addEventListener('visibilitychange', function () { if (document.hidden && playing) pause(); });
   if (window.ResizeObserver) new ResizeObserver(function () { if (!raf) tick(performance.now()); }).observe(box);
   // playlist under the deck, so changing track is obvious (Alex 14 Dec)
-  (function () { var cdj = document.querySelector('.lp .cdj'); if (!cdj || TRACKS.length < 2 || document.querySelector('.lppl')) return;
+  (function () { var cdj = document.querySelector('.lp .cdj .cscr') || document.querySelector('.lp .cdj'); if (!cdj || TRACKS.length < 2 || document.querySelector('.lppl')) return;
     var ol = document.createElement('ol'); ol.className = 'lppl'; ol.setAttribute('aria-label', 'Tracks');
     TRACKS.forEach(function (T, k) { var li = document.createElement('li'), bt = document.createElement('button'); bt.type = 'button';
       var parts = T.title.split(' \u00b7 '); bt.innerHTML = '<i>' + (k < 9 ? '0' : '') + (k + 1) + '</i><span><b>' + parts[0] + '</b>' + (parts[1] ? ' \u00b7 ' + parts[1] : '') + '</span><em>' + Math.round(T.bpm) + '</em>';
