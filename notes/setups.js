@@ -86,6 +86,7 @@
 .acc.v2 .acc-t span{display:block;margin-top:8px;font:400 14px/1.4 'IBM Plex Mono',ui-monospace,monospace;color:#9a4a1f}
 .acc.v2 .acc-t i{display:block;margin-top:4px;font:400 15px/1.45 inherit;font-style:normal;color:#1e1d1bcc}
 .acc.v2+.acc-cap{display:none}
+.acc.v2.fill .acc-p{flex:0 0 84px!important}.acc.v2.fill .acc-t{left:76px;top:14px;max-width:calc(100% - 96px)}.acc.v2.fill .acc-t b{font-size:clamp(20px,1.7vw,28px)}.acc.v2.fill .acc-t i{font-size:13px}.acc.v2.fill .acc-p.on{flex:1 1 auto!important}
 .acc.v2 .acc-t .dsp{font-style:normal;display:inline-block;padding:1px 6px;margin-right:6px;border:1px solid currentColor;border-radius:3px;font-weight:600}
 @media(max-width:600px){.acc.v2 .acc-b svg{height:calc(100% - 124px)}.acc.v2 .acc-p{flex:0 0 36px!important}.acc.v2 .acc-t{left:52px;top:12px;max-width:calc(100% - 64px)}.acc.v2 .acc-t b{font-size:20px}.acc.v2 .acc-t span{font-size:11.5px;margin-top:4px}.acc.v2 .acc-t i{font-size:13px}}`; document.head.appendChild(st); }
   const style = (new URLSearchParams(location.search).get('acc') || 'c').toLowerCase();
@@ -103,7 +104,7 @@
     const svg = el('svg', { viewBox: `${b[0]} ${b[1]} ${b[2] - b[0]} ${b[3] - b[1]}`, role: 'img', 'aria-label': 'DERU, ' + SET[i].k.toLowerCase() + ': ' + SET[i].t.toLowerCase(), preserveAspectRatio: 'xMidYMax meet' });
     P[i].items.forEach(it => svg.appendChild(it[2]));
     p.querySelector('.acc-b').appendChild(svg);
-    p.querySelector('.acc-s').addEventListener('click', () => open(i));
+    p.querySelector('.acc-s').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); open(i); });
   });
   let cur = -1;
   function open(i) {
@@ -118,9 +119,10 @@
   // size the row so the open panel has the drawing's own shape (+ room for the name above on phones)
   function size() {
     const W = acc.clientWidth, cs = getComputedStyle(panels[0]), strip = innerWidth <= 600 ? 40 : 56, gap = parseFloat(getComputedStyle(acc).columnGap) || 6;
-    const closed = innerWidth <= 600 ? 36 : 120, w = W - 2 * (closed + gap) - strip, top = innerWidth <= 600 ? 124 : 110;
-    const H = Math.round(Math.max(280, Math.min(innerHeight * .74, w * FH / FW + top)));
-    acc.style.height = H + 'px';
+    const closed = innerWidth <= 600 ? 36 : root.dataset.fill ? 84 : 120, w = W - 2 * (closed + gap) - strip, top = innerWidth <= 600 ? 124 : root.dataset.fill ? 150 : 110;
+    panels.forEach(p => p.querySelector('svg').style.height = 'calc(100% - ' + top + 'px)');
+    const H = root.dataset.fill ? root.clientHeight : Math.round(Math.max(280, Math.min(innerHeight * .74, w * FH / FW + top)));
+    acc.style.height = H + 'px'; acc.classList.toggle('fill', !!root.dataset.fill);
     // each setup fills the open panel's real shape, floor at the bottom, never cropped
     const asp = w / (H - top), shift = innerWidth <= 600 ? 0 : .06;
     panels.forEach((p, i) => { const b = P[i].bb, bw = b[2] - b[0] + 80, bh = b[3] - b[1] + 60, fw = Math.max(bw, bh * asp) / (1 - shift), fh = fw / asp, cx = (b[0] + b[2]) / 2;
