@@ -360,6 +360,6 @@ addEventListener('resize',fit);(document.fonts?document.fonts.ready:Promise.reso
 <script>/* home: on laptops the setups accordion takes the DERU drawing's place in the top half (Alex 14 Dec); phones keep the band */
 (()=>{if(innerWidth<=860)return;const s=document.getElementById('setups'),pic=document.querySelector('.snd .pic'),band=document.querySelector('.setb');if(!s||!pic)return;
 pic.querySelectorAll(':scope>img').forEach(i=>i.style.display='none');s.dataset.fill='1';s.style.cssText='position:absolute;inset:0;margin:0';pic.style.overflow='visible';pic.appendChild(s);if(band)band.remove();let lh=0;new ResizeObserver(()=>{const h=Math.round(s.clientHeight);if(h!==lh){lh=h;dispatchEvent(new Event('resize'));}}).observe(s);})();</script>
-<script src="/notes/setups.js?v=27" defer></script>
+<script src="/notes/setups.js?v=28" defer></script>
 </body>
 </html>

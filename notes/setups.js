@@ -135,7 +135,7 @@
   let touched = false; acc.addEventListener('pointerdown', () => touched = true); acc.addEventListener('keydown', () => touched = true);
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; io.disconnect();
-      setTimeout(() => { if (touched) return; open(1); setTimeout(() => { if (!touched) open(0); }, 1100); }, 700); }, { threshold: .5 });
+      setTimeout(() => { if (touched) return; open(1); setTimeout(() => { if (!touched) open(0); }, 1800); }, 2000); }, { threshold: .6 });
     io.observe(acc);
   }
 })();
