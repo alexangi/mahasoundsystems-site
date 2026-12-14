@@ -47,7 +47,7 @@ nav .links a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px
 .intro h1{font-size:clamp(28px,3.3vw,50px);font-weight:900}
 .intro p{margin:0;color:var(--soft);font-size:16px}
 
-.split{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto minmax(0,1fr) auto;height:max(850px,calc(100svh - 10px))}
+.split{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto minmax(0,1fr) auto;height:max(760px,calc(100svh - 64px))}
 .side{position:relative;display:grid;grid-row:span 4;grid-template-rows:subgrid;text-decoration:none;padding:clamp(12px,1.3vw,20px) var(--px) clamp(18px,2.2vw,32px);overflow:hidden;--H:clamp(64px,6.2vw,108px);--px:clamp(20px,3vw,48px)}
 .side .lbl{display:flex;justify-content:space-between;font-size:14px}
 .brand{display:flex;align-items:flex-end;gap:calc(var(--H) * .204);margin-top:10px;height:var(--H);white-space:nowrap}
@@ -68,10 +68,10 @@ nav .links a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px
 .side .pic{position:relative;min-height:0;container-type:size}
 .dj .pic{overflow:hidden;margin:0 calc(var(--px) * -1)}
 .snd .pic>img{position:absolute;inset:14px 0 0 0;width:100%;height:calc(100% - 14px);object-fit:contain;object-position:center bottom}
-.ov{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(100cqw,calc((100cqh - 14px) * 820 / 600));aspect-ratio:820/600}
+.ov{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(100cqw,calc((100cqh - 14px) * 820 / 570));aspect-ratio:820/570}
 .ov .zm{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0;will-change:transform;backface-visibility:hidden}
 .ov svg{position:absolute;display:block;overflow:visible}.ov .bg{inset:0;width:100%;height:100%}
-.ov #unit{left:23.29%;top:17%;width:8.29%;height:76.67%}
+.ov #unit{left:23.29%;top:12.63%;width:8.29%;height:80.70%}
 .ov .cin{stroke:#d8d2c6;stroke-dasharray:2.4 1.6;stroke-dashoffset:-.8}.ov .cout{stroke:#ff8a10;stroke-dasharray:2.4 1.6;stroke-dashoffset:-.8}
 .snd{background:var(--birch);color:var(--birch-ink)}
 .snd .lbl{color:var(--rust)}
@@ -140,7 +140,7 @@ footer p{margin:0;max-width:52em}
 .pa .side .m,.pb .side .m{display:block;font-size:13.5px;line-height:1.35;margin:10px 0 0;font-weight:600}
 .pa .side .pic,.pb .side .pic{min-height:0;container-type:size!important;margin-top:8px}
 .pa .snd .pic>img,.pb .snd .pic>img{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-height:none!important;object-fit:contain;object-position:center bottom}
-.pa .ov,.pb .ov{position:absolute!important;left:50%!important;bottom:0!important;transform:translateX(-50%)!important;width:min(100cqw,calc(100cqh * 820 / 600))!important}
+.pa .ov,.pb .ov{position:absolute!important;left:50%!important;bottom:0!important;transform:translateX(-50%)!important;width:min(100cqw,calc(100cqh * 820 / 570))!important}
 .pa .dj .pic,.pb .dj .pic{margin:8px 0 0;overflow:hidden}.pa .snd .pic,.pb .snd .pic{overflow:hidden}.pb .snd .pic>img{transform-origin:38% 62%;transform:scale(calc(1 + .7 * var(--dz,0)))}
 .pa .side .go,.pb .side .go{font-size:15px;margin-top:10px;justify-self:start;gap:8px}
 }
@@ -182,7 +182,7 @@ footer p{margin:0;max-width:52em}
   <div class="hd"><p class="lbl"><span>02 · Booth</span><span>On the decks</span></p>
   <h2 class="brand"><img class="dword" src="dulu-word.png" alt="DULU" width="427" height="372"><small class="tag">Analogue soul for the digital booth.</small></h2></div>
   <p class="m">Analogue soul for the digital booth: the needle, the cut, the valve. <b>Free plugin now.</b></p><div class="sub"><p>The needle, the cut, the valve. <b>Free plugin now.</b></p></div>
-  <div class="pic"><div class="ov"><div class="zm"><svg class="bg" viewBox="150 -90 820 600" aria-hidden="true"><g fill="none" stroke="#4d4d55" stroke-width="3" font-family="Michroma,sans-serif" font-size="22" letter-spacing="3" text-anchor="middle"><g transform="translate(0 0)"><rect width="329" height="453" rx="16" fill="#141416"/><rect x="30" y="28" width="269" height="96" rx="6"/><circle cx="164.5" cy="270" r="120"/><circle cx="164.5" cy="270" r="62"/><circle cx="164.5" cy="270" r="8"/><rect x="30" y="404" width="62" height="28" rx="5"/><rect x="102" y="404" width="62" height="28" rx="5"/><text x="164.5" y="500" fill="#86817a" stroke="none">CDJ 1</text></g><g transform="translate(771 0)"><rect width="329" height="453" rx="16" fill="#141416"/><rect x="30" y="28" width="269" height="96" rx="6"/><circle cx="164.5" cy="270" r="120"/><circle cx="164.5" cy="270" r="62"/><circle cx="164.5" cy="270" r="8"/><rect x="30" y="404" width="62" height="28" rx="5"/><rect x="102" y="404" width="62" height="28" rx="5"/><text x="164.5" y="500" fill="#86817a" stroke="none">CDJ 2</text></g><g transform="translate(415 0)"><rect width="340" height="453" rx="16" fill="#141416"/><circle cx="62" cy="66" r="17"/><circle cx="62" cy="124" r="17"/><circle cx="62" cy="182" r="17"/><circle cx="134" cy="66" r="17"/><circle cx="134" cy="124" r="17"/><circle cx="134" cy="182" r="17"/><circle cx="206" cy="66" r="17"/><circle cx="206" cy="124" r="17"/><circle cx="206" cy="182" r="17"/><circle cx="278" cy="66" r="17"/><circle cx="278" cy="124" r="17"/><circle cx="278" cy="182" r="17"/><rect x="54" y="240" width="16" height="150" rx="3"/><rect x="126" y="240" width="16" height="150" rx="3"/><rect x="198" y="240" width="16" height="150" rx="3"/><rect x="270" y="240" width="16" height="150" rx="3"/><rect x="110" y="412" width="120" height="16" rx="3"/><text x="170" y="500" fill="#86817a" stroke="none">MIXER</text></g></g><g fill="none" stroke-width="3.2" stroke-linejoin="round"><path class="cin" d="M168 0 L168 -22 L350 -22 L350 12" pathLength="40"/><path class="cin" d="M890 0 L890 -74 L358 -74 L358 12" pathLength="116"/><path class="cout" d="M368 12 L368 -20 L505 -20 L505 0" pathLength="32"/><path class="cout" d="M376 12 L376 -36 L585 -36 L585 0" pathLength="48"/></g><circle cx="168" cy="0" r="5" fill="#d8d2c6"/><circle cx="890" cy="0" r="5" fill="#d8d2c6"/><circle cx="505" cy="0" r="5" fill="#ff8a10"/><circle cx="585" cy="0" r="5" fill="#ff8a10"/><g font-family="Michroma,sans-serif" font-size="17" letter-spacing="2.5"><text x="176" y="-31" fill="#d8d2c6">DECK RCA1</text><text x="875" y="-83" fill="#d8d2c6" text-anchor="end">DECK RCA2</text><text x="388" y="-45" fill="#ff8a10">TO MIXER RCA 1 · 2</text></g></svg><svg id="unit" role="img" aria-label="The DULU strip between CDJ 1 and the mixer: both CDJs go into it, and its two outputs go to the mixer"></svg></div></div></div>
+  <div class="pic"><div class="ov"><div class="zm"><svg class="bg" viewBox="150 -60 820 570" aria-hidden="true"><g fill="none" stroke="#4d4d55" stroke-width="3" font-family="Michroma,sans-serif" font-size="22" letter-spacing="3" text-anchor="middle"><g transform="translate(0 0)"><rect width="329" height="453" rx="16" fill="#141416"/><rect x="30" y="28" width="269" height="96" rx="6"/><circle cx="164.5" cy="270" r="120"/><circle cx="164.5" cy="270" r="62"/><circle cx="164.5" cy="270" r="8"/><rect x="30" y="404" width="62" height="28" rx="5"/><rect x="102" y="404" width="62" height="28" rx="5"/><text x="164.5" y="500" fill="#86817a" stroke="none">CDJ 1</text></g><g transform="translate(771 0)"><rect width="329" height="453" rx="16" fill="#141416"/><rect x="30" y="28" width="269" height="96" rx="6"/><circle cx="164.5" cy="270" r="120"/><circle cx="164.5" cy="270" r="62"/><circle cx="164.5" cy="270" r="8"/><rect x="30" y="404" width="62" height="28" rx="5"/><rect x="102" y="404" width="62" height="28" rx="5"/><text x="164.5" y="500" fill="#86817a" stroke="none">CDJ 2</text></g><g transform="translate(415 0)"><rect width="340" height="453" rx="16" fill="#141416"/><circle cx="62" cy="66" r="17"/><circle cx="62" cy="124" r="17"/><circle cx="62" cy="182" r="17"/><circle cx="134" cy="66" r="17"/><circle cx="134" cy="124" r="17"/><circle cx="134" cy="182" r="17"/><circle cx="206" cy="66" r="17"/><circle cx="206" cy="124" r="17"/><circle cx="206" cy="182" r="17"/><circle cx="278" cy="66" r="17"/><circle cx="278" cy="124" r="17"/><circle cx="278" cy="182" r="17"/><rect x="54" y="240" width="16" height="150" rx="3"/><rect x="126" y="240" width="16" height="150" rx="3"/><rect x="198" y="240" width="16" height="150" rx="3"/><rect x="270" y="240" width="16" height="150" rx="3"/><rect x="110" y="412" width="120" height="16" rx="3"/><text x="170" y="500" fill="#86817a" stroke="none">MIXER</text></g></g><g fill="none" stroke-width="3.2" stroke-linejoin="round"><path class="cin" d="M168 0 L168 -14 L350 -14 L350 12" pathLength="37"/><path class="cin" d="M890 0 L890 -46 L358 -46 L358 12" pathLength="107"/><path class="cout" d="M368 12 L368 -12 L505 -12 L505 0" pathLength="29"/><path class="cout" d="M376 12 L376 -24 L585 -24 L585 0" pathLength="45"/></g><circle cx="168" cy="0" r="5" fill="#d8d2c6"/><circle cx="890" cy="0" r="5" fill="#d8d2c6"/><circle cx="505" cy="0" r="5" fill="#ff8a10"/><circle cx="585" cy="0" r="5" fill="#ff8a10"/><g font-family="Michroma,sans-serif" font-size="12" letter-spacing="2"><text x="176" y="-20" fill="#d8d2c6">DECK RCA1</text><text x="875" y="-52" fill="#d8d2c6" text-anchor="end">DECK RCA2</text><text x="388" y="-30" fill="#ff8a10">TO MIXER RCA 1 · 2</text></g></svg><svg id="unit" role="img" aria-label="The DULU strip between CDJ 1 and the mixer: both CDJs go into it, and its two outputs go to the mixer"></svg></div></div></div>
   <span class="go">See how it<br class="pbr"> works</span>
  </a>
 </section>
@@ -192,6 +192,7 @@ footer p{margin:0;max-width:52em}
 <section class="follow gut" id="follow" aria-label="Follow the project">
  <div class="su on-birch" data-src="home" data-pick="plugin"></div>
  <div class="fb"><h2>Follow the build.</h2><a class="ig" href="https://instagram.com/mahasoundsystems" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg><span>@mahasoundsystems</span></a></div>
+ <div class="igg" aria-label="Recent Instagram posts"></div>
 </section>
 </main>
 
@@ -253,6 +254,30 @@ U.apply({...DULU.base, d1: 1, d2: 1, era: 2, dyn1: 3, dyn2: 2.5, hv1: 1, warm: 3
   }
 })();
 </script>
+<style>/* Instagram grid, third column (Alex 14 Dec: nice, not the official embed). ?ig=a hand-picked, ?ig=b feed */
+@media(min-width:1101px){.follow:has(.igg){grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1.05fr)!important;align-items:center!important}}
+@media(min-width:761px) and (max-width:1100px){.follow:has(.igg){grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.follow .igg{grid-column:1/-1}}
+@media(min-width:1101px){.follow:has(.igg) .fb h2{font-size:clamp(44px,4.6vw,88px)!important;line-height:.95}}
+.igg .cap{background:linear-gradient(#0000,#000d 45%)!important}
+.igg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0}
+.igg a{position:relative;display:block;aspect-ratio:1;overflow:hidden;border-radius:4px;background:#d8ccb2;color:#fff;text-decoration:none}
+.igg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.3,1),filter .4s}
+.igg a:hover img,.igg a:focus-visible img{transform:scale(1.06)}
+.igg .cap{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;font:400 10px/1.3 Michroma,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:linear-gradient(#0000,#000c);opacity:0;transition:opacity .3s}
+.igg a:hover .cap,.igg a:focus-visible .cap{opacity:1}
+.igg.a{grid-template-columns:repeat(3,1fr);gap:10px}.igg.a .cap{opacity:1}
+.igg.a a{box-shadow:0 0 0 1px #1e1d1b1f}
+.igg.b{gap:3px}.igg.b a{border-radius:0}.igg.b .cap{font:500 12px/1.35 inherit;text-transform:none;letter-spacing:0;font-family:inherit}
+.igg .ghd{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;font:400 11px Michroma,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--rust);margin-bottom:4px}
+.igg .ghd span:last-child{color:#1e1d1b99}
+@media(max-width:760px){.follow .fb{order:0!important}.follow .igg{order:1!important}.follow .su{order:2!important}.igg .cap{font-size:8px!important;padding:16px 6px 6px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.igg.b .cap{display:none}}
+</style>
+<script>(function(){const g=document.querySelector('.igg');if(!g)return;const v=(new URLSearchParams(location.search).get('ig')||'a').toLowerCase();g.classList.add(v==='b'?'b':'a');
+const U='https://instagram.com/mahasoundsystems';
+const A=[['t1','DULU · Beta invite'],['t2','DERU · The pair'],['t3','DULU · The valve'],['t4','DULU · Three needles'],['t5','Behind the decks'],['t6','DULU · The box face']];
+const B=[['t1','20 DJs. One secret box. You in?','2d'],['t3','Tap the valve.','3d'],['t7','Plugin 0.9.38: eight presets.','5d'],['t2','DERU, finished and playing.','1w'],['t4','00s, 90s, 80s, 70s.','1w'],['t5','Sunday set.','2w'],['t6','The box face.','2w'],['t8','Warmth you can dial in.','3w'],['t9','Analogue soul for the digital booth.','3w']];
+const L=v==='b'?B:A;
+g.innerHTML=(v==='b'?'<p class="ghd"><span>Latest posts</span><span>updates itself</span></p>':'<p class="ghd"><span>From the build</span><span>picked by Alex</span></p>')+L.map(t=>'<a href="'+U+'" target="_blank" rel="noopener"><img src="ig/'+t[0]+'.jpg" alt="'+t[1]+'" loading="lazy" width="480" height="480"><span class="cap">'+t[1]+(t[2]?' · '+t[2]:'')+'</span></a>').join('');})();</script>
 <script src="ig.js?v=2"></script><script src="signup.js?v=5"></script>
 <script>/* DERU drawing zooms like DULU's (Alex 10 Dec): pointer zoom on desktop, scroll zoom on phones */
 (() => { const side = document.querySelector('.side.snd'), pic = side && side.querySelector('.pic'), img = pic && pic.querySelector('img');
