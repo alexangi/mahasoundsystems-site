@@ -13,6 +13,37 @@
     { k: 'Compact club', t: 'Subs coupled, tops on tripods', d: 'The most bass, for a full dance floor.', u: [{ s: -250.5, ts: -1150, top: -330, tri: 1, tilt: 10 }, { s: 250.5, ts: 1150, top: -330, tri: 1, tilt: 10 }] }
   ];
   const el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  // Tops pitched down toward the floor (Alex 14 Dec: "they only tilt 10 deg towards the floor").
+  // The drawing is a parallel projection of the M10 (368 wide, 315 high, 260 deep, mm), measured on deru-top.png (372x360 px):
+  // front bottom-left O, width axis U, up axis V, depth axis D. Each visible face (front, side, top) is cut out and
+  // re-projected after a real 3D rotation about the box's width axis through the centre of its base (where the pole fits).
+  let CLIP = 0;
+  function pitched(x0, y0, deg) {
+    const O = [5, 315], U = [257 / 368, 44 / 368], V = [0, -255 / 315], D = [97 / 260, -50 / 260];
+    const t = deg * Math.PI / 180, ct = Math.cos(t), st = Math.sin(t);
+    const pr = (a, b, c) => [O[0] + a * U[0] + b * V[0] + c * D[0], O[1] + a * U[1] + b * V[1] + c * D[1]];
+    const rot = (a, b, c) => { const cc = c - 130; return [a, b * ct + cc * st, 130 + cc * ct - b * st]; };
+    const aff = (P, Q) => { // affine m with m(P[i]) = Q[i], i = 0..2
+      const [p0, p1, p2] = P, [q0, q1, q2] = Q, ax = p1[0] - p0[0], ay = p1[1] - p0[1], bx = p2[0] - p0[0], by = p2[1] - p0[1], det = ax * by - ay * bx;
+      const ux = q1[0] - q0[0], uy = q1[1] - q0[1], vx = q2[0] - q0[0], vy = q2[1] - q0[1];
+      const A = (ux * by - vx * ay) / det, C = (vx * ax - ux * bx) / det, B = (uy * by - vy * ay) / det, Dd = (vy * ax - uy * bx) / det;
+      return [A, B, C, Dd, q0[0] - A * p0[0] - C * p0[1], q0[1] - B * p0[0] - Dd * p0[1]]; };
+    const F = [ // corners of each face (3D), drawn back to front
+      [[368, 0, 0], [368, 315, 0], [368, 315, 260], [368, 0, 260]],
+      [[0, 315, 0], [368, 315, 0], [368, 315, 260], [0, 315, 260]],
+      [[0, 0, 0], [368, 0, 0], [368, 315, 0], [0, 315, 0]]];
+    const g = el('g', { transform: `translate(${x0} ${y0}) scale(2)` });
+    F.forEach(f => {
+      const P = f.map(x => pr(...x)), Q = f.map(x => pr(...rot(...x))), m = aff(P, Q), id = 'dtc' + (++CLIP);
+      const cx = P.reduce((s, p) => s + p[0], 0) / 4, cy = P.reduce((s, p) => s + p[1], 0) / 4;
+      const poly = P.map(p => { const dx = p[0] - cx, dy = p[1] - cy, l = Math.hypot(dx, dy) || 1; return (p[0] + dx / l * 3).toFixed(1) + ',' + (p[1] + dy / l * 3).toFixed(1); }).join(' ');
+      const cp = el('clipPath', { id }); cp.appendChild(el('polygon', { points: poly }));
+      const fg = el('g', { transform: `matrix(${m.map(v => v.toFixed(5)).join(' ')})` }), inner = el('g', { 'clip-path': `url(#${id})` });
+      inner.appendChild(cp); inner.appendChild(el('image', { href: '/notes/deru-top.png', x: 0, y: 0, width: 372, height: 360 }));
+      fg.appendChild(inner); g.appendChild(fg);
+    });
+    return g;
+  }
   function picture(S) {
     const items = [], bb = [1e9, 1e9, -1e9, -1e9], grow = (x0, y0, x1, y1) => { bb[0] = Math.min(bb[0], x0); bb[1] = Math.min(bb[1], y0); bb[2] = Math.max(bb[2], x1); bb[3] = Math.max(bb[3], y1); };
     S.u.forEach(p => {
@@ -27,7 +58,7 @@
         items.push([ts, 1, g]);
       }
       { const im = el('image', { href: '/notes/deru-top.png', x: TOP.x + ts, y: TOP.y + tyy, width: TOP.w, height: TOP.h });
-        if (p.tilt) { const g2 = el('g', { transform: `rotate(${-p.tilt} ${POLE_X + ts} ${head})` }); g2.appendChild(im); items.push([ts, 2, g2]); } else items.push([ts, 2, im]); } grow(TOP.x + ts, TOP.y + tyy, TOP.x + ts + TOP.w, TOP.y + tyy + TOP.h);
+        if (p.tilt) items.push([ts, 2, pitched(TOP.x + ts, TOP.y + tyy, p.tilt)]); else items.push([ts, 2, im]); } grow(TOP.x + ts, TOP.y + tyy, TOP.x + ts + TOP.w, TOP.y + tyy + TOP.h);
     });
     items.sort((a, b) => (a[1] === 2) - (b[1] === 2) || a[0] - b[0] || a[1] - b[1]);
     return { items, bb };
