@@ -190,7 +190,7 @@ footer p{margin:0;max-width:50em}
 @media(max-width:600px){.acc{height:62vw;min-height:250px;gap:4px}.acc-p{flex-basis:40px}.acc-p.on .acc-s{width:40px}.acc-b svg{left:40px;width:calc(100% - 40px)}.acc-k{font-size:12px}.acc-n{font-size:9px}.sb .acc-p{flex-basis:56px}}
 @media(max-width:600px){.acc-k{font-size:10px!important;letter-spacing:.08em!important}}
 @media(prefers-reduced-motion:reduce){.acc-p,.acc-b{transition:none}}
-.setb{background:var(--birch,#e8e0ce);color:#1e1d1b;padding-top:clamp(36px,5vw,72px);padding-bottom:clamp(36px,5vw,72px)}.setb .setk{font:400 13px Michroma,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9a4a1f;margin:0 0 18px}
+.setb{background:var(--birch,#e8e0ce);color:#1e1d1b;padding-top:clamp(36px,5vw,72px);padding-bottom:clamp(36px,5vw,72px)}.setb .setd{margin:-10px 0 18px;font-size:15px;color:#1e1d1bcc}.setb .setk{font:400 13px Michroma,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9a4a1f;margin:0 0 18px}
 .uses article h3.rn{font-size:clamp(22px,1.8vw,32px)!important}
 @media(min-width:1101px){.drw>.nums{margin:0!important;align-self:end;min-width:0;max-width:520px}.drw>.nums .sysT{width:100%}}
 @media(max-width:1100px){.drw>.nums{grid-column:1/-1}}
@@ -259,7 +259,7 @@ footer p{margin:0;max-width:50em}
  <div><b>1,560 W</b><span>full system, four DSP amps</span></div>
  <div><b>3 DSP modes</b><span>studio, party, venue</span></div>
 </section>
-<section class="setb gut" aria-label="Three setups"><p class="setk">DERU · One set of boxes, three rooms</p><div id="setups"></div></section>
+<section class="setb gut" aria-label="Three setups"><p class="setk">DERU · One set of boxes, three rooms</p><p class="setd">Three DSP settings on the amps, one per setup, keep tops and subs in time.</p><div id="setups"></div></section>
 
 <section class="band gut" aria-label="System, not speakers">
  <div class="sys">
@@ -366,6 +366,6 @@ fit(); addEventListener('resize', fit); document.fonts && document.fonts.ready.t
 (function(){function f(){var c=document.createElement('canvas').getContext('2d');document.querySelectorAll('main h1, main h2, main .fit').forEach(function(e){var t=e.firstChild&&e.firstChild.nodeType===3?e.firstChild.textContent:e.textContent;t=(t||'').trim();if(!t)return;var s=getComputedStyle(e);if(parseFloat(s.fontSize)<40)return;c.font=s.fontStyle+' '+s.fontWeight+' '+s.fontStretch+' '+s.fontSize+' '+s.fontFamily;var m=c.measureText(t[0]);var off=-m.actualBoundingBoxLeft;if(off>0&&off<parseFloat(s.fontSize)*.15)e.style.marginLeft=(-off).toFixed(1)+'px';});}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);addEventListener('load',f);addEventListener('resize',f);})();</script>
 
-<script src="/notes/setups.js?v=20" defer></script>
+<script src="/notes/setups.js?v=21" defer></script>
 </body>
 </html>

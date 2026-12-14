@@ -141,7 +141,7 @@ footer p{margin:0;max-width:52em}
 @media(max-width:600px){.acc{height:62vw;min-height:250px;gap:4px}.acc-p{flex-basis:40px}.acc-p.on .acc-s{width:40px}.acc-b svg{left:40px;width:calc(100% - 40px)}.acc-k{font-size:12px}.acc-n{font-size:9px}.sb .acc-p{flex-basis:56px}}
 @media(max-width:600px){.acc-k{font-size:10px!important;letter-spacing:.08em!important}}
 @media(prefers-reduced-motion:reduce){.acc-p,.acc-b{transition:none}}
-.setb{background:var(--birch,#e8e0ce);color:#1e1d1b;padding-top:clamp(36px,5vw,72px);padding-bottom:clamp(36px,5vw,72px)}.setb .setk{font:400 13px Michroma,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9a4a1f;margin:0 0 18px}
+.setb{background:var(--birch,#e8e0ce);color:#1e1d1b;padding-top:clamp(36px,5vw,72px);padding-bottom:clamp(36px,5vw,72px)}.setb .setd{margin:-10px 0 18px;font-size:15px;color:#1e1d1bcc}.setb .setk{font:400 13px Michroma,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9a4a1f;margin:0 0 18px}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -223,7 +223,7 @@ footer p{margin:0;max-width:52em}
 
 
 
-<section class="setb gut" aria-label="Three setups"><p class="setk">DERU · One set of boxes, three rooms</p><div id="setups"></div></section>
+<section class="setb gut" aria-label="Three setups"><p class="setk">DERU · One set of boxes, three rooms</p><p class="setd">Three DSP settings on the amps, one per setup, keep tops and subs in time.</p><div id="setups"></div></section>
 <section class="follow gut" id="follow" aria-label="Follow the project">
  <div class="su on-birch" data-src="home" data-pick="plugin"></div>
  <div class="fb"><h2>Follow the build.</h2><a class="ig" href="https://instagram.com/mahasoundsystems" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg><span>@mahasoundsystems</span></a></div>
@@ -349,6 +349,6 @@ const fit=()=>{if(innerWidth<=860)return;const P=pic.getBoundingClientRect(),k=b
 T.forEach(t=>{t.setAttribute('dx',0);const r=t.getBoundingClientRect();let d=0;if(r.right>P.right-m)d=(P.right-m-r.right)/k;if(r.left+d*k<P.left+m)d=(P.left+m-r.left)/k;t.setAttribute('dx',d.toFixed(1));});};
 addEventListener('resize',fit);(document.fonts?document.fonts.ready:Promise.resolve()).then(fit);addEventListener('load',fit);})();</script>
 
-<script src="/notes/setups.js?v=20" defer></script>
+<script src="/notes/setups.js?v=21" defer></script>
 </body>
 </html>
