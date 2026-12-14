@@ -119,14 +119,14 @@
   // size the row so the open panel has the drawing's own shape (+ room for the name above on phones)
   function size() {
     const W = acc.clientWidth, cs = getComputedStyle(panels[0]), strip = innerWidth <= 600 ? 40 : 56, gap = parseFloat(getComputedStyle(acc).columnGap) || 6;
-    const closed = innerWidth <= 600 ? 36 : root.dataset.fill ? 84 : 120, w = W - 2 * (closed + gap) - strip, top = innerWidth <= 600 ? 124 : root.dataset.fill ? 150 : 110;
+    const closed = innerWidth <= 600 ? 36 : root.dataset.fill ? 84 : 120, w = W - 2 * (closed + gap) - strip, top = innerWidth <= 600 ? 124 : root.dataset.fill ? 118 : 104;
     panels.forEach(p => p.querySelector('svg').style.height = 'calc(100% - ' + top + 'px)');
     const H = root.dataset.fill ? root.clientHeight : Math.round(Math.max(280, Math.min(innerHeight * .74, w * FH / FW + top)));
     acc.style.height = H + 'px'; acc.classList.toggle('fill', !!root.dataset.fill);
     // each setup fills the open panel's real shape, floor at the bottom, never cropped
-    const asp = w / (H - top), shift = innerWidth <= 600 ? 0 : .06;
-    panels.forEach((p, i) => { const b = P[i].bb, bw = b[2] - b[0] + 80, bh = b[3] - b[1] + 60, fw = Math.max(bw, bh * asp) / (1 - shift), fh = fw / asp, cx = (b[0] + b[2]) / 2;
-      p.querySelector('svg').setAttribute('viewBox', `${(cx - fw / 2 + fw * shift / 2).toFixed(1)} ${(b[3] + 30 - fh).toFixed(1)} ${fw.toFixed(1)} ${fh.toFixed(1)}`); });
+    const asp = w / (H - top), shift = innerWidth <= 600 ? 0 : .03;
+    panels.forEach((p, i) => { const b = P[i].bb, bw = b[2] - b[0] + 36, bh = b[3] - b[1] + 34, fw = Math.max(bw, bh * asp) / (1 - shift), fh = fw / asp, cx = (b[0] + b[2]) / 2;
+      p.querySelector('svg').setAttribute('viewBox', `${(cx - fw / 2 + fw * shift / 2).toFixed(1)} ${(b[3] + 20 - fh).toFixed(1)} ${fw.toFixed(1)} ${fh.toFixed(1)}`); });
   }
   size(); addEventListener('resize', size);
   open(0);
