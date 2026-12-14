@@ -8,9 +8,9 @@
   const TOP = { x: 1525, y: 26, w: 744, h: 720 }, SUB = { x: 1525, y: 1597, w: 970, h: 1274 };
   const POLE_X = 1897, CUP_Y = 1858, TOP_FOOT = 700, FLOOR = 2764;
   const SET = [
-    { k: 'Listening', t: 'Tops on their subs', d: 'Each top sits on its sub, at seated ear height. For a studio desk or a listening session.', u: [{ s: -560, top: 1193 }, { s: 560, top: 1193 }] },
-    { k: 'Party', t: 'Tops on poles', d: 'The tops clear the crowd’s heads. For bars and house parties.', u: [{ s: -600, top: 0, pole: 1 }, { s: 600, top: 0, pole: 1 }] },
-    { k: 'Club', t: 'Subs coupled, tops on tripods', d: 'Side by side, the subs play as one for more bass from the same boxes. For a compact club.', u: [{ s: -250.5, ts: -850, top: -120, tri: 1 }, { s: 250.5, ts: 850, top: -120, tri: 1 }] }
+    { k: 'Listening', t: 'Tops on their subs', d: 'Seated ear height, for a desk or a listening session.', u: [{ s: -560, top: 1193 }, { s: 560, top: 1193 }] },
+    { k: 'Party', t: 'Tops on poles', d: 'Above the crowd, for bars and house parties.', u: [{ s: -600, top: 0, pole: 1 }, { s: 600, top: 0, pole: 1 }] },
+    { k: 'Club', t: 'Subs coupled, tops on tripods', d: 'More bass, for a compact club.', u: [{ s: -250.5, ts: -850, top: -330, tri: 1, tilt: 10 }, { s: 250.5, ts: 850, top: -330, tri: 1, tilt: 10 }] }
   ];
   const el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
   function picture(S) {
@@ -26,7 +26,8 @@
         g.appendChild(el('circle', { cx: mx, cy: knee, r: 26, fill: '#1f1e1c', stroke: 'none' }));
         items.push([ts, 1, g]);
       }
-      items.push([ts, 2, el('image', { href: 'deru-top.png', x: TOP.x + ts, y: TOP.y + tyy, width: TOP.w, height: TOP.h })]); grow(TOP.x + ts, TOP.y + tyy, TOP.x + ts + TOP.w, TOP.y + tyy + TOP.h);
+      { const im = el('image', { href: 'deru-top.png', x: TOP.x + ts, y: TOP.y + tyy, width: TOP.w, height: TOP.h });
+        if (p.tilt) { const g2 = el('g', { transform: `rotate(${-p.tilt} ${POLE_X + ts} ${head})` }); g2.appendChild(im); items.push([ts, 2, g2]); } else items.push([ts, 2, im]); } grow(TOP.x + ts, TOP.y + tyy, TOP.x + ts + TOP.w, TOP.y + tyy + TOP.h);
     });
     items.sort((a, b) => (a[1] === 2) - (b[1] === 2) || a[0] - b[0] || a[1] - b[1]);
     return { items, bb };
