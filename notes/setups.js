@@ -27,7 +27,7 @@
         items.push([ts, 1, g]);
       }
       { const im = el('image', { href: '/notes/deru-top.png', x: TOP.x + ts, y: TOP.y + tyy, width: TOP.w, height: TOP.h });
-        if (p.tilt) { const px = POLE_X + ts, t = Math.tan(p.tilt * Math.PI / 180), c = Math.cos(p.tilt * Math.PI / 180); const g2 = el('g', { transform: `translate(${px} ${head}) matrix(1 0 ${(-t * .55).toFixed(4)} ${c.toFixed(4)} 0 0) translate(${-px} ${-head})` }); g2.appendChild(im); items.push([ts, 2, g2]); } else items.push([ts, 2, im]); } grow(TOP.x + ts, TOP.y + tyy, TOP.x + ts + TOP.w, TOP.y + tyy + TOP.h);
+        if (p.tilt) { const g2 = el('g', { transform: `rotate(${-p.tilt} ${POLE_X + ts} ${head})` }); g2.appendChild(im); items.push([ts, 2, g2]); } else items.push([ts, 2, im]); } grow(TOP.x + ts, TOP.y + tyy, TOP.x + ts + TOP.w, TOP.y + tyy + TOP.h);
     });
     items.sort((a, b) => (a[1] === 2) - (b[1] === 2) || a[0] - b[0] || a[1] - b[1]);
     return { items, bb };
