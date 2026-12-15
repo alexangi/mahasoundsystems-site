@@ -1,5 +1,5 @@
 // Shared "Share your interest" sign-up (same fields and Formspree endpoint as the DULU page).
-// Use: <div class="su" data-src="home" data-pick="sessions"></div>  (pick: plugin, box or sessions)
+// Use: <div class="su" data-src="home" data-pick="sessions"></div>  (pick: plugin, box or sessions; data-nobox leaves the box tick out)
 (function () {
   const URL = 'https://formspree.io/f/xpprqayq';
   const css = `.su{background:var(--birch,#e8e0ce);color:var(--birch-ink,#1e1d1b);border-radius:14px;padding:clamp(22px,3vw,40px);max-width:640px}
@@ -35,7 +35,7 @@
     const pub = el.dataset.pick === 'sessions';
     const box = (k, t, d) => `<label><input type="checkbox" name="${k}" checked>${IC[k]}<span><b>${t}</b><small>${d}</small></span></label>`;
     el.innerHTML = `<h3>Share your interest.</h3><p>Tell us what you want to follow. We write to you only about that.</p>
-<form novalidate><fieldset><legend>I am interested in</legend>${pub ? box('box', 'New builds', 'Follow what MAHA builds next') + box('sessions', 'Listening sessions', 'Hear DERU in a room') : box('plugin', 'The free VST plugin and standalone app', 'Beta for your DAW or rekordbox') + box('box', 'The prototype build', 'Follow the box being made') + box('sessions', 'Listening sessions', 'Hear DERU and DULU in a room')}</fieldset>
+<form novalidate><fieldset><legend>I am interested in</legend>${pub ? box('box', 'New builds', 'Follow what MAHA builds next') + box('sessions', 'Listening sessions', 'Hear DERU in a room') : box('plugin', 'The free VST plugin and standalone app', 'Beta for your DAW or rekordbox') + (el.dataset.nobox ? '' : box('box', 'The prototype build', 'Follow the box being made')) + box('sessions', 'Listening sessions', 'Hear DERU and DULU in a room')}</fieldset>
 <div class="osp" ${pub ? "hidden " : ""}role="radiogroup" aria-label="My computer is"><span>My computer is</span><label><input type="radio" name="os${n}" value="windows">Windows</label><label><input type="radio" name="os${n}" value="mac">Mac</label></div>
 <label class="tick"><input type="checkbox" name="consent"><span>Email me about what I picked. I can unsubscribe at any time.</span></label>
 <label class="sr-only" for="${id}e">Email</label><div class="row"><input id="${id}e" type="email" autocomplete="email" placeholder="you@example.com" required><button type="submit">Count me in</button></div>
