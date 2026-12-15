@@ -228,6 +228,17 @@ footer p{margin:0;max-width:50em}
 <style>/* F6 reduced motion */@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}</style>
 <style>/* F10 status line */.built{display:flex;align-items:flex-start;gap:10px;margin:16px 0 26px!important;font-size:15.5px;line-height:1.4;font-weight:600;color:var(--ink)}.built i{flex:none;margin-top:.42em;width:9px;height:9px;border-radius:50%;background:#3f9a4a;box-shadow:0 0 0 3px rgba(63,154,74,.18)}</style>
 <style>/* DERU hero (Alex 15 Dec): DERU and Soundsystem start on the logo's edge (glyph side bearing taken out); "deru · Malay for roar" sits just above the caps */h1 .fit{margin-left:-.075em}h1 .fit+span{margin-left:-.05em}.nm{top:1.05em!important}@media(max-width:860px){.nm{top:-1.32em!important}}</style>
+<style>/* DERU hero compact rhythm (Alex 15 Dec: "more compact and harmonious") */
+.hero .claim{margin:22px 0 0!important;padding:9px 0 10px!important;border-top-width:1.5px!important;border-bottom-width:1.5px!important}
+.hero p.lede{font-size:clamp(16.5px,1.2vw,19px)!important;line-height:1.5!important;margin:18px 0 0!important;max-width:28em}
+.hero.al>div:first-child>.lede{margin-top:18px!important}
+.hero .built{margin:12px 0 22px!important;font-size:14px!important;font-weight:500!important;gap:8px!important;color:var(--grey)!important}
+.hero .built i{width:7px!important;height:7px!important;margin-top:.5em!important;box-shadow:none!important}
+.hero .row{display:grid!important;grid-template-columns:1fr 1fr;gap:10px!important;max-width:400px}
+.hero .row .btn{min-height:44px!important;padding:0 14px!important;font-size:16px!important;white-space:nowrap}
+.hero .row .btn.ghost{box-shadow:inset 0 0 0 1.5px var(--ink)!important}
+@media(max-width:860px){.hero .claim{margin-top:18px!important}.hero .claim b{font-size:min(25px,6.2vw)!important}.hero .row{max-width:none}}
+</style>
 </head>
 <body>
 <nav class="gut" aria-label="Main">
@@ -239,7 +250,7 @@ footer p{margin:0;max-width:50em}
 <section class="hero gut" aria-label="DERU Soundsystem">
  <div>
   <h1 style="position:relative"><i class="nm">deru · Malay for roar</i><b class="fit" data-max="230">DERU</b><span>Soundsystem</span></h1>
-  <p class="claim"><b class="fit" data-max="40"><em>Four boxes, one system.</em></b></p>
+  <p class="claim"><b class="fit" data-max="30"><em>Four boxes, one system.</em></b></p>
   <p class="lede">For the rooms we actually play in: a café by day, a bar by night, a studio or a living room in between.</p>
   <p class="built"><i></i>The first pair is built and playing in Singapore.</p>
   <div class="row"><a class="btn" href="#numbers">The numbers</a><a class="btn ghost" href="#listen">Come and listen</a></div>
