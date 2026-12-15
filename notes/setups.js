@@ -65,7 +65,7 @@
   if (!document.getElementById('accv2')) { const st = document.createElement('style'); st.id = 'accv2'; st.textContent = `
 .acc.v2{height:auto}
 .acc.v2 .acc-p{flex:0 0 120px!important}.acc.v2 .acc-p.on{flex:1 1 auto!important}
-.acc.v2 .acc-b svg{bottom:0;top:auto;height:calc(100% - 110px)}
+.acc.v2 .acc-b svg{bottom:0;top:auto;height:calc(100% - 110px);overflow:hidden}
 .acc.v2 .acc-t{position:absolute;left:22px;top:22px;z-index:1;max-width:46%;pointer-events:none;opacity:0;transition:opacity .3s .25s}
 .acc.v2 .acc-p.on .acc-t{opacity:1}
 .acc.v2 .acc-p.on .acc-k{visibility:hidden}
@@ -115,10 +115,11 @@
     acc.style.height = H + 'px'; acc.classList.toggle('fill', !!root.dataset.fill);
     // each setup fills the open panel's real shape, floor at the bottom, never cropped
     const asp = w / (H - top), shift = 0;
-    // renders (Alex 15 Dec): ONE frame for all three (same camera = same scale), floor on one line, each setup centred
-    const BW = Math.max(...P.map(p => p.bb[2] - p.bb[0])) + 36, BH = FLOOR_Y - TOP_Y + 4, fw = Math.max(BW, BH * asp), fh = fw / asp;
-    panels.forEach((p, i) => { const b = P[i].bb, cx = (b[0] + b[2]) / 2;
-      p.querySelector('svg').setAttribute('viewBox', `${(cx - fw / 2).toFixed(1)} ${(FLOOR_Y - fh).toFixed(1)} ${fw.toFixed(1)} ${fh.toFixed(1)}`); });
+    // renders (Alex 15 Dec "much bigger, use the space"): each setup as big as its open panel allows, floor at the bottom,
+    // centred, never under the strips (svg clips)
+    panels.forEach((p, i) => { const b = P[i].bb, cx = (b[0] + b[2]) / 2, bw = (b[2] - b[0]) * 1.04, bh = (b[3] - b[1]) * 1.03,
+      fw = Math.max(bw, bh * asp), fh = fw / asp;
+      p.querySelector('svg').setAttribute('viewBox', `${(cx - fw / 2).toFixed(1)} ${(b[3] + bh * .01 - fh).toFixed(1)} ${fw.toFixed(1)} ${fh.toFixed(1)}`); });
   }
   size(); addEventListener('resize', size);
   open(0);
