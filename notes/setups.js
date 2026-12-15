@@ -8,7 +8,7 @@
   const TOP = { x: 1525, y: 26, w: 744, h: 720 }, SUB = { x: 1525, y: 1597, w: 970, h: 1274 };
   const POLE_X = 1897, CUP_Y = 1858, TOP_FOOT = 700, FLOOR = 2764;
   const SET = [
-    { k: 'Monitoring/Listening', t: 'Tops on their subs', d: 'Efficient drivers at ear level, 96 dB sensitivity, NCORE® Class D amplifier.', u: [{ s: -560, top: 1193 }, { s: 560, top: 1193 }] },
+    { k: 'Monitoring/Listening', t: 'Tops on their subs', d: '96 dB drivers, NCORE® Class D amplifier.', u: [{ s: -560, top: 1193 }, { s: 560, top: 1193 }] },
     { k: 'Intimate party', t: 'Tops on poles', d: 'Compact and fun, set up in minutes.', u: [{ s: -600, top: 0, pole: 1 }, { s: 600, top: 0, pole: 1 }] },
     { k: 'Compact club', t: 'Subs coupled, tops on tripods', d: 'Coupled subs for the most bass and rumble.', u: [{ s: -250.5, ts: -1150, top: -330, tri: 1, tilt: 6 }, { s: 250.5, ts: 1150, top: -330, tri: 1, tilt: 6 }] }
   ];
