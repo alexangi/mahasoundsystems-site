@@ -209,6 +209,25 @@ addEventListener('load',al);addEventListener('resize',al);document.fonts&&docume
 .split .dj.tz video{position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(100cqw,100cqh * 9 / 16);height:auto;aspect-ratio:9/16;background:#050505;border-radius:4px;display:block}
 @media(max-width:860px){.split.pb .dj.tz>.pic{grid-column:2!important;grid-row:1/-1!important;margin:0!important}.split.pb .dj.tz video{left:auto;right:0;transform:none}.split.pb .dj.tz .m{font-weight:400;color:var(--soft)}}
 </style>
+<style>/* teaser: square cut on laptops and phones, reel kept for later; tap to play, controls after (Alex 15 Dec) */
+.split .dj.tz .pic{position:relative}
+.split .dj.tz video{cursor:pointer;position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(100cqw,100cqh);height:auto;aspect-ratio:1;border-radius:4px;background:#050505;display:block}
+.split .dj.tz .tplay{position:absolute;left:12px;top:calc(min(100cqw,100cqh) - 56px);width:44px;height:44px;display:grid;place-items:center;color:#f1ede4;background:#0c0c0d99;border:1px solid #f1ede466;border-radius:50%;padding:0 0 0 2px;cursor:pointer}
+.split .dj.tz .tplay:hover{border-color:#f1ede4}
+.split .dj.tz.playing .tplay{display:none}
+@media(max-width:860px){
+.split.pb{height:auto!important;max-height:none!important;grid-template-rows:max(400px,calc(100svh - 60px - 100vw - 90px)) auto!important;min-height:0!important}
+
+.split.pb .dj.tz{display:block!important;padding:14px 16px 18px!important}
+.split.pb .dj.tz .m{display:block;margin:6px 0 12px}
+.split.pb .dj.tz>.pic{position:relative;width:100%;aspect-ratio:1;container-type:size;margin:0!important}
+.split.pb .dj.tz video{left:0;transform:none;width:100%}
+}
+</style>
+<script>addEventListener('DOMContentLoaded',()=>{const v=document.querySelector('.dj.tz video'),b=document.querySelector('.dj.tz .tplay'),side=document.querySelector('.dj.tz');if(!v)return;
+v.src=v.dataset.sq;v.poster=v.dataset.sqPoster;
+const go=()=>{if(side.classList.contains('playing'))return;v.controls=true;side.classList.add('playing');v.play();};b.addEventListener('click',go);v.addEventListener('click',go);
+v.addEventListener('ended',()=>{v.controls=false;side.classList.remove('playing');v.load();});});</script>
 </head>
 <body>
 <nav class="gut" aria-label="Main">
@@ -230,7 +249,7 @@ addEventListener('load',al);addEventListener('resize',al);document.fonts&&docume
  <div class="side dj tz">
   <div class="hd"><p class="lbl"><span>02 · Booth</span><span>Teaser · sound on</span></p></div>
   <p class="m">Teaser. Sound on.</p>
-  <div class="pic"><video src="teaser.mp4?v=2" poster="teaser.jpg?v=2" controls playsinline preload="none" width="720" height="1280" aria-label="Booth teaser, 45 seconds, with sound"></video></div>
+  <div class="pic"><video data-reel="teaser.mp4?v=2" data-reel-poster="teaser.jpg?v=2" data-sq="teaser-sq.mp4?v=1" data-sq-poster="teaser-sq.jpg?v=1" playsinline preload="none" aria-label="Booth teaser, 45 seconds, with sound"></video><button class="tplay" type="button" aria-label="Play the teaser, with sound"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z" fill="currentColor"/></svg></button></div>
  </div>
 </section>
 
