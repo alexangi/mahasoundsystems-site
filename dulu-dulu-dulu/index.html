@@ -610,7 +610,7 @@ html .stage.pdesk .card.play .lp.real .rig{grid-template-columns:250px 120px 320
 <main>
 <section class="tour" id="tour" aria-label="DULU, section by section">
  <div class="stage" id="stage">
-<div class="tchap" role="navigation" aria-label="Jump to"><button type="button" class="tcb" aria-expanded="false" aria-label="Jump to a part of the page"><i></i><i></i><i></i></button><div class="tcl"><a href="#tour">Tour</a><a href="#specs">Specs</a><a href="#plugin">Plugin</a></div></div>
+<div class="tchap" role="navigation" aria-label="Jump to"><button type="button" class="tcb" aria-expanded="false" aria-label="Jump to a part of the page"><i></i><i></i><i></i></button><div class="tcl"><a href="#tour">Tour</a><a href="#back">Back</a><a href="#specs">Specs</a><a href="#plugin">Plugin</a></div></div>
   <div class="ubox" id="ubox"><svg id="unit" role="img" aria-label="DULU standing upright: a lamp for each deck at the far end, then the name, WARMTH, DYNAMICS for decks 2 and 1, CARTRIDGE and the two DECK buttons at the DJ's end"></svg></div>
   <svg id="lead" aria-hidden="true"><path pathLength="1" d=""/><circle r="4"/></svg>
   <div id="tags" aria-hidden="true"></div>
@@ -627,7 +627,7 @@ html .stage.pdesk .card.play .lp.real .rig{grid-template-columns:250px 120px 320
    <p class="kick">01 / 06 · IN</p>
    <h2>Plug in. Press DECK.</h2>
    <p class="slead">Keep your mixer. DULU sits in the line between each deck and the mixer.</p>
-   <ul class="pts"><li><b>In · out</b>Each CDJ's RCA line out into DULU's rear input. DULU's RCA outputs into the mixer's line inputs.</li><li><b>DECK lit</b>CARTRIDGE, DYNAMICS, WARMTH, then the level lock.</li><li><b>DECK dark</b>Straight through, untouched. If the power cuts or a valve dies, the music keeps playing.</li><li><b>IN LEVEL</b>Rear switch, 0 to +12 dB in 3 dB steps, taken off again at the output. The mixer still sees unity.</li></ul>
+   <ul class="pts"><li><b>DECK lit</b>CARTRIDGE, DYNAMICS, WARMTH, then the level lock.</li><li><b>DECK dark</b>Straight through, untouched. If the power cuts or a valve dies, the music keeps playing.</li></ul>
 <div class="tsu" aria-roledescription="carousel" aria-label="Three booth setups with DULU">
     <div class="strack" id="sTrack">
 <figure class="slide on" data-k="cdjx,dulu,a9,cdjx"><svg role="img" aria-label="Top view, to scale: CDJ-3000X, DULU, DJM-A9, CDJ-3000X"></svg><figcaption>Two CDJ-3000X and a DJM-A9.</figcaption></figure>
@@ -680,12 +680,12 @@ html .stage.pdesk .card.play .lp.real .rig{grid-template-columns:250px 120px 320
 
   
 
-  <div class="rail" role="navigation" aria-label="Tour steps"><button type="button" class="ar" id="rUp" aria-label="Previous step">↑</button><div class="dots" id="dots"></div><button type="button" class="ar" id="rDn" aria-label="Next step">↓</button></div>
+  <div class="tcover" aria-hidden="true"></div><div class="rail" role="navigation" aria-label="Tour steps"><button type="button" class="ar" id="rUp" aria-label="Previous step"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dots" id="dots"></div><button type="button" class="ar" id="rDn" aria-label="Next step"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5.5 12.5 12 19l6.5-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   <p class="preview">The real box, drawn from its build spec.<br>Not a photo.</p>
  </div>
 </section>
 
-<nav class="chap gut" id="chapters" aria-label="On this page"><a href="#tour">Tour</a><a href="#specs">Specs</a><a href="#plugin">Plugin</a><a href="#roadmap">Roadmap</a></nav>
+<nav class="chap gut" id="chapters" aria-label="On this page"><a href="#tour">Tour</a><a href="#back">Back</a><a href="#specs">Specs</a><a href="#plugin">Plugin</a><a href="#roadmap">Roadmap</a></nav>
 
 
 
@@ -734,6 +734,63 @@ html .stage.pdesk .card.play .lp.real .rig{grid-template-columns:250px 120px 320
  </div>
 </section>
 
+<section class="band gut" id="back" aria-label="The back of the box"><div class="bkw">
+ <figure class="bkf"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -6 102 97" class="rearsv" role="img" aria-label="DULU rear plate, to scale">
+<defs>
+<linearGradient id="rN" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9dbe0"/><stop offset=".5" stop-color="#5a5b60"/><stop offset="1" stop-color="#a8aab0"/></linearGradient>
+<radialGradient id="rI" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#3a3a3f"/><stop offset="1" stop-color="#101012"/></radialGradient>
+<linearGradient id="rP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#19191b"/><stop offset="1" stop-color="#111113"/></linearGradient>
+</defs>
+<rect x="0" y="0" width="40" height="85.5" rx="1.2" fill="url(#rP)" stroke="#3c3c42" stroke-width=".3"/>
+<rect x=".6" y=".6" width="38.8" height="84.3" rx=".8" fill="none" stroke="#000" stroke-opacity=".5" stroke-width=".2"/>
+<circle cx="13" cy="36.5" r="4.8" fill="#050506"/><circle cx="13" cy="36.5" r="4.15" fill="url(#rN)"/><circle cx="13" cy="36.5" r="3.25" fill="#0c0c0d"/><circle cx="13" cy="36.5" r="2.55" fill="url(#rI)"/><circle cx="13" cy="36.5" r=".95" fill="url(#rN)"/><circle cx="13" cy="36.5" r=".42" fill="#050506"/>
+<circle cx="27" cy="36.5" r="4.8" fill="#050506"/><circle cx="27" cy="36.5" r="4.15" fill="url(#rN)"/><circle cx="27" cy="36.5" r="3.25" fill="#0c0c0d"/><circle cx="27" cy="36.5" r="2.55" fill="url(#rI)"/><circle cx="27" cy="36.5" r=".95" fill="url(#rN)"/><circle cx="27" cy="36.5" r=".42" fill="#050506"/>
+<circle cx="13" cy="49.5" r="4.8" fill="#050506"/><circle cx="13" cy="49.5" r="4.15" fill="url(#rN)"/><circle cx="13" cy="49.5" r="3.25" fill="#0c0c0d"/><circle cx="13" cy="49.5" r="2.55" fill="url(#rI)"/><circle cx="13" cy="49.5" r=".95" fill="url(#rN)"/><circle cx="13" cy="49.5" r=".42" fill="#050506"/>
+<circle cx="27" cy="49.5" r="4.8" fill="#050506"/><circle cx="27" cy="49.5" r="4.15" fill="url(#rN)"/><circle cx="27" cy="49.5" r="3.25" fill="#0c0c0d"/><circle cx="27" cy="49.5" r="2.55" fill="url(#rI)"/><circle cx="27" cy="49.5" r=".95" fill="url(#rN)"/><circle cx="27" cy="49.5" r=".42" fill="#050506"/>
+<circle cx="13" cy="62.5" r="4.8" fill="#050506"/><circle cx="13" cy="62.5" r="4.15" fill="url(#rN)"/><circle cx="13" cy="62.5" r="3.25" fill="#0c0c0d"/><circle cx="13" cy="62.5" r="2.55" fill="url(#rI)"/><circle cx="13" cy="62.5" r=".95" fill="url(#rN)"/><circle cx="13" cy="62.5" r=".42" fill="#050506"/>
+<circle cx="27" cy="62.5" r="4.8" fill="#050506"/><circle cx="27" cy="62.5" r="4.15" fill="url(#rN)"/><circle cx="27" cy="62.5" r="3.25" fill="#0c0c0d"/><circle cx="27" cy="62.5" r="2.55" fill="url(#rI)"/><circle cx="27" cy="62.5" r=".95" fill="url(#rN)"/><circle cx="27" cy="62.5" r=".42" fill="#050506"/>
+<circle cx="13" cy="75.5" r="4.8" fill="#050506"/><circle cx="13" cy="75.5" r="4.15" fill="url(#rN)"/><circle cx="13" cy="75.5" r="3.25" fill="#0c0c0d"/><circle cx="13" cy="75.5" r="2.55" fill="url(#rI)"/><circle cx="13" cy="75.5" r=".95" fill="url(#rN)"/><circle cx="13" cy="75.5" r=".42" fill="#050506"/>
+<circle cx="27" cy="75.5" r="4.8" fill="#050506"/><circle cx="27" cy="75.5" r="4.15" fill="url(#rN)"/><circle cx="27" cy="75.5" r="3.25" fill="#0c0c0d"/><circle cx="27" cy="75.5" r="2.55" fill="url(#rI)"/><circle cx="27" cy="75.5" r=".95" fill="url(#rN)"/><circle cx="27" cy="75.5" r=".42" fill="#050506"/>
+<circle cx="12.5" cy="14" r="4.6" fill="#050506"/><polygon points="18.22,17.3 12.5,20.6 6.78,17.3 6.78,10.7 12.5,7.4 18.22,10.7" fill="url(#rN)" stroke="#2a2a2e" stroke-width=".2"/><circle cx="12.5" cy="14" r="4.5" fill="url(#rN)" stroke="#3a3a3f" stroke-width=".25"/>
+<circle cx="12.5" cy="14" r="3" fill="#7d7f85"/><g stroke="#3a3b40" stroke-width=".35"><line x1="14.8" y1="14" x2="15.5" y2="14"/><line x1="14.66" y1="14.79" x2="15.32" y2="15.03"/><line x1="14.26" y1="15.48" x2="14.8" y2="15.93"/><line x1="13.65" y1="15.99" x2="14" y2="16.6"/><line x1="12.9" y1="16.27" x2="13.02" y2="16.95"/><line x1="12.1" y1="16.27" x2="11.98" y2="16.95"/><line x1="11.35" y1="15.99" x2="11" y2="16.6"/><line x1="10.74" y1="15.48" x2="10.2" y2="15.93"/><line x1="10.34" y1="14.79" x2="9.68" y2="15.03"/><line x1="10.2" y1="14" x2="9.5" y2="14"/><line x1="10.34" y1="13.21" x2="9.68" y2="12.97"/><line x1="10.74" y1="12.52" x2="10.2" y2="12.07"/><line x1="11.35" y1="12.01" x2="11" y2="11.4"/><line x1="12.1" y1="11.73" x2="11.98" y2="11.05"/><line x1="12.9" y1="11.73" x2="13.02" y2="11.05"/><line x1="13.65" y1="12.01" x2="14" y2="11.4"/><line x1="14.26" y1="12.52" x2="14.8" y2="12.07"/><line x1="14.66" y1="13.21" x2="15.32" y2="12.97"/></g><circle cx="12.5" cy="14" r="2.3" fill="url(#rN)"/><rect x="12.15" y="11.7" width=".7" height="4.6" fill="#1a1a1c"/>
+<rect x="25.75" y="3.5" width="8.5" height="4" rx=".5" fill="#050506" stroke="#3a3a40" stroke-width=".2"/><rect x="26.1" y="4" width="3.6" height="3" rx=".35" fill="url(#rN)"/><g stroke="#3a3b40" stroke-width=".25"><line x1="26.7" y1="4.4" x2="26.7" y2="6.6"/><line x1="27.9" y1="4.4" x2="27.9" y2="6.6"/><line x1="29.1" y1="4.4" x2="29.1" y2="6.6"/></g>
+<rect x="25.4" y="12.3" width="9.2" height="3.4" rx="1.7" fill="#050506" stroke="#3a3a40" stroke-width=".2"/><rect x="25.7" y="12.7" width="8.6" height="2.6" rx="1.3" fill="url(#rN)"/><rect x="26.2" y="13.1" width="7.6" height="1.8" rx=".9" fill="#070708"/><rect x="27.4" y="13.7" width="5.2" height=".6" rx=".2" fill="#2c2c30"/>
+<text x="30" y="18.6" text-anchor="middle" font-family="Michroma,sans-serif" font-size="1.65" letter-spacing=".15" fill="#d8d2c6">UPDATE</text>
+<circle cx="30" cy="24.5" r="4" fill="#050506"/><circle cx="30" cy="24.5" r="3.6" fill="url(#rN)"/><circle cx="30" cy="24.5" r="2.7" fill="#0a0a0b" stroke="#55565b" stroke-width=".25"/><circle cx="30" cy="24.5" r=".85" fill="url(#rN)"/><rect x="29.65" y="20.9" width=".7" height=".9" fill="#2a2a2e"/>
+<path d="M34.25 5.5H44" stroke="#6c6a66" stroke-width=".22" fill="none"/><circle cx="34.25" cy="5.5" r=".45" fill="#ff8a10"/>
+<text x="45.5" y="6.4" font-family="Michroma,sans-serif" font-size="2.5" letter-spacing=".2" fill="#e8e2d8">POWER</text>
+<path d="M34.6 14H44" stroke="#6c6a66" stroke-width=".22" fill="none"/><circle cx="34.6" cy="14" r=".45" fill="#ff8a10"/>
+<text x="45.5" y="14.9" font-family="Michroma,sans-serif" font-size="2.5" letter-spacing=".2" fill="#e8e2d8">UPDATE</text>
+<text x="45.5" y="17.8" font-family="Michroma,sans-serif" font-size="1.9" letter-spacing=".15" fill="#8d877d">USB-C</text>
+<path d="M34 24.5H44" stroke="#6c6a66" stroke-width=".22" fill="none"/><circle cx="34" cy="24.5" r=".45" fill="#ff8a10"/>
+<text x="45.5" y="25.4" font-family="Michroma,sans-serif" font-size="2.5" letter-spacing=".2" fill="#e8e2d8">24 V</text>
+<path d="M5.9 14H-4" stroke="#6c6a66" stroke-width=".22" fill="none"/><circle cx="5.9" cy="14" r=".45" fill="#ff8a10"/>
+<text x="-5.5" y="14.9" text-anchor="end" font-family="Michroma,sans-serif" font-size="2.5" letter-spacing=".2" fill="#e8e2d8">IN LEVEL</text>
+<text x="-5.5" y="17.8" text-anchor="end" font-family="Michroma,sans-serif" font-size="1.9" letter-spacing=".15" fill="#8d877d">0 TO +12 DB</text>
+<path d="M31.8 36.5H44" stroke="#6c6a66" stroke-width=".22" fill="none"/><circle cx="31.8" cy="36.5" r=".45" fill="#ff8a10"/>
+<text x="45.5" y="37.4" font-family="Michroma,sans-serif" font-size="2.5" letter-spacing=".2" fill="#e8e2d8">DECK 1 IN</text>
+<text x="45.5" y="40.3" font-family="Michroma,sans-serif" font-size="1.9" letter-spacing=".15" fill="#8d877d">FROM CDJ</text>
+<path d="M31.8 49.5H44" stroke="#6c6a66" stroke-width=".22" fill="none"/><circle cx="31.8" cy="49.5" r=".45" fill="#ff8a10"/>
+<text x="45.5" y="50.4" font-family="Michroma,sans-serif" font-size="2.5" letter-spacing=".2" fill="#e8e2d8">DECK 1 OUT</text>
+<text x="45.5" y="53.3" font-family="Michroma,sans-serif" font-size="1.9" letter-spacing=".15" fill="#8d877d">TO MIXER</text>
+<path d="M31.8 62.5H44" stroke="#6c6a66" stroke-width=".22" fill="none"/><circle cx="31.8" cy="62.5" r=".45" fill="#ff8a10"/>
+<text x="45.5" y="63.4" font-family="Michroma,sans-serif" font-size="2.5" letter-spacing=".2" fill="#e8e2d8">DECK 2 IN</text>
+<text x="45.5" y="66.3" font-family="Michroma,sans-serif" font-size="1.9" letter-spacing=".15" fill="#8d877d">FROM CDJ</text>
+<path d="M31.8 75.5H44" stroke="#6c6a66" stroke-width=".22" fill="none"/><circle cx="31.8" cy="75.5" r=".45" fill="#ff8a10"/>
+<text x="45.5" y="76.4" font-family="Michroma,sans-serif" font-size="2.5" letter-spacing=".2" fill="#e8e2d8">DECK 2 OUT</text>
+<text x="45.5" y="79.3" font-family="Michroma,sans-serif" font-size="1.9" letter-spacing=".15" fill="#8d877d">TO MIXER</text>
+<path d="M0 89.2h40M0 88.4v1.6M40 88.4v1.6" stroke="#6c6a66" stroke-width=".22" fill="none"/><text x="20" y="88.4" text-anchor="middle" font-family="Michroma,sans-serif" font-size="1.9" letter-spacing=".15" fill="#8d877d">40 mm</text>
+</svg><figcaption>The far end, seen from behind. To scale, from build spec 0.3.21.</figcaption></figure>
+ <div class="bkt"><p class="kick">The back</p><h2>Wire it once.</h2><p class="lede">Everything plugs in at the far end, away from your hands.</p>
+ <ul class="bkl">
+  <li><b>Deck 1 · Deck 2</b>IN from each CDJ's RCA line out. OUT to the mixer's line inputs. One row each.</li>
+  <li><b>Power off</b>Each IN is wired straight to its OUT, so the music keeps playing.</li>
+  <li><b>IN LEVEL</b>0, +3, +6, +9, +12 dB, for both decks. The same comes off at the output, so the mixer still sees unity.</li>
+  <li><b>24 V</b>Locking socket for the 24 V 2 A adapter, centre positive.</li>
+  <li><b>POWER</b>Slide switch. While the valves warm up, both decks stay on the straight wire.</li>
+  <li><b>UPDATE</b>USB-C, for firmware updates only. It does not power the box.</li>
+ </ul></div>
+</div></section>
 <section class="lsec gut" id="lamp" aria-label="The lamp, state by state"><div class="lsc"><div class="lstage">
  <div class="lviz"><svg class="lsv" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13.6" fill="#050505" stroke="#e8e0ce" stroke-width=".3"/><circle cx="15" cy="15" r="12.2" fill="#000" stroke="#2c2c30" stroke-width=".25"/><circle cx="15" cy="15" r="11.4" fill="#070708"/><g class="lp"></g></svg><p class="lnow" aria-live="polite"></p></div>
  <div class="ltxt"><p class="kick">The lamp</p><h2>One per deck, 69 lights.</h2><p class="lede">It shows what DULU is doing to the music, on the beat.</p>
@@ -888,7 +945,8 @@ rDn.onclick = () => { if (active < N - 1) goTo(active + 1); else document.getEle
 let L = {}; // layout
 function layout() {
   const vw = stage.clientWidth, vh = stage.clientHeight, desk = vw >= 900;
-  const top = desk ? 70 : 110, uh = vh - top - (desk ? 18 : 10), uw = uh * VIEW[2] / VIEW[3];
+  const navB = Math.round((document.querySelector('header') || {getBoundingClientRect: () => ({bottom: 62})}).getBoundingClientRect().bottom) || 62; stage.style.setProperty('--navh', navB + 'px');
+  const top = desk ? 70 : navB + 52 + 10, uh = vh - top - (desk ? 18 : 10), uw = uh * VIEW[2] / VIEW[3];
   const ux = desk ? Math.max(170, Math.round(vw * .3 - uw / 2)) : Math.round(Math.max(16, vw * .05));
   const ZM = desk ? 2.4 : 1.35;
   const cl = desk ? ux + uw * ZM + 56 : ux + uw + 16;  /* phones: text closer to the box (Alex 14 Dec) */
@@ -926,13 +984,17 @@ function zoom() {
 
 // each explanation row: its control drawn again beside it, and a line to it on the box (Alex 10 Dec)
 const D1 = [14.74, 271.04], D2 = [24.54, 207.04];
-const ROWS = {1: [[0, 0], ['btn1', [[28.8, 404]]], ['btn0', [[28.8, 404]]], [0, 0]],
+const ROWS = {1: [['deck1', [[28.8, 404]]], ['deck0', [[28.8, 404]]]],
   3: [['lamp', []], ['dial', [[...D2, 12.4]]], ['btn1', [[30.2, 233.3]]], ['btn1', [[30.2, 240.6]]]],
   4: [['valve', [[20, 32, 13]]], ['lamp', [[20, 62, 13]]], ['dial', [[19.6, 136.08, 15]]], ['btn1', [[30.2, 166.6]]]],
   5: [[0, 0], [0, 0], ['lampw', [[20, 32, 13]]], ['lampr', [[20, 62, 13]]]]};
 function ctlIcon(k) {
   const ring = '<circle cx="12" cy="12" r="10.5" fill="none" stroke="#ff8a10" stroke-width="1.3"/>';
   if (k === 'dial') return `<svg viewBox="0 0 24 24">${ring}<circle cx="12" cy="12" r="7.5" fill="#2a2a2e" stroke="#55555c"/><path d="M12 12L16.6 7.6" stroke="#f3eee2" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+  if (k === 'deck1' || k === 'deck0') { const L = k === 'deck1', id = 'dk' + k;
+    return `<svg viewBox="0 0 24 24"><defs><linearGradient id="${id}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d3d5da"/><stop offset=".5" stop-color="#4a4b50"/><stop offset="1" stop-color="#9fa1a7"/></linearGradient>` +
+      (L ? `<radialGradient id="${id}c" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#e6e9ef"/><stop offset="1" stop-color="#b9bec8"/></radialGradient>` : `<radialGradient id="${id}c" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#4a4a4f"/><stop offset=".4" stop-color="#202023"/><stop offset="1" stop-color="#0c0c0d"/></radialGradient>`) +
+      `</defs>${ring}<circle cx="12" cy="12" r="8.4" fill="url(#${id}b)"/><circle cx="11.4" cy="11.3" r="6.8" fill="url(#${id}c)"/><circle cx="11.4" cy="11.3" r="1.45" fill="#d5d9e0"/></svg>`; }
   if (k === 'btn1' || k === 'btn0') return `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="#1d1d20" stroke="#5a5a60" stroke-width="1.4"/>${k === 'btn1' ? '<circle cx="12" cy="12" r="5" fill="#ff8a10"/><circle cx="12" cy="12" r="9.5" fill="none" stroke="#ff8a10" stroke-opacity=".45" stroke-width="2"/>' : '<circle cx="12" cy="12" r="5" fill="#2e2e32"/>'}</svg>`;
   if (k === 'led3') return '<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="3.4" fill="#3fdc6b"/><circle cx="12" cy="12" r="3.4" fill="#ffd23a"/><circle cx="19" cy="12" r="3.4" fill="#ff8a10"/></svg>';
   if (k === 'ledg' || k === 'ledo') { const c = k === 'ledg' ? '#3fdc6b' : '#ff8a10'; return `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="${c}" opacity=".22"/><circle cx="12" cy="12" r="4.6" fill="${c}"/></svg>`; }
@@ -1064,7 +1126,7 @@ const HN=['top','in','cartridge','dynamics','warmth','out','listen','strip'];
   if(document.readyState==='complete')setTimeout(jump,60);else addEventListener('load',()=>setTimeout(jump,60));setTimeout(jump,700);}
  let t=0;addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const r=tour.getBoundingClientRect();let n='';
   if(r.top<=2&&r.bottom>=innerHeight-2){const c=document.querySelector('article.card.on[data-step]');const s=c?+c.dataset.step:0;n=s?HN[s]||'':'';}
-  else if(r.bottom<innerHeight){for(const id of ['specs','plugin','get','roadmap']){const e=document.getElementById(id);if(e){const b=e.getBoundingClientRect();if(b.top<innerHeight*.5&&b.bottom>innerHeight*.3)n=id;}}}
+  else if(r.bottom<innerHeight){for(const id of ['back','specs','plugin','get','roadmap']){const e=document.getElementById(id);if(e){const b=e.getBoundingClientRect();if(b.top<innerHeight*.5&&b.bottom>innerHeight*.3)n=id;}}}
   const cur=location.hash.slice(1);if(n!==cur)history.replaceState(null,'',n?'#'+n:location.pathname+location.search);},150);},{passive:true});})();
 function goTo(i) {
   const top = tour.getBoundingClientRect().top + scrollY, span = tour.offsetHeight - innerHeight;
@@ -1074,7 +1136,7 @@ document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', 
 // one wheel notch or swipe = one step, then it holds (Alex): stops for every step, and every needle in the cartridge step
 const SUBC = [.08, .33, .58, .85];
 const STOPS = []; STEPS.forEach((s, i) => { if (s.scrub) SUBC.forEach(c => STOPS.push(ST[i] + c * WT[i])); else STOPS.push(i ? ST[i] + .35 : 0); });
-let lockT = 0, lastW = 0;
+let lockT = 0, lastW = 0; window.__duluStops = () => ({stops: STOPS, tot: TOT});
 // click a needle to jump to it, back or forward (Alex 10 Dec); click the lit one again for 00s
 const SI = STEPS.findIndex(s => s.scrub);
 cmp.addEventListener('click', e => { if (e.target.closest('.w4')) { wornOn ^= 1; const k = sub < 0 ? 0 : sub; sub = -1; if (wornOn && !k) { const span = tour.offsetHeight - innerHeight; scrollTo({top: tour.getBoundingClientRect().top + scrollY + span * (ST[SI] + SUBC[1] * WT[SI]) / TOT, behavior: reduce ? 'auto' : 'smooth'}); } else scrub(SUBC[k]); return; } const c = e.target.closest('[class*="e1"],[class*="e2"],[class*="e3"]'); if (!c || !cmp.contains(c)) return;
@@ -1159,5 +1221,41 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);addEventLis
 b.addEventListener('click',e=>{e.stopPropagation();const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
 n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{n.classList.remove('open');b.setAttribute('aria-expanded','false')}));
 document.addEventListener('click',()=>{n.classList.remove('open');b.setAttribute('aria-expanded','false')});})();</script>
+<style>/* phone tour bar (Alex 15 Dec): solid bar under the nav, big arrows, nothing under it */
+.rail .ar svg{display:block;margin:auto;width:16px;height:16px}
+.tcover{display:none}
+@media(max-width:899px){
+.rail{top:var(--navh,62px)!important;left:0!important;right:0!important;transform:none!important;height:52px;padding:0 64px 0 10px!important;gap:6px!important;justify-content:center;border:0!important;border-bottom:1px solid #26262a!important;border-radius:0!important;background:#0e0e0f!important;box-sizing:border-box;z-index:8!important}
+.rail .ar{width:44px!important;height:44px!important;flex:none;border:1px solid #3a3a40!important;border-radius:50%!important;color:var(--ink)}
+.rail .ar svg{width:22px;height:22px}
+.rail .ar:active:not(:disabled){border-color:var(--led)!important;color:var(--led)}
+.rail .dots{flex:0 1 auto;min-width:0;justify-content:center}
+.rail .dots button{width:20px!important;height:44px!important;flex:none}
+.tchap{top:calc(var(--navh,62px) + 4px)!important;right:10px!important;z-index:9!important}
+.tchap .tcb{width:44px!important;height:44px!important}
+.tchap .tcl{top:50px!important}
+.tcover{display:block;position:absolute;left:0;right:0;top:0;height:calc(var(--navh,62px) + 56px);background:#0e0e0f;z-index:7;pointer-events:none}
+html.tsnap{scroll-snap-type:y proximity}
+.snapm{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;scroll-snap-stop:always;pointer-events:none}
+}
+@media(max-width:359px){.rail{padding-left:4px!important;gap:2px!important}.rail .dots button{width:17px!important}}
+</style>
+<script>/* phone tour: one swipe = one step (Alex 15 Dec) */
+(function(){var tour=document.querySelector('.tour');if(!tour||!window.__duluStops)return;var mq=matchMedia('(max-width:899px)'),ms=[];
+function put(){ms.forEach(function(m){m.remove()});ms=[];document.documentElement.classList.toggle('tsnap',mq.matches);if(!mq.matches)return;
+var s=window.__duluStops(),span=tour.offsetHeight-innerHeight;s.stops.forEach(function(x){var m=document.createElement('i');m.className='snapm';m.style.top=Math.round(span*x/s.tot)+'px';tour.appendChild(m);ms.push(m)});}
+put();addEventListener('resize',put);addEventListener('load',put);})();
+</script>
+<style>/* the back (Alex 15 Dec) */
+#back{border-top:1px solid var(--line)}
+#back .kick,#back h2,#back .lede{text-align:left;margin-left:0;margin-right:0;max-width:none}
+.bkw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;max-width:1280px;margin:0 auto}
+.bkf{margin:0}.bkf svg{display:block;width:100%;height:auto;max-height:min(78svh,820px)}
+.bkf figcaption{margin-top:10px;font-size:12.5px;color:var(--soft);text-align:center}
+.bkl{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid #2c2c31}
+.bkl li{padding:11px 0;border-bottom:1px solid #2c2c31;color:var(--soft);font-size:15px;line-height:1.45}
+.bkl b{font:400 11px/1 Michroma,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--led);margin-right:10px}
+@media(max-width:899px){.bkw{display:flex;flex-direction:column;gap:0}.bkt{display:contents}.bkt .kick{order:1}.bkt h2{order:2}.bkt .lede{order:3}.bkf{order:4;margin:8px 0 0}.bkl{order:5}.bkf svg{max-height:none;margin:0 -4px}.bkl li{font-size:14px}}
+</style>
 </body>
 </html>
