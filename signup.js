@@ -32,10 +32,11 @@
   document.querySelectorAll('.su').forEach((el, n) => {
     const pick = el.dataset.pick || 'plugin', src = el.dataset.src || 'site', id = 'su' + n;
     const IC = {"plugin": "<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><rect x=\"3\" y=\"6\" width=\"26\" height=\"20\" rx=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M7 19l3-5 3 7 3-10 3 8 3-4 3 4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>", "box": "<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><rect x=\"11\" y=\"2.5\" width=\"10\" height=\"27\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"16\" cy=\"8\" r=\"2.4\" fill=\"currentColor\"/><circle cx=\"16\" cy=\"14\" r=\"2.4\" fill=\"currentColor\"/><circle cx=\"16\" cy=\"21\" r=\"1.8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"16\" cy=\"25.5\" r=\"1\" fill=\"currentColor\"/></svg>", "sessions": "<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"M5 19v-3a11 11 0 0 1 22 0v3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/><rect x=\"4\" y=\"18\" width=\"6\" height=\"10\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"22\" y=\"18\" width=\"6\" height=\"10\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>"};
+    const pub = el.dataset.pick === 'sessions';
     const box = (k, t, d) => `<label><input type="checkbox" name="${k}" checked>${IC[k]}<span><b>${t}</b><small>${d}</small></span></label>`;
     el.innerHTML = `<h3>Share your interest.</h3><p>Tell us what you want to follow. We write to you only about that.</p>
-<form novalidate><fieldset><legend>I am interested in</legend>${box('plugin', 'The free plugin and app', 'Beta for your DAW or rekordbox')}${box('box', 'The prototype build', 'Follow the box being made')}${box('sessions', 'Listening sessions', 'Hear DERU and DULU in a room')}</fieldset>
-<div class="osp" role="radiogroup" aria-label="My computer is"><span>My computer is</span><label><input type="radio" name="os${n}" value="windows">Windows</label><label><input type="radio" name="os${n}" value="mac">Mac</label></div>
+<form novalidate><fieldset><legend>I am interested in</legend>${pub ? box('box', 'New builds', 'Follow what MAHA builds next') + box('sessions', 'Listening sessions', 'Hear DERU in a room') : box('plugin', 'The free plugin and app', 'Beta for your DAW or rekordbox') + box('box', 'The prototype build', 'Follow the box being made') + box('sessions', 'Listening sessions', 'Hear DERU and DULU in a room')}</fieldset>
+<div class="osp" ${pub ? "hidden " : ""}role="radiogroup" aria-label="My computer is"><span>My computer is</span><label><input type="radio" name="os${n}" value="windows">Windows</label><label><input type="radio" name="os${n}" value="mac">Mac</label></div>
 <label class="tick"><input type="checkbox" name="consent"><span>Email me about what I picked. I can unsubscribe at any time.</span></label>
 <label class="sr-only" for="${id}e">Email</label><div class="row"><input id="${id}e" type="email" autocomplete="email" placeholder="you@example.com" required><button type="submit">Count me in</button></div>
 <p class="msg" role="status" aria-live="polite"></p></form>
@@ -44,10 +45,10 @@
     const f = el.querySelector('form'), m = el.querySelector('.msg'), b = el.querySelector('button');
     const say = (t, c) => { m.textContent = t; m.className = 'msg ' + (c || ''); };
     const osr = el.querySelector('.osp');
-    f.querySelector('input[name=plugin]').addEventListener('change', e => { osr.hidden = !e.target.checked; });
+    if (!pub) f.querySelector('input[name=plugin]').addEventListener('change', e => { osr.hidden = !e.target.checked; });
     f.addEventListener('submit', async e => {
       e.preventDefault();
-      const q = k => f.querySelector(`input[name=${k}]`).checked;
+      const q = k => { const i = f.querySelector(`input[name=${k}]`); return !!(i && i.checked); };
       const email = f.querySelector('input[type=email]').value.trim(), plugin = q('plugin'), hardware = q('box'), sessions = q('sessions');
       if (!plugin && !hardware && !sessions) return say('Pick at least one thing to follow.', 'bad');
       if (plugin && !f.querySelector(`input[name=os${n}]:checked`)) return say('Pick Windows or Mac so the right plugin comes to you.', 'bad');
@@ -57,7 +58,7 @@
       try {
         const r = await fetch(URL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ email, os: plugin ? f.querySelector(`input[name=os${n}]:checked`).value : '', plugin, hardware, sessions, waitlist: hardware || sessions, consent: true, source: src + '-page' }) });
         if (!r.ok) throw new Error(r.status);
-        f.reset(); osr.hidden = false; say(plugin ? 'You are in. We email you the plugin when the free release is out.' : 'You are in. We will write to you about what you picked.');
+        f.reset(); osr.hidden = pub; say(plugin ? 'You are in. We email you the plugin when the free release is out.' : 'You are in. We will write to you about what you picked.');
       } catch (err) { say('That did not go through. Check your connection and try again.', 'bad'); }
       b.disabled = false;
     });

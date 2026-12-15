@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MAHA Soundsystems</title>
 <link rel="canonical" href="https://mahasoundsystems.com/">
-<script>if (location.hash === '#get') location.replace('dulu/#get');</script>
-<meta name="claude:search" content="Home page of MAHA Soundsystems, an independent non-commercial sound project from Singapore. The first screen is split in two: Soundsystems on birch, with the drawing of the DERU Soundsystem stack, and Booth (DJ devices) on black, with the DULU strip standing upright with its valves lit. Below, what the project is and how to follow it.">
+<meta name="claude:search" content="Home page of MAHA Soundsystems, an independent non-commercial sound project from Singapore. The first screen is split in two: Soundsystems on birch, with the drawing of the DERU Soundsystem stack, and a short teaser video for the booth on black. Below, how to follow the project.">
 <meta name="description" content="MAHA Soundsystems: an independent sound project from Singapore. Soundsystems and booth gear.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -150,7 +149,7 @@ footer p{margin:0;max-width:52em}
 <meta property="og:title" content="MAHA Soundsystems">
 <meta property="og:description" content="MAHA Soundsystems: an independent sound project from Singapore. Soundsystems and booth gear.">
 <meta property="og:url" content="https://mahasoundsystems.com/">
-<meta property="og:image" content="https://mahasoundsystems.com/og-home.jpg">
+<meta property="og:image" content="https://mahasoundsystems.com/og-home.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -202,11 +201,16 @@ footer p{margin:0;max-width:52em}
 if(A.tagName==='IMG'){base=A.getBoundingClientRect().bottom-A.getBoundingClientRect().height*.012}else{const m=document.createElement('span');m.style.cssText='display:inline-block;width:0;height:0';A.appendChild(m);base=m.getBoundingClientRect().bottom;m.remove()}
 const p=B.querySelector('p'),n=document.createElement('span');n.style.cssText='display:inline-block;width:0;height:0';p.appendChild(n);const tb=n.getBoundingClientRect().bottom;n.remove();B.style.transform='translateY('+(base-tb).toFixed(1)+'px)'})}
 addEventListener('load',al);addEventListener('resize',al);document.fonts&&document.fonts.ready.then(al)})();</script>
+<style>/* booth teaser in place of the DULU half (Alex 15 Dec: hide DULU, keep the teaser) */
+.split .dj.tz>.pic{grid-row:2/5!important;margin:16px 0 0!important;overflow:hidden;container-type:size}
+.split .dj.tz video{position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(100cqw,100cqh * 9 / 16);height:auto;aspect-ratio:9/16;background:#050505;border-radius:4px;display:block}
+@media(max-width:860px){.split.pb .dj.tz>.pic{grid-column:2!important;grid-row:1/-1!important;margin:0!important}.split.pb .dj.tz video{left:auto;right:0;transform:none}.split.pb .dj.tz .m{font-weight:400;color:var(--soft)}}
+</style>
 </head>
 <body>
 <nav class="gut" aria-label="Main">
  <a href="./" aria-current="page"><img src="maha.png" alt="MAHA soundsystems, home" width="720" height="227"></a>
- <div class="links"><a href="deru/"><span class="nn">DERU<small><span class="lg">Soundsystem for intimate rooms</span><span class="sh">Soundsystem</span></small></span></a><a href="dulu/"><span class="nn">DULU<small><span class="lg">Analogue soul for the digital booth</span><span class="sh">Booth</span></small></span></a><a href="about/"><span class="nn">ABOUT</span></a><a href="dulu/#plugin"><span class="nn"><b class="jb"><span>JOIN THE</span> <span>PLUGIN BETA</span></b></span></a></div>
+ <div class="links"><a href="deru/"><span class="nn">DERU<small><span class="lg">Soundsystem for intimate rooms</span><span class="sh">Soundsystem</span></small></span></a><a href="about/"><span class="nn">ABOUT</span></a></div>
 </nav>
 
 <main>
@@ -220,35 +224,27 @@ addEventListener('load',al);addEventListener('resize',al);document.fonts&&docume
   <div class="pic"><img src="deru/stack-pair.svg?v=27" alt="Line drawing of the DERU Soundsystem: one side stacked, the other side with the top on a pole" width="808" height="966"></div>
   <span class="go">See the<br class="pbr"> system</span>
  </a>
- <a class="side dj" href="dulu/">
-  <div class="hd"><p class="lbl"><span>02 · Booth</span><span>On the decks</span></p>
-  <h2 class="brand"><img class="dword" src="dulu-word.png" alt="DULU" width="427" height="372"><small class="tag">Analogue soul for the digital booth.</small></h2><div class="sub"><p>One box between your CDJs and mixer, physical prototype by mid 2027. <b>Its plugin twin, free now.</b></p></div></div>
-  <p class="m">Analogue soul for the digital booth. One box between your CDJs and mixer, physical prototype by mid 2027. <b>Its plugin twin, free now.</b></p>
-  <div class="pic"><div class="ov"><div class="zm"><svg class="bg" viewBox="150 -60 820 570" aria-hidden="true"><g fill="none" stroke="#4d4d55" stroke-width="3" font-family="Michroma,sans-serif" font-size="22" letter-spacing="3" text-anchor="middle"><g transform="translate(0 0)"><rect width="329" height="453" rx="16" fill="#141416"/><rect x="30" y="28" width="269" height="96" rx="6"/><circle cx="164.5" cy="270" r="120"/><circle cx="164.5" cy="270" r="62"/><circle cx="164.5" cy="270" r="8"/><rect x="30" y="404" width="62" height="28" rx="5"/><rect x="102" y="404" width="62" height="28" rx="5"/><text x="164.5" y="500" fill="#86817a" stroke="none">CDJ 1</text></g><g transform="translate(771 0)"><rect width="329" height="453" rx="16" fill="#141416"/><rect x="30" y="28" width="269" height="96" rx="6"/><circle cx="164.5" cy="270" r="120"/><circle cx="164.5" cy="270" r="62"/><circle cx="164.5" cy="270" r="8"/><rect x="30" y="404" width="62" height="28" rx="5"/><rect x="102" y="404" width="62" height="28" rx="5"/><text x="164.5" y="500" fill="#86817a" stroke="none">CDJ 2</text></g><g transform="translate(415 0)"><rect width="340" height="453" rx="16" fill="#141416"/><circle cx="62" cy="66" r="17"/><circle cx="62" cy="124" r="17"/><circle cx="62" cy="182" r="17"/><circle cx="134" cy="66" r="17"/><circle cx="134" cy="124" r="17"/><circle cx="134" cy="182" r="17"/><circle cx="206" cy="66" r="17"/><circle cx="206" cy="124" r="17"/><circle cx="206" cy="182" r="17"/><circle cx="278" cy="66" r="17"/><circle cx="278" cy="124" r="17"/><circle cx="278" cy="182" r="17"/><rect x="54" y="240" width="16" height="150" rx="3"/><rect x="126" y="240" width="16" height="150" rx="3"/><rect x="198" y="240" width="16" height="150" rx="3"/><rect x="270" y="240" width="16" height="150" rx="3"/><rect x="110" y="412" width="120" height="16" rx="3"/><text x="170" y="500" fill="#86817a" stroke="none">MIXER</text></g></g><g fill="none" stroke-width="3.2" stroke-linejoin="round"><path class="cin" d="M168 0 L168 -14 L350 -14 L350 12" pathLength="37"/><path class="cin" d="M890 0 L890 -46 L358 -46 L358 12" pathLength="107"/><path class="cout" d="M368 12 L368 -12 L505 -12 L505 0" pathLength="29"/><path class="cout" d="M376 12 L376 -24 L585 -24 L585 0" pathLength="45"/></g><circle cx="168" cy="0" r="5" fill="#d8d2c6"/><circle cx="890" cy="0" r="5" fill="#d8d2c6"/><circle cx="505" cy="0" r="5" fill="#ff8a10"/><circle cx="585" cy="0" r="5" fill="#ff8a10"/><g font-family="Michroma,sans-serif" font-size="12" letter-spacing="2"><text x="176" y="-20" fill="#d8d2c6">DECK RCA1</text><text x="875" y="-52" fill="#d8d2c6" text-anchor="end">DECK RCA2</text><text x="388" y="-30" fill="#ff8a10">TO MIXER RCA 1 · 2</text></g></svg><svg id="unit" role="img" aria-label="The DULU strip between CDJ 1 and the mixer: both CDJs go into it, and its two outputs go to the mixer"></svg></div></div></div>
-  <span class="go">See how it<br class="pbr"> works</span>
- </a>
+ <div class="side dj tz">
+  <div class="hd"><p class="lbl"><span>02 · Booth</span><span>Teaser · sound on</span></p></div>
+  <p class="m">Teaser. Sound on.</p>
+  <div class="pic"><video src="teaser.mp4?v=1" poster="teaser.jpg?v=1" controls playsinline preload="none" width="720" height="1280" aria-label="Booth teaser, 45 seconds, with sound"></video></div>
+ </div>
 </section>
 
 
 
 <section class="setb gut" aria-label="Three setups"><p class="setk">DERU · One set of boxes, three rooms</p><p class="setd">Three DSP settings on the amps, one per setup, keep tops and subs in time.</p><div id="setups"></div></section>
 <section class="follow gut" id="follow" aria-label="Follow the project">
- <div class="su on-birch" data-src="home" data-pick="plugin"></div>
+ <div class="su on-birch" data-src="home" data-pick="sessions"></div>
  <div class="fb"><h2>Follow the build.</h2><a class="ig" href="https://instagram.com/mahasoundsystems" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg><span>@mahasoundsystems</span></a></div>
- <div class="igg" aria-label="Recent Instagram posts"></div>
 </section>
 </main>
 
 <footer class="gut">
  <img src="maha.png" alt="MAHA soundsystems" width="720" height="227">
  <p>An independent, non-commercial sound project for music in Singapore. Nothing here is for sale.<br>Designed and built in Singapore.</p>
- <p class="fl"><a href="deru/">DERU</a><a href="dulu/">DULU</a><a href="dulu/#plugin">Plugin</a><a href="about/">About</a><a href="log/">Log</a><a href="quick-start/">Quick start</a><a href="notes/">Notes</a><a href="press/">Press</a><a href="https://instagram.com/mahasoundsystems">Instagram</a></p>
+ <p class="fl"><a href="deru/">DERU</a><a href="about/">About</a><a href="log/">Log</a><a href="notes/">Notes</a><a href="press/">Press</a><a href="https://instagram.com/mahasoundsystems">Instagram</a></p>
 </footer>
-<script src="lamp.js?v=3"></script><script src="unit.js?v=9"></script>
-<script>
-const U = DULU.draw(document.getElementById('unit'));
-U.apply({...DULU.base, d1: 1, d2: 1, era: 2, dyn1: 3, dyn2: 2.5, hv1: 1, warm: 300, beat: 1}); // same state as the DULU page hero
-</script>
 <script>
 /* on hover (or in view on phones), zoom the booth view in on the top of the unit */
 (function zoom(){
@@ -315,13 +311,7 @@ U.apply({...DULU.base, d1: 1, d2: 1, era: 2, dyn1: 3, dyn2: 2.5, hv1: 1, warm: 3
 .igg .ghd span:last-child{color:#1e1d1b99}
 @media(max-width:760px){.follow .fb{order:0!important}.follow .igg{order:1!important}.follow .su{order:2!important}.igg .cap{font-size:8px!important;padding:16px 6px 6px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.igg.b .cap{display:none}}
 </style>
-<script>(function(){const g=document.querySelector('.igg');if(!g)return;const v=(new URLSearchParams(location.search).get('ig')||'a').toLowerCase();g.classList.add(v==='b'?'b':'a');
-const U='https://instagram.com/mahasoundsystems';
-const A=[['t1','DULU · Beta invite'],['t2','DERU · The pair'],['t3','DULU · The valve'],['t4','DULU · Three needles'],['t5','Behind the decks'],['t6','DULU · The box face']];
-const B=[['t1','20 DJs. One secret box. You in?','2d'],['t3','Tap the valve.','3d'],['t7','Plugin 0.9.38: eight presets.','5d'],['t2','DERU, finished and playing.','1w'],['t4','00s, 90s, 80s, 70s.','1w'],['t5','Sunday set.','2w'],['t6','The box face.','2w'],['t8','Warmth you can dial in.','3w'],['t9','Analogue soul for the digital booth.','3w']];
-const L=v==='b'?B:A;
-g.innerHTML=(v==='b'?'<p class="ghd"><span>Latest posts</span><span>updates itself</span></p>':'<p class="ghd"><span>From the build</span><span>picked by Alex</span></p>')+L.map(t=>'<a href="'+U+'" target="_blank" rel="noopener"><img src="ig/'+t[0]+'.jpg" alt="'+t[1]+'" loading="lazy" width="480" height="480"><span class="cap">'+t[1]+(t[2]?' · '+t[2]:'')+'</span></a>').join('');})();</script>
-<script src="ig.js?v=2"></script><script src="signup.js?v=6"></script>
+<script src="ig.js?v=2"></script><script src="signup.js?v=7"></script>
 <script>/* DERU drawing zooms like DULU's (Alex 10 Dec): pointer zoom on desktop, scroll zoom on phones */
 (() => { const side = document.querySelector('.side.snd'), pic = side && side.querySelector('.pic'), img = pic && pic.querySelector('img');
   if (!img || matchMedia('(prefers-reduced-motion: reduce)').matches) return;

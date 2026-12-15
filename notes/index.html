@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Design notes · MAHA Soundsystems</title>
-<meta name="description" content="MAHA Soundsystems build log: DULU plugin versions, DERU build and measurements, site changes, dated.">
+<meta name="description" content="MAHA Soundsystems design notes: why DERU pairs every top with its own sub, with the figures.">
 <link rel="canonical" href="https://mahasoundsystems.com/notes/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -136,9 +136,9 @@ footer p{margin:0;max-width:52em}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MAHA Soundsystems">
 <meta property="og:title" content="Design notes · MAHA Soundsystems">
-<meta property="og:description" content="MAHA Soundsystems build log: DULU plugin versions, DERU build and measurements, site changes, dated.">
+<meta property="og:description" content="MAHA Soundsystems design notes: why DERU pairs every top with its own sub, with the figures.">
 <meta property="og:url" content="https://mahasoundsystems.com/notes/">
-<meta property="og:image" content="https://mahasoundsystems.com/og-home.jpg">
+<meta property="og:image" content="https://mahasoundsystems.com/og-home.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -227,53 +227,37 @@ footer p{margin:0;max-width:52em}
 <body>
 <nav class="gut" aria-label="Main">
  <a href="../"><img src="../maha.png" alt="MAHA soundsystems, home" width="720" height="227"></a>
- <div class="links"><a href="../deru/"><span class="nn">DERU<small><span class="lg">Soundsystem for intimate rooms</span><span class="sh">Soundsystem</span></small></span></a><a href="../dulu/"><span class="nn">DULU<small><span class="lg">Analogue soul for the digital booth</span><span class="sh">Booth</span></small></span></a><a href="../about/"><span class="nn">ABOUT</span></a><a href="../dulu/#plugin"><span class="nn"><b class="jb"><span>JOIN THE</span> <span>PLUGIN BETA</span></b></span></a></div>
+ <div class="links"><a href="../deru/"><span class="nn">DERU<small><span class="lg">Soundsystem for intimate rooms</span><span class="sh">Soundsystem</span></small></span></a><a href="../about/"><span class="nn">ABOUT</span></a></div>
 </nav>
 
 <main>
 <header class="ab-hero gut">
  <p class="kick">Design notes</p>
  <h1>Why it is built this way.</h1>
- <p class="lead">Three choices behind DULU and DERU: what each one does for your set, and the figures behind it.</p>
+ <p class="lead">Why DERU pairs every top with its own sub: what it does for the room, and the figures behind it.</p>
 </header>
 <div class="doc gut nts">
-<ul class="toc"><li><a href="#needles">01 Sound like a record</a></li><li><a href="#valve">02 Warmth without losing the mix</a></li><li><a href="#deru">03 Deep bass in small rooms</a></li></ul>
 
-<section id="needles" class="note"><div class="nt"><p class="num">01 · DULU</p><h2>Your files, played like a record.</h2>
-<p class="say">Choose how much record your track gets, from a touch of the 90s to a well-played 70s copy. Each step follows the published figures of a classic DJ needle.</p>
-<ul class="facts"><li><b>4 eras:</b> clean, 90s, 80s and 70s, one turn of a knob</li><li><b>WORN:</b> a rougher, older copy of the same era</li><li><b>Full bass:</b> the low end keeps its level in every era</li></ul>
-<table class="fig"><thead><tr><th>What changes, era by era</th><th>90s</th><th>80s</th><th>70s</th></tr></thead><tbody>
-<tr><td>Stereo separation</td><td>30.9 dB</td><td>23.0 dB</td><td>19.8 dB</td></tr>
-<tr><td>Top end, 20 kHz</td><td>−0.3 dB</td><td>−0.9 dB</td><td>−1.2 dB</td></tr>
-<tr><td>Harmonics, 10 kHz</td><td>2.6 %</td><td>6.7 %</td><td>10.0 %</td></tr></tbody></table></div>
-<figure><img src="needles.jpg" alt="The DULU tour, cartridge step: the three needles and their figures" loading="lazy"><figcaption>The 70s era, voiced after the Shure SC35C. The 90s follow the Stanton 680HP, the 80s the Ortofon Concorde Nightclub.</figcaption></figure></section>
-
-<section id="valve" class="note"><div class="nt"><p class="num">02 · DULU</p><h2>Warmth you can dial in, without losing your mix.</h2>
-<p class="say">Add the warmth of a valve to any track, from a hint to thick and saturated. Your original is always underneath, the bass stays clean and the volume never jumps.</p>
-<ul class="facts"><li><b>A hint to 5×:</b> as much of the valve's tone as the track needs</li><li><b>Clean sub:</b> nothing is added below 30 Hz</li><li><b>Safe in a set:</b> if a valve fails, the music keeps playing</li></ul></div>
-<figure><img src="warmth.jpg" alt="The DULU tour, warmth step: the valve and the blend knob" loading="lazy"><figcaption>One 12AU7 valve per deck, set with the VALVE TONE BLEND knob.</figcaption></figure>
-<div class="dgw"><svg class="dg" viewBox="0 0 640 250" role="img" aria-label="Signal path: the track splits; the dry track goes straight to the mix, the valve adds only its own tone, blended 0 to 500 percent, then the level lock; a relay joins in to out when the deck is off" font-family="Archivo,system-ui,sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b9b4a9"/></marker></defs><rect x="10" y="95" width="90" height="50" rx="6" fill="#141416" stroke="#b9b4a9" stroke-width="1.5"/><text x="55.0" y="113.0" text-anchor="middle" fill="#f1ede4" font-size="14" font-weight="700">Track</text><text x="55.0" y="133.0" text-anchor="middle" fill="#b9b4a9" font-size="11.5">RCA in</text><line x1="100" y1="120" x2="150" y2="120" stroke="#b9b4a9" stroke-width="1.6" marker-end="url(#ah)" /><circle cx="156" cy="120" r="5" fill="#b9b4a9"/><path d="M156 120 V60 H400" fill="none" stroke="#f1ede4" stroke-width="2"/><text x="270" y="52" text-anchor="middle" fill="#f1ede4" font-size="12.5">dry track, always there</text><path d="M156 120 H190" stroke="#b9b4a9" stroke-width="1.6"/><rect x="190" y="95" width="110" height="50" rx="6" fill="#141416" stroke="#ff8a10" stroke-width="1.5"/><text x="245.0" y="113.0" text-anchor="middle" fill="#f1ede4" font-size="14" font-weight="700">12AU7</text><text x="245.0" y="133.0" text-anchor="middle" fill="#b9b4a9" font-size="11.5">one per deck</text><line x1="300" y1="120" x2="330" y2="120" stroke="#b9b4a9" stroke-width="1.6" marker-end="url(#ah)" /><rect x="330" y="95" width="120" height="50" rx="6" fill="#141416" stroke="#b9b4a9" stroke-width="1.5"/><text x="390.0" y="113.0" text-anchor="middle" fill="#f1ede4" font-size="14" font-weight="700">Valve tone</text><text x="390.0" y="133.0" text-anchor="middle" fill="#b9b4a9" font-size="11.5">only what it adds</text><line x1="450" y1="120" x2="470" y2="120" stroke="#b9b4a9" stroke-width="1.6" marker-end="url(#ah)" /><rect x="470" y="95" width="70" height="50" rx="6" fill="#141416" stroke="#ff8a10" stroke-width="1.5"/><text x="505.0" y="113.0" text-anchor="middle" fill="#f1ede4" font-size="14" font-weight="700">×0–5</text><text x="505.0" y="133.0" text-anchor="middle" fill="#b9b4a9" font-size="11.5">BLEND</text><path d="M400 60 H580 V90" fill="none" stroke="#f1ede4" stroke-width="2" marker-end="url(#ah)"/><path d="M540 120 H560" stroke="#b9b4a9" stroke-width="1.6"/><circle cx="580" cy="120" r="16" fill="#141416" stroke="#ff8a10" stroke-width="1.5"/><text x="580" y="125" text-anchor="middle" fill="#f1ede4" font-size="16">+</text><line x1="580" y1="136" x2="580" y2="170" stroke="#b9b4a9" stroke-width="1.6" marker-end="url(#ah)" /><rect x="530" y="170" width="100" height="50" rx="6" fill="#141416" stroke="#b9b4a9" stroke-width="1.5"/><text x="580.0" y="188.0" text-anchor="middle" fill="#f1ede4" font-size="14" font-weight="700">Level lock</text><text x="580.0" y="208.0" text-anchor="middle" fill="#b9b4a9" font-size="11.5">then RCA out</text><path d="M55 145 V235 H580 V222" fill="none" stroke="#ff8a10" stroke-width="1.6" stroke-dasharray="5 4"/><text x="300" y="230" text-anchor="middle" fill="#ff8a10" font-size="12">relay: deck off, power cut or dead valve = straight through</text></svg></div></section>
-
-<section id="deru" class="note"><div class="nt"><p class="num">03 · DERU</p><h2>Deep bass in small rooms, without strain.</h2>
+<section id="deru" class="note"><div class="nt"><p class="num">DERU</p><h2>Deep bass in small rooms, without strain.</h2>
 <p class="say">Each top is paired with its own sub. Below 100 Hz the subs carry the kick and the bass, so the tops stay clear and loud all night, in a café, a bar or a small venue.</p>
 <ul class="facts"><li><b>Clear at volume:</b> the tops never have to play deep bass</li><li><b>Even sound:</b> the same mix across the room and in the booth</li><li><b>Three setups:</b> stacked, on poles, or subs coupled with tops on tripods</li></ul></div>
 <div class="setw"><p class="num">One set of boxes, three rooms</p><div id="setups"></div></div>
 <div class="dgw"><svg class="dg" viewBox="0 0 640 260" role="img" aria-label="Most a 10 inch cone can play: 97 dB at 40 Hz, 104 at 60, 109 at 80, 113 at 100, 121 at 160 Hz; heat limit 121 dB" font-family="Archivo,system-ui,sans-serif"><line x1="40" x2="620" y1="210.0" y2="210.0" stroke="#3a3a3e"/><text x="34" y="214.0" text-anchor="end" fill="#b9b4a9" font-size="11">90</text><line x1="40" x2="620" y1="154.0" y2="154.0" stroke="#3a3a3e"/><text x="34" y="158.0" text-anchor="end" fill="#b9b4a9" font-size="11">100</text><line x1="40" x2="620" y1="98.0" y2="98.0" stroke="#3a3a3e"/><text x="34" y="102.0" text-anchor="end" fill="#b9b4a9" font-size="11">110</text><line x1="40" x2="620" y1="42.0" y2="42.0" stroke="#3a3a3e"/><text x="34" y="46.0" text-anchor="end" fill="#b9b4a9" font-size="11">120</text><text x="34" y="20" text-anchor="end" fill="#b9b4a9" font-size="11">dB</text><rect x="44" y="169.12" width="52" height="40.879999999999995" fill="#ff8a10" opacity="0.9"/><text x="70" y="161.12" text-anchor="middle" fill="#f1ede4" font-size="13" font-weight="700">97</text><text x="70" y="228" text-anchor="middle" fill="#b9b4a9" font-size="12">40 Hz</text><rect x="154" y="129.35999999999996" width="52" height="80.64000000000004" fill="#ff8a10" opacity="0.9"/><text x="180" y="121.35999999999996" text-anchor="middle" fill="#f1ede4" font-size="13" font-weight="700">104</text><text x="180" y="228" text-anchor="middle" fill="#b9b4a9" font-size="12">60 Hz</text><rect x="264" y="101.35999999999997" width="52" height="108.64000000000003" fill="#ff8a10" opacity="0.9"/><text x="290" y="93.35999999999997" text-anchor="middle" fill="#f1ede4" font-size="13" font-weight="700">109</text><text x="290" y="228" text-anchor="middle" fill="#b9b4a9" font-size="12">80 Hz</text><rect x="374" y="79.52000000000001" width="52" height="130.48" fill="#b9b4a9" opacity="0.5"/><text x="400" y="71.52000000000001" text-anchor="middle" fill="#f1ede4" font-size="13" font-weight="700">113</text><text x="400" y="228" text-anchor="middle" fill="#b9b4a9" font-size="12">100 Hz</text><rect x="484" y="34.15999999999997" width="52" height="175.84000000000003" fill="#b9b4a9" opacity="0.5"/><text x="510" y="26.159999999999968" text-anchor="middle" fill="#f1ede4" font-size="13" font-weight="700">121</text><text x="510" y="228" text-anchor="middle" fill="#b9b4a9" font-size="12">160 Hz</text><line x1="40" x2="620" y1="37.52000000000004" y2="37.52000000000004" stroke="#f1ede4" stroke-dasharray="6 4"/><text x="46" y="31.52000000000004" fill="#f1ede4" font-size="12">heat limit 121 dB</text><line x1="353.0" x2="353.0" y1="30" y2="215" stroke="#ff8a10" stroke-width="2"/><text x="347.0" y="64.4" text-anchor="end" fill="#ff8a10" font-size="12.5" font-weight="700">sub takes over below 100 Hz</text><text x="330" y="252" text-anchor="middle" fill="#b9b4a9" font-size="11.5">Why: a 10 inch speaker cannot play deep bass loud. Below 100 Hz, the sub takes over. (Simulation, 1 m)</text></svg></div></section>
 <script src="setups.js?v=28" defer></script>
-<p class="fine">Figures from the circuit model and the design simulation. Cartridge names say what each era is voiced after; MAHA is not affiliated with the makers.</p>
+<p class="fine">Figures from the design simulation.</p>
 </div>
 <section class="follow gut" id="follow" aria-label="Follow the project">
  <div><h2>Follow the build.</h2><div class="igm"></div></div>
- <div class="su on-birch" data-src="notes" data-pick="plugin"></div>
+ <div class="su on-birch" data-src="notes" data-pick="sessions"></div>
 </section>
 </main>
 
 <footer class="gut">
  <img src="../maha.png" alt="MAHA soundsystems" width="720" height="227">
  <p>An independent, non-commercial sound project for music in Singapore. Nothing here is for sale.<br>Designed and built in Singapore.</p>
- <p class="fl"><a href="../deru/">DERU</a><a href="../dulu/">DULU</a><a href="../dulu/#plugin">Plugin</a><a href="../about/">About</a><a href="../log/">Log</a><a href="../quick-start/">Quick start</a><a href="../notes/" aria-current="page">Notes</a><a href="../press/">Press</a><a href="https://instagram.com/mahasoundsystems">Instagram</a></p>
+ <p class="fl"><a href="../deru/">DERU</a><a href="../about/">About</a><a href="../log/">Log</a><a href="../notes/" aria-current="page">Notes</a><a href="../press/">Press</a><a href="https://instagram.com/mahasoundsystems">Instagram</a></p>
 </footer>
-<script src="../ig.js?v=2"></script><script src="../signup.js?v=6"></script>
+<script src="../ig.js?v=2"></script><script src="../signup.js?v=7"></script>
 <script>/* optical left edge: big headings start their ink on the logo/content edge (Alex 10 Dec) */
 (function(){function f(){var c=document.createElement('canvas').getContext('2d');document.querySelectorAll('main h1, main h2, main .fit').forEach(function(e){var t=e.firstChild&&e.firstChild.nodeType===3?e.firstChild.textContent:e.textContent;t=(t||'').trim();if(!t)return;var s=getComputedStyle(e);if(parseFloat(s.fontSize)<40)return;c.font=s.fontStyle+' '+s.fontWeight+' '+s.fontStretch+' '+s.fontSize+' '+s.fontFamily;var m=c.measureText(t[0]);var off=-m.actualBoundingBoxLeft;if(off>0&&off<parseFloat(s.fontSize)*.15)e.style.marginLeft=(-off).toFixed(1)+'px';});}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);addEventListener('load',f);addEventListener('resize',f);})();</script>
