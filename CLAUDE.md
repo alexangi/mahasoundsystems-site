@@ -14,6 +14,8 @@ Static site, GitHub Pages from `main` (CNAME mahasoundsystems.com). No build ste
 - Product name in text is "DULU" (once). The logo stays the original three-line DULU DULU DULU artwork. Logos come from the plugin panel PNG, never redrawn.
 - "More vinyl than vinyl" is internal only. Never "gooey" (use "warm"). Never "restore", "revive", "back to life".
 - No driver or amp model numbers on the DERU pages. Page name "DERU Soundsystem".
+- Say "intimate rooms", not "small rooms", in new copy. "For the rooms we play in" (never "actually").
+- Home DERU line is "One system · 3 configurations" (Alex, 15 Dec).
 
 ## DULU is hidden (Alex, 15 Dec 2026)
 - Only the teaser shows, on home. /dulu/, /dulu-dulu-dulu/, /quick-start/, /beta/ stay reachable by address but carry robots noindex and are not linked from any public page, sitemap or llms.txt.
