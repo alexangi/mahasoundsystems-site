@@ -13,7 +13,7 @@
     o.hot = 0; o.state = L.READY; ui(d); return o;
   }
   function ui(d) {
-    var on = !d || d.dulu, playing = !!(d && d.playing), p = d && d.p, txt = on ? 'VST plugin preset ' + (p && started ? p.n + ' · ' + p.name : '04 · Disco biscuit') : 'DECK off · the original, bit for bit';
+    var on = !d || d.dulu, playing = !!(d && d.playing), p = d && d.p, txt = on ? 'Setting ' + (p && started ? p.n + ' · ' + p.name : '04 · Disco biscuit') : 'DECK off · the original, bit for bit';
     var key = txt + playing + on + (p ? p.n : '');
     if (key !== last) { last = key; st.textContent = txt;
       dk.setAttribute('aria-pressed', on ? 'true' : 'false'); dk.setAttribute('aria-label', on ? 'DECK: DULU on' : 'DECK: off, the original');
