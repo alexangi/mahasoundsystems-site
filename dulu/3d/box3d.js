@@ -127,7 +127,7 @@ export async function makeBox(canvas, { phone = false, onReady } = {}) {
   const turn = (dx, dy) => { const v = mine(); if (!v) return; const D = v3(v.d).normalize(), U = v3(v.u).normalize(), Rt = new THREE.Vector3().crossVectors(U, D).normalize();
     const D0 = D.clone(), U0 = U.clone();
     Q.setFromAxisAngle(U, -dx * .006); D.applyQuaternion(Q);
-    Q.setFromAxisAngle(Rt, dy * .006); D.applyQuaternion(Q); U.applyQuaternion(Q);
+    Q.setFromAxisAngle(Rt, dy * .0035); D.applyQuaternion(Q); U.applyQuaternion(Q);
     if (D.y < .06) { D.copy(D0); U.copy(U0); Q.setFromAxisAngle(U, -dx * .006); D.applyQuaternion(Q); if (D.y < .06) return; }  // never under the table
     v.d = D.toArray(); v.u = U.toArray(); dirty = true; };
   const zoomAt = (f, cx, cy) => { const v = mine(); if (!v) return; const px = Math.min(v0px() * 9, Math.max(v0px() * .7, v.px * f)); if (px === v.px) return;

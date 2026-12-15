@@ -1208,7 +1208,7 @@ function go(i) {
   if (L.desk) { zoom(); requestAnimationFrame(() => place()); } else { L.mz = null; requestAnimationFrame(() => { place(); if (!(STEPS[active] || {}).band) zoom(); }); }
 }
 { const a0 = U.apply; U.apply = st => { const c = a0(st); if (B3) B3.setState(c); return c; }; }
-if (window.WebGLRenderingContext && !new URLSearchParams(location.search).has('flat')) import('../dulu/3d/box3d.js?v=8').then(m => m.makeBox($('u3d'), {phone: !L.desk})).then(b => {
+if (window.WebGLRenderingContext && !new URLSearchParams(location.search).has('flat')) import('../dulu/3d/box3d.js?v=9').then(m => m.makeBox($('u3d'), {phone: !L.desk})).then(b => {
   b.setState(U.state); B3 = b; U.spot(null); U.rings([]); sync3d(); requestAnimationFrame(() => { stage.classList.add('s3d'); place(); draw3d(); tagEls.forEach(e => { const y = toScreen(0, STEPS[e.dataset.i].tag[1])[1]; e.style.top = (y - 7) + 'px'; }); });
 }).catch(e => console.log('3D box off:', e && e.message));
 // TURN AND ZOOM (Alex 15 Dec: "play with the box and zoom on it while playing the samples", on the first step and the listening step).
@@ -1217,7 +1217,10 @@ if (window.WebGLRenderingContext && !new URLSearchParams(location.search).has('f
 { const gEl = $('grab3d'), hint = $('hint3d'), back = $('back3d'), PLAY3 = [0, N - 1], pts = new Map(); let pinch = null, tap = 0;
   const can = () => B3 && PLAY3.includes(active) && !reduce;
   const loc = e => { const r = stage.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-  const mark = () => stage.classList.toggle('o3d', !!(B3 && B3.user));
+  const mark = () => { const on = !!(B3 && B3.user), was = stage.classList.contains('o3d'); stage.classList.toggle('o3d', on);
+    // laptop: once picked up, the whole free space left of the text is the box's (it grows when zoomed); phones: the whole screen (CSS)
+    if (on && !was && L.desk) { const c = cards[active], r = c ? c.getBoundingClientRect() : null, sr = stage.getBoundingClientRect(), right = r ? r.left - sr.left - 16 : L.vw * .5;
+      Object.assign(gEl.style, {left: '0px', top: (L.top - 8) + 'px', width: Math.max(200, right) + 'px', height: (L.vh - L.top - 40) + 'px'}); } };
   window.__dulu3dPlace = () => {
     stage.classList.toggle('p3d', !!can()); if (!can()) { stage.classList.remove('o3d'); return; }
     const bb = B3.box2d(); if (!bb) return; const pad = L.desk ? 24 : 8;
@@ -1228,7 +1231,7 @@ if (window.WebGLRenderingContext && !new URLSearchParams(location.search).has('f
     hint.style.top = low + 'px';
     back.style.left = (L.desk ? Math.max(90, cx) : L.vw / 2) + 'px'; back.style.top = (L.desk ? low - 6 : L.vh - 150) + 'px';
   };
-  const reset = () => { if (B3) B3.reset(reduce ? 0 : 600); stage.classList.remove('o3d'); };
+  const reset = () => { if (B3) B3.reset(reduce ? 0 : 600); stage.classList.remove('o3d'); window.__dulu3dPlace(); };
   back.addEventListener('click', reset);
   gEl.addEventListener('contextmenu', e => e.preventDefault());
   gEl.addEventListener('pointerdown', e => { if (!can()) return; try { gEl.setPointerCapture(e.pointerId); } catch (_) {} pts.set(e.pointerId, {p: loc(e), b: e.button, sh: e.shiftKey}); gEl.classList.add('held');
