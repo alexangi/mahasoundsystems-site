@@ -49,7 +49,7 @@
   const IMG = {"0": ["listen", 758, 838, 882, 745], "1": ["party", 754, 490, 886, 1093], "2": ["club", 479, 239, 1413, 1414]};
   function picture(S) {
     const [n, x, y, w, h] = IMG[SET.indexOf(S)];
-    return { items: [[0, 0, el('image', { href: '/notes/setup-' + n + '.webp?v=3', x, y, width: w, height: h })]], bb: [x, y, x + w, y + h] };
+    return { items: [[0, 0, el('image', { href: '/notes/setup-' + n + '.webp?v=4', x, y, width: w, height: h })]], bb: [x, y, x + w, y + h] };
   }
   const P = SET.map(picture);
   // static pictures (DERU rooms section: one drawing per room card, Alex 14 Dec)
