@@ -160,8 +160,9 @@ footer p{margin:0;max-width:52em}
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:center;padding-top:clamp(20px,3vw,48px);padding-bottom:clamp(48px,6vw,96px)}
 .hero .dlogo{height:clamp(72px,7vw,118px);width:auto;margin:0 0 clamp(20px,2.4vw,34px)}
 .hero h1{font-size:clamp(32px,3.6vw,56px);font-weight:900;margin:0 0 18px;max-width:11em}
-.hero .lede{font-size:clamp(18px,1.5vw,22px);color:var(--soft);margin:0 0 26px;max-width:24em;line-height:1.45}
+.hero .lede{font-size:clamp(18px,1.5vw,22px);color:var(--soft);margin:0 0 26px;max-width:none;line-height:1.45}
 .hero .when{font:400 12px/1.3 Michroma,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--led);margin:0 0 16px}
+.hero .ln1{display:block}
 .hero .row{display:flex;gap:10px;flex-wrap:wrap}
 /* the laptop: flat, drawn plainly */
 .lap{margin:0}
@@ -240,7 +241,7 @@ footer p{margin:0;max-width:52em}
   <p class="kick">VST plugin + standalone app</p>
   <img class="dlogo" src="../dulu-word.png" alt="DULU" width="1200" height="1042">
   <h1>Analogue soul for the digital booth.</h1>
-  <p class="lede">Gives digital decks the warmth of vinyl. Free, for Windows and Mac.</p>
+  <p class="lede"><span class="ln1">Gives digital decks the warmth of vinyl.</span><span class="ln1">Free, for Windows and Mac.</span></p>
   <p class="when"><!--WHEN-->Free from 12 Jan 2027<!--/WHEN--></p>
   <div class="row"><a class="btn" href="#get"><!--CTA-->Tell me on the day<!--/CTA--></a><a class="btn ghost" href="#listen">Listen</a></div>
  </div>
