@@ -399,41 +399,7 @@ addEventListener('resize',fit);(document.fonts?document.fonts.ready:Promise.reso
 (()=>{if(innerWidth<=860)return;const s=document.getElementById('setups'),pic=document.querySelector('.snd .pic'),band=document.querySelector('.setb');if(!s||!pic)return;
 pic.querySelectorAll(':scope>img').forEach(i=>i.style.display='none');s.dataset.fill='1';s.style.cssText='position:absolute;inset:0;margin:0';pic.style.overflow='visible';pic.appendChild(s);if(band)band.remove();let lh=0;new ResizeObserver(()=>{const h=Math.round(s.clientHeight);if(h!==lh){lh=h;dispatchEvent(new Event('resize'));}}).observe(s);})();</script>
 <script src="/notes/setups.js?v=35" defer></script>
-<style id="h3css">/* Alex 15 Dec: the 3D boxes move from one setup to the next on home too */
-#setups.has3d .acc-b svg{visibility:hidden}
-.h3{position:absolute;left:0;right:0;bottom:0;touch-action:pan-y}.h3 canvas{display:block;width:100%;height:100%}
-.h3hint{position:absolute;right:14px;top:-30px;display:flex;align-items:center;gap:8px;margin:0;font:600 12px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#1e1d1b;pointer-events:none;transition:opacity .4s}
-.h3.used .h3hint{opacity:0}.h3hint svg{position:static!important;width:22px!important;height:10px!important;opacity:1!important;visibility:visible!important;transform:none!important}
-@media(max-width:600px){.h3hint{top:-22px;right:8px;font-size:10px}}
-</style>
-<script type="module">
-const root = document.getElementById('setups');
-const gl = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
-const save = navigator.connection && navigator.connection.saveData;
-const KIND = ['listen', 'party', 'club'];
-if (root && gl && !save) {
-  const io = new IntersectionObserver(async es => { if (!es.some(e => e.isIntersecting)) return; io.disconnect();
-    try {
-      const host = document.createElement('div'); host.className = 'h3';
-      host.innerHTML = '<p class="h3hint"><svg width="22" height="10" viewBox="0 0 22 10" aria-hidden="true"><path d="M1 5h20M5 1 1 5l4 4M17 1l4 4-4 4" fill="none" stroke="#9a4a1f" stroke-width="1.6"/></svg>Drag to turn</p>';
-      // a drag on the boxes turns them; it must not swipe to the next setup
-      host.addEventListener('pointerdown', e => e.stopPropagation()); host.addEventListener('pointerup', e => e.stopPropagation());
-      host.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); });   // the DERU half is a link: turning is not a click
-      const seat = p => { const sv = p.querySelector('.acc-b svg'); host.style.height = sv ? sv.style.height : 'calc(100% - 104px)'; p.querySelector('.acc-b').appendChild(host); };
-      const on = () => root.querySelector('.acc-p.on') || root.querySelector('.acc-p');
-      seat(on());
-      let D = null;   // listen before the boxes load, so a pick made while loading still lands in the right panel
-      root.addEventListener('setup', e => { seat(e.detail.panel); if (D) D.show(KIND[e.detail.i]); });
-      const { mount } = await import('/deru/3d/deru3d.js?v=7');
-      D = await mount(host);
-      root.classList.add('has3d'); seat(on());
-      const i0 = [...root.querySelectorAll('.acc-p')].indexOf(on()); if (i0 > 0) D.show(KIND[i0]);
-      addEventListener('resize', () => seat(on()));
-    } catch (e) { console.warn(e); root.classList.remove('has3d'); document.querySelectorAll('.h3').forEach(h => h.remove()); }
-  }, { rootMargin: '600px 0px' });
-  io.observe(root);
-}
-</script>
+
 
 </body>
 </html>
