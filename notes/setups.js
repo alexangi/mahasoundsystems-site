@@ -46,10 +46,10 @@
   }
   // Photo-real renders (Alex 15 Dec): one picture per setup, rendered by one camera so all three share one scale.
   // [file, x, y, w, h] in the full render frame (px); the crop keeps those coordinates.
-  const IMG = {"0": ["listen", 758, 838, 882, 745], "1": ["party", 754, 490, 886, 1093], "2": ["club", 479, 239, 1413, 1414]};
+  const IMG = {"0": ["listen", 758, 838, 883, 739], "1": ["party", 754, 490, 886, 1093], "2": ["club", 479, 239, 1413, 1414]};
   function picture(S) {
     const [n, x, y, w, h] = IMG[SET.indexOf(S)];
-    return { items: [[0, 0, el('image', { href: '/notes/setup-' + n + '.webp?v=4', x, y, width: w, height: h })]], bb: [x, y, x + w, y + h] };
+    return { items: [[0, 0, el('image', { href: '/notes/setup-' + n + '\.webp?v=5', x, y, width: w, height: h })]], bb: [x, y, x + w, y + h] };
   }
   const P = SET.map(picture);
   // static pictures (DERU rooms section: one drawing per room card, Alex 14 Dec)
@@ -100,6 +100,7 @@
   function open(i) {
     cur = (i + 3) % 3;
     panels.forEach((p, j) => { p.querySelector('svg').setAttribute('preserveAspectRatio', j === cur ? 'xMidYMax meet' : 'xMidYMax slice'); p.classList.toggle('on', j === cur); p.querySelector('.acc-s').setAttribute('aria-selected', j === cur); p.querySelector('.acc-s').tabIndex = j === cur ? 0 : -1; });
+    root.dispatchEvent(new CustomEvent('setup', { detail: { i: cur, panel: panels[cur] } }));
     cap.querySelector('b').textContent = SET[cur].k + ': ' + SET[cur].t + '.'; cap.querySelector('span').textContent = SET[cur].d;
   }
   root.querySelector('.acc').addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; open(cur + d); panels[cur].querySelector('.acc-s').focus(); e.preventDefault(); });

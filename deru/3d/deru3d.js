@@ -9,13 +9,15 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 const W = 368, SUBTOP = 609, M10_INS = 112, SUB_INS = 134.5, POLE_H = 640, GAP = 520;
 const TILT = 10 * Math.PI / 180, CY = 220, TRI_TOP = 1657.4;
 const ZT = TRI_TOP - 10;                     // top's feet on the tripod (cone centre 1.8 m)
-const ROOT = new URL('.', import.meta.url).href;
+const ROOT = new URL('.', import.meta.url).href, AV = '?v=2';   // bump when the baked parts change
 
-// target place of each part per setup: [x, y(up), z(depth, +toward viewer), tiltX]
+// target place of each part per setup: [x, y(up), z(depth, +toward viewer), tiltX, yaw]
+// Listening (Alex 15 Dec, product-shot reference): left stack straight on, right stack turned so its left side shows.
+const YAW = 32 * Math.PI / 180, SUBD = 520;
 function places(kind) {
   const L = -GAP / 2 - W, R = GAP / 2;
   if (kind === 'listen') return {
-    subL: [L, 0, 0], subR: [R, 0, 0], topL: [L, SUBTOP, 0, 0], topR: [R, SUBTOP, 0, 0], pole: 0, tri: 0 };
+    subL: [L, 0, 0], subR: [R, 0, 0, 0, YAW], topL: [L, SUBTOP, 0, 0], topR: [R, SUBTOP, 0, 0, YAW], pole: 0, tri: 0 };
   if (kind === 'party') return {
     subL: [L, 0, 0], subR: [R, 0, 0], topL: [L, SUBTOP + POLE_H, -(SUB_INS - M10_INS), 0], topR: [R, SUBTOP + POLE_H, -(SUB_INS - M10_INS), 0], pole: 1, tri: 0 };
   const tl = -W - 2 - 470 - W / 2, tr = 2 + W + 470 - W / 2;
@@ -43,11 +45,11 @@ export async function mount(host, opts = {}) {
 
   const camera = new THREE.PerspectiveCamera(26, 1, 50, 40000);
   const tl = new THREE.TextureLoader();
-  const tex = (f, srgb) => { const t = tl.load(ROOT + f); t.flipY = false; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 8; return t; };
+  const tex = (f, srgb) => { const t = tl.load(ROOT + f + AV); t.flipY = false; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 8; return t; };
   const baked = n => new THREE.MeshStandardMaterial({ color: 0xe9e4dc, map: tex(n + '-col.webp', 1), roughnessMap: tex(n + '-rough.webp'), aoMap: tex(n + '-ao.webp'), aoMapIntensity: 1, roughness: 1, metalness: 0 });
   const metal = new THREE.MeshStandardMaterial({ color: 0x161616, roughness: 0.35, metalness: 0.7 });
   const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
-  const load = (f, mat) => loader.loadAsync(ROOT + f).then(g => { const o = g.scene; o.traverse(m => { if (m.isMesh) { m.material = mat; m.castShadow = m.receiveShadow = true; } }); return o; });
+  const load = (f, mat) => loader.loadAsync(ROOT + f + AV).then(g => { const o = g.scene; o.traverse(m => { if (m.isMesh) { m.material = mat; m.castShadow = m.receiveShadow = true; } }); return o; });
   const [topG, subG, triG] = await Promise.all([load('top.glb', baked('top')), load('sub.glb', baked('sub')), load('tripod.glb', metal)]);
 
   // each part in a pivot at its insert (tilt turns about the base, where the tripod/pole holds it)
@@ -62,7 +64,10 @@ export async function mount(host, opts = {}) {
   const poles = [0, 1].map(() => { const m = new THREE.Mesh(new THREE.CylinderGeometry(17.5, 17.5, POLE_H + 110, 32), metal); m.castShadow = true; scene.add(m); return m; });
   const tris = [0, 1].map(() => { const t = triG.clone(); scene.add(t); return t; });
 
-  const VIEW = { listen: [470, 4300], party: [760, 5000], club: [930, 6900] };
+  // [look-at height, width, height] of each setup in mm: the camera fits it in the canvas whatever its shape
+  // + camera turn and height per setup: Listening straight on, Club 3/4 from the left and a little above (Alex 15 Dec)
+  const VIEW = { listen: [450, 1500, 1120, -0.04, 0.12], party: [790, 1350, 1620, -0.32, 0.14], club: [950, 2500, 2150, -0.55, 0.24] };
+  const fitD = v => { const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)); return 1.22 * Math.max(v[2] / (2 * t), v[1] / (2 * t * camera.aspect)); };
   let vk = ['listen', 'listen'];
   let cur = places('listen'), from = cur, to = cur, t0 = 0, DUR = 1400;
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -74,7 +79,13 @@ export async function mount(host, opts = {}) {
       const x = a[0] + (b[0] - a[0]) * e, y = a[1] + (b[1] - a[1]) * e, z = a[2] + (b[2] - a[2]) * e;
       // tops lift clear first, travel, then set down (a hand moving a box)
       const lift = n.startsWith('top') && (a[0] !== b[0] || a[1] !== b[1]) ? Math.sin(Math.PI * e) * 220 : 0;
-      p.position.set(x + off, y + lift, z + offz);
+      // a turned stack turns about the middle of its sub (axis = the sub's place in the setup it turns in)
+      const yw = (a[4] || 0) + ((b[4] || 0) - (a[4] || 0)) * e, S = b[4] ? to[n.replace('top', 'sub')] : from[n.replace('top', 'sub')];
+      let px = x + off, pz = z + offz;
+      if (yw) { const cx = S[0] + W / 2, cz = -SUBD / 2, dx = px - cx, dz = pz - cz, c = Math.cos(yw), sn = Math.sin(yw);
+        px = cx + c * dx + sn * dz; pz = cz - sn * dx + c * dz; }
+      p.position.set(px, y + lift, pz);
+      p.rotation.order = 'YXZ'; p.rotation.y = yw;
       p.rotation.x = (a[3] || 0) + ((b[3] || 0) - (a[3] || 0)) * e;   // front tips down 10 deg on the tripods
     }
     const pv = from.pole + (to.pole - from.pole) * e, tv = from.tri + (to.tri - from.tri) * e;
@@ -87,15 +98,17 @@ export async function mount(host, opts = {}) {
   }
 
   // camera: framed on the whole setup; drag turns (limited), wheel / pinch zooms
-  let az = -0.32, el = 0.14, dist = 5600, fit = 1, zoomK = 1, tgt = new THREE.Vector3(0, 820, -200), user = false;
+  let intro = -0.30, az = -0.32, el = 0.14, dist = 5600, fit = 1, zoomK = 1, tgt = new THREE.Vector3(0, 820, -200), user = false;
   function frame() {
-    const w = host.clientWidth, h = host.clientHeight; renderer.setSize(w, h, false);
+    const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.updateProjectionMatrix();
     fit = Math.max(1, 1.35 / camera.aspect) * (opts.zoom || 1);
   }
   function place(k) {
     const e = ease(Math.min(1, Math.max(0, k))), a = VIEW[vk[0]], b = VIEW[vk[1]];
-    tgt.y = a[0] + (b[0] - a[0]) * e; dist = (a[1] + (b[1] - a[1]) * e) * fit * zoomK;
+    tgt.y = a[0] + (b[0] - a[0]) * e;
+    if (!user) { az = a[3] + (b[3] - a[3]) * e + intro; el = a[4] + (b[4] - a[4]) * e; }
+    const da = fitD(a), db = fitD(b); dist = (da + (db - da) * e) * zoomK * (opts.zoom || 1);
     camera.position.set(tgt.x + dist * Math.sin(az) * Math.cos(el), tgt.y + dist * Math.sin(el), tgt.z + dist * Math.cos(az) * Math.cos(el));
     camera.lookAt(tgt);
   }
@@ -108,9 +121,14 @@ export async function mount(host, opts = {}) {
 
   const start = performance.now();
   function loop(now) {
-    if (!user) { const k = Math.min(1, (now - start) / 2600); az = -0.62 + 0.30 * (1 - Math.pow(1 - k, 3)); }  // turns a little as it loads, then stops
-    apply((now - t0) / DUR); place((now - t0) / DUR); renderer.render(scene, camera); requestAnimationFrame(loop);
+    if (!user) { const k = Math.min(1, (now - start) / 2600); intro = -0.30 * Math.pow(1 - k, 3); }  // turns a little as it loads, then stops
+    if (vis) { apply((now - t0) / DUR); place((now - t0) / DUR); renderer.render(scene, camera); }
+    requestAnimationFrame(loop);
   }
+  // follow the host's size (the home strip grows as it opens) and only draw while on screen
+  let vis = true;
+  if (window.ResizeObserver) new ResizeObserver(frame).observe(host);
+  if (window.IntersectionObserver) new IntersectionObserver(es => vis = es[es.length - 1].isIntersecting).observe(host);
   frame(); addEventListener('resize', frame); apply(1); requestAnimationFrame(loop);
   host.classList.add('ready');
   return {
