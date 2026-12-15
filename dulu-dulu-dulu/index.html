@@ -1006,7 +1006,7 @@ const STEPS = [
    t: [[0, {d1: 1, d2: 1, warm: 300, era: 2}], [1600, {d2: 0}], [2800, {d2: 1}]]},
   {band: [-4, 80], rings: [[20, 32, 13.4], [20, 62, 13.4]], at: [20, 62, 13.4], tag: ['LAMPS', 47], lab: 'The lights',  // every lamp state (Alex 15 Dec)
    t: [[0, {d1: 1, d2: 1, warm: 400, hot: 0, warmOk: 'wait', peak: 0}], [1700, {warmOk: 1}], [2500, {peak: 1}], [3300, {peak: 0}], [4100, {peak: 1}], [4500, {peak: 0}]]},
-  {t: [[0, {...base, d1: 1, d2: 1, era: 3, dyn1: 2, dyn2: 2, warm: 300, beat: 1}], [600, {hv1: 1}], [1000, {sn1: 1}], [1400, {hv2: 1}], [1800, {sn2: 1}]]}
+  {t: [[0, {...base, d1: 1, d2: 0, era: 3, dyn1: 2, warm: 300, beat: 1}], [600, {hv1: 1}], [1000, {sn1: 1}]]}  // the player is deck 1: only deck 1 lit (Alex 16 Dec)
 ];
 const N = STEPS.length;
 // a step with scrub takes four steps' worth of scrolling: the scroll itself turns ERA, one needle at a time
