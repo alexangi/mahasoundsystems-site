@@ -107,18 +107,37 @@ export async function makeBox(canvas, { phone = false, onReady } = {}) {
   // camera. A view is {t: [x,y,z] mm, d: [dx,dy,dz] from the target towards the eye, and either h: mm of box filling the frame height,
   // or px: screen pixels per mm at the target with sx, sy: where the target sits on screen (the tour's 2D framing, so its lines still land)
   let w = 0, h = 0, from = null, to = null, t0 = 0, dur = 0, onCam = null;
-  const v3 = a => new THREE.Vector3(...a);
+  const v3 = a => new THREE.Vector3(...a), UP = [0, 0, -1];
+  let usr = null;  // the visitor's own view while they turn or zoom the box (Alex 15 Dec), else null
   const norm = v => { if (v.px) return v; const px = h / v.h; return { ...v, px, sx: w / 2 + (v.shift ? v.shift[0] * w : 0), sy: h / 2 + (v.shift ? v.shift[1] * h : 0) }; };
   const lerp = (a, b, k) => a.map((x, i) => x + (b[i] - x) * k);
   function cur3() { if (!to) return null; if (!dur) return to; const k0 = Math.min(1, (performance.now() - t0) / dur), k = k0 < .5 ? 4 * k0 ** 3 : 1 - (-2 * k0 + 2) ** 3 / 2;
-    return { t: lerp(from.t, to.t, k), d: lerp(from.d, to.d, k), px: Math.exp(Math.log(from.px) + (Math.log(to.px) - Math.log(from.px)) * k), sx: from.sx + (to.sx - from.sx) * k, sy: from.sy + (to.sy - from.sy) * k, done: k0 >= 1 }; }
-  const setView = (v, ms) => { resize(); const nv = norm(v); if (!to || !ms) { from = to = nv; dur = 0; } else { from = cur3(); to = nv; t0 = performance.now(); dur = ms; } dirty = true; };
+    return { t: lerp(from.t, to.t, k), d: lerp(from.d, to.d, k), u: lerp(from.u || UP, to.u || UP, k), px: Math.exp(Math.log(from.px) + (Math.log(to.px) - Math.log(from.px)) * k), sx: from.sx + (to.sx - from.sx) * k, sy: from.sy + (to.sy - from.sy) * k, done: k0 >= 1 }; }
+  const setView = (v, ms) => { resize(); const nv = norm(v); if (!to || !ms) { from = to = nv; dur = 0; } else { from = usr || cur3(); to = nv; t0 = performance.now(); dur = ms; } usr = null; dirty = true; };
   function aim(v) { const T = v3(v.t), D = v3(v.d).normalize(), dist = h / (2 * Math.tan(rad(cam.fov / 2)) * v.px);
-    cam.position.copy(T).addScaledVector(D, dist); cam.lookAt(T); cam.setViewOffset(w, h, w / 2 - v.sx, h / 2 - v.sy, w, h); cam.updateMatrixWorld(); }
+    cam.position.copy(T).addScaledVector(D, dist); cam.up.copy(v3(v.u || UP)); cam.lookAt(T); cam.setViewOffset(w, h, w / 2 - v.sx, h / 2 - v.sy, w, h); cam.updateMatrixWorld(); }
   const P = new THREE.Vector3(), camTo = cam.clone();
   // where a point of the box lands once the camera has arrived (the page places its lines and rings there)
   const project = (x, z, y = 0) => { if (!to) return [0, 0]; camTo.copy(cam); const T = v3(to.t), D = v3(to.d).normalize(), dist = h / (2 * Math.tan(rad(cam.fov / 2)) * to.px);
-    camTo.position.copy(T).addScaledVector(D, dist); camTo.lookAt(T); camTo.setViewOffset(w, h, w / 2 - to.sx, h / 2 - to.sy, w, h); camTo.updateMatrixWorld(); P.set(x, y, z).project(camTo); return [(P.x + 1) / 2 * w, (1 - P.y) / 2 * h]; };
+    camTo.position.copy(T).addScaledVector(D, dist); camTo.up.set(...UP); camTo.lookAt(T); camTo.setViewOffset(w, h, w / 2 - to.sx, h / 2 - to.sy, w, h); camTo.updateMatrixWorld(); P.set(x, y, z).project(camTo); return [(P.x + 1) / 2 * w, (1 - P.y) / 2 * h]; };
+  // the visitor's hands (Alex 15 Dec: "play with the box and zoom on it while the samples play"):
+  // turn = a trackball round the point they last zoomed on; zoom = towards the point under the finger or pointer
+  const Q = new THREE.Quaternion(), A = new THREE.Vector3(), RC = new THREE.Raycaster(), NDC = new THREE.Vector2(), FLOOR = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+  const mine = () => { if (!usr) { const v = cur3(); if (!v) return null; usr = { t: [...v.t], d: [...v.d], u: [...(v.u || UP)], px: v.px, sx: v.sx, sy: v.sy }; dur = 0; } return usr; };
+  const turn = (dx, dy) => { const v = mine(); if (!v) return; const D = v3(v.d).normalize(), U = v3(v.u).normalize(), Rt = new THREE.Vector3().crossVectors(U, D).normalize();
+    const D0 = D.clone(), U0 = U.clone();
+    Q.setFromAxisAngle(U, -dx * .006); D.applyQuaternion(Q);
+    Q.setFromAxisAngle(Rt, dy * .006); D.applyQuaternion(Q); U.applyQuaternion(Q);
+    if (D.y < .06) { D.copy(D0); U.copy(U0); Q.setFromAxisAngle(U, -dx * .006); D.applyQuaternion(Q); if (D.y < .06) return; }  // never under the table
+    v.d = D.toArray(); v.u = U.toArray(); dirty = true; };
+  const zoomAt = (f, cx, cy) => { const v = mine(); if (!v) return; const px = Math.min(v0px() * 9, Math.max(v0px() * .7, v.px * f)); if (px === v.px) return;
+    aim(v); NDC.set(cx / w * 2 - 1, 1 - cy / h * 2); RC.setFromCamera(NDC, cam);
+    const hit = RC.intersectObject(box, true)[0], P2 = hit ? hit.point : RC.ray.intersectPlane(FLOOR, new THREE.Vector3());
+    if (P2) { v.t = P2.toArray(); v.sx = cx; v.sy = cy; } v.px = px; dirty = true; };
+  const pan = (dx, dy) => { const v = mine(); if (!v) return; v.sx += dx; v.sy += dy; dirty = true; };
+  const v0px = () => (to || usr).px;
+  const box2d = () => { if (!to) return null; const xs = [], ys = []; for (const x of [0, W]) for (const z of [0, L]) for (const y of [0, -BODY]) { const [a, b] = project(x, z, y); xs.push(a); ys.push(b); }
+    return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; };
   function resize() { const r = canvas.getBoundingClientRect(); if (!r.width || (r.width === w && r.height === h)) return false; w = r.width; h = r.height; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); dirty = true; return true; }
   let last = performance.now();
   function frame(t) {
@@ -128,11 +147,11 @@ export async function makeBox(canvas, { phone = false, onReady } = {}) {
     for (const n of Object.keys(KN)) parts[n].rotation.y = -rad(now[n]);
     for (const n of Object.keys(BT)) { const v = now['L' + n]; parts[n].led.emissiveIntensity = 2.4 * v; if (parts[n].ledMesh) parts[n].ledMesh.scale.setScalar(1 + .9 * v); }
     for (const n of Object.keys(DK)) parts[n].led.emissiveIntensity = 1.25 * now['L' + n];
-    const v = cur3(), moving = !!(v && dur && !v.done);
+    const v = usr || cur3(), moving = !usr && !!(v && dur && !v.done);
     if (v) aim(v); if (v && dur && v.done) dur = 0;
     if (dirty || moving) { renderer.render(scene, cam); dirty = false; if (onCam && (moving || v && v.done)) onCam(!moving); }
   }
   requestAnimationFrame(frame);
   if (onReady) onReady();
-  return { setState, setView, project, onCamera(f) { onCam = f; }, get moving() { return !!dur; }, resize, get state() { return cur; }, renderer, scene, box };
+  return { setState, setView, project, turn, zoomAt, pan, box2d, reset(ms) { if (usr && to) setView(to, ms); }, get user() { return !!usr; }, onCamera(f) { onCam = f; }, get moving() { return !!dur; }, resize, get state() { return cur; }, renderer, scene, box };
 }

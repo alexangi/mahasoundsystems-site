@@ -666,6 +666,20 @@ html body .card.strip .scrollhint{display:none}
 #specs .spf{margin-top:16px}#specs .spf summary{cursor:pointer;list-style:none;color:var(--dim,#86817a);font-size:14px}#specs .spf summary::after{content:" ▸"}#specs .spf[open] summary::after{content:" ▾"}#specs .spf .specg{margin-top:14px}
 @media(max-width:899px){#specs .spx{grid-template-columns:1fr;gap:18px}#specs .spl{order:2}#specs .spt{order:1}#specs .spt .slogo{height:52px}#specs .sp7 div{grid-template-columns:96px minmax(0,1fr);font-size:14.5px}#specs .spf .specg{display:block}}
 </style>
+<style>/* turn and zoom the 3D box on the first and listening steps (Alex 15 Dec) */
+#grab3d{position:absolute;display:none;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
+.p3d #grab3d{display:block}#grab3d.held{cursor:grabbing}
+#hint3d{position:absolute;display:none;margin:0;font:400 9.5px Michroma,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8a8478;white-space:nowrap;pointer-events:none;transform:translateX(-50%);transition:opacity .4s}
+.p3d #hint3d{display:block}.o3d #hint3d{opacity:0}
+#back3d{position:absolute;display:none;z-index:7;min-height:40px;padding:0 16px;border:1px solid var(--led,#ff8a10);border-radius:999px;background:#0c0c0d;color:var(--led,#ff8a10);font:400 10px Michroma,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transform:translateX(-50%)}
+.o3d #back3d{display:block}
+.o3d #tags,.o3d #lead{opacity:0!important;transition:opacity .25s}
+@media(min-width:900px){.o3d .card.on{opacity:.3!important;transition:opacity .3s}.o3d .card.on:hover,.o3d .card.on:focus-within{opacity:1!important}}
+@media(max-width:899px){#hint3d{transform:none;white-space:normal;text-align:center;font-size:7.5px;letter-spacing:.06em;line-height:1.6}}
+@media(max-width:899px){.o3d #grab3d{left:0!important;top:0!important;width:100%!important;height:100%!important;z-index:5}
+.o3d .card.on{opacity:.12!important;pointer-events:none!important;transition:opacity .3s}
+#back3d{min-height:44px}}
+</style>
 </head>
 <body>
 <nav class="gut" aria-label="Main">
@@ -681,6 +695,9 @@ html body .card.strip .scrollhint{display:none}
   <div class="ubox" id="ubox"><svg id="unit" role="img" aria-label="DULU standing upright: a lamp for each deck at the far end, then the name, WARMTH, DYNAMICS for decks 2 and 1, CARTRIDGE and the two DECK buttons at the DJ's end"></svg></div>
   <svg id="lead" aria-hidden="true"><path pathLength="1" d=""/><circle r="4"/></svg>
   <div id="tags" aria-hidden="true"></div>
+  <div id="grab3d" aria-label="The DULU box in 3D: drag to turn it, scroll or pinch to zoom" role="img"></div>
+  <p id="hint3d" aria-hidden="true"></p>
+  <button type="button" id="back3d" aria-label="Put the box back">Put it back</button>
 
   <article class="card hero" data-step="0">
    <div class="hname"><img class="hlogo" src="../dulu-word.png" alt="DULU" width="1200" height="1042"><ol class="mean" aria-label="What the name means"><li>Malay for long, long ago, the good old days</li></ol></div>
@@ -720,14 +737,7 @@ html body .card.strip .scrollhint{display:none}
   <article class="card" data-step="4">
    <p class="kick">04 / 06 · WARMTH</p>
    <h2>The warmth of a valve, on every deck.</h2>
-   <svg class="vcut" viewBox="0 0 440 230" role="img" aria-label="The signal path: your track runs from DECK IN straight to OUT; beside it the 12AU7 valve, one per deck, adds its tone, and BLEND sets how much, 0 to 500 %."><path d="M20 70H420" stroke="#e8e0ce" stroke-width="1.4"/>
-<circle cx="20" cy="70" r="3.5" fill="#e8e0ce"/><path d="M414 64l8 6l-8 6" fill="none" stroke="#e8e0ce" stroke-width="1.4"/>
-<text x="20" y="50" font-family="Michroma,sans-serif" letter-spacing="1" font-size="10" fill="#86817a" text-anchor="start">DECK IN</text><text x="420" y="50" font-family="Michroma,sans-serif" letter-spacing="1" font-size="10" fill=#86817a text-anchor="end">OUT</text>
-<path d="M110 70V150H214M246 150H330V70" fill="none" stroke="#ff8a10" stroke-width="1.2"/><circle cx="110" cy="70" r="2.6" fill="#ff8a10"/>
-<circle cx="330" cy="70" r="11" fill="#0e0e0f" stroke="#ff8a10" stroke-width="1.2"/><path d="M324 70h12M330 64v12" stroke="#ff8a10" stroke-width="1.2"/>
-<path d="M214.7 186V131.1A15.3 15.3 0 0 1 245.3 131.1V186" fill="none" stroke="#e8e0ce" stroke-width="1.3"/><path d="M230 115.8v-5" stroke="#e8e0ce" stroke-width="1.2"/><path d="M218.7 133.1H241.3M218.7 173.4H241.3" stroke="#86817a" stroke-width=".8"/><rect x="219.2" y="137.4" width="9.0" height="32.400000000000006" fill="none" stroke="#86817a" stroke-width=".8"/><rect x="231.8" y="137.4" width="9.0" height="32.400000000000006" fill="none" stroke="#86817a" stroke-width=".8"/><path d="M230 139.2V170.7" stroke="#ff8a10" stroke-width=".9" stroke-dasharray="1.5 2"/><rect x="212.7" y="186" width="34.6" height="7.2" fill="none" stroke="#e8e0ce" stroke-width="1.1"/><path d="M219.2 193.2v5.4" stroke="#86817a" stroke-width=".9"/><path d="M224.6 193.2v5.4" stroke="#86817a" stroke-width=".9"/><path d="M230.0 193.2v5.4" stroke="#86817a" stroke-width=".9"/><path d="M235.39999999999998 193.2v5.4" stroke="#86817a" stroke-width=".9"/><path d="M240.79999999999998 193.2v5.4" stroke="#86817a" stroke-width=".9"/>
-<text x="230" y="218" font-family="Michroma,sans-serif" letter-spacing="1" font-size="10" fill="#e8e0ce" text-anchor="middle">12AU7 · ONE PER DECK</text><text x="342" y="104" font-family="Michroma,sans-serif" letter-spacing="1" font-size="10" fill="#ff8a10" text-anchor="start">BLEND</text><text x="342" y="118" font-family="Michroma,sans-serif" letter-spacing="1" font-size="8.5" fill="#86817a" text-anchor="start">0 TO 500 %</text>
-<text x="110" y="100" font-family="Michroma,sans-serif" letter-spacing="1" font-size="10" fill="#86817a" text-anchor="start"></text><text x="200" y="62" font-family="Michroma,sans-serif" letter-spacing="1" font-size="8.5" fill="#86817a" text-anchor="middle">YOUR TRACK</text></svg>
+   <svg class="vcut" viewBox="0 0 440 232" role="img" aria-label="Two signal paths side by side, one per deck: DECK 1 to OUT 1 and DECK 2 to OUT 2. Under each, its own 12AU7 valve adds its tone, and BLEND sets how much, 0 to 500 %."><circle cx="20" cy="42" r="3.2" fill="#e8e0ce"/><path d="M20 42H317M341 42H420" stroke="#e8e0ce" stroke-width="1.3"/><path d="M413 36l8 6l-8 6" fill="none" stroke="#e8e0ce" stroke-width="1.3"/><text x="20" y="28" font-family="Michroma,sans-serif" letter-spacing="1" font-size="10" fill="#86817a" text-anchor="start">DECK 1</text><text x="420" y="28" font-family="Michroma,sans-serif" letter-spacing="1" font-size="10" fill="#86817a" text-anchor="end">OUT 1</text><path d="M104 42V84H199M221 84H329V51" fill="none" stroke="#ff8a10" stroke-width="1.2" stroke-linejoin="round"/><circle cx="104" cy="42" r="2.4" fill="#ff8a10"/><circle cx="329" cy="42" r="9" fill="#0e0e0f" stroke="#ff8a10" stroke-width="1.2"/><path d="M324 42h10M329 37v10" stroke="#ff8a10" stroke-width="1.2"/><ellipse cx="210" cy="97" rx="11" ry="3" fill="none" stroke="#4a4743" stroke-width=".9"/><ellipse cx="211.5" cy="72.5" rx="7.5" ry="2" fill="none" stroke="#4a4743" stroke-width=".8"/><rect x="207.5" y="74" width="9" height="18" fill="none" stroke="#4a4743" stroke-width=".8"/><rect x="203" y="75.5" width="9" height="18" fill="#0e0e0f" stroke="#86817a" stroke-width=".9"/><path d="M207.5 77.5V91.5" stroke="#ff8a10" stroke-width=".9" stroke-dasharray="1.4 1.8"/><path d="M199 97V76A11 11 0 0 1 221 76V97" fill="none" stroke="#e8e0ce" stroke-width="1.2"/><path d="M199 97A11 3 0 0 0 221 97" fill="none" stroke="#e8e0ce" stroke-width="1.2"/><path d="M210 65v-4" stroke="#e8e0ce" stroke-width="1.1"/><path d="M199 97v4.5A11 3 0 0 0 221 101.5V97" fill="none" stroke="#e8e0ce" stroke-width="1.1"/><path d="M204 103.22v4" stroke="#86817a" stroke-width=".9"/><path d="M208 103.94v4" stroke="#86817a" stroke-width=".9"/><path d="M212 103.94v4" stroke="#86817a" stroke-width=".9"/><path d="M216 103.22v4" stroke="#86817a" stroke-width=".9"/><circle cx="20" cy="140" r="3.2" fill="#e8e0ce"/><path d="M20 140H317M341 140H420" stroke="#e8e0ce" stroke-width="1.3"/><path d="M413 134l8 6l-8 6" fill="none" stroke="#e8e0ce" stroke-width="1.3"/><text x="20" y="126" font-family="Michroma,sans-serif" letter-spacing="1" font-size="10" fill="#86817a" text-anchor="start">DECK 2</text><text x="420" y="126" font-family="Michroma,sans-serif" letter-spacing="1" font-size="10" fill="#86817a" text-anchor="end">OUT 2</text><path d="M104 140V182H199M221 182H329V149" fill="none" stroke="#ff8a10" stroke-width="1.2" stroke-linejoin="round"/><circle cx="104" cy="140" r="2.4" fill="#ff8a10"/><circle cx="329" cy="140" r="9" fill="#0e0e0f" stroke="#ff8a10" stroke-width="1.2"/><path d="M324 140h10M329 135v10" stroke="#ff8a10" stroke-width="1.2"/><ellipse cx="210" cy="195" rx="11" ry="3" fill="none" stroke="#4a4743" stroke-width=".9"/><ellipse cx="211.5" cy="170.5" rx="7.5" ry="2" fill="none" stroke="#4a4743" stroke-width=".8"/><rect x="207.5" y="172" width="9" height="18" fill="none" stroke="#4a4743" stroke-width=".8"/><rect x="203" y="173.5" width="9" height="18" fill="#0e0e0f" stroke="#86817a" stroke-width=".9"/><path d="M207.5 175.5V189.5" stroke="#ff8a10" stroke-width=".9" stroke-dasharray="1.4 1.8"/><path d="M199 195V174A11 11 0 0 1 221 174V195" fill="none" stroke="#e8e0ce" stroke-width="1.2"/><path d="M199 195A11 3 0 0 0 221 195" fill="none" stroke="#e8e0ce" stroke-width="1.2"/><path d="M210 163v-4" stroke="#e8e0ce" stroke-width="1.1"/><path d="M199 195v4.5A11 3 0 0 0 221 199.5V195" fill="none" stroke="#e8e0ce" stroke-width="1.1"/><path d="M204 201.22v4" stroke="#86817a" stroke-width=".9"/><path d="M208 201.94v4" stroke="#86817a" stroke-width=".9"/><path d="M212 201.94v4" stroke="#86817a" stroke-width=".9"/><path d="M216 201.22v4" stroke="#86817a" stroke-width=".9"/><text x="212" y="34" font-family="Michroma,sans-serif" letter-spacing="1" font-size="8.5" fill="#86817a" text-anchor="middle">YOUR TRACK</text><text x="343" y="74" font-family="Michroma,sans-serif" letter-spacing="1" font-size="10" fill="#ff8a10" text-anchor="start">BLEND</text><text x="343" y="87" font-family="Michroma,sans-serif" letter-spacing="1" font-size="8.5" fill="#86817a" text-anchor="start">0 TO 500 %</text><text x="210" y="226" font-family="Michroma,sans-serif" letter-spacing="1" font-size="10" fill="#e8e0ce" text-anchor="middle">12AU7 · ONE PER DECK</text></svg>
    <svg class="fx" viewBox="0 0 440 140" role="img" aria-label="One note in grey, and in orange the harmonics the valve adds above it: second, third and up, each softer than the last."><text x="440" y="12" fill="#ff8a10" font-family="Michroma,sans-serif" font-size="11" letter-spacing="1.5" text-anchor="end">+ VALVE HARMONICS</text><rect x="0.0" y="22.0" width="34" height="96.0" fill="#5c5a56"/><text x="17.0" y="136" fill="#86817a" font-family="Michroma,sans-serif" font-size="11" letter-spacing="1.5" text-anchor="middle">F</text><rect x="58.0" y="116.1" width="34" height="1.9" fill="#5c5a56"/><rect class="hm" style="--d:0.12s" x="58.0" y="73.8" width="34" height="44.2" fill="#ff8a10"/><text x="75.0" y="136" fill="#86817a" font-family="Michroma,sans-serif" font-size="11" letter-spacing="1.5" text-anchor="middle">2×</text><rect x="116.0" y="117.0" width="34" height="1.0" fill="#5c5a56"/><rect class="hm" style="--d:0.24s" x="116.0" y="89.2" width="34" height="28.8" fill="#ff8a10"/><text x="133.0" y="136" fill="#86817a" font-family="Michroma,sans-serif" font-size="11" letter-spacing="1.5" text-anchor="middle">3×</text><rect x="174.0" y="118.0" width="34" height="0.0" fill="#5c5a56"/><rect class="hm" style="--d:0.36s" x="174.0" y="100.7" width="34" height="17.3" fill="#ff8a10"/><text x="191.0" y="136" fill="#86817a" font-family="Michroma,sans-serif" font-size="11" letter-spacing="1.5" text-anchor="middle">4×</text><rect x="232.0" y="118.0" width="34" height="0.0" fill="#5c5a56"/><rect class="hm" style="--d:0.48s" x="232.0" y="107.4" width="34" height="10.6" fill="#ff8a10"/><text x="249.0" y="136" fill="#86817a" font-family="Michroma,sans-serif" font-size="11" letter-spacing="1.5" text-anchor="middle">5×</text><rect x="290.0" y="118.0" width="34" height="0.0" fill="#5c5a56"/><rect class="hm" style="--d:0.60s" x="290.0" y="111.3" width="34" height="6.7" fill="#ff8a10"/><text x="307.0" y="136" fill="#86817a" font-family="Michroma,sans-serif" font-size="11" letter-spacing="1.5" text-anchor="middle">6×</text><rect x="348.0" y="118.0" width="34" height="0.0" fill="#5c5a56"/><rect class="hm" style="--d:0.72s" x="348.0" y="113.7" width="34" height="4.3" fill="#ff8a10"/><text x="365.0" y="136" fill="#86817a" font-family="Michroma,sans-serif" font-size="11" letter-spacing="1.5" text-anchor="middle">7×</text><rect x="406.0" y="118.0" width="34" height="0.0" fill="#5c5a56"/><rect class="hm" style="--d:0.84s" x="406.0" y="115.1" width="34" height="2.9" fill="#ff8a10"/><text x="423.0" y="136" fill="#86817a" font-family="Michroma,sans-serif" font-size="11" letter-spacing="1.5" text-anchor="middle">8×</text></svg>
    <ul class="pts"><li><b>Its own valve</b>One 12AU7 per deck, inside, beside the lamps.</li><li><b>VALVE TONE BLEND</b>100 % warms a set. 300 % and up colours it.</li><li><b>HOTTER</b>Drives the valve harder, same level.</li></ul><details class="figs"><summary>Figures</summary><p>One 12AU7 dual triode per deck, a triode per channel, on 183 V. VALVE TONE BLEND: off, then 0 to 500 % of the valve stage's own contribution. HOTTER: +3 dB into the valve, −3 dB after it.</p></details>
   </article>
@@ -1103,7 +1113,7 @@ function drawRows(s, c, y) {
 const K3 = [.068, 1, .084];  // the drawing's own angle: a little of the right side and the DJ's end
 // the face turns towards the text on the right (Alex 15 Dec: "turn it towards the text"): the eye sits to the left of the box
 const TILT = [K3, [-.3, 1, .5], [-.34, 1, .4], [-.34, 1, .38], [-.32, 1, .5], [-.28, 1, .55], [-.26, 1, .36], K3];
-let g3 = null, moved3 = false;
+let g3 = null, moved3 = false, key3 = '';
 function view3() {
   const s = STEPS[active] || {}, zm = s.band ? (s.band[0] - PADT + s.band[1] + PADB) / 2 : 212.5, xm = 20;
   const [sx, sy] = toScreen2(xm, zm); let d = TILT[Math.max(0, active)] || K3;
@@ -1112,8 +1122,11 @@ function view3() {
 }
 function sync3d() {
   if (!B3 || !L.vw) return;
-  B3.setView(view3(), moved3 && !reduce ? 900 : 0); moved3 = true;
+  const v = view3(), key = JSON.stringify(v, (k, x) => typeof x === 'number' ? Math.round(x * 100) / 100 : x);
+  if (key === key3 && B3.user) return;  // same framing: keep the visitor's own view (the player re-lays its card while it plays)
+  key3 = key; B3.setView(v, moved3 && !reduce ? 900 : 0); moved3 = true;
   draw3d();
+  stage.classList.remove('o3d'); if (window.__dulu3dPlace) requestAnimationFrame(window.__dulu3dPlace);
 }
 function draw3d() {
   if (!B3) return;
@@ -1195,9 +1208,45 @@ function go(i) {
   if (L.desk) { zoom(); requestAnimationFrame(() => place()); } else { L.mz = null; requestAnimationFrame(() => { place(); if (!(STEPS[active] || {}).band) zoom(); }); }
 }
 { const a0 = U.apply; U.apply = st => { const c = a0(st); if (B3) B3.setState(c); return c; }; }
-if (window.WebGLRenderingContext && !new URLSearchParams(location.search).has('flat')) import('./3d/box3d.js?v=7').then(m => m.makeBox($('u3d'), {phone: !L.desk})).then(b => {
+if (window.WebGLRenderingContext && !new URLSearchParams(location.search).has('flat')) import('./3d/box3d.js?v=8').then(m => m.makeBox($('u3d'), {phone: !L.desk})).then(b => {
   b.setState(U.state); B3 = b; U.spot(null); U.rings([]); sync3d(); requestAnimationFrame(() => { stage.classList.add('s3d'); place(); draw3d(); tagEls.forEach(e => { const y = toScreen(0, STEPS[e.dataset.i].tag[1])[1]; e.style.top = (y - 7) + 'px'; }); });
 }).catch(e => console.log('3D box off:', e && e.message));
+// TURN AND ZOOM (Alex 15 Dec: "play with the box and zoom on it while playing the samples", on the first step and the listening step).
+// Drag turns it, the wheel or a pinch zooms towards the finger, two fingers or right-drag move it. The tour scroll is untouched
+// outside the box; inside, the wheel zooms once the box has been picked up. "Put it back" or the next step returns the tour's view.
+{ const gEl = $('grab3d'), hint = $('hint3d'), back = $('back3d'), PLAY3 = [0, N - 1], pts = new Map(); let pinch = null, tap = 0;
+  const can = () => B3 && PLAY3.includes(active) && !reduce;
+  const loc = e => { const r = stage.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  const mark = () => stage.classList.toggle('o3d', !!(B3 && B3.user));
+  window.__dulu3dPlace = () => {
+    stage.classList.toggle('p3d', !!can()); if (!can()) { stage.classList.remove('o3d'); return; }
+    const bb = B3.box2d(); if (!bb) return; const pad = L.desk ? 24 : 8;
+    Object.assign(gEl.style, {left: (bb[0] - pad) + 'px', top: (bb[1] - pad) + 'px', width: (bb[2] - bb[0] + 2 * pad) + 'px', height: (bb[3] - bb[1] + 2 * pad) + 'px'});
+    const cx = (bb[0] + bb[2]) / 2, low = Math.min(L.vh - (L.desk ? 30 : 92), bb[3] + 12);
+    hint.textContent = matchMedia('(hover:hover)').matches ? 'Drag to turn · scroll to zoom' : 'Drag to turn · pinch to zoom';
+    if (L.desk) { hint.style.left = Math.max(70, cx) + 'px'; hint.style.width = ''; } else { hint.style.left = Math.max(4, bb[0] - 6) + 'px'; hint.style.width = Math.max(112, bb[2] - bb[0] + 12) + 'px'; hint.innerHTML = hint.textContent.replace(' · ', '<br>'); }
+    hint.style.top = low + 'px';
+    back.style.left = (L.desk ? Math.max(90, cx) : L.vw / 2) + 'px'; back.style.top = (L.desk ? low - 6 : L.vh - 150) + 'px';
+  };
+  const reset = () => { if (B3) B3.reset(reduce ? 0 : 600); stage.classList.remove('o3d'); };
+  back.addEventListener('click', reset);
+  gEl.addEventListener('contextmenu', e => e.preventDefault());
+  gEl.addEventListener('pointerdown', e => { if (!can()) return; try { gEl.setPointerCapture(e.pointerId); } catch (_) {} pts.set(e.pointerId, {p: loc(e), b: e.button, sh: e.shiftKey}); gEl.classList.add('held');
+    if (pts.size === 2) { const [a, b] = [...pts.values()].map(q => q.p); pinch = {d: Math.hypot(a[0] - b[0], a[1] - b[1]), m: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]}; }
+    const now = performance.now(); if (e.pointerType !== 'mouse' && pts.size === 1 && now - tap < 300) { const [x, y] = loc(e); B3.zoomAt(B3.user ? 1.8 : 2.2, x, y); mark(); } tap = now; });
+  gEl.addEventListener('pointermove', e => { const q = pts.get(e.pointerId); if (!q) return; const p = loc(e), dx = p[0] - q.p[0], dy = p[1] - q.p[1]; q.p = p;
+    if (pts.size >= 2 && pinch) { const [a, b] = [...pts.values()].map(v => v.p), d = Math.hypot(a[0] - b[0], a[1] - b[1]), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      B3.pan(m[0] - pinch.m[0], m[1] - pinch.m[1]); if (pinch.d > 10) B3.zoomAt(d / pinch.d, m[0], m[1]); pinch = {d, m}; }
+    else if (q.b === 2 || q.sh) B3.pan(dx, dy); else B3.turn(dx, dy);
+    if (Math.abs(dx) + Math.abs(dy) > 0) mark(); });
+  const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) gEl.classList.remove('held'); };
+  gEl.addEventListener('pointerup', up); gEl.addEventListener('pointercancel', up);
+  gEl.addEventListener('dblclick', e => { if (!can()) return; const [x, y] = loc(e); B3.zoomAt(2.2, x, y); mark(); });
+  // the wheel: a trackpad pinch (ctrl) always zooms; a plain wheel zooms once the box is picked up, otherwise the tour moves on
+  gEl.addEventListener('wheel', e => { if (!can() || !(e.ctrlKey || B3.user)) return; e.preventDefault(); e.stopPropagation();
+    const [x, y] = loc(e); B3.zoomAt(Math.exp(-e.deltaY * (e.ctrlKey ? .012 : .0018)), x, y); mark(); }, {passive: false});
+  addEventListener('keydown', e => { if (e.key === 'Escape' && stage.classList.contains('o3d')) reset(); });
+}
 const ERA_TXT = [['Cartridge model bypassed.', 'Hear what each needle adds.'], ['A touch of record. Still bright.', 'Any set. The lightest step.'], ['Clearly vinyl. Softer top.', 'Music that should sound pressed.'], ['An old record. Dirty on the hats.', 'Edits, funk, dug-out finds.']];
 const eraNow = $('eraNow'), cmp = $('cmp');
 cmp.querySelectorAll('.sym').forEach(el => el.innerHTML = SYM(el.dataset.k, +el.dataset.e));
