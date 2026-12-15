@@ -247,6 +247,11 @@ v.addEventListener('ended',()=>{if(!side.classList.contains('playing'))return;si
 }
 @media(max-width:860px){.split.pb .dj.tz{background:#060606}.split.pb .dj.tz video{border-radius:0;background:#060606}}
 </style>
+<style>/* release date under the teaser (Alex 15 Dec "write VST release date") */
+.split .dj.tz .rel{margin:0;font:400 12px Michroma,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#ff9a2e;-webkit-text-stroke:.3px currentColor}
+@media(min-width:861px){.split .dj.tz .rel{position:absolute;right:calc(50% - min(50cqw,50cqh) + 16px);top:min(calc(min(100cqw,100cqh) + 12px),calc(100cqh - 58px));height:44px;display:flex;align-items:center;padding:0 12px;background:#060606d9;z-index:2;white-space:nowrap}}
+.split .dj.tz .rm{display:none}@media(max-width:860px){.split.pb .dj.tz .pic .rel{display:none}.split.pb .dj.tz .rm{display:block}.split .dj.tz .rm{margin:12px 0 0;font-size:min(11px,2.6vw);letter-spacing:.04em;white-space:nowrap}}
+</style>
 <style id="onesys">@media(min-width:861px){.snd .hd .sub small{position:relative;top:-.55em}}</style>
 </head>
 <body>
@@ -269,7 +274,8 @@ v.addEventListener('ended',()=>{if(!side.classList.contains('playing'))return;si
  <div class="side dj tz">
   <div class="hd"><p class="lbl"><span>02 · Booth</span><span>Teaser · headphones on</span></p></div>
   <p class="m">Teaser. Headphones on.</p>
-  <div class="pic"><video src="teaser-sq.mp4?v=4" poster="teaser-sq.jpg?v=2" width="720" height="720" playsinline muted loop preload="none" aria-label="Booth teaser, 45 seconds, with sound"></video><button class="tplay" type="button" aria-label="Sound on, play from the start"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.8a6 6 0 0 1 0 8.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><span>Sound on</span></button></div>
+  <div class="pic"><video src="teaser-sq.mp4?v=4" poster="teaser-sq.jpg?v=2" width="720" height="720" playsinline muted loop preload="none" aria-label="Booth teaser, 45 seconds, with sound"></video><button class="tplay" type="button" aria-label="Sound on, play from the start"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.8a6 6 0 0 1 0 8.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><span>Sound on</span></button><p class="rel">VST plugin + standalone app · 12 Jan 2027</p></div>
+   <p class="rel rm" aria-hidden="true">VST plugin + standalone app · 12 Jan 2027</p>
  </div>
 </section>
 
