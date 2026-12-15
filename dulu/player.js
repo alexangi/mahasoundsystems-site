@@ -6,7 +6,7 @@
     ['02', '02-club-classic', 'Smiley', '80s · lift 2.5 · warm 200', 'Pressed, solid in the middle.'],
     ['03', '03-80s-punch', 'Bump', '80s · lift 2.7 · warm 200', 'Kicks land harder and sharper.'],
     ['04', '04-dusty-70s', 'Disco biscuit', '70s · lift 2 · warm 300', 'Vintage, narrow, still punching.'],
-    ['05', '06-loud-master', 'Sorted', '00s · lift 4.5 · warm off', 'Loud masters breathe again.'],
+    ['05', '06-loud-master', 'Sorted', '00s · lift 4.5 · warm off', 'Loud masters get room to breathe.'],
     ['06', '05-vinyl-warm-up', 'Loved up', '90s · lift 3.5 · warm 400', 'Soft and wrapped in valve.'],
     ['07', '07-pure-valve', 'Rush', '00s · lift 0 · warm 500 hot', 'The valve pushed into distortion.', 1],
     ['08', '08-afters', 'Afters', '70s worn · lift 1 · warm 400 hot', 'A dusty old record into a hot valve.', 1]
