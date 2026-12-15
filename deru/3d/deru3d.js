@@ -27,18 +27,18 @@ export async function mount(host, opts = {}) {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 0.92;
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.VSMShadowMap;
   host.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
   const pm = new THREE.PMREMGenerator(renderer);
   scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.95;
   // soft daylight from the front left like the photos, light fill from the right
-  const key = new THREE.DirectionalLight(0xf6f7f9, 1.2); key.position.set(-1800, 2600, 2400); key.castShadow = true;
-  key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 14; key.shadow.blurSamples = 20; key.shadow.bias = -0.0004;
+  const key = new THREE.DirectionalLight(0xf6f7f9, 1.2); key.position.set(-900, 4200, 1600); key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 24; key.shadow.blurSamples = 25; key.shadow.bias = -0.0004;
   Object.assign(key.shadow.camera, { left: -2000, right: 2000, top: 2400, bottom: -600, near: 100, far: 9000 });
   scene.add(key, key.target); key.target.position.set(0, 600, 0);
   const fill = new THREE.DirectionalLight(0xf4f5f7, 0.55); fill.position.set(2600, 1200, 1500); scene.add(fill);
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(12000, 12000), new THREE.ShadowMaterial({ opacity: 0.16 }));
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(12000, 12000), new THREE.ShadowMaterial({ opacity: 0.1 }));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
 
   const camera = new THREE.PerspectiveCamera(26, 1, 50, 40000);
