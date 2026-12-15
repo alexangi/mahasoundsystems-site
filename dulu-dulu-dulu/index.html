@@ -1101,7 +1101,8 @@ function drawRows(s, c, y) {
 // THE 3D BOX (Alex 15 Dec: "live 3D box, camera moves"). The camera frames each step exactly where the drawing was framed
 // (same section, same place on screen, so the cards and lines keep their places), then tilts towards the step's controls.
 const K3 = [.068, 1, .084];  // the drawing's own angle: a little of the right side and the DJ's end
-const TILT = [K3, [.18, 1, .55], [-.22, 1, .42], [.26, 1, .42], [.2, 1, .55], [.14, 1, .62], [.1, 1, .38], K3];
+// the face turns towards the text on the right (Alex 15 Dec: "turn it towards the text"): the eye sits to the left of the box
+const TILT = [K3, [-.3, 1, .5], [-.34, 1, .4], [-.34, 1, .38], [-.32, 1, .5], [-.28, 1, .55], [-.26, 1, .36], K3];
 let g3 = null, moved3 = false;
 function view3() {
   const s = STEPS[active] || {}, zm = s.band ? (s.band[0] - PADT + s.band[1] + PADB) / 2 : 212.5, xm = 20;
