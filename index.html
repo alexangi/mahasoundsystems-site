@@ -422,11 +422,12 @@ if (root && gl && !save) {
       const seat = p => { const sv = p.querySelector('.acc-b svg'); host.style.height = sv ? sv.style.height : 'calc(100% - 104px)'; p.querySelector('.acc-b').appendChild(host); };
       const on = () => root.querySelector('.acc-p.on') || root.querySelector('.acc-p');
       seat(on());
+      let D = null;   // listen before the boxes load, so a pick made while loading still lands in the right panel
+      root.addEventListener('setup', e => { seat(e.detail.panel); if (D) D.show(KIND[e.detail.i]); });
       const { mount } = await import('/deru/3d/deru3d.js?v=7');
-      const D = await mount(host);
-      root.classList.add('has3d');
+      D = await mount(host);
+      root.classList.add('has3d'); seat(on());
       const i0 = [...root.querySelectorAll('.acc-p')].indexOf(on()); if (i0 > 0) D.show(KIND[i0]);
-      root.addEventListener('setup', e => { seat(e.detail.panel); D.show(KIND[e.detail.i]); });
       addEventListener('resize', () => seat(on()));
     } catch (e) { console.warn(e); root.classList.remove('has3d'); document.querySelectorAll('.h3').forEach(h => h.remove()); }
   }, { rootMargin: '600px 0px' });
