@@ -1194,7 +1194,7 @@ function go(i) {
   if (L.desk) { zoom(); requestAnimationFrame(() => place()); } else { L.mz = null; requestAnimationFrame(() => { place(); if (!(STEPS[active] || {}).band) zoom(); }); }
 }
 { const a0 = U.apply; U.apply = st => { const c = a0(st); if (B3) B3.setState(c); return c; }; }
-if (window.WebGLRenderingContext && !new URLSearchParams(location.search).has('flat')) import('../dulu/3d/box3d.js?v=2').then(m => m.makeBox($('u3d'), {phone: !L.desk})).then(b => {
+if (window.WebGLRenderingContext && !new URLSearchParams(location.search).has('flat')) import('../dulu/3d/box3d.js?v=6').then(m => m.makeBox($('u3d'), {phone: !L.desk})).then(b => {
   b.setState(U.state); B3 = b; U.spot(null); U.rings([]); sync3d(); requestAnimationFrame(() => { stage.classList.add('s3d'); place(); draw3d(); tagEls.forEach(e => { const y = toScreen(0, STEPS[e.dataset.i].tag[1])[1]; e.style.top = (y - 7) + 'px'; }); });
 }).catch(e => console.log('3D box off:', e && e.message));
 const ERA_TXT = [['Cartridge model bypassed.', 'Hear what each needle adds.'], ['A touch of record. Still bright.', 'Any set. The lightest step.'], ['Clearly vinyl. Softer top.', 'Music that should sound pressed.'], ['An old record. Dirty on the hats.', 'Edits, funk, dug-out finds.']];
