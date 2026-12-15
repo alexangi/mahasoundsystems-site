@@ -212,7 +212,7 @@ addEventListener('load',al);addEventListener('resize',al);document.fonts&&docume
 <style>/* teaser: square cut on laptops and phones, reel kept for later; tap to play, controls after (Alex 15 Dec) */
 .split .dj.tz .pic{position:relative}
 .split .dj.tz video{cursor:pointer;position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(100cqw,100cqh);height:auto;aspect-ratio:1;border-radius:4px;background:#050505;display:block}
-.split .dj.tz .tplay{position:absolute;left:12px;top:calc(min(100cqw,100cqh) - 56px);width:44px;height:44px;display:grid;place-items:center;color:#f1ede4;background:#0c0c0d99;border:1px solid #f1ede466;border-radius:50%;padding:0 0 0 2px;cursor:pointer}
+.split .dj.tz .tplay{position:absolute;left:12px;top:calc(min(100cqw,100cqh) - 56px);height:44px;display:inline-flex;align-items:center;gap:8px;color:#f1ede4;background:#0c0c0dcc;border:1px solid #f1ede466;border-radius:999px;padding:0 16px 0 14px;font:400 10.5px Michroma,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}.split .dj.tz .tplay:hover{border-color:#f1ede4}
 .split .dj.tz .tplay:hover{border-color:#f1ede4}
 .split .dj.tz.playing .tplay{display:none}
 @media(max-width:860px){
@@ -225,8 +225,21 @@ addEventListener('load',al);addEventListener('resize',al);document.fonts&&docume
 }
 </style>
 <script>addEventListener('DOMContentLoaded',()=>{const v=document.querySelector('.dj.tz video'),b=document.querySelector('.dj.tz .tplay'),side=document.querySelector('.dj.tz');if(!v)return;
-const go=()=>{if(side.classList.contains('playing'))return;v.controls=true;side.classList.add('playing');v.play();};b.addEventListener('click',go);v.addEventListener('click',go);
-v.addEventListener('ended',()=>{v.controls=false;side.classList.remove('playing');v.load();});});</script>
+v.muted=true;const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!still&&'IntersectionObserver'in window){new IntersectionObserver(es=>es.forEach(e=>{if(side.classList.contains('playing'))return;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.35}).observe(v)}
+const go=()=>{if(side.classList.contains('playing'))return;side.classList.add('playing');v.loop=false;v.muted=false;v.currentTime=0;v.controls=true;v.play();};
+b.addEventListener('click',go);v.addEventListener('click',go);
+v.addEventListener('ended',()=>{if(!side.classList.contains('playing'))return;side.classList.remove('playing');v.controls=false;v.muted=true;v.loop=true;v.currentTime=0;v.play().catch(()=>{});});});</script>
+<style>/* teaser fills the dark half, centred (Alex 15 Dec "center the video and increase it") */
+@media(min-width:861px){
+.split .dj.tz{background:#060606}
+.split .dj.tz>.hd{position:relative;z-index:2}
+.split .dj.tz>.pic{position:absolute!important;inset:0!important;margin:0!important;grid-row:auto!important;container-type:size}
+.split .dj.tz video{top:0!important;left:50%!important;transform:translateX(-50%)!important;width:min(100cqw,100cqh)!important;border-radius:0!important;background:#060606!important}
+.split .dj.tz .tplay{left:calc(50% - min(50cqw,50cqh) + 16px)!important;top:calc(min(100cqw,100cqh) - 62px)!important}
+}
+@media(max-width:860px){.split.pb .dj.tz{background:#060606}.split.pb .dj.tz video{border-radius:0;background:#060606}}
+</style>
 </head>
 <body>
 <nav class="gut" aria-label="Main">
@@ -240,14 +253,15 @@ v.addEventListener('ended',()=>{v.controls=false;side.classList.remove('playing'
 <section class="split pb" aria-label="The two sides of MAHA">
  <a class="side snd" href="deru/">
   <div class="hd"><p class="lbl"><span>01 · Soundsystems</span><span>In the room</span></p>
-  <h2 class="brand"><span class="wd"><span class="w1">DERU</span></span><span class="sr-only"> Soundsystem</span></h2></div>
+  <h2 class="brand"><span class="wd"><span class="w1">DERU</span></span><span class="sr-only"> Soundsystem</span></h2><div class="sub"><p><small>One system</small>3 configurations<br>Each with its own DSP setting</p></div></div>
+  <p class="m">One system<br>3 configurations<br>Each with its own DSP setting</p>
   <div class="pic"><img src="deru/stack-pair.svg?v=27" alt="Line drawing of the DERU Soundsystem: one side stacked, the other side with the top on a pole" width="808" height="966"></div>
   <span class="go">See the<br class="pbr"> system</span>
  </a>
  <div class="side dj tz">
   <div class="hd"><p class="lbl"><span>02 · Booth</span><span>Teaser · sound on</span></p></div>
   <p class="m">Teaser. Sound on.</p>
-  <div class="pic"><video src="teaser-sq.mp4?v=2" poster="teaser-sq.jpg?v=1" width="720" height="720" playsinline preload="none" aria-label="Booth teaser, 45 seconds, with sound"></video><button class="tplay" type="button" aria-label="Play the teaser, with sound"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z" fill="currentColor"/></svg></button></div>
+  <div class="pic"><video src="teaser-sq.mp4?v=2" poster="teaser-sq.jpg?v=1" width="720" height="720" playsinline muted loop preload="none" aria-label="Booth teaser, 45 seconds, with sound"></video><button class="tplay" type="button" aria-label="Sound on, play from the start"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.8a6 6 0 0 1 0 8.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><span>Sound on</span></button></div>
  </div>
 </section>
 
