@@ -225,7 +225,6 @@ addEventListener('load',al);addEventListener('resize',al);document.fonts&&docume
 }
 </style>
 <script>addEventListener('DOMContentLoaded',()=>{const v=document.querySelector('.dj.tz video'),b=document.querySelector('.dj.tz .tplay'),side=document.querySelector('.dj.tz');if(!v)return;
-v.src=v.dataset.sq;v.poster=v.dataset.sqPoster;
 const go=()=>{if(side.classList.contains('playing'))return;v.controls=true;side.classList.add('playing');v.play();};b.addEventListener('click',go);v.addEventListener('click',go);
 v.addEventListener('ended',()=>{v.controls=false;side.classList.remove('playing');v.load();});});</script>
 </head>
@@ -249,7 +248,7 @@ v.addEventListener('ended',()=>{v.controls=false;side.classList.remove('playing'
  <div class="side dj tz">
   <div class="hd"><p class="lbl"><span>02 · Booth</span><span>Teaser · sound on</span></p></div>
   <p class="m">Teaser. Sound on.</p>
-  <div class="pic"><video data-reel="teaser.mp4?v=2" data-reel-poster="teaser.jpg?v=2" data-sq="teaser-sq.mp4?v=1" data-sq-poster="teaser-sq.jpg?v=1" playsinline preload="none" aria-label="Booth teaser, 45 seconds, with sound"></video><button class="tplay" type="button" aria-label="Play the teaser, with sound"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z" fill="currentColor"/></svg></button></div>
+  <div class="pic"><video src="teaser-sq.mp4?v=1" poster="teaser-sq.jpg?v=1" width="720" height="720" playsinline preload="none" aria-label="Booth teaser, 45 seconds, with sound"></video><button class="tplay" type="button" aria-label="Play the teaser, with sound"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z" fill="currentColor"/></svg></button></div>
  </div>
 </section>
 
