@@ -33,16 +33,20 @@ export async function makeBox(canvas, { phone = false, onReady } = {}) {
   const fill = new THREE.DirectionalLight(0xfffaf2, 0.3); fill.position.set(220, 120, 600); scene.add(fill);
   const side = new THREE.DirectionalLight(0xfffaf2, 0.45); side.position.set(520, 40, 180); side.target.position.set(20, -40, 212); scene.add(side, side.target);  // lifts the right side of the body, as on the drawing
   // floor under the box: only its shadow shows, on the page's own black
+  let contact = null;
   { // a soft shadow under the box, as on the drawing (the key light's own shadow stays on the box only)
     const cv = document.createElement('canvas'); cv.width = 128; cv.height = 512; const c = cv.getContext('2d'); const id = c.createImageData(128, 512), sm = (e0, e1, v) => { const t = Math.min(1, Math.max(0, (v - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
     for (let j = 0; j < 512; j++) for (let i = 0; i < 128; i++) { const dx = Math.max(0, Math.abs(i - 63.5) - 20), dy = Math.max(0, Math.abs(j - 255.5) - 212), v = 255 * (1 - sm(0, 40, Math.hypot(dx, dy))), o = (j * 128 + i) * 4; id.data[o] = id.data[o + 1] = id.data[o + 2] = v; id.data[o + 3] = 255; }
     c.putImageData(id, 0, 0);
     const sh = new THREE.Mesh(new THREE.PlaneGeometry(W * 128 / 68, L * 512 / 452), new THREE.MeshBasicMaterial({ color: 0x000000, alphaMap: new THREE.CanvasTexture(cv), transparent: true, opacity: .6, depthWrite: false }));
-    sh.rotation.x = -Math.PI / 2; sh.position.set(W / 2 + 4, -BODY - 0.05, L / 2 + 5); scene.add(sh); }
+    sh.rotation.order = 'YXZ'; sh.rotation.x = -Math.PI / 2; sh.position.set(W / 2 + 4, -BODY - 0.05, L / 2 + 5); scene.add(sh); contact = sh; }
+  // the box's own shadow from the key light, on the floor: shows only once the box is turned (the rest view keeps its approved look)
+  const cast = new THREE.Mesh(new THREE.PlaneGeometry(1400, 1400), new THREE.ShadowMaterial({ opacity: 0, transparent: true })); cast.rotation.x = -Math.PI / 2; cast.position.set(W / 2, -BODY - 0.1, L / 2); cast.receiveShadow = true; scene.add(cast);
 
   const tl = new THREE.TextureLoader(), tex = (f, srgb) => new Promise(r => tl.load(HERE + f, t => { t.flipY = false; if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); r(t); }));
   const gl = new GLTFLoader(); gl.setMeshoptDecoder(MeshoptDecoder);
-  const [g, ...tx] = await Promise.all([gl.loadAsync(HERE + 'dulu-box.glb'), ...[0, 1, 2].flatMap(t => [tex(`plate${t}.webp`, 1), tex(`orm${t}.webp`, 0)])]);
+  const [g, rear, ...tx] = await Promise.all([gl.loadAsync(HERE + 'dulu-box.glb'), tex('rear.webp', 1), ...[0, 1, 2].flatMap(t => [tex(`plate${t}.webp`, 1), tex(`orm${t}.webp`, 0)])]);
+  rear.flipY = true; rear.needsUpdate = true;
   const root = g.scene, proto = {};
   root.traverse(o => { if (o.name) proto[o.name] = proto[o.name] || o; });
   const box = new THREE.Group(); scene.add(box);
@@ -90,6 +94,15 @@ export async function makeBox(canvas, { phone = false, onReady } = {}) {
     paint(new Uint8Array(243));
     lamps.push({ deck: d, x, z, paint });
   }
+  { // the far end: the rear plate from the specs drawing (/dulu/ #specs, "the far end, from behind"), and its eight RCA jacks in 3D (Alex 15 Dec: "missing the front panel")
+    const rp = new THREE.Mesh(new THREE.PlaneGeometry(W - .3, BODY - .3), new THREE.MeshStandardMaterial({ map: rear, roughness: .55, metalness: .3 }));
+    rp.rotation.y = Math.PI; rp.position.set(W / 2, -BODY / 2, -.06); rp.receiveShadow = true; box.add(rp);
+    const nick = new THREE.MeshStandardMaterial({ color: 0xb9bcc2, metalness: 1, roughness: .32 }), ins = new THREE.MeshStandardMaterial({ color: 0x141416, roughness: .5 });
+    const cyl = (r, l, m, open) => { const g = new THREE.CylinderGeometry(r, r, l, 40, 1, !!open); g.rotateX(Math.PI / 2); const o = new THREE.Mesh(g, m); o.castShadow = true; return o; };
+    for (const sy of [36.5, 49.5, 62.5, 75.5]) for (const sx of [13, 27]) {
+      const j = new THREE.Group(), a = cyl(4.15, 7, nick, 1), b = cyl(3.2, 6.6, ins), c = cyl(.95, 7.6, nick), lip = new THREE.Mesh(new THREE.RingGeometry(3.2, 4.15, 40), nick);
+      a.position.z = -3.5; b.position.z = -3.3; c.position.z = -3.8; lip.rotation.y = Math.PI; lip.position.z = -7; j.add(a, b, c, lip); j.position.set(W - sx, -sy, 0); box.add(j); }
+  }
   root.clear();
 
   // state, same shape as unit.js's DULU.base
@@ -113,8 +126,9 @@ export async function makeBox(canvas, { phone = false, onReady } = {}) {
   const lerp = (a, b, k) => a.map((x, i) => x + (b[i] - x) * k);
   function cur3() { if (!to) return null; if (!dur) return to; const k0 = Math.min(1, (performance.now() - t0) / dur), k = k0 < .5 ? 4 * k0 ** 3 : 1 - (-2 * k0 + 2) ** 3 / 2;
     return { t: lerp(from.t, to.t, k), d: lerp(from.d, to.d, k), u: lerp(from.u || UP, to.u || UP, k), px: Math.exp(Math.log(from.px) + (Math.log(to.px) - Math.log(from.px)) * k), sx: from.sx + (to.sx - from.sx) * k, sy: from.sy + (to.sy - from.sy) * k, done: k0 >= 1 }; }
-  const setView = (v, ms) => { resize(); const nv = norm(v); if (!to || !ms) { from = to = nv; dur = 0; } else { from = usr || cur3(); to = nv; t0 = performance.now(); dur = ms; } usr = null; dirty = true; };
-  function aim(v) { const T = v3(v.t), D = v3(v.d).normalize(), dist = h / (2 * Math.tan(rad(cam.fov / 2)) * v.px);
+  const setView = (v, ms) => { resize(); const nv = norm(v); if (!to || !ms) { from = to = nv; dur = 0; } else { from = usr || cur3(); to = nv; t0 = performance.now(); dur = ms; } usr = null; if (held) { held = false; sw = null; if (ms) back = { q: Qb.clone(), t0: performance.now(), T: Math.min(ms, 700) }; else pose(Qb.identity()); } dirty = true; };
+  let sw = null, swA = 0;  // a short sway round the box's own axis, by itself, so it is plain it can be turned (Alex 15 Dec)
+  function aim(v) { const T = v3(v.t), D = v3(v.d).normalize(); const dist = h / (2 * Math.tan(rad(cam.fov / 2)) * v.px);
     cam.position.copy(T).addScaledVector(D, dist); cam.up.copy(v3(v.u || UP)); cam.lookAt(T); cam.setViewOffset(w, h, w / 2 - v.sx, h / 2 - v.sy, w, h); cam.updateMatrixWorld(); }
   const P = new THREE.Vector3(), camTo = cam.clone();
   // where a point of the box lands once the camera has arrived (the page places its lines and rings there)
@@ -124,12 +138,18 @@ export async function makeBox(canvas, { phone = false, onReady } = {}) {
   // turn = a trackball round the point they last zoomed on; zoom = towards the point under the finger or pointer
   const Q = new THREE.Quaternion(), A = new THREE.Vector3(), RC = new THREE.Raycaster(), NDC = new THREE.Vector2(), FLOOR = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
   const mine = () => { if (!usr) { const v = cur3(); if (!v) return null; usr = { t: [...v.t], d: [...v.d], u: [...(v.u || UP)], px: v.px, sx: v.sx, sy: v.sy }; dur = 0; } return usr; };
-  const turn = (dx, dy) => { const v = mine(); if (!v) return; const D = v3(v.d).normalize(), U = v3(v.u).normalize(), Rt = new THREE.Vector3().crossVectors(U, D).normalize();
-    const D0 = D.clone(), U0 = U.clone();
-    Q.setFromAxisAngle(U, -dx * .006); D.applyQuaternion(Q);
-    Q.setFromAxisAngle(Rt, dy * .0035); D.applyQuaternion(Q); U.applyQuaternion(Q);
-    if (D.y < .06) { D.copy(D0); U.copy(U0); Q.setFromAxisAngle(U, -dx * .006); D.applyQuaternion(Q); if (D.y < .06) return; }  // never under the table
-    v.d = D.toArray(); v.u = U.toArray(); dirty = true; };
+  // the box turns in the visitor's hands; camera, lights and floor stay where they are, so the light and shadows change as it turns
+  // (Alex 15 Dec: "when I move the unit the shadow moves with it"). It turns about its middle and rests on its lowest edge.
+  const MID = new THREE.Vector3(W / 2, -BODY / 2, L / 2), Qb = new THREE.Quaternion(), CORN = []; for (const x of [0, W]) for (const y of [0, -BODY]) for (const z of [0, L]) CORN.push(new THREE.Vector3(x, y, z));
+  let held = false, back = null;
+  const pose = q => { box.quaternion.copy(q); box.position.set(0, 0, 0); box.updateMatrix(); const m = MID.clone().applyQuaternion(q); box.position.copy(MID).sub(m);
+    box.updateMatrixWorld(true); let lo = Infinity; for (const c of CORN) lo = Math.min(lo, c.clone().applyMatrix4(box.matrixWorld).y); box.position.y += -BODY - lo;
+    const up = new THREE.Vector3(0, 1, 0).applyQuaternion(q).y, yaw = Math.atan2(new THREE.Vector3(0, 0, 1).applyQuaternion(q).x, new THREE.Vector3(0, 0, 1).applyQuaternion(q).z);
+    contact.rotation.y = yaw; contact.material.opacity = .6 * Math.max(0, up) ** 6; cast.material.opacity = .42 * Math.min(1, (1 - Math.max(0, up)) * 6);
+    contact.position.set(MID.x + box.position.x + 4, -BODY - .05, MID.z + box.position.z + 5); dirty = true; };
+  const turn = (dx, dy) => { if (!to) return; held = true; back = null; aim(usr || cur3()); const U = cam.up.clone().normalize(), F = new THREE.Vector3(); cam.getWorldDirection(F); const Rt = new THREE.Vector3().crossVectors(F, U).normalize();
+    const q = new THREE.Quaternion().setFromAxisAngle(U, dx * .006).multiply(new THREE.Quaternion().setFromAxisAngle(Rt, dy * .0035));
+    Qb.premultiply(q); pose(Qb); if (!usr) mine(); };
   const zoomAt = (f, cx, cy) => { const v = mine(); if (!v) return; const px = Math.min(v0px() * 9, Math.max(v0px() * .7, v.px * f)); if (px === v.px) return;
     aim(v); NDC.set(cx / w * 2 - 1, 1 - cy / h * 2); RC.setFromCamera(NDC, cam);
     const hit = RC.intersectObject(box, true)[0], P2 = hit ? hit.point : RC.ray.intersectPlane(FLOOR, new THREE.Vector3());
@@ -147,11 +167,13 @@ export async function makeBox(canvas, { phone = false, onReady } = {}) {
     for (const n of Object.keys(KN)) parts[n].rotation.y = -rad(now[n]);
     for (const n of Object.keys(BT)) { const v = now['L' + n]; parts[n].led.emissiveIntensity = 2.4 * v; if (parts[n].ledMesh) parts[n].ledMesh.scale.setScalar(1 + .9 * v); }
     for (const n of Object.keys(DK)) parts[n].led.emissiveIntensity = 1.25 * now['L' + n];
+    if (sw && !held) { const k = (t - sw.t0) / sw.T; if (k >= 1) { sw = null; pose(Qb.identity()); } else { pose(Qb.setFromAxisAngle(new THREE.Vector3(0, 0, 1), sw.A * Math.sin(k * Math.PI * 2) * Math.sin(k * Math.PI))); } }
+    if (back) { const k = Math.min(1, (t - back.t0) / back.T), e = k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2; pose(Qb.copy(back.q).slerp(new THREE.Quaternion(), e)); if (k >= 1) back = null; }
     const v = usr || cur3(), moving = !usr && !!(v && dur && !v.done);
     if (v) aim(v); if (v && dur && v.done) dur = 0;
     if (dirty || moving) { renderer.render(scene, cam); dirty = false; if (onCam && (moving || v && v.done)) onCam(!moving); }
   }
   requestAnimationFrame(frame);
   if (onReady) onReady();
-  return { setState, setView, project, turn, zoomAt, pan, box2d, reset(ms) { if (usr && to) setView(to, ms); }, get user() { return !!usr; }, onCamera(f) { onCam = f; }, get moving() { return !!dur; }, resize, get state() { return cur; }, renderer, scene, box };
+  return { setState, setView, project, turn, zoomAt, pan, box2d, reset(ms) { if (usr && to) setView(to, ms); if (held || !Qb.equals(new THREE.Quaternion())) { held = false; if (ms) back = { q: Qb.clone(), t0: performance.now(), T: ms }; else pose(Qb.identity()); } }, sway(A = .45, T = 2600) { sw = { t0: performance.now(), T, A }; }, get user() { return !!usr || held; }, onCamera(f) { onCam = f; }, get moving() { return !!dur; }, resize, get state() { return cur; }, renderer, scene, box };
 }

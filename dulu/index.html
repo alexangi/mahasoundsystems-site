@@ -669,13 +669,14 @@ html body .card.strip .scrollhint{display:none}
 <style>/* turn and zoom the 3D box on the first and listening steps (Alex 15 Dec) */
 #grab3d{position:absolute;display:none;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
 .p3d #grab3d{display:block}#grab3d.held{cursor:grabbing}
-#hint3d{position:absolute;display:none;margin:0;font:400 9.5px Michroma,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8a8478;white-space:nowrap;pointer-events:none;transform:translateX(-50%);transition:opacity .4s}
-.p3d #hint3d{display:block}.o3d #hint3d{opacity:0}
+#hint3d{position:absolute;display:none;margin:0;align-items:center;gap:9px;padding:8px 14px 8px 11px;border:1px solid #4a4743;border-radius:999px;background:#0c0c0d;font:400 10px Michroma,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#e8e0ce;white-space:nowrap;pointer-events:none;transform:translateX(-50%);transition:opacity .4s}
+#hint3d svg{flex:none;width:26px;height:17px}#hint3d b{font-weight:400;color:var(--led,#ff8a10)}
+.p3d #hint3d{display:flex}.o3d #hint3d{opacity:0}
 #back3d{position:absolute;display:none;z-index:7;min-height:40px;padding:0 16px;border:1px solid var(--led,#ff8a10);border-radius:999px;background:#0c0c0d;color:var(--led,#ff8a10);font:400 10px Michroma,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transform:translateX(-50%)}
 .o3d #back3d{display:block}
 .o3d #tags,.o3d #lead{opacity:0!important;transition:opacity .25s}
 @media(min-width:900px){.o3d .card.on{opacity:.3!important;transition:opacity .3s}.o3d .card.on:hover,.o3d .card.on:focus-within{opacity:1!important}}
-@media(max-width:899px){#hint3d{transform:none;white-space:normal;text-align:center;font-size:7.5px;letter-spacing:.06em;line-height:1.6}}
+@media(max-width:899px){#hint3d{transform:none;justify-content:center;gap:5px;padding:5px 8px;font-size:8.5px;letter-spacing:.08em}#hint3d svg{width:20px;height:13px}}
 @media(max-width:899px){.o3d #grab3d{left:0!important;top:0!important;width:100%!important;height:100%!important;z-index:5}
 .o3d .card.on{opacity:.12!important;pointer-events:none!important;transition:opacity .3s}
 #back3d{min-height:44px}}
@@ -980,7 +981,11 @@ const $ = id => document.getElementById(id);
 const stage = $('stage'), tour = $('tour'), ubox = $('ubox'), svg = $('unit'), lead = $('lead'), tagsEl = $('tags');
 const U = DULU.draw(svg), base = DULU.base;
 let tourActive = () => -1;
-addEventListener('dulustate', e => { if (STEPS[tourActive()] && STEPS[tourActive()].play) U.apply(e.detail); });
+// the player drives the box on the steps that have it: the first step and the last (Alex 15 Dec: "when I change the presets, nothing moves on the box")
+const playStep = i => i === 0 || i === STEPS.length - 1;
+let played = false;  // only once the visitor has touched a player: until then the tour shows its own moves
+addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('#listen, .lp, .card.hero')) played = true; }, true);
+addEventListener('dulustate', e => { if (played && playStep(tourActive())) U.apply(e.detail); });
 const VIEW = DULU.VIEW;
 const cards = [...document.querySelectorAll('.card')];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1118,15 +1123,17 @@ function view3() {
   const s = STEPS[active] || {}, zm = s.band ? (s.band[0] - PADT + s.band[1] + PADB) / 2 : 212.5, xm = 20;
   const [sx, sy] = toScreen2(xm, zm); let d = TILT[Math.max(0, active)] || K3;
   if (!L.desk) d = [d[0] * .5, 1, d[2] * .5];
+  // the steps where the box can be played with: a little smaller and lower, room above it for the hint (Alex 15 Dec)
+  if (active === 0 || active === N - 1) return {t: [xm, 0, zm], d, px: L.k * L.Z * .9, sx, sy: sy + (L.desk ? 34 : 22)};
   return {t: [xm, 0, zm], d, px: L.k * L.Z, sx, sy};
 }
 function sync3d() {
   if (!B3 || !L.vw) return;
   const v = view3(), key = JSON.stringify(v, (k, x) => typeof x === 'number' ? Math.round(x * 100) / 100 : x);
-  if (key === key3 && B3.user) return;  // same framing: keep the visitor's own view (the player re-lays its card while it plays)
+  if (key === key3) return;  // same framing: keep the visitor's own view (the player re-lays its card while it plays)
   key3 = key; B3.setView(v, moved3 && !reduce ? 900 : 0); moved3 = true;
   draw3d();
-  stage.classList.remove('o3d'); if (window.__dulu3dPlace) requestAnimationFrame(window.__dulu3dPlace);
+  stage.classList.remove('o3d'); if (window.__dulu3dPlace) requestAnimationFrame(window.__dulu3dPlace); if (window.__dulu3dNudge) window.__dulu3dNudge();
 }
 function draw3d() {
   if (!B3) return;
@@ -1203,12 +1210,13 @@ function go(i) {
   U.spot(B3 ? null : (s.band || null)); U.rings(B3 ? [] : s.rings);
   stage.classList.toggle('play', !!s.play);
   if (s.scrub) { eraLine(U.apply(s.t[0][1])); sub = -1; }
+  else if (played && playStep(i) && window.duluState) U.apply({...base, ...window.duluState});  // the listener has picked a preset: the box shows it
   else for (const [ms, st] of s.t) timers.push(setTimeout(() => { const c = U.apply(st); eraLine(c); }, reduce ? 0 : ms));
-  if (s.play) timers.push(setTimeout(() => { if (window.duluState) U.apply(window.duluState); }, 20));
+
   if (L.desk) { zoom(); requestAnimationFrame(() => place()); } else { L.mz = null; requestAnimationFrame(() => { place(); if (!(STEPS[active] || {}).band) zoom(); }); }
 }
 { const a0 = U.apply; U.apply = st => { const c = a0(st); if (B3) B3.setState(c); return c; }; }
-if (window.WebGLRenderingContext && !new URLSearchParams(location.search).has('flat')) import('./3d/box3d.js?v=9').then(m => m.makeBox($('u3d'), {phone: !L.desk})).then(b => {
+if (window.WebGLRenderingContext && !new URLSearchParams(location.search).has('flat')) import('./3d/box3d.js?v=10').then(m => m.makeBox($('u3d'), {phone: !L.desk})).then(b => {
   b.setState(U.state); B3 = b; U.spot(null); U.rings([]); sync3d(); requestAnimationFrame(() => { stage.classList.add('s3d'); place(); draw3d(); tagEls.forEach(e => { const y = toScreen(0, STEPS[e.dataset.i].tag[1])[1]; e.style.top = (y - 7) + 'px'; }); });
 }).catch(e => console.log('3D box off:', e && e.message));
 // TURN AND ZOOM (Alex 15 Dec: "play with the box and zoom on it while playing the samples", on the first step and the listening step).
@@ -1225,12 +1233,18 @@ if (window.WebGLRenderingContext && !new URLSearchParams(location.search).has('f
     stage.classList.toggle('p3d', !!can()); if (!can()) { stage.classList.remove('o3d'); return; }
     const bb = B3.box2d(); if (!bb) return; const pad = L.desk ? 24 : 8;
     Object.assign(gEl.style, {left: (bb[0] - pad) + 'px', top: (bb[1] - pad) + 'px', width: (bb[2] - bb[0] + 2 * pad) + 'px', height: (bb[3] - bb[1] + 2 * pad) + 'px'});
-    const cx = (bb[0] + bb[2]) / 2, low = Math.min(L.vh - (L.desk ? 30 : 92), bb[3] + 12);
-    hint.textContent = matchMedia('(hover:hover)').matches ? 'Drag to turn · scroll to zoom' : 'Drag to turn · pinch to zoom';
-    if (L.desk) { hint.style.left = Math.max(70, cx) + 'px'; hint.style.width = ''; } else { hint.style.left = Math.max(4, bb[0] - 6) + 'px'; hint.style.width = Math.max(112, bb[2] - bb[0] + 12) + 'px'; hint.innerHTML = hint.textContent.replace(' · ', '<br>'); }
-    hint.style.top = low + 'px';
+    const cx = (bb[0] + bb[2]) / 2, low = Math.min(L.vh - (L.desk ? 30 : 92), bb[3] + 12), high = Math.max(L.top - 6, bb[1] - (L.desk ? 46 : 36));
+    const ICON = '<svg viewBox="0 0 26 17" aria-hidden="true"><path d="M13 1.5v14" stroke="#6c6a66" stroke-width="1" stroke-dasharray="1.5 2"/><path d="M20.5 6.2C23.6 7 25 8 25 9.2c0 2.7-5.4 4.8-12 4.8S1 11.9 1 9.2c0-2.3 3.9-4.2 9.2-4.7" fill="none" stroke="#ff8a10" stroke-width="1.4" stroke-linecap="round"/><path d="M8 2.4l2.7 2.1-2.4 2.4" fill="none" stroke="#ff8a10" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const hov = matchMedia('(hover:hover)').matches;
+    hint.innerHTML = ICON + (L.desk ? `<span><b>Drag</b> to turn · <b>${hov ? 'scroll' : 'pinch'}</b> to zoom</span>` : `<span><b>Drag</b> · <b>${hov ? 'scroll' : 'pinch'}</b></span>`);
+    if (L.desk) { hint.style.left = Math.max(120, cx) + 'px'; hint.style.width = ''; } else { hint.style.left = Math.max(4, bb[0] - 4) + 'px'; hint.style.width = ''; }
+    hint.style.top = high + 'px';
     back.style.left = (L.desk ? Math.max(90, cx) : L.vw / 2) + 'px'; back.style.top = (L.desk ? low - 6 : L.vh - 150) + 'px';
   };
+  // once per visit to the step, the box turns a little by itself and back, so it is plain it can be turned (Alex 15 Dec: "more evident")
+  let nudged = {}, nT = 0;
+  const nudge = () => { if (!can() || B3.user || nudged[active] || reduce) return; nudged[active] = 1; B3.sway(L.desk ? .5 : .45, 2800); };
+  window.__dulu3dNudge = () => { clearTimeout(nT); nT = setTimeout(nudge, 700); };
   const reset = () => { if (B3) B3.reset(reduce ? 0 : 600); stage.classList.remove('o3d'); window.__dulu3dPlace(); };
   back.addEventListener('click', reset);
   gEl.addEventListener('contextmenu', e => e.preventDefault());
