@@ -35,7 +35,7 @@
     const pub = el.dataset.pick === 'sessions';
     const box = (k, t, d) => `<label><input type="checkbox" name="${k}" checked>${IC[k]}<span><b>${t}</b><small>${d}</small></span></label>`;
     el.innerHTML = `<h3>Share your interest.</h3><p>Tell us what you want to follow. We write to you only about that.</p>
-<form novalidate><fieldset><legend>I am interested in</legend>${pub ? box('box', 'New builds', 'Follow what MAHA builds next') + box('sessions', 'Listening sessions', 'Hear DERU in a room') : box('plugin', 'The free plugin and app', 'Beta for your DAW or rekordbox') + box('box', 'The prototype build', 'Follow the box being made') + box('sessions', 'Listening sessions', 'Hear DERU and DULU in a room')}</fieldset>
+<form novalidate><fieldset><legend>I am interested in</legend>${pub ? box('box', 'New builds', 'Follow what MAHA builds next') + box('sessions', 'Listening sessions', 'Hear DERU in a room') : box('plugin', 'The free VST plugin and standalone app', 'Beta for your DAW or rekordbox') + box('box', 'The prototype build', 'Follow the box being made') + box('sessions', 'Listening sessions', 'Hear DERU and DULU in a room')}</fieldset>
 <div class="osp" ${pub ? "hidden " : ""}role="radiogroup" aria-label="My computer is"><span>My computer is</span><label><input type="radio" name="os${n}" value="windows">Windows</label><label><input type="radio" name="os${n}" value="mac">Mac</label></div>
 <label class="tick"><input type="checkbox" name="consent"><span>Email me about what I picked. I can unsubscribe at any time.</span></label>
 <label class="sr-only" for="${id}e">Email</label><div class="row"><input id="${id}e" type="email" autocomplete="email" placeholder="you@example.com" required><button type="submit">Count me in</button></div>
@@ -58,7 +58,7 @@
       try {
         const r = await fetch(URL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ email, os: plugin ? f.querySelector(`input[name=os${n}]:checked`).value : '', plugin, hardware, sessions, waitlist: hardware || sessions, consent: true, source: src + '-page' }) });
         if (!r.ok) throw new Error(r.status);
-        f.reset(); osr.hidden = pub; say(plugin ? 'You are in. We email you the plugin when the free release is out.' : 'You are in. We will write to you about what you picked.');
+        f.reset(); osr.hidden = pub; say(plugin ? 'You are in. We email you the VST plugin when the free release is out.' : 'You are in. We will write to you about what you picked.');
       } catch (err) { say('That did not go through. Check your connection and try again.', 'bad'); }
       b.disabled = false;
     });
