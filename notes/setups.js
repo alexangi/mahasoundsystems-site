@@ -115,6 +115,7 @@
     const H = root.dataset.fill ? root.clientHeight : Math.round(Math.max(280, Math.min(innerHeight * .74, w * FH / FW + top)));
     acc.style.height = H + 'px'; acc.classList.toggle('fill', !!root.dataset.fill);
     // each setup fills the open panel's real shape, floor at the bottom, never cropped
+    if (w <= 0 || H - top <= 0) return;   // hidden (home shows the 3D window instead)
     const asp = w / (H - top), shift = 0;
     // renders (Alex 15 Dec "much bigger, use the space"): each setup as big as its open panel allows, floor at the bottom,
     // centred, never under the strips (svg clips)

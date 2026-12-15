@@ -404,7 +404,7 @@ fit(); addEventListener('resize', fit); document.fonts && document.fonts.ready.t
 (function(){function f(){var c=document.createElement('canvas').getContext('2d');document.querySelectorAll('main h1, main h2, main .fit').forEach(function(e){var t=e.firstChild&&e.firstChild.nodeType===3?e.firstChild.textContent:e.textContent;t=(t||'').trim();if(!t)return;var s=getComputedStyle(e);if(parseFloat(s.fontSize)<40)return;c.font=s.fontStyle+' '+s.fontWeight+' '+s.fontStretch+' '+s.fontSize+' '+s.fontFamily;var m=c.measureText(t[0]);var off=-m.actualBoundingBoxLeft;if(off>0&&off<parseFloat(s.fontSize)*.15)e.style.marginLeft=(-off).toFixed(1)+'px';});}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);addEventListener('load',f);addEventListener('resize',f);})();</script>
 
-<script src="/notes/setups.js?v=35" defer></script>
+<script src="/notes/setups.js?v=36" defer></script>
 <style id="d3css">
 .d3{margin-top:30px}.d3h{display:flex;align-items:center;gap:12px;margin:0;font:600 14px/1.3 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
 #deru3d{position:relative;height:clamp(420px,min(46vw,calc(100svh - 230px)),760px);touch-action:pan-y}#deru3d canvas{display:block;width:100%;height:100%}
@@ -422,7 +422,7 @@ const save = navigator.connection && navigator.connection.saveData;
 if (d3 && gl && !save) {
   const io = new IntersectionObserver(async es => { if (!es.some(e => e.isIntersecting)) return; io.disconnect();
     try {
-      const { mount } = await import('/deru/3d/deru3d.js?v=7');
+      const { mount } = await import('/deru/3d/deru3d.js?v=8');
       d3.hidden = false; document.body.classList.add('has3d');
       const D = await mount(host);
       const pick = a => { arts.forEach(x => { x.classList.toggle('on', x === a); x.setAttribute('aria-pressed', x === a); }); D.show(a.dataset.k); };

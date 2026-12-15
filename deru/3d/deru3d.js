@@ -4,12 +4,13 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 
 const W = 368, SUBTOP = 609, M10_INS = 112, SUB_INS = 134.5, POLE_H = 640, GAP = 520;
 const TILT = 10 * Math.PI / 180, CY = 220, TRI_TOP = 1657.4;
 const ZT = TRI_TOP - 10;                     // top's feet on the tripod (cone centre 1.8 m)
-const ROOT = new URL('.', import.meta.url).href, AV = '?v=2';   // bump when the baked parts change
+const ROOT = new URL('.', import.meta.url).href, AV = '?v=3';
+const Q = new URLSearchParams(location.search), EXPO = +(Q.get('expo') || 3.0), ENVK = +(Q.get('env') || 1.0), KEYK = +(Q.get('key') || 0.6), SHOP = +(Q.get('shop') || 0.22);   // bump when the baked parts change
 
 // target place of each part per setup: [x, y(up), z(depth, +toward viewer), tiltX, yaw]
 // Listening (Alex 15 Dec, product-shot reference): left stack straight on, right stack turned so its left side shows.
@@ -26,27 +27,31 @@ function places(kind) {
 
 export async function mount(host, opts = {}) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  // thin tripod legs stay clean on plain screens too: draw at least 1.5x
+  renderer.setPixelRatio(Math.min(2, Math.max(1.5, devicePixelRatio || 1)));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 0.92;
+  // same look as the stills: Blender renders with AgX at +1.6 stops (Alex 15 Dec "fix rendering")
+  renderer.toneMapping = { agx: THREE.AgXToneMapping, aces: THREE.ACESFilmicToneMapping, neutral: THREE.NeutralToneMapping }[Q.get('tm') || 'neutral']; renderer.toneMappingExposure = EXPO;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.VSMShadowMap;
   host.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
   const pm = new THREE.PMREMGenerator(renderer);
-  scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.95;
-  // soft daylight from the front left like the photos, light fill from the right
-  const key = new THREE.DirectionalLight(0xf6f7f9, 1.2); key.position.set(-900, 4200, 1600); key.castShadow = true;
-  key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 24; key.shadow.blurSamples = 25; key.shadow.bias = -0.0004;
-  Object.assign(key.shadow.camera, { left: -2000, right: 2000, top: 2400, bottom: -600, near: 100, far: 9000 });
-  scene.add(key, key.target); key.target.position.set(0, 600, 0);
-  const fill = new THREE.DirectionalLight(0xf4f5f7, 0.55); fill.position.set(2600, 1200, 1500); scene.add(fill);
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(12000, 12000), new THREE.ShadowMaterial({ opacity: 0.1 }));
+  // the stills' studio light (window front left, fill right, top, front) as an HDR panorama from the same Blender scene
+  const hdr = await new RGBELoader().loadAsync(ROOT + 'studio.hdr' + AV);
+  scene.environment = pm.fromEquirectangular(hdr).texture; hdr.dispose(); scene.environmentIntensity = ENVK;
+  // the window light again, only for the shadows it casts on the floor and on the other boxes
+  const key = new THREE.DirectionalLight(0xffffff, KEYK); key.position.set(-1100, 4200, 1700); key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 14; key.shadow.blurSamples = 20; key.shadow.bias = -0.0004;
+  Object.assign(key.shadow.camera, { left: -2200, right: 2200, top: 2600, bottom: -800, near: 100, far: 9000 });
+  scene.add(key, key.target); key.target.position.set(0, 500, -200);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(12000, 12000), new THREE.ShadowMaterial({ opacity: SHOP }));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
 
   const camera = new THREE.PerspectiveCamera(26, 1, 50, 40000);
   const tl = new THREE.TextureLoader();
   const tex = (f, srgb) => { const t = tl.load(ROOT + f + AV); t.flipY = false; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 8; return t; };
-  const baked = n => new THREE.MeshStandardMaterial({ color: 0xe9e4dc, map: tex(n + '-col.webp', 1), roughnessMap: tex(n + '-rough.webp'), aoMap: tex(n + '-ao.webp'), aoMapIntensity: 1, roughness: 1, metalness: 0 });
+  // boxes carry the stills' own light (baked in Cycles through the same AgX view), so they are drawn as they are
+  const baked = n => new THREE.MeshBasicMaterial({ map: tex(n + '-lit.webp', 1), toneMapped: false });
   const metal = new THREE.MeshStandardMaterial({ color: 0x161616, roughness: 0.35, metalness: 0.7 });
   const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
   const load = (f, mat) => loader.loadAsync(ROOT + f + AV).then(g => { const o = g.scene; o.traverse(m => { if (m.isMesh) { m.material = mat; m.castShadow = m.receiveShadow = true; } }); return o; });
