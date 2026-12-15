@@ -1,6 +1,6 @@
 /* DERU: three setups, one set of boxes (Alex 13 Dec). Accordion: one setup open, the other two folded into
    narrow strips with their names written vertically. Tap a strip (or swipe / arrow keys) to open it.
-   Drawings: the site's own DERU top and sub (cut from deru/stack-pole.svg); positions in that drawing's units x3.
+   Pictures: photo-real renders of the real boxes (deru/render-3d), one per setup, same scale.
    ?acc=a|b|c picks the strip style while Alex chooses (a plain names, b picture sliver, c record spines). */
 (function () {
   const root = document.getElementById('setups'), statics = [...document.querySelectorAll('.setpic[data-i]')]; if (!root && !statics.length) return;
@@ -44,24 +44,12 @@
     });
     return g;
   }
+  // Photo-real renders (Alex 15 Dec): one picture per setup, rendered by one camera so all three share one scale.
+  // [file, x, y, w, h] in the full render frame (px); the crop keeps those coordinates.
+  const IMG = {"0": ["listen", 758, 838, 882, 745], "1": ["party", 754, 490, 886, 1093], "2": ["club", 372, 127, 1608, 1566]};
   function picture(S) {
-    const items = [], bb = [1e9, 1e9, -1e9, -1e9], grow = (x0, y0, x1, y1) => { bb[0] = Math.min(bb[0], x0); bb[1] = Math.min(bb[1], y0); bb[2] = Math.max(bb[2], x1); bb[3] = Math.max(bb[3], y1); };
-    S.u.forEach(p => {
-      const ts = p.ts === undefined ? p.s : p.ts, sy = p.s * SK, tyy = p.top + ts * SK, head = TOP_FOOT + tyy;
-      items.push([p.s, 0, el('image', { href: '/notes/deru-sub.png', x: SUB.x + p.s, y: SUB.y + sy, width: SUB.w, height: SUB.h })]); grow(SUB.x + p.s, SUB.y + sy, SUB.x + p.s + SUB.w, SUB.y + sy + SUB.h);
-      if (p.pole) items.push([p.s, 1, el('rect', { x: POLE_X - 27 + p.s, y: head, width: 54, height: CUP_Y + sy - head, rx: 6, fill: '#1f1e1c' })]);
-      if (p.tri) {
-        const mx = POLE_X + ts, fy = FLOOR + ts * SK, knee = fy - 520, g = el('g', { stroke: '#1f1e1c', 'stroke-width': 30, 'stroke-linecap': 'round', fill: 'none' });
-        g.appendChild(el('line', { x1: mx, y1: head + 10, x2: mx, y2: knee }));
-        [[-420, 70], [430, 40], [40, -120]].forEach(f => { g.appendChild(el('line', { x1: mx, y1: knee, x2: mx + f[0], y2: fy + f[1] })); grow(mx + f[0], fy + f[1], mx + f[0], fy + f[1]); });
-        g.appendChild(el('circle', { cx: mx, cy: knee, r: 26, fill: '#1f1e1c', stroke: 'none' }));
-        items.push([ts, 1, g]);
-      }
-      { const im = el('image', { href: '/notes/deru-top.png', x: TOP.x + ts, y: TOP.y + tyy, width: TOP.w, height: TOP.h });
-        if (p.tilt) items.push([ts, 2, pitched(TOP.x + ts, TOP.y + tyy, p.tilt)]); else items.push([ts, 2, im]); } grow(TOP.x + ts, TOP.y + tyy, TOP.x + ts + TOP.w, TOP.y + tyy + TOP.h);
-    });
-    items.sort((a, b) => (a[1] === 2) - (b[1] === 2) || a[0] - b[0] || a[1] - b[1]);
-    return { items, bb };
+    const [n, x, y, w, h] = IMG[SET.indexOf(S)];
+    return { items: [[0, 0, el('image', { href: '/notes/setup-' + n + '.webp?v=1', x, y, width: w, height: h })]], bb: [x, y, x + w, y + h] };
   }
   const P = SET.map(picture);
   // static pictures (DERU rooms section: one drawing per room card, Alex 14 Dec)
