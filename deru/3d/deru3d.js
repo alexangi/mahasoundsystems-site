@@ -9,8 +9,8 @@ import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 const W = 368, SUBTOP = 609, M10_INS = 112, SUB_INS = 134.5, POLE_H = 640, GAP = 520;
 const TILT = 10 * Math.PI / 180, CY = 220, TRI_TOP = 1657.4;
 const ZT = TRI_TOP - 10;                     // top's feet on the tripod (cone centre 1.8 m)
-const ROOT = new URL('.', import.meta.url).href, AV = '?v=3';
-const Q = new URLSearchParams(location.search), EXPO = +(Q.get('expo') || 3.0), ENVK = +(Q.get('env') || 1.0), KEYK = +(Q.get('key') || 0.6), SHOP = +(Q.get('shop') || 0.22);   // bump when the baked parts change
+const ROOT = new URL('.', import.meta.url).href, AV = '?v=3';   // bump when the baked parts change
+const EXPO = 3.0, ENVK = 1.0, KEYK = 0.5, SHOP = 0.22;   // poles/tripods tone, studio light, shadow light, floor shadow
 
 // target place of each part per setup: [x, y(up), z(depth, +toward viewer), tiltX, yaw]
 // Listening (Alex 15 Dec, product-shot reference): left stack straight on, right stack turned so its left side shows.
@@ -31,7 +31,7 @@ export async function mount(host, opts = {}) {
   renderer.setPixelRatio(Math.min(2, Math.max(1.5, devicePixelRatio || 1)));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   // same look as the stills: Blender renders with AgX at +1.6 stops (Alex 15 Dec "fix rendering")
-  renderer.toneMapping = THREE.NeutralToneMapping;   // only the poles and tripods; the boxes carry their own light renderer.toneMappingExposure = EXPO;
+  renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = EXPO;   // only poles and tripods; the boxes carry their own light
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.VSMShadowMap;
   host.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
