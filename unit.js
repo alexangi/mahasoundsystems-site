@@ -34,6 +34,7 @@ window.PRINT = function ({T, scale, led, btn, deck, pt, f, EA, DL, WL, INK}) {
   const cap = few ? 'PEAK LIFT dB' : 'PEAK LIFT, dB';
   s += scale(15.1 + (P.dx || 0), 271.6, 9, DL) + T(20, base(289.1, P.cap), cap, 'cap', {ls: .1});
   s += T(30.6, 257.7, '1', 7.7, {c: 'ti'});
+  s += T(30.6, 79.6, '1', 5.5, {c: 'ti'}) + T(9.4, 18.4, '2', 5.5, {c: 'ti'});  // lamp numbers, 1 nearer the DJ (box spec 0.3.26, Alex 16 Dec)
   s += btn('hv1', P.colx || 9.5, 297.3, 'HEAVIER') + btn('sn1', P.colx || 9.5, 304.6, 'SNAPPIER');
   if (P.copy) {
     s += T(30.6, 193.3, '2', 7.7, {c: 'ti'}) + scale(17.1, 207.6, 9, DL) + T(20, base(225.1, P.cap), cap, 'cap', {ls: .1});
@@ -301,7 +302,7 @@ window.PRINT = function ({T, scale, led, btn, deck, pt, f, EA, DL, WL, INK}) {
         $('uRings').innerHTML = (list || []).map(([x, y, r]) => `<circle class="ring" cx="${x}" cy="${y}" r="${r}"/>`).join('');
       };
       apply({});
-      if (window.DULU_LAMP && !svg.closest('.lpacc')) [1, 2].forEach(n => window.DULU_LAMP.add(svg, $('lamp' + n), 20, n === 1 ? 32 : 62, () => window.DULU_LAMP.fromBox(cur, n), n));
+      if (window.DULU_LAMP && !svg.closest('.lpacc')) [1, 2].forEach(n => window.DULU_LAMP.add(svg, $('lamp' + n), 20, n === 1 ? 62 : 32, () => window.DULU_LAMP.fromBox(cur, n), n));
       return {apply, spot, rings, get state() { return cur; }};
     }
   };

@@ -79,7 +79,8 @@
   var still = matchMedia('(prefers-reduced-motion: reduce)'), T0 = performance.now();
   function beat(now, deck) {   // returns phase in s since the last beat and the beat length
     var D = window.duluDeck && window.duluDeck.st && window.duluDeck.st();
-    if (D && D.playing) { var bl = 60 / D.bpm; return { ph: D.t % bl, bl: bl, playing: 1, dulu: D.dulu }; }
+    if (D && D.playing) { if (deck === 2) return { ph: 0, bl: 1e9, playing: 0 };   // the player is deck 1: deck 2 has no music, its lamp stays quiet (Alex 16 Dec)
+      var bl = 60 / D.bpm; return { ph: D.t % bl, bl: bl, playing: 1, dulu: D.dulu }; }
     var bl2 = 60 / 122, t = (now - T0) / 1000 + (deck === 2 ? 0.21 : 0); return { ph: t % bl2, bl: bl2, playing: 0 };
   }
 

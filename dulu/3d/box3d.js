@@ -9,7 +9,7 @@ const HERE = new URL('./', import.meta.url).href;
 const KN = { warm: [20, 136.6, 'knob11'], dyn2: [24.9, 207.6, 'knob9'], dyn1: [15.1, 271.6, 'knob9'], era: [15.1, 338.8, 'knob9'] };
 const BT = { hot: [30.2, 166.6], hv2: [30.2, 233.3], sn2: [30.2, 240.6], hv1: [9.8, 297.3], sn1: [9.8, 304.6], worn: [9.8, 376.2] };
 const DK = { deck1: [11.2, 404], deck2: [28.8, 404] };
-const LP = { lamp1: [20, 32, 1], lamp2: [20, 62, 2] };
+const LP = { lamp1: [20, 62, 1], lamp2: [20, 32, 2] };  // lamp 1 nearer the DJ (box spec 0.3.26)
 const L = 425, W = 40, BODY = 85.5;
 const DA = v => -150 + 300 / 4.5 * v, WA = v => v ? -100 + v / 2 : -150, EA = [45, 75, 105, 135];
 const rad = d => d * Math.PI / 180;
@@ -23,7 +23,7 @@ export async function makeBox(canvas, { phone = false, onReady } = {}) {
   const scene = new THREE.Scene();
   const pm = new THREE.PMREMGenerator(renderer);
   scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.12;
-  const cam = new THREE.PerspectiveCamera(16, 1, 5, 6000); cam.up.set(0, 0, -1);
+  const cam = new THREE.PerspectiveCamera(16, 1, 5, 60000); cam.up.set(0, 0, -1);
 
   // light: a soft key from the far left, as on the drawing, a weak fill from the DJ's side
   const key = new THREE.DirectionalLight(0xfff4e6, 1.8); key.position.set(-220, 300, 132); key.target.position.set(20, 0, 212);
@@ -103,6 +103,15 @@ export async function makeBox(canvas, { phone = false, onReady } = {}) {
       const j = new THREE.Group(), a = cyl(4.15, 7, nick, 1), b = cyl(3.2, 6.6, ins), c = cyl(.95, 7.6, nick), lip = new THREE.Mesh(new THREE.RingGeometry(3.2, 4.15, 40), nick);
       a.position.z = -3.5; b.position.z = -3.3; c.position.z = -3.8; lip.rotation.y = Math.PI; lip.position.z = -7; j.add(a, b, c, lip); j.position.set(W - sx, -sy, 0); box.add(j); }
   }
+  { // lamp numbers "1" (nearer the DJ) and "2", printed beside each lamp (box spec 0.3.26, Alex 16 Dec), same ink and type as the panel print
+    try { await document.fonts.load('40px Michroma'); } catch (e) {}
+    for (const [t, xc, yb] of [['1', 30.6, 79.6], ['2', 9.4, 18.4]]) {
+      const cv = document.createElement('canvas'); cv.width = cv.height = 128; const c = cv.getContext('2d'), k = 128 / 8;   // 8 mm square
+      c.fillStyle = '#ecebe5'; c.font = `${(5.5 * k).toFixed(1)}px Michroma, Archivo, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillText(t, 64, 64 + 2.06 * k);
+      const tx2 = new THREE.CanvasTexture(cv); tx2.colorSpace = THREE.SRGBColorSpace; tx2.anisotropy = 8;
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), new THREE.MeshStandardMaterial({ map: tx2, transparent: true, roughness: .9, metalness: .1, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
+      m.rotation.x = -Math.PI / 2; m.position.set(xc, .02, yb - 2.06); m.receiveShadow = true; box.add(m); }
+  }
   root.clear();
 
   // state, same shape as unit.js's DULU.base
@@ -125,19 +134,19 @@ export async function makeBox(canvas, { phone = false, onReady } = {}) {
   const norm = v => { if (v.px) return v; const px = h / v.h; return { ...v, px, sx: w / 2 + (v.shift ? v.shift[0] * w : 0), sy: h / 2 + (v.shift ? v.shift[1] * h : 0) }; };
   const lerp = (a, b, k) => a.map((x, i) => x + (b[i] - x) * k);
   function cur3() { if (!to) return null; if (!dur) return to; const k0 = Math.min(1, (performance.now() - t0) / dur), k = k0 < .5 ? 4 * k0 ** 3 : 1 - (-2 * k0 + 2) ** 3 / 2;
-    return { t: lerp(from.t, to.t, k), d: lerp(from.d, to.d, k), u: lerp(from.u || UP, to.u || UP, k), px: Math.exp(Math.log(from.px) + (Math.log(to.px) - Math.log(from.px)) * k), sx: from.sx + (to.sx - from.sx) * k, sy: from.sy + (to.sy - from.sy) * k, done: k0 >= 1 }; }
+    return { t: lerp(from.t, to.t, k), d: lerp(from.d, to.d, k), u: lerp(from.u || UP, to.u || UP, k), fov: (from.fov || 16) + ((to.fov || 16) - (from.fov || 16)) * k, px: Math.exp(Math.log(from.px) + (Math.log(to.px) - Math.log(from.px)) * k), sx: from.sx + (to.sx - from.sx) * k, sy: from.sy + (to.sy - from.sy) * k, done: k0 >= 1 }; }
   const setView = (v, ms) => { resize(); const nv = norm(v); if (!to || !ms) { from = to = nv; dur = 0; } else { from = usr || cur3(); to = nv; t0 = performance.now(); dur = ms; } usr = null; if (held) { held = false; sw = null; if (ms) back = { q: Qb.clone(), t0: performance.now(), T: Math.min(ms, 700) }; else pose(Qb.identity()); } dirty = true; };
   let sw = null, swA = 0;  // a short sway round the box's own axis, by itself, so it is plain it can be turned (Alex 15 Dec)
-  function aim(v) { const T = v3(v.t), D = v3(v.d).normalize(); const dist = h / (2 * Math.tan(rad(cam.fov / 2)) * v.px);
+  function aim(v) { if ((v.fov || 16) !== cam.fov) { cam.fov = v.fov || 16; cam.updateProjectionMatrix(); } const T = v3(v.t), D = v3(v.d).normalize(); const dist = h / (2 * Math.tan(rad(cam.fov / 2)) * v.px);
     cam.position.copy(T).addScaledVector(D, dist); cam.up.copy(v3(v.u || UP)); cam.lookAt(T); cam.setViewOffset(w, h, w / 2 - v.sx, h / 2 - v.sy, w, h); cam.updateMatrixWorld(); }
   const P = new THREE.Vector3(), camTo = cam.clone();
   // where a point of the box lands once the camera has arrived (the page places its lines and rings there)
-  const project = (x, z, y = 0) => { if (!to) return [0, 0]; camTo.copy(cam); const T = v3(to.t), D = v3(to.d).normalize(), dist = h / (2 * Math.tan(rad(cam.fov / 2)) * to.px);
-    camTo.position.copy(T).addScaledVector(D, dist); camTo.up.set(...UP); camTo.lookAt(T); camTo.setViewOffset(w, h, w / 2 - to.sx, h / 2 - to.sy, w, h); camTo.updateMatrixWorld(); P.set(x, y, z).project(camTo); return [(P.x + 1) / 2 * w, (1 - P.y) / 2 * h]; };
+  const project = (x, z, y = 0) => { if (!to) return [0, 0]; camTo.copy(cam); camTo.fov = to.fov || 16; camTo.updateProjectionMatrix(); const T = v3(to.t), D = v3(to.d).normalize(), dist = h / (2 * Math.tan(rad((to.fov || 16) / 2)) * to.px);
+    camTo.position.copy(T).addScaledVector(D, dist); camTo.up.set(...(to.u || UP)).normalize(); camTo.lookAt(T); camTo.setViewOffset(w, h, w / 2 - to.sx, h / 2 - to.sy, w, h); camTo.updateMatrixWorld(); P.set(x, y, z).project(camTo); return [(P.x + 1) / 2 * w, (1 - P.y) / 2 * h]; };
   // the visitor's hands (Alex 15 Dec: "play with the box and zoom on it while the samples play"):
   // turn = a trackball round the point they last zoomed on; zoom = towards the point under the finger or pointer
   const Q = new THREE.Quaternion(), A = new THREE.Vector3(), RC = new THREE.Raycaster(), NDC = new THREE.Vector2(), FLOOR = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
-  const mine = () => { if (!usr) { const v = cur3(); if (!v) return null; usr = { t: [...v.t], d: [...v.d], u: [...(v.u || UP)], px: v.px, sx: v.sx, sy: v.sy }; dur = 0; } return usr; };
+  const mine = () => { if (!usr) { const v = cur3(); if (!v) return null; usr = { t: [...v.t], d: [...v.d], u: [...(v.u || UP)], px: v.px, sx: v.sx, sy: v.sy, fov: v.fov }; dur = 0; } return usr; };
   // the box turns in the visitor's hands; camera, lights and floor stay where they are, so the light and shadows change as it turns
   // (Alex 15 Dec: "when I move the unit the shadow moves with it"). It turns about its middle and rests on its lowest edge.
   const MID = new THREE.Vector3(W / 2, -BODY / 2, L / 2), Qb = new THREE.Quaternion(), CORN = []; for (const x of [0, W]) for (const y of [0, -BODY]) for (const z of [0, L]) CORN.push(new THREE.Vector3(x, y, z));
@@ -156,7 +165,12 @@ export async function makeBox(canvas, { phone = false, onReady } = {}) {
     if (P2) { v.t = P2.toArray(); v.sx = cx; v.sy = cy; } v.px = px; dirty = true; };
   const pan = (dx, dy) => { const v = mine(); if (!v) return; v.sx += dx; v.sy += dy; dirty = true; };
   const v0px = () => (to || usr).px;
-  const box2d = () => { if (!to) return null; const xs = [], ys = []; for (const x of [0, W]) for (const z of [0, L]) for (const y of [0, -BODY]) { const [a, b] = project(x, z, y); xs.push(a); ys.push(b); }
+  // frame a view so the whole box fills a screen rectangle (wide screens: Alex 15 Dec "all is quite small on PC")
+  const fit = (v, r, zr) => { resize(); const save = to; let q = { ...v, px: 1, sx: (r[0] + r[2]) / 2, sy: (r[1] + r[3]) / 2 };
+    for (let i = 0; i < 3; i++) { to = q; const b = box2d(zr); const k = Math.min((r[2] - r[0]) / (b[2] - b[0]), (r[3] - r[1]) / (b[3] - b[1]));
+      q = { ...q, px: q.px * k }; to = q; const c = box2d(zr); q.sx += (r[0] + r[2]) / 2 - (c[0] + c[2]) / 2; q.sy += (r[1] + r[3]) / 2 - (c[1] + c[3]) / 2; }
+    to = save; return q; };
+  const box2d = (zr) => { if (!to) return null; const xs = [], ys = []; for (const x of [0, W]) for (const z of (zr || [0, L])) for (const y of [0, -BODY]) { const [a, b] = project(x, z, y); xs.push(a); ys.push(b); }
     return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; };
   function resize() { const r = canvas.getBoundingClientRect(); if (!r.width || (r.width === w && r.height === h)) return false; w = r.width; h = r.height; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); dirty = true; return true; }
   let last = performance.now();
@@ -175,5 +189,5 @@ export async function makeBox(canvas, { phone = false, onReady } = {}) {
   }
   requestAnimationFrame(frame);
   if (onReady) onReady();
-  return { setState, setView, project, turn, zoomAt, pan, box2d, reset(ms) { if (usr && to) setView(to, ms); if (held || !Qb.equals(new THREE.Quaternion())) { held = false; if (ms) back = { q: Qb.clone(), t0: performance.now(), T: ms }; else pose(Qb.identity()); } }, sway(A = .45, T = 2600) { sw = { t0: performance.now(), T, A }; }, get user() { return !!usr || held; }, onCamera(f) { onCam = f; }, get moving() { return !!dur; }, resize, get state() { return cur; }, renderer, scene, box };
+  return { setState, setView, project, turn, zoomAt, pan, box2d, fit, reset(ms) { if (usr && to) setView(to, ms); if (held || !Qb.equals(new THREE.Quaternion())) { held = false; if (ms) back = { q: Qb.clone(), t0: performance.now(), T: ms }; else pose(Qb.identity()); } }, sway(A = .45, T = 2600) { sw = { t0: performance.now(), T, A }; }, get user() { return !!usr || held; }, onCamera(f) { onCam = f; }, get moving() { return !!dur; }, resize, get state() { return cur; }, renderer, scene, box };
 }
