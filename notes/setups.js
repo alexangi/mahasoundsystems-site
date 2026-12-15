@@ -8,9 +8,9 @@
   const TOP = { x: 1525, y: 26, w: 744, h: 720 }, SUB = { x: 1525, y: 1597, w: 970, h: 1274 };
   const POLE_X = 1897, CUP_Y = 1858, TOP_FOOT = 700, FLOOR = 2764;
   const SET = [
-    { k: 'Monitoring/Listening', t: 'Tops on their subs', d: 'Ear height, for a desk or a listening session.', u: [{ s: -560, top: 1193 }, { s: 560, top: 1193 }] },
-    { k: 'Intimate party', t: 'Tops on poles', d: 'Above the crowd, for bars and house parties.', u: [{ s: -600, top: 0, pole: 1 }, { s: 600, top: 0, pole: 1 }] },
-    { k: 'Compact club', t: 'Subs coupled, tops on tripods', d: 'The most bass, for a full dance floor.', u: [{ s: -250.5, ts: -1150, top: -330, tri: 1, tilt: 6 }, { s: 250.5, ts: 1150, top: -330, tri: 1, tilt: 6 }] }
+    { k: 'Monitoring/Listening', t: 'Tops on their subs', d: 'Efficient drivers at ear level, 96 dB sensitivity, NCORE® Class D amplifier.', u: [{ s: -560, top: 1193 }, { s: 560, top: 1193 }] },
+    { k: 'Intimate party', t: 'Tops on poles', d: 'Compact and fun, set up in minutes.', u: [{ s: -600, top: 0, pole: 1 }, { s: 600, top: 0, pole: 1 }] },
+    { k: 'Compact club', t: 'Subs coupled, tops on tripods', d: 'Coupled subs for the most bass and rumble.', u: [{ s: -250.5, ts: -1150, top: -330, tri: 1, tilt: 6 }, { s: 250.5, ts: 1150, top: -330, tri: 1, tilt: 6 }] }
   ];
   const el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
   // Tops pitched down toward the floor (Alex 14 Dec: "they only tilt 10 deg towards the floor").
@@ -49,7 +49,7 @@
   const IMG = {"0": ["listen", 758, 838, 883, 739], "1": ["party", 754, 490, 886, 1093], "2": ["club", 479, 239, 1413, 1414]};
   function picture(S) {
     const [n, x, y, w, h] = IMG[SET.indexOf(S)];
-    return { items: [[0, 0, el('image', { href: '/notes/setup-' + n + '\.webp?v=5', x, y, width: w, height: h })]], bb: [x, y, x + w, y + h] };
+    return { items: [[0, 0, el('image', { href: '/notes/setup-' + n + '\.webp?v=7', x, y, width: w, height: h })]], bb: [x, y, x + w, y + h] };
   }
   const P = SET.map(picture);
   // static pictures (DERU rooms section: one drawing per room card, Alex 14 Dec)

@@ -1,25 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 260" width="340" height="260" fill="none" stroke-linejoin="round" stroke-linecap="round">
-<g stroke="#1e1d1b" stroke-width="2">
-<path d="M70 30 L70 230"/>
-<path d="M70 30 Q60 30 60 40 L60 220 Q60 230 70 230"/>
-<path d="M70 40 L150 98 L150 162 L70 220"/>
-<path d="M150 98 L150 162"/>
-<path d="M150 104 L208 104 L208 156 L150 156"/>
-<path d="M208 92 L262 92 L262 168 L208 168 Z"/>
-<path d="M150 118 L122 100 M150 142 L122 160"/>
-<path d="M122 100 Q112 130 122 160"/>
-<path d="M88 52 L150 98 M88 208 L150 162" stroke-width="1"/>
+<g stroke="#1e1d1b">
+<path d="M64 26 L74 26 L74 42 L64 42 Z  M64 234 L74 234 L74 218 L64 218 Z" stroke-width="2"/>
+<path d="M74 40 Q64 46 78 52  M74 220 Q64 214 78 208" stroke-width="1.6"/>
+<path d="M78 52 L122 104  M78 208 L122 156" stroke-width="2"/>
+<path d="M124 104 L128 96 L132 102 L136 94 L140 100 L144 92  M124 156 L128 164 L132 158 L136 166 L140 160 L144 168" stroke-width="1"/>
+<path d="M74 28 L96 28 L150 62  M74 232 L96 232 L150 198" stroke-width="2"/>
+<path d="M100 36 L140 64  M100 224 L140 196" stroke-width="1"/>
+<path d="M150 62 L158 62 L158 112 L150 112 Z  M150 198 L158 198 L158 148 L150 148 Z" stroke-width="2"/>
+<path d="M158 70 L184 70 L184 112 L158 112  M158 190 L184 190 L184 148 L158 148" stroke-width="2"/>
+<path d="M184 66 L192 66 L192 112 L184 112  M184 194 L192 194 L192 148 L184 148" stroke-width="2"/>
+<path d="M122 104 L150 112  M122 156 L150 148" stroke-width="1.2"/>
+<path d="M150 121 L196 121  M150 139 L196 139" stroke-width="1.6"/>
+<path d="M150 121 Q128 119 110 106  M150 139 Q128 141 110 154" stroke-width="2"/>
+<path d="M196 100 L240 100 Q254 100 254 114 L254 130  M196 160 L240 160 Q254 160 254 146 L254 130" stroke-width="2"/>
+<path d="M196 100 L196 121  M196 160 L196 139" stroke-width="2"/>
+<path d="M204 108 Q214 100 224 108" stroke-width="1"/>
+<path d="M166 190 v10 M176 190 v10 M163 200 h6 M173 200 h6" stroke-width="1.6"/>
 </g>
 <g stroke="#1e1d1b" stroke-width="1" stroke-dasharray="3 4" opacity=".5"><path d="M30 130 H300"/></g>
-<circle cx="150" cy="130" r="4" fill="#9a4a1f" stroke="none"/>
+<circle cx="122" cy="130" r="4" fill="#9a4a1f" stroke="none"/>
 <g stroke="#9a4a1f" stroke-width="1.6">
 <path d="M42 130 H14"/><path d="M14 130 l7 -5 M14 130 l7 5"/>
 <path d="M44 92 L18 74"/><path d="M18 74 l8.5 .5 M18 74 l3.5 7.8"/>
 <path d="M44 168 L18 186"/><path d="M18 186 l8.5 -.5 M18 186 l3.5 -7.8"/>
-<path d="M150 130 L44 92 M150 130 L42 130 M150 130 L44 168" stroke-dasharray="2 5" stroke-width="1.2"/>
+<path d="M122 130 L44 92 M122 130 L42 130 M122 130 L44 168" stroke-dasharray="2 5" stroke-width="1.2"/>
 </g>
 <g font-family="IBM Plex Mono,ui-monospace,monospace" font-size="12" fill="#4a4740">
 <text x="214" y="196">horn + driver</text><text x="214" y="211">highs</text>
-<text x="96" y="248">10 inch cone · lows</text>
+<text x="96" y="254">10 inch cone · lows</text>
 <text x="214" y="72" fill="#9a4a1f">one point</text>
-</g><path d="M153 127 L210 76" stroke="#9a4a1f" stroke-width="1"/></svg>
+</g><path d="M125 127 L210 76" stroke="#9a4a1f" stroke-width="1"/><path d="M224 184 L232 162" stroke="#4a4740" stroke-width="1"/></svg>
