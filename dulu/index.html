@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script type="importmap">{"imports":{"three":"/vendor/three/three.module.min.js","three/addons/":"/vendor/three/addons/"}}</script>
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DULU · Free vinyl and valve warmth plugin for DJs · MAHA Soundsystems</title>
@@ -57,7 +57,7 @@ nav .links a:hover,nav .links a[aria-current]{opacity:1;text-decoration:underlin
 .ring{stroke-opacity:.95;animation:none}
 @keyframes ring{50%{stroke-opacity:.35}}
 .heat,.spill{transition:opacity .8s}
-#lead{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#lead{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}#u3d{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;opacity:0;transition:opacity .5s}.s3d #u3d{opacity:1}.s3d #unit{visibility:hidden}#lead .r3d{fill:none;stroke:#ff8a10;stroke-width:1.3;stroke-dasharray:none;opacity:1;animation:f3d .5s .75s both}#lead .d3d{fill:#09090a;fill-opacity:.62;stroke:none;stroke-dasharray:none;opacity:1;animation:f3d .5s .3s both}@keyframes f3d{from{opacity:0}}@media(prefers-reduced-motion:reduce){#u3d{transition:none}}
 #lead path{fill:none;stroke:var(--birch);stroke-width:1.2;opacity:.75;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .6s .85s}
 #lead circle{fill:var(--led);opacity:0;transition:opacity .3s 1.2s}
 #lead.on path{stroke-dashoffset:0}
@@ -677,6 +677,7 @@ html body .card.strip .scrollhint{display:none}
 <section class="tour" id="tour" aria-label="DULU, section by section">
  <div class="stage" id="stage">
 <div class="tchap" role="navigation" aria-label="Jump to"><button type="button" class="tcb" aria-expanded="false" aria-label="Jump to a part of the page"><i></i><i></i><i></i></button><div class="tcl"><a href="#tour">Tour</a><a href="#hear">Listen</a><a href="#specs">Specs</a><a href="#plugin">VST plugin</a></div></div>
+  <canvas id="u3d" aria-hidden="true"></canvas>
   <div class="ubox" id="ubox"><svg id="unit" role="img" aria-label="DULU standing upright: a lamp for each deck at the far end, then the name, WARMTH, DYNAMICS for decks 2 and 1, CARTRIDGE and the two DECK buttons at the DJ's end"></svg></div>
   <svg id="lead" aria-hidden="true"><path pathLength="1" d=""/><circle r="4"/></svg>
   <div id="tags" aria-hidden="true"></div>
@@ -855,7 +856,7 @@ html body .card.strip .scrollhint{display:none}
 <text x="45.5" y="76.4" font-family="Michroma,sans-serif" font-size="2.5" letter-spacing=".2" fill="#e8e2d8">DECK 2 OUT</text>
 <text x="45.5" y="79.3" font-family="Michroma,sans-serif" font-size="1.9" letter-spacing=".15" fill="#8d877d">TO MIXER</text>
 <path d="M0 89.2h40M0 88.4v1.6M40 88.4v1.6" stroke="#6c6a66" stroke-width=".22" fill="none"/><text x="20" y="88.4" text-anchor="middle" font-family="Michroma,sans-serif" font-size="1.9" letter-spacing=".15" fill="#8d877d">40 mm</text>
-</svg><figcaption>The far end, from behind. To scale.</figcaption></figure><div class="spt"><p class="kick">SPECS</p><h2><img class="slogo" src="../dulu-word.png" alt="DULU" width="1200" height="1042"></h2><p class="lede">The box, from build spec 0.3.24. Physical prototype by mid 2027.</p><dl class="sp7"><div><dt>Decks</dt><dd>Two, in one box</dd></div><div><dt>Audio</dt><dd>Fully analogue</dd></div><div><dt>Valve</dt><dd>One 12AU7 per deck, inside</dd></div><div><dt>Needle</dt><dd>Four eras, plus WORN</dd></div><div><dt>Loudness</dt><dd>Locked: same level, DECK on or off</dd></div><div><dt>Power off</dt><dd>The music keeps playing</dd></div><div><dt>Size</dt><dd>425 mm, the length of a CDJ</dd></div></dl><details class="spf"><summary>Full build spec</summary><div class="specg"><div><p class="grp">In use</p><dl><div class="r"><dt>Decks</dt><dd>Two. Per deck: DECK, DYNAMICS, HEAVIER, SNAPPIER. Shared: ERA, WORN, WARMTH, HOTTER.</dd></div><div class="r"><dt>Signal path</dt><dd>Fully analogue audio. A processor reads the controls, sets the gain cells and drives the lamps.</dd></div><div class="r"><dt>Fits</dt><dd>Beside the mixer. 425 mm, as long as the body of a CDJ</dd></div><div class="r"><dt>Level lock</dt><dd>Always on. Loudness within 0.05 LU of the dry deck at every setting tried</dd></div><div class="r"><dt>Bypass</dt><dd>Relay hard bypass, RCA in to RCA out: DECK dark, power off, warm-up, faulty valve.</dd></div><div class="r"><dt>Limiter</dt><dd>Output peak limiter.</dd></div></dl></div><div><p class="grp">Sound</p><dl><div class="r"><dt>Cartridge</dt><dd>ERA 00s, 90s, 80s, 70s, plus WORN</dd></div><div class="r"><dt>Dynamics</dt><dd>PEAK LIFT 0 to +4.5 dB, HEAVIER, SNAPPIER</dd></div><div class="r"><dt>Warmth</dt><dd>One 12AU7 per deck. Blend 0 to 500 %, HOTTER</dd></div></dl></div><div><p class="grp">Connections</p><dl><div class="r"><dt>Inputs</dt><dd>2 × stereo RCA, line level (CDJ full scale 2 V RMS).</dd></div><div class="r"><dt>Outputs</dt><dd>2 × stereo RCA, line level, to the mixer's line inputs.</dd></div><div class="r"><dt>IN LEVEL</dt><dd>Rear switch: 0, +3, +6, +9, +12 dB</dd></div><div class="r"><dt>USB-C</dt><dd>Firmware updates only</dd></div></dl></div><div><p class="grp">Body</p><dl><div class="r"><dt>Size</dt><dd>425 × 40 × 87.5 mm</dd></div><div class="r"><dt>Build</dt><dd>Folded 2 mm aluminium, matt black, no vents</dd></div><div class="r"><dt>Valves</dt><dd>Two 12AU7, inside the body, beside the lamps</dd></div><div class="r"><dt>Lights</dt><dd>One lamp per deck, 69 lights each; DECK and button lights</dd></div></dl></div><div><p class="grp">Power</p><dl><div class="r"><dt>Supply</dt><dd>24 V DC, 2 A, locking plug</dd></div><div class="r"><dt>Draw</dt><dd>About 14 W before the lamps (estimate)</dd></div><div class="r"><dt>Comes with</dt><dd>Adapter, two 0.5 m RCA pairs, quick card</dd></div></dl></div></div><p class="fine">Figures are from the circuit model and may change on the bench.</p></details></div></div></section>
+</svg><figcaption>The far end, from behind. To scale.</figcaption></figure><div class="spt"><p class="kick">SPECS</p><h2><img class="slogo" src="../dulu-word.png" alt="DULU" width="1200" height="1042"></h2><p class="lede">The box, from build spec 0.3.25. Physical prototype by mid 2027.</p><dl class="sp7"><div><dt>Decks</dt><dd>Two, in one box</dd></div><div><dt>Audio</dt><dd>Fully analogue</dd></div><div><dt>Valve</dt><dd>One 12AU7 per deck, inside</dd></div><div><dt>Needle</dt><dd>Four eras, plus WORN</dd></div><div><dt>Loudness</dt><dd>Locked: same level, DECK on or off</dd></div><div><dt>Power off</dt><dd>The music keeps playing</dd></div><div><dt>Size</dt><dd>425 mm, the length of a CDJ</dd></div></dl><details class="spf"><summary>Full build spec</summary><div class="specg"><div><p class="grp">In use</p><dl><div class="r"><dt>Decks</dt><dd>Two. Per deck: DECK, DYNAMICS, HEAVIER, SNAPPIER. Shared: ERA, WORN, WARMTH, HOTTER.</dd></div><div class="r"><dt>Signal path</dt><dd>Fully analogue audio. A processor reads the controls, sets the gain cells and drives the lamps.</dd></div><div class="r"><dt>Fits</dt><dd>Beside the mixer. 425 mm, as long as the body of a CDJ</dd></div><div class="r"><dt>Level lock</dt><dd>Always on. Loudness within 0.05 LU of the dry deck at every setting tried</dd></div><div class="r"><dt>Bypass</dt><dd>Relay hard bypass, RCA in to RCA out: DECK dark, power off, warm-up, faulty valve.</dd></div><div class="r"><dt>Limiter</dt><dd>Output peak limiter.</dd></div></dl></div><div><p class="grp">Sound</p><dl><div class="r"><dt>Cartridge</dt><dd>ERA 00s, 90s, 80s, 70s, plus WORN</dd></div><div class="r"><dt>Dynamics</dt><dd>PEAK LIFT 0 to +4.5 dB, HEAVIER, SNAPPIER</dd></div><div class="r"><dt>Warmth</dt><dd>One 12AU7 per deck. Blend 0 to 500 %, HOTTER</dd></div></dl></div><div><p class="grp">Connections</p><dl><div class="r"><dt>Inputs</dt><dd>2 × stereo RCA, line level (CDJ full scale 2 V RMS).</dd></div><div class="r"><dt>Outputs</dt><dd>2 × stereo RCA, line level, to the mixer's line inputs.</dd></div><div class="r"><dt>IN LEVEL</dt><dd>Rear switch: 0, +3, +6, +9, +12 dB</dd></div><div class="r"><dt>USB-C</dt><dd>Firmware updates only</dd></div></dl></div><div><p class="grp">Body</p><dl><div class="r"><dt>Size</dt><dd>425 × 40 × 87.5 mm</dd></div><div class="r"><dt>Build</dt><dd>Folded 2 mm aluminium, matt black, no vents</dd></div><div class="r"><dt>Valves</dt><dd>Two 12AU7, inside the body, beside the lamps</dd></div><div class="r"><dt>Lights</dt><dd>One lamp per deck, 69 lights each; DECK and button lights</dd></div></dl></div><div><p class="grp">Power</p><dl><div class="r"><dt>Supply</dt><dd>24 V DC, 2 A, locking plug</dd></div><div class="r"><dt>Draw</dt><dd>About 14 W before the lamps (estimate)</dd></div><div class="r"><dt>Comes with</dt><dd>Adapter, two 0.5 m RCA pairs, quick card</dd></div></dl></div></div><p class="fine">Figures are from the circuit model and may change on the bench.</p></details></div></div></section>
 
 <section class="band gut" id="plugin" aria-label="VST plugin and standalone app first" style="border-top:1px solid var(--line)">
  <div class="plug">
@@ -943,7 +944,7 @@ drawSyms();
 {const sw=document.getElementById('cSw'),dots=[...document.querySelectorAll('#cDots i')];
 if(sw)sw.addEventListener('scroll',()=>{const cs=[...sw.children];let k=0,best=1e9;cs.forEach((c,j)=>{const d=Math.abs(c.getBoundingClientRect().left-sw.getBoundingClientRect().left);if(d<best){best=d;k=j;}});dots.forEach((d,j)=>d.classList.toggle('on',j===k));},{passive:true});}
 </script>
-<script src="../signup.js?v=8"></script><script src="../ig.js?v=2"></script><script src="../lamp.js?v=6"></script><script src="../unit.js?v=10"></script>
+<script src="../signup.js?v=8"></script><script src="../ig.js?v=2"></script><script src="../lamp.js?v=7"></script><script src="../unit.js?v=10"></script>
 <script src="../booths.js"></script>
 <script src="listen.js?v=20"></script><script src="hlamp.js?v=7"></script><script>/* step 06: every state of the lamp (Alex 15 Dec), same law as the box (/lamp.js) */
 (function(){var g=document.getElementById('lgrid'),L=window.DULU_LAMP;if(!g||!L)return;
@@ -1030,7 +1031,9 @@ function layout() {
   if (sc) { lpE.style.zoom = ''; if (desk && lpE.parentNode === slot.parentNode) { const ex = sc.offsetHeight - (vh - top - 84); if (ex > 0) lpE.style.zoom = Math.max(.55, (lpE.offsetHeight - ex) / lpE.offsetHeight).toFixed(3); } }
   zoom(); place(true);
 }
-const toScreen = (x, y) => [L.ux + (L.ox || 0) + (x - VIEW[0]) * L.k * L.Z, L.top + L.oy + (y - VIEW[1]) * L.k * L.Z];
+const toScreen2 = (x, y) => [L.ux + (L.ox || 0) + (x - VIEW[0]) * L.k * L.Z, L.top + L.oy + (y - VIEW[1]) * L.k * L.Z];
+let B3 = null;  // the live 3D box (dulu/3d), once loaded
+const toScreen = (x, y) => B3 ? B3.project(x, y) : toScreen2(x, y);
 // zoom: the whole unit on the first and last step, close on the section in between
 const PADT = -1.5, PADB = 8;  // window margin round each section, in strip units (title kept clear)
 function zoom() {
@@ -1047,6 +1050,7 @@ function zoom() {
     L.oy = Math.min(0, Math.max(L.vh - (L.desk ? 76 : 10) - L.top - L.uh * L.Z, oy)); L.ox = 0;
   }
   ubox.style.transform = `translate(${L.ox || 0}px, ${L.oy}px) scale(${L.Z})`;
+  sync3d();
   tagEls.forEach(e => { const y = toScreen(0, STEPS[e.dataset.i].tag[1])[1]; e.style.top = (y - 7) + 'px'; });
 }
 
@@ -1080,7 +1084,8 @@ function drawRows(s, c, y) {
   if (!L.desk || !s.band) return false;
   // the window round the section, its title included
   const [x0, y0] = toScreen(-3, s.band[0] - PADT), [x1, y1] = toScreen(43, s.band[1] + PADB), vw = L.vw, vh = L.vh;
-  const R = `M${x0} ${y0}H${x1}V${y1}H${x0}Z`;
+  const C4 = [[-3, s.band[0] - PADT], [43, s.band[0] - PADT], [43, s.band[1] + PADB], [-3, s.band[1] + PADB]].map(([x, y]) => toScreen(x, y));
+  const R = B3 ? `M${C4.map(q => q.map(v => v.toFixed(1)).join(' ')).join('L')}Z` : `M${x0} ${y0}H${x1}V${y1}H${x0}Z`;
   if (WMODE === 'a') winG.innerHTML = `<path class="dim" fill-rule="evenodd" d="M0 0H${vw}V${vh}H0Z ${R}"/><path class="fr" d="${R}"/>`;
   else if (WMODE === 'b') winG.innerHTML = `<path class="fr" d="${R}"/>` + [[x0, y0, 1, 1], [x1, y0, -1, 1], [x0, y1, 1, -1], [x1, y1, -1, -1]].map(([x, yy, a, b]) => `<path class="cn" d="M${x + 16 * a} ${yy}H${x}V${yy + 16 * b}"/>`).join('');
   else if (WMODE === 'c') { winG.innerHTML = `<path class="dim" fill-rule="evenodd" d="M0 0H${vw}V${vh}H0Z ${R}"/><path class="fr" d="${R}"/><rect class="tb" x="${x0}" y="${y0 - 22}" width="${x1 - x0}" height="22"/><text class="tt" x="${x0 + 10}" y="${y0 - 7}">${(s.tag || [''])[0]}</text>`; }
@@ -1092,6 +1097,32 @@ function drawRows(s, c, y) {
       if (mr) { const rs = mr * L.k * L.Z, dx = kx - tx, dy = sy - ty, d = Math.hypot(dx, dy) || 1; tx += dx / d * rs; ty += dy / d * rs; }  /* knobs: dot on the ring (Alex 10 Dec) */ html += `<path d="M${sx} ${sy}H${kx}L${tx} ${ty}"/><circle cx="${tx}" cy="${ty}" r="3.2"/>`; });
   });
   rowG.innerHTML = html; return !!any;
+}
+// THE 3D BOX (Alex 15 Dec: "live 3D box, camera moves"). The camera frames each step exactly where the drawing was framed
+// (same section, same place on screen, so the cards and lines keep their places), then tilts towards the step's controls.
+const K3 = [.068, 1, .084];  // the drawing's own angle: a little of the right side and the DJ's end
+const TILT = [K3, [.18, 1, .55], [-.22, 1, .42], [.26, 1, .42], [.2, 1, .55], [.14, 1, .62], [.1, 1, .38], K3];
+let g3 = null, moved3 = false;
+function view3() {
+  const s = STEPS[active] || {}, zm = s.band ? (s.band[0] - PADT + s.band[1] + PADB) / 2 : 212.5, xm = 20;
+  const [sx, sy] = toScreen2(xm, zm); let d = TILT[Math.max(0, active)] || K3;
+  if (!L.desk) d = [d[0] * .5, 1, d[2] * .5];
+  return {t: [xm, 0, zm], d, px: L.k * L.Z, sx, sy};
+}
+function sync3d() {
+  if (!B3 || !L.vw) return;
+  B3.setView(view3(), moved3 && !reduce ? 900 : 0); moved3 = true;
+  draw3d();
+}
+function draw3d() {
+  if (!B3) return;
+  if (!g3) { g3 = document.createElementNS('http://www.w3.org/2000/svg', 'g'); lead.prepend(g3); }
+  const s = STEPS[active] || {}; let h = '';
+  // phones: dim the box outside the step's section, as the drawing did
+  if (!L.desk && s.band) { const q = (a, b) => { const c = [[-1, a], [41, a], [41, b], [-1, b]].map(([x, y]) => toScreen(x, y)); return `M${c.map(p => p.map(v => v.toFixed(1)).join(' ')).join('L')}Z`; };
+    h += `<path class="d3d" d="${q(-3, s.band[0])} ${q(s.band[1], 428)}"/>`; }
+  (s.rings || []).forEach(([x, y, r]) => { let d = ''; for (let i = 0; i <= 48; i++) { const a = i / 48 * Math.PI * 2, [px, py] = toScreen(x + r * Math.cos(a), y + r * Math.sin(a)); d += (i ? 'L' : 'M') + px.toFixed(1) + ' ' + py.toFixed(1); } h += `<path class="r3d" d="${d}Z"/>`; });
+  g3.innerHTML = h;
 }
 let active = -1, timers = []; tourActive = () => active;
 function place(now) {
@@ -1155,13 +1186,17 @@ function go(i) {
   rUp.disabled = i === 0;
   tagEls.forEach(e => e.classList.toggle('on', +e.dataset.i < i || i === N - 1));
   lead.classList.remove('on');
-  U.spot(s.band || null); U.rings(s.rings);
+  U.spot(B3 ? null : (s.band || null)); U.rings(B3 ? [] : s.rings);
   stage.classList.toggle('play', !!s.play);
   if (s.scrub) { eraLine(U.apply(s.t[0][1])); sub = -1; }
   else for (const [ms, st] of s.t) timers.push(setTimeout(() => { const c = U.apply(st); eraLine(c); }, reduce ? 0 : ms));
   if (s.play) timers.push(setTimeout(() => { if (window.duluState) U.apply(window.duluState); }, 20));
   if (L.desk) { zoom(); requestAnimationFrame(() => place()); } else { L.mz = null; requestAnimationFrame(() => { place(); if (!(STEPS[active] || {}).band) zoom(); }); }
 }
+{ const a0 = U.apply; U.apply = st => { const c = a0(st); if (B3) B3.setState(c); return c; }; }
+if (window.WebGLRenderingContext && !new URLSearchParams(location.search).has('flat')) import('./3d/box3d.js?v=2').then(m => m.makeBox($('u3d'), {phone: !L.desk})).then(b => {
+  b.setState(U.state); B3 = b; U.spot(null); U.rings([]); sync3d(); requestAnimationFrame(() => { stage.classList.add('s3d'); place(); draw3d(); tagEls.forEach(e => { const y = toScreen(0, STEPS[e.dataset.i].tag[1])[1]; e.style.top = (y - 7) + 'px'; }); });
+}).catch(e => console.log('3D box off:', e && e.message));
 const ERA_TXT = [['Cartridge model bypassed.', 'Hear what each needle adds.'], ['A touch of record. Still bright.', 'Any set. The lightest step.'], ['Clearly vinyl. Softer top.', 'Music that should sound pressed.'], ['An old record. Dirty on the hats.', 'Edits, funk, dug-out finds.']];
 const eraNow = $('eraNow'), cmp = $('cmp');
 cmp.querySelectorAll('.sym').forEach(el => el.innerHTML = SYM(el.dataset.k, +el.dataset.e));

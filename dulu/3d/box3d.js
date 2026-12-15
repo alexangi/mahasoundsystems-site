@@ -17,9 +17,9 @@ const rad = d => d * Math.PI / 180;
 export async function makeBox(canvas, { phone = false, onReady } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio, phone ? 2 : 2));
-  renderer.toneMapping = THREE.AgXToneMapping; renderer.toneMappingExposure = 1.0;
+  renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.0;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  let view = null, dirty = true, w = 0, h = 0;
+  let dirty = true;
   const scene = new THREE.Scene();
   const pm = new THREE.PMREMGenerator(renderer);
   scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.12;
@@ -51,19 +51,19 @@ export async function makeBox(canvas, { phone = false, onReady } = {}) {
   }
   const mats = {}; root.traverse(o => { if (o.isMesh) { const n = o.material.name; mats[n] = o.material; } });
   const fix = (m, f) => { if (m) Object.assign(m, f); };
-  fix(mats.skirt, { color: new THREE.Color(0x070708), roughness: .45, metalness: 0 });
+  fix(mats.skirt, { color: new THREE.Color(0x111113), roughness: .42, metalness: 0, envMapIntensity: 3.5 });
   fix(mats.groove, { color: new THREE.Color(0x020202), roughness: .7 });
   fix(mats.paint, { color: new THREE.Color(0xe8e4da), roughness: .55, metalness: 0 });
   fix(mats.bezel, { color: new THREE.Color(0x9a9a9e), roughness: .28, metalness: 1 });
   fix(mats.deckdot, { color: new THREE.Color(0xc9ccd2), roughness: .4 });
-  const coat = m => { const p = new THREE.MeshPhysicalMaterial({ color: 0x0a0a0b, roughness: .42, metalness: 0, clearcoat: .18, clearcoatRoughness: .4 }); p.name = m.name; return p; };
+  const coat = m => { const p = new THREE.MeshPhysicalMaterial({ color: 0x141416, roughness: .4, metalness: 0, clearcoat: .2, clearcoatRoughness: .35, envMapIntensity: 3.5 }); p.name = m.name; return p; };
   const swap = (o, n, mk) => o.traverse(m => { if (m.isMesh && m.material.name.startsWith(n)) m.material = mk(m.material); });
   const parts = {};
   const place = (o, x, z) => { o.position.set(x, 0, z); o.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); box.add(o); return o; };
   for (const [n, [x, z, p]] of Object.entries(KN)) { const o = proto[p].clone(true); swap(o, 'cap', coat); parts[n] = place(o, x, z); }
   for (const [n, [x, z]] of Object.entries(BT)) { const o = proto.btn.clone(true); swap(o, 'btncap', coat);
     let led; swap(o, 'led', m => (led = new THREE.MeshPhysicalMaterial({ color: 0x2a1a0c, roughness: .2, clearcoat: 1, emissive: 0xff8a10, emissiveIntensity: 0 })));
-    parts[n] = place(o, x, z); parts[n].led = led; }
+    parts[n] = place(o, x, z); parts[n].led = led; o.traverse(m => { if (m.isMesh && m.material === led) parts[n].ledMesh = m; }); }
   for (const [n, [x, z]] of Object.entries(DK)) { const o = proto.deck.clone(true);
     let c; swap(o, 'deckcap', m => (c = new THREE.MeshPhysicalMaterial({ color: 0x0b0b0c, roughness: .3, clearcoat: .35, emissive: 0xf3f1ea, emissiveIntensity: 0 })));
     parts[n] = place(o, x, z); parts[n].led = c; }
@@ -71,8 +71,8 @@ export async function makeBox(canvas, { phone = false, onReady } = {}) {
   const lamps = [];
   for (const [n, [x, z, d]] of Object.entries(LP)) {
     const o = proto.lamp.clone(true); place(o, x, z);
-    const cv = document.createElement('canvas'); cv.width = cv.height = 512; const cx = cv.getContext('2d'), ct = new THREE.CanvasTexture(cv); ct.colorSpace = THREE.SRGBColorSpace; ct.anisotropy = 8;
-    o.traverse(m => { if (!m.isMesh) return; m.castShadow = false;
+    const cv = document.createElement('canvas'); cv.width = cv.height = 512; const cx = cv.getContext('2d'), ct = new THREE.CanvasTexture(cv); ct.flipY = false; ct.colorSpace = THREE.SRGBColorSpace; ct.anisotropy = 8;
+    o.traverse(m => { if (!m.isMesh) return; m.castShadow = false; if (m.material.name === 'glass' || m.material.name === 'lamp') m.receiveShadow = false;
       if (m.material.name === 'glass') { m.material = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .05, metalness: 0, transparent: true, opacity: .16, envMapIntensity: 2.2, depthWrite: false }); m.renderOrder = 2; }
       if (m.material.name === 'lamp') { m.material = new THREE.MeshBasicMaterial({ map: ct, toneMapped: false, transparent: true }); m.renderOrder = 1; } });
     const R = 11.4, p = 2 * R * .86 / 9, k = 512 / 22.8;
@@ -99,24 +99,35 @@ export async function makeBox(canvas, { phone = false, onReady } = {}) {
     for (const lp of lamps) { const gEl = document.createElementNS('http://www.w3.org/2000/svg', 'g'); hs.appendChild(gEl); gEl.__px = lp.paint; window.DULU_LAMP.add(canvas, gEl, lp.x, lp.z, () => window.DULU_LAMP.fromBox(cur, lp.deck), lp.deck); }
   }
 
-  // camera: a view is {t:[x,y,z] mm, d:[dx,dy,dz] direction from the target to the eye, h: mm of box that fills the frame height}
+  // camera. A view is {t: [x,y,z] mm, d: [dx,dy,dz] from the target towards the eye, and either h: mm of box filling the frame height,
+  // or px: screen pixels per mm at the target with sx, sy: where the target sits on screen (the tour's 2D framing, so its lines still land)
+  let w = 0, h = 0, from = null, to = null, t0 = 0, dur = 0, onCam = null;
   const v3 = a => new THREE.Vector3(...a);
-  const setView = v => { view = v; dirty = true; };
-  const resize = () => { const r = canvas.getBoundingClientRect(); if (r.width === w && r.height === h) return; w = r.width; h = r.height; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); dirty = true; };
-  const ease = (a, b, k) => a + (b - a) * k;
+  const norm = v => { if (v.px) return v; const px = h / v.h; return { ...v, px, sx: w / 2 + (v.shift ? v.shift[0] * w : 0), sy: h / 2 + (v.shift ? v.shift[1] * h : 0) }; };
+  const lerp = (a, b, k) => a.map((x, i) => x + (b[i] - x) * k);
+  function cur3() { if (!to) return null; if (!dur) return to; const k0 = Math.min(1, (performance.now() - t0) / dur), k = k0 < .5 ? 4 * k0 ** 3 : 1 - (-2 * k0 + 2) ** 3 / 2;
+    return { t: lerp(from.t, to.t, k), d: lerp(from.d, to.d, k), px: Math.exp(Math.log(from.px) + (Math.log(to.px) - Math.log(from.px)) * k), sx: from.sx + (to.sx - from.sx) * k, sy: from.sy + (to.sy - from.sy) * k, done: k0 >= 1 }; }
+  const setView = (v, ms) => { resize(); const nv = norm(v); if (!to || !ms) { from = to = nv; dur = 0; } else { from = cur3(); to = nv; t0 = performance.now(); dur = ms; } dirty = true; };
+  function aim(v) { const T = v3(v.t), D = v3(v.d).normalize(), dist = h / (2 * Math.tan(rad(cam.fov / 2)) * v.px);
+    cam.position.copy(T).addScaledVector(D, dist); cam.lookAt(T); cam.setViewOffset(w, h, w / 2 - v.sx, h / 2 - v.sy, w, h); cam.updateMatrixWorld(); }
+  const P = new THREE.Vector3(), camTo = cam.clone();
+  // where a point of the box lands once the camera has arrived (the page places its lines and rings there)
+  const project = (x, z, y = 0) => { if (!to) return [0, 0]; camTo.copy(cam); const T = v3(to.t), D = v3(to.d).normalize(), dist = h / (2 * Math.tan(rad(cam.fov / 2)) * to.px);
+    camTo.position.copy(T).addScaledVector(D, dist); camTo.lookAt(T); camTo.setViewOffset(w, h, w / 2 - to.sx, h / 2 - to.sy, w, h); camTo.updateMatrixWorld(); P.set(x, y, z).project(camTo); return [(P.x + 1) / 2 * w, (1 - P.y) / 2 * h]; };
+  function resize() { const r = canvas.getBoundingClientRect(); if (!r.width || (r.width === w && r.height === h)) return false; w = r.width; h = r.height; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); dirty = true; return true; }
   let last = performance.now();
   function frame(t) {
     requestAnimationFrame(frame); resize();
-    const dt = Math.min(.05, (t - last) / 1000); last = t; const k = 1 - Math.exp(-dt / .12);
+    const dt = Math.min(.05, (t - last) / 1000); last = t;
     for (const n in want) { const d = want[n] - now[n]; if (Math.abs(d) > 1e-3) { now[n] += d * (n[0] === 'L' ? 1 - Math.exp(-dt / .09) : 1 - Math.exp(-dt / .18)); dirty = true; } }
     for (const n of Object.keys(KN)) parts[n].rotation.y = -rad(now[n]);
-    for (const n of Object.keys(BT)) parts[n].led.emissiveIntensity = 2.2 * now['L' + n];
-    for (const n of Object.keys(DK)) parts[n].led.emissiveIntensity = .9 * now['L' + n];
-    if (view) { const T = v3(view.t), D = v3(view.d).normalize(), dist = (view.h / 2) / Math.tan(rad(cam.fov / 2));
-      cam.position.copy(T).addScaledVector(D, dist); cam.lookAt(T); if (view.shift) cam.setViewOffset(w, h, -view.shift[0] * w, -view.shift[1] * h, w, h); else cam.clearViewOffset(); }
-    if (dirty) { renderer.render(scene, cam); dirty = false; }
+    for (const n of Object.keys(BT)) { const v = now['L' + n]; parts[n].led.emissiveIntensity = 2.4 * v; if (parts[n].ledMesh) parts[n].ledMesh.scale.setScalar(1 + .9 * v); }
+    for (const n of Object.keys(DK)) parts[n].led.emissiveIntensity = 1.25 * now['L' + n];
+    const v = cur3(), moving = !!(v && dur && !v.done);
+    if (v) aim(v); if (v && dur && v.done) dur = 0;
+    if (dirty || moving) { renderer.render(scene, cam); dirty = false; if (onCam && (moving || v && v.done)) onCam(!moving); }
   }
   requestAnimationFrame(frame);
   if (onReady) onReady();
-  return { setState, setView, get state() { return cur; }, renderer, scene, box };
+  return { setState, setView, project, onCamera(f) { onCam = f; }, get moving() { return !!dur; }, resize, get state() { return cur; }, renderer, scene, box };
 }
