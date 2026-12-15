@@ -422,7 +422,7 @@ const save = navigator.connection && navigator.connection.saveData;
 if (d3 && gl && !save) {
   const io = new IntersectionObserver(async es => { if (!es.some(e => e.isIntersecting)) return; io.disconnect();
     try {
-      const { mount } = await import('/deru/3d/deru3d.js?v=8');
+      const { mount } = await import('/deru/3d/deru3d.js?v=9');
       d3.hidden = false; document.body.classList.add('has3d');
       const D = await mount(host);
       const pick = a => { arts.forEach(x => { x.classList.toggle('on', x === a); x.setAttribute('aria-pressed', x === a); }); D.show(a.dataset.k); };

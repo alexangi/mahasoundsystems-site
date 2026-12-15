@@ -31,7 +31,7 @@ export async function mount(host, opts = {}) {
   renderer.setPixelRatio(Math.min(2, Math.max(1.5, devicePixelRatio || 1)));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   // same look as the stills: Blender renders with AgX at +1.6 stops (Alex 15 Dec "fix rendering")
-  renderer.toneMapping = { agx: THREE.AgXToneMapping, aces: THREE.ACESFilmicToneMapping, neutral: THREE.NeutralToneMapping }[Q.get('tm') || 'neutral']; renderer.toneMappingExposure = EXPO;
+  renderer.toneMapping = THREE.NeutralToneMapping;   // only the poles and tripods; the boxes carry their own light renderer.toneMappingExposure = EXPO;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.VSMShadowMap;
   host.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
