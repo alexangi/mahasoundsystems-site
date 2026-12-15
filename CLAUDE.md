@@ -16,6 +16,7 @@ Static site, GitHub Pages from `main` (CNAME mahasoundsystems.com). No build ste
 - No driver or amp model numbers on the DERU pages. Page name "DERU Soundsystem".
 - Say "intimate rooms", not "small rooms", in new copy. "For the rooms we play in" (never "actually").
 - Home DERU line is "One system · 3 configurations" (Alex, 15 Dec).
+- Say "VST plugin" and "standalone app", never just "plugin" or "app" (Alex, 15 Dec). Lamp: "Plain digital" for DECK off; "Faulty valve" for the blinking rim.
 
 ## DULU is hidden (Alex, 15 Dec 2026)
 - Only the teaser shows, on home. /dulu/, /dulu-dulu-dulu/, /quick-start/, /beta/ stay reachable by address but carry robots noindex and are not linked from any public page, sitemap or llms.txt.
