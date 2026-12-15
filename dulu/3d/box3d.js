@@ -1,0 +1,122 @@
+/* DULU, the box in 3D (Alex 15 Dec 2026: "live 3D box, camera moves"). Geometry = the Blender scene built from the site print
+   (same positions as /unit.js), lighting: ambient occlusion baked in Blender, key light + soft shadows live. Lamp = /lamp.js, same law. */
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const HERE = new URL('./', import.meta.url).href;
+const KN = { warm: [20, 136.6, 'knob11'], dyn2: [24.9, 207.6, 'knob9'], dyn1: [15.1, 271.6, 'knob9'], era: [15.1, 338.8, 'knob9'] };
+const BT = { hot: [30.2, 166.6], hv2: [30.2, 233.3], sn2: [30.2, 240.6], hv1: [9.8, 297.3], sn1: [9.8, 304.6], worn: [9.8, 376.2] };
+const DK = { deck1: [11.2, 404], deck2: [28.8, 404] };
+const LP = { lamp1: [20, 32, 1], lamp2: [20, 62, 2] };
+const L = 425, W = 40, BODY = 85.5;
+const DA = v => -150 + 300 / 4.5 * v, WA = v => v ? -100 + v / 2 : -150, EA = [45, 75, 105, 135];
+const rad = d => d * Math.PI / 180;
+
+export async function makeBox(canvas, { phone = false, onReady } = {}) {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, phone ? 2 : 2));
+  renderer.toneMapping = THREE.AgXToneMapping; renderer.toneMappingExposure = 1.0;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  let view = null, dirty = true, w = 0, h = 0;
+  const scene = new THREE.Scene();
+  const pm = new THREE.PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.12;
+  const cam = new THREE.PerspectiveCamera(16, 1, 5, 6000); cam.up.set(0, 0, -1);
+
+  // light: a soft key from the far left, as on the drawing, a weak fill from the DJ's side
+  const key = new THREE.DirectionalLight(0xfff4e6, 1.8); key.position.set(-220, 300, 132); key.target.position.set(20, 0, 212);
+  key.castShadow = true; const sc = key.shadow.camera; Object.assign(sc, { left: -260, right: 260, top: 260, bottom: -260, near: 10, far: 900 });
+  key.shadow.mapSize.set(phone ? 2048 : 4096, phone ? 2048 : 4096); key.shadow.radius = 6; key.shadow.blurSamples = 16; key.shadow.bias = -0.0004; key.shadow.normalBias = 0.05;
+  scene.add(key, key.target);
+  const fill = new THREE.DirectionalLight(0xdfe6ff, 0.35); fill.position.set(220, 120, 600); scene.add(fill);
+  // floor under the box: only its shadow shows, on the page's own black
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), new THREE.ShadowMaterial({ opacity: 0.38 }));
+  floor.rotation.x = -Math.PI / 2; floor.position.set(20, -BODY - 0.05, 212); floor.receiveShadow = true; scene.add(floor);
+
+  const tl = new THREE.TextureLoader(), tex = (f, srgb) => new Promise(r => tl.load(HERE + f, t => { t.flipY = false; if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); r(t); }));
+  const gl = new GLTFLoader(); gl.setMeshoptDecoder(MeshoptDecoder);
+  const [g, ...tx] = await Promise.all([gl.loadAsync(HERE + 'dulu-box.glb'), ...[0, 1, 2].flatMap(t => [tex(`plate${t}.webp`, 1), tex(`orm${t}.webp`, 0)])]);
+  const root = g.scene, proto = {};
+  root.traverse(o => { if (o.name) proto[o.name] = proto[o.name] || o; });
+  const box = new THREE.Group(); scene.add(box);
+  const take = n => { const o = proto[n]; o.removeFromParent(); return o; };
+  const body = take('body'); body.traverse(m => { if (m.isMesh) { m.material = new THREE.MeshStandardMaterial({ color: 0x0c0c0d, metalness: .8, roughness: .4 }); m.receiveShadow = true; m.castShadow = true; } }); box.add(body);
+  for (let t = 0; t < 3; t++) {
+    const p = take('plate' + t);
+    p.traverse(m => { if (m.isMesh) { m.receiveShadow = true;
+      m.material = new THREE.MeshPhysicalMaterial({ map: tx[2 * t], aoMap: tx[2 * t + 1], aoMapIntensity: 1, roughnessMap: tx[2 * t + 1], metalnessMap: tx[2 * t + 1], roughness: 1.1, metalness: .45, anisotropy: .55, anisotropyRotation: Math.PI / 2 }); } });
+    box.add(p);
+  }
+  const mats = {}; root.traverse(o => { if (o.isMesh) { const n = o.material.name; mats[n] = o.material; } });
+  const fix = (m, f) => { if (m) Object.assign(m, f); };
+  fix(mats.skirt, { color: new THREE.Color(0x070708), roughness: .45, metalness: 0 });
+  fix(mats.groove, { color: new THREE.Color(0x020202), roughness: .7 });
+  fix(mats.paint, { color: new THREE.Color(0xe8e4da), roughness: .55, metalness: 0 });
+  fix(mats.bezel, { color: new THREE.Color(0x9a9a9e), roughness: .28, metalness: 1 });
+  fix(mats.deckdot, { color: new THREE.Color(0xc9ccd2), roughness: .4 });
+  const coat = m => { const p = new THREE.MeshPhysicalMaterial({ color: 0x0a0a0b, roughness: .42, metalness: 0, clearcoat: .18, clearcoatRoughness: .4 }); p.name = m.name; return p; };
+  const swap = (o, n, mk) => o.traverse(m => { if (m.isMesh && m.material.name.startsWith(n)) m.material = mk(m.material); });
+  const parts = {};
+  const place = (o, x, z) => { o.position.set(x, 0, z); o.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); box.add(o); return o; };
+  for (const [n, [x, z, p]] of Object.entries(KN)) { const o = proto[p].clone(true); swap(o, 'cap', coat); parts[n] = place(o, x, z); }
+  for (const [n, [x, z]] of Object.entries(BT)) { const o = proto.btn.clone(true); swap(o, 'btncap', coat);
+    let led; swap(o, 'led', m => (led = new THREE.MeshPhysicalMaterial({ color: 0x2a1a0c, roughness: .2, clearcoat: 1, emissive: 0xff8a10, emissiveIntensity: 0 })));
+    parts[n] = place(o, x, z); parts[n].led = led; }
+  for (const [n, [x, z]] of Object.entries(DK)) { const o = proto.deck.clone(true);
+    let c; swap(o, 'deckcap', m => (c = new THREE.MeshPhysicalMaterial({ color: 0x0b0b0c, roughness: .3, clearcoat: .35, emissive: 0xf3f1ea, emissiveIntensity: 0 })));
+    parts[n] = place(o, x, z); parts[n].led = c; }
+  // the lamps: glass over a board of 69 lights painted by /lamp.js
+  const lamps = [];
+  for (const [n, [x, z, d]] of Object.entries(LP)) {
+    const o = proto.lamp.clone(true); place(o, x, z);
+    const cv = document.createElement('canvas'); cv.width = cv.height = 512; const cx = cv.getContext('2d'), ct = new THREE.CanvasTexture(cv); ct.colorSpace = THREE.SRGBColorSpace; ct.anisotropy = 8;
+    o.traverse(m => { if (!m.isMesh) return; m.castShadow = false;
+      if (m.material.name === 'glass') { m.material = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .05, metalness: 0, transparent: true, opacity: .16, envMapIntensity: 2.2, depthWrite: false }); m.renderOrder = 2; }
+      if (m.material.name === 'lamp') { m.material = new THREE.MeshBasicMaterial({ map: ct, toneMapped: false, transparent: true }); m.renderOrder = 1; } });
+    const R = 11.4, p = 2 * R * .86 / 9, k = 512 / 22.8;
+    const paint = rgb => { cx.clearRect(0, 0, 512, 512); cx.fillStyle = '#060607'; cx.beginPath(); cx.arc(256, 256, 11.9 * k, 0, 7); cx.fill();
+      for (let j = 0; j < 9; j++) for (let i = 0; i < 9; i++) { if ((i - 4) ** 2 + (j - 4) ** 2 > 22) continue; const q = (j * 9 + i) * 3, r = rgb[q], gg = rgb[q + 1], b = rgb[q + 2], mx = Math.max(r, gg, b);
+        const X = 256 + (i - 4) * p * k, Y = 256 + (j - 4) * p * k;
+        if (mx < 3) cx.fillStyle = 'rgba(255,255,255,.05)'; else { const kk = 255 / mx; cx.fillStyle = `rgba(${Math.round(r * kk)},${Math.round(gg * kk)},${Math.round(b * kk)},${(.1 + .9 * mx / 255).toFixed(3)})`; }
+        cx.beginPath(); cx.arc(X, Y, p * .36 * k, 0, 7); cx.fill(); }
+      ct.needsUpdate = true; dirty = true; };
+    paint(new Uint8Array(243));
+    lamps.push({ deck: d, x, z, paint });
+  }
+  root.clear();
+
+  // state, same shape as unit.js's DULU.base
+  let cur = { d1: 1, d2: 1, era: 0, worn: 0, dyn1: 0, dyn2: 0, hv1: 0, hv2: 0, sn1: 0, sn2: 0, warm: 0, hot: 0, warmOk: 1, peak: 0 };
+  const want = {}, now = {};
+  const setState = s => { cur = { ...cur, ...s }; want.warm = WA(cur.warm); want.dyn1 = DA(cur.dyn1); want.dyn2 = DA(cur.dyn2); want.era = EA[cur.era];
+    for (const n of Object.keys(BT)) want['L' + n] = cur[n] ? 1 : 0; want.Ldeck1 = cur.d1 ? 1 : 0; want.Ldeck2 = cur.d2 ? 1 : 0; dirty = true; };
+  setState({});
+  for (const k in want) now[k] = want[k];
+  if (window.DULU_LAMP) {
+    const hs = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); hs.setAttribute('width', 0); hs.setAttribute('height', 0); hs.style.position = 'absolute'; document.body.appendChild(hs);
+    for (const lp of lamps) { const gEl = document.createElementNS('http://www.w3.org/2000/svg', 'g'); hs.appendChild(gEl); gEl.__px = lp.paint; window.DULU_LAMP.add(canvas, gEl, lp.x, lp.z, () => window.DULU_LAMP.fromBox(cur, lp.deck), lp.deck); }
+  }
+
+  // camera: a view is {t:[x,y,z] mm, d:[dx,dy,dz] direction from the target to the eye, h: mm of box that fills the frame height}
+  const v3 = a => new THREE.Vector3(...a);
+  const setView = v => { view = v; dirty = true; };
+  const resize = () => { const r = canvas.getBoundingClientRect(); if (r.width === w && r.height === h) return; w = r.width; h = r.height; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); dirty = true; };
+  const ease = (a, b, k) => a + (b - a) * k;
+  let last = performance.now();
+  function frame(t) {
+    requestAnimationFrame(frame); resize();
+    const dt = Math.min(.05, (t - last) / 1000); last = t; const k = 1 - Math.exp(-dt / .12);
+    for (const n in want) { const d = want[n] - now[n]; if (Math.abs(d) > 1e-3) { now[n] += d * (n[0] === 'L' ? 1 - Math.exp(-dt / .09) : 1 - Math.exp(-dt / .18)); dirty = true; } }
+    for (const n of Object.keys(KN)) parts[n].rotation.y = -rad(now[n]);
+    for (const n of Object.keys(BT)) parts[n].led.emissiveIntensity = 2.2 * now['L' + n];
+    for (const n of Object.keys(DK)) parts[n].led.emissiveIntensity = .9 * now['L' + n];
+    if (view) { const T = v3(view.t), D = v3(view.d).normalize(), dist = (view.h / 2) / Math.tan(rad(cam.fov / 2));
+      cam.position.copy(T).addScaledVector(D, dist); cam.lookAt(T); if (view.shift) cam.setViewOffset(w, h, -view.shift[0] * w, -view.shift[1] * h, w, h); else cam.clearViewOffset(); }
+    if (dirty) { renderer.render(scene, cam); dirty = false; }
+  }
+  requestAnimationFrame(frame);
+  if (onReady) onReady();
+  return { setState, setView, get state() { return cur; }, renderer, scene, box };
+}

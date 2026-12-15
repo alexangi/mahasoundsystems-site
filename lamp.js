@@ -115,7 +115,7 @@
         lampMs(s, env, still1 ? 1 : tk, c.lit ? 1 : 0, c.era, c.cart, c.worn ? 1 : 0, c.warm, c.hotter, c.lift, c.hot, c.state || READY, c.warm01 || 0);
       }
       var b = bytes(s); px(b, rgb);
-      var key = rgb.join(','); if (key === prev) return; prev = key;
+      var key = rgb.join(','); if (key === prev) return; prev = key; if (g.__px) g.__px(rgb, b);   // the 3D box paints its own light board (dulu/3d)
       var gg = b[1] / 255, sum = 0, top = [0, 0, 0], tm = 0;
       for (var m = 0; m < 81; m++) { var mm = Math.max(rgb[3 * m], rgb[3 * m + 1], rgb[3 * m + 2]); sum += mm; if (mm > tm) { tm = mm; top = [rgb[3 * m], rgb[3 * m + 1], rgb[3 * m + 2]]; } }
       var lvl = sum / (69 * 255);
