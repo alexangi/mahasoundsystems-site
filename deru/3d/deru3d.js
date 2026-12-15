@@ -28,7 +28,7 @@ function places(kind) {
 export async function mount(host, opts = {}) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   // thin tripod legs stay clean on plain screens too: draw at least 1.5x
-  renderer.setPixelRatio(Math.min(2, Math.max(1.5, devicePixelRatio || 1)));
+  renderer.setPixelRatio(window.__dlite ? 1 : Math.min(2, Math.max(1.5, devicePixelRatio || 1)));   // __dlite: preview-clip capture in software GL
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   // same look as the stills: Blender renders with AgX at +1.6 stops (Alex 15 Dec "fix rendering")
   renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = EXPO;   // only poles and tripods; the boxes carry their own light
@@ -41,7 +41,7 @@ export async function mount(host, opts = {}) {
   scene.environment = pm.fromEquirectangular(hdr).texture; hdr.dispose(); scene.environmentIntensity = ENVK;
   // the window light again, only for the shadows it casts on the floor and on the other boxes
   const key = new THREE.DirectionalLight(0xffffff, KEYK); key.position.set(-1100, 4200, 1700); key.castShadow = true;
-  key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 14; key.shadow.blurSamples = 20; key.shadow.bias = -0.0004;
+  key.shadow.mapSize.set(window.__dlite ? 1024 : 2048, window.__dlite ? 1024 : 2048); key.shadow.radius = 14; key.shadow.blurSamples = window.__dlite ? 8 : 20; key.shadow.bias = -0.0004;
   Object.assign(key.shadow.camera, { left: -2200, right: 2200, top: 2600, bottom: -800, near: 100, far: 9000 });
   scene.add(key, key.target); key.target.position.set(0, 500, -200);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(12000, 12000), new THREE.ShadowMaterial({ opacity: SHOP }));
@@ -95,7 +95,7 @@ export async function mount(host, opts = {}) {
         const d = right ? 0.1 : 0;   // right side a beat after the left
         if (top) {
           eh = seg(k, 0.28 + d, 0.64 + d);
-          const peak = Math.max(a[1], b[1]) + 280, up = seg(k, 0.02 + d, 0.28 + d), dn = seg(k, 0.64 + d, 0.9 + d);
+          const peak = Math.max(a[1], b[1]) + 150, up = seg(k, 0.02 + d, 0.28 + d), dn = seg(k, 0.64 + d, 0.9 + d);
           y = !moves ? a[1] : k < 0.28 + d ? lerp(a[1], peak, up) : k < 0.64 + d ? peak : lerp(peak, b[1], dn);
         } else { eh = seg(k, 0.22 + d, 0.58 + d); y = lerp(a[1], b[1], eh); }
       } else {
@@ -131,10 +131,10 @@ export async function mount(host, opts = {}) {
   }
   function place(k) {
     const e = ease(Math.min(1, Math.max(0, k))), a = VIEW[vk[0]], b = VIEW[vk[1]];
-    tgt.y = a[0] + (b[0] - a[0]) * e + 160 * (mode === 'crew' && vk[0] !== vk[1] ? Math.sin(Math.PI * Math.min(1, Math.max(0, k))) : 0);
+    tgt.y = a[0] + (b[0] - a[0]) * e + 240 * (mode === 'crew' && vk[0] !== vk[1] ? Math.sin(Math.PI * Math.min(1, Math.max(0, k))) : 0);
     const kk = Math.min(1, Math.max(0, k)), mv = vk[0] !== vk[1], sw = mode === 'orbit' && mv ? Math.sin(Math.PI * kk) : 0, pb = mode === 'crew' && mv ? Math.sin(Math.PI * kk) : 0;
     if (!user) { az = a[3] + (b[3] - a[3]) * e + intro - 0.85 * sw; el = a[4] + (b[4] - a[4]) * e + 0.16 * sw; }
-    const da = fitD(a), db = fitD(b); dist = (da + (db - da) * e) * (1 + 0.12 * sw + 0.22 * pb) * zoomK * (opts.zoom || 1);
+    const da = fitD(a), db = fitD(b); dist = (da + (db - da) * e) * (1 + 0.12 * sw + 0.32 * pb) * zoomK * (opts.zoom || 1);
     camera.position.set(tgt.x + dist * Math.sin(az) * Math.cos(el), tgt.y + dist * Math.sin(el), tgt.z + dist * Math.cos(az) * Math.cos(el));
     camera.lookAt(tgt);
   }
