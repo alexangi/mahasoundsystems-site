@@ -140,6 +140,7 @@ window.PRINT = function ({T, scale, led, btn, deck, pt, f, EA, DL, WL, INK}) {
       if (lab) { const P = window.OPT || {}, sc = P.sc || 1.65; let [tx, ty] = pt(x, y, r + 2.7 + sc, a); const hw = lab.length * .43 * sc, P2 = window.OPT || {};
         if (P2.fit) { if (tx + hw > 37.3 || tx - hw < 2.0) { const [ex, ey] = pt(x, y, r + 2.5, a), upw = Math.cos(a * Math.PI / 180) > 0; tx = Math.min(36.9 - hw, Math.max(2.2 + hw, ex)); ty = ey + (upw && Math.sin(a * Math.PI / 180) > 0 ? -1 : 1) * (sc * .375 + 1.0); } else if (Math.sin(a * Math.PI / 180) > .97) tx = x + r + 2.5 + .7 + hw; }
         else { let dd = Math.max(0, tx + hw - 36.9) || -Math.max(0, 2.2 - (tx - hw)); if (dd) { tx -= dd; ty += (ty > y ? 1 : -1) * Math.abs(dd) * 1.25; } }
+        if (lab === '400' && x === 20 && y === 136.6) { tx += 2.0; ty -= .5; }  // clear of the 380 tick (Instagram render, 15 Dec)
         s += T(tx, ty + sc * .37 * (P.stretch||1), lab, 'sc', {c: 'mi'}); }
     }
     return s;
