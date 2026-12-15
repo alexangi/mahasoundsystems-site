@@ -935,7 +935,7 @@ drawSyms();
 {const sw=document.getElementById('cSw'),dots=[...document.querySelectorAll('#cDots i')];
 if(sw)sw.addEventListener('scroll',()=>{const cs=[...sw.children];let k=0,best=1e9;cs.forEach((c,j)=>{const d=Math.abs(c.getBoundingClientRect().left-sw.getBoundingClientRect().left);if(d<best){best=d;k=j;}});dots.forEach((d,j)=>d.classList.toggle('on',j===k));},{passive:true});}
 </script>
-<script src="../signup.js?v=8"></script><script src="../ig.js?v=2"></script><script src="../lamp.js?v=8"></script><script src="../unit.js?v=11"></script>
+<script src="../signup.js?v=10"></script><script src="../ig.js?v=2"></script><script src="../lamp.js?v=8"></script><script src="../unit.js?v=11"></script>
 <script src="../booths.js"></script>
 <script src="../dulu/listen.js?v=20"></script><script src="../dulu/hlamp.js?v=9"></script><script>/* step 06: every state of the lamp (Alex 15 Dec), same law as the box (/lamp.js) */
 (function(){var g=document.getElementById('lgrid'),L=window.DULU_LAMP;if(!g||!L)return;
