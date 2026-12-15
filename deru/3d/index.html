@@ -40,7 +40,7 @@ h1{font:900 clamp(30px,4vw,56px)/1 Archivo,sans-serif;font-stretch:125%;letter-s
 import { mount } from './deru3d.js?v=10';
 const host = document.getElementById('deru3d'), btns = [...document.querySelectorAll('.bar button')];
 const fb = host.querySelector('img');
-btns.forEach(b => b.addEventListener('click', () => { btns.forEach(x => x.setAttribute('aria-pressed', x === b)); fb.src = '/notes/setup-' + b.dataset.k + '.webp?v=4'; if (window.D3) D3.show(b.dataset.k); }));
+btns.forEach(b => b.addEventListener('click', () => { btns.forEach(x => x.setAttribute('aria-pressed', x === b)); fb.src = '/notes/setup-' + b.dataset.k + '.webp?v=6'; if (window.D3) D3.show(b.dataset.k); }));
 try { const c = document.createElement('canvas'); if (c.getContext('webgl2') || c.getContext('webgl')) window.D3 = await mount(host); } catch (e) { console.warn(e); }
 </script>
 </body></html>
