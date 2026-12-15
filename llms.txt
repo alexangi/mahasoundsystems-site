@@ -1,0 +1,19 @@
+# MAHA Soundsystems
+
+> An independent, non-commercial sound project for music in Singapore, started by Alex Maha, a DJ based in Singapore. MAHA designs and hand-builds gear for DJs and the rooms they play in, and shows it at free listening sessions. Nothing is for sale.
+
+## Pages
+
+- [Home](https://mahasoundsystems.com/): what MAHA is, the DERU Soundsystem, how to follow the project
+- [DERU Soundsystem](https://mahasoundsystems.com/deru/): four boxes, two 10 inch coaxial tops on two 12 inch subs, DSP amps, three setups for small rooms; figures and specs
+- [About](https://mahasoundsystems.com/about/): who Alex Maha is and why MAHA builds for small rooms
+- [Design notes](https://mahasoundsystems.com/notes/): why every DERU top has its own sub, with the figures
+- [Build log](https://mahasoundsystems.com/log/): dated build and measurement entries
+- [Press](https://mahasoundsystems.com/press/): short and long descriptions, key facts, logo and drawings, free to use
+
+## Facts
+
+- Name: MAHA Soundsystems. DERU is Malay for roar.
+- DERU: 2 x 10 inch coaxial tops, 2 x 12 inch subs, 1,560 W in four DSP amps, 30 Hz to 18 kHz (theoretical), birch and black. The first pair is built and playing in Singapore.
+- Designed and built in Singapore. Non-commercial: no prices, no orders. Listening sessions are free.
+- Contact: Instagram @mahasoundsystems (https://instagram.com/mahasoundsystems)
