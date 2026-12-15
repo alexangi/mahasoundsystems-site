@@ -18,6 +18,7 @@ window.PRINT = function ({T, scale, led, btn, deck, pt, f, EA, DL, WL, INK}) {
   s += `<g font-family="Michroma,Archivo,sans-serif" fill="currentColor" color="${INK}">`;
   s += T(20, base(384.5, P.ti), 'CARTRIDGE', 'ti', {c: 'ti'}) + T(20, base(312.9, P.ti), 'DYNAMICS', 'ti', {c: 'ti'}) + T(20, base(174.7, P.ti), 'WARMTH', 'ti', {c: 'ti'});
   s += T(20, base(P.iny || 397.6, P.sm), 'IN', 'sm', {ls: .2, c: 'mi'}) + T(20, base(4.9, P.sm), 'OUT', 'sm', {ls: .2, c: 'mi'});
+  s += `<path id="vin1" d="M11.63 43.96A14.6 14.6 0 0 1 11.63 20.04" fill="none" stroke="none"/><text font-size="1.9" letter-spacing=".28" class="mi"><textPath href="#vin1" startOffset="50%" text-anchor="middle">VALVE INSIDE</textPath></text><path id="vin2" d="M11.63 73.96A14.6 14.6 0 0 1 11.63 50.04" fill="none" stroke="none"/><text font-size="1.9" letter-spacing=".28" class="mi"><textPath href="#vin2" startOffset="50%" text-anchor="middle">VALVE INSIDE</textPath></text>`;
   s += deck('deck1', 11.2, 404, 1) + deck('deck2', 28.8, 404, 2);
   // CARTRIDGE
   s += scale(15.1, 338.8, 9, EA.map(a => [a, '', 1]));
