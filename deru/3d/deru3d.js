@@ -26,25 +26,25 @@ export async function mount(host, opts = {}) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.05;
+  renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 0.92;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   host.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
   const pm = new THREE.PMREMGenerator(renderer);
-  scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.8;
+  scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.95;
   // soft daylight from the front left like the photos, light fill from the right
-  const key = new THREE.DirectionalLight(0xfff8ef, 2.2); key.position.set(-1800, 2600, 2400); key.castShadow = true;
-  key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 6; key.shadow.bias = -0.0004;
+  const key = new THREE.DirectionalLight(0xf6f7f9, 1.2); key.position.set(-1800, 2600, 2400); key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 14; key.shadow.blurSamples = 20; key.shadow.bias = -0.0004;
   Object.assign(key.shadow.camera, { left: -2000, right: 2000, top: 2400, bottom: -600, near: 100, far: 9000 });
   scene.add(key, key.target); key.target.position.set(0, 600, 0);
-  const fill = new THREE.DirectionalLight(0xf4f5f7, 1.0); fill.position.set(2600, 1200, 1500); scene.add(fill);
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(12000, 12000), new THREE.ShadowMaterial({ opacity: 0.22 }));
+  const fill = new THREE.DirectionalLight(0xf4f5f7, 0.55); fill.position.set(2600, 1200, 1500); scene.add(fill);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(12000, 12000), new THREE.ShadowMaterial({ opacity: 0.16 }));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
 
   const camera = new THREE.PerspectiveCamera(26, 1, 50, 40000);
   const tl = new THREE.TextureLoader();
   const tex = (f, srgb) => { const t = tl.load(ROOT + f); t.flipY = false; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 8; return t; };
-  const baked = n => new THREE.MeshStandardMaterial({ map: tex(n + '-col.webp', 1), roughnessMap: tex(n + '-rough.webp'), aoMap: tex(n + '-ao.webp'), aoMapIntensity: 1, roughness: 1, metalness: 0 });
+  const baked = n => new THREE.MeshStandardMaterial({ color: 0xe9e4dc, map: tex(n + '-col.webp', 1), roughnessMap: tex(n + '-rough.webp'), aoMap: tex(n + '-ao.webp'), aoMapIntensity: 1, roughness: 1, metalness: 0 });
   const metal = new THREE.MeshStandardMaterial({ color: 0x161616, roughness: 0.35, metalness: 0.7 });
   const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
   const load = (f, mat) => loader.loadAsync(ROOT + f).then(g => { const o = g.scene; o.traverse(m => { if (m.isMesh) { m.material = mat; m.castShadow = m.receiveShadow = true; } }); return o; });
