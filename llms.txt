@@ -7,8 +7,6 @@
 - [Home](https://mahasoundsystems.com/): what MAHA is, the DERU Soundsystem, how to follow the project
 - [DERU Soundsystem](https://mahasoundsystems.com/deru/): four boxes, two 10 inch coaxial tops on two 12 inch subs, DSP amps, three setups for intimate rooms; figures and specs
 - [About](https://mahasoundsystems.com/about/): who Alex Maha is and why MAHA builds for intimate rooms
-- [Design notes](https://mahasoundsystems.com/notes/): why every DERU top has its own sub, with the figures
-- [Build log](https://mahasoundsystems.com/log/): dated build and measurement entries
 - [Press](https://mahasoundsystems.com/press/): short and long descriptions, key facts, logo and drawings, free to use
 
 ## Facts
