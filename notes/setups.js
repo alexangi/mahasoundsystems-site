@@ -69,7 +69,8 @@
 .acc.v2 .acc-t{position:absolute;left:22px;top:22px;z-index:1;max-width:46%;pointer-events:none;opacity:0;transition:opacity .3s .25s}
 .acc.v2 .acc-p.on .acc-t{opacity:1}
 .acc.v2 .acc-p.on .acc-k{visibility:hidden}
-.acc.v2 .acc-p:not(.on) .acc-b svg{left:0!important;width:100%!important;transform:none!important}
+.acc.v2 .acc-p:not(.on) .acc-b svg{left:0!important;width:100%!important;transform:none!important;opacity:0;transition:none}
+.acc.v2 .acc-p.on .acc-b svg{opacity:1;transition:opacity .35s .2s}
 .acc.v2 .acc-t b{display:block;font:900 clamp(22px,2.2vw,36px)/1 Archivo,sans-serif;font-stretch:115%;letter-spacing:-.02em;color:#1e1d1b}
 .acc.v2 .acc-t span{display:block;margin-top:8px;font:400 14px/1.4 'IBM Plex Mono',ui-monospace,monospace;color:#9a4a1f}
 .acc.v2 .acc-t i{display:block;margin-top:4px;font:400 15px/1.45 inherit;font-style:normal;color:#1e1d1bcc}
@@ -114,8 +115,10 @@
     acc.style.height = H + 'px'; acc.classList.toggle('fill', !!root.dataset.fill);
     // each setup fills the open panel's real shape, floor at the bottom, never cropped
     const asp = w / (H - top), shift = 0;
-    panels.forEach((p, i) => { const b = P[i].bb, bw = b[2] - b[0] + 36, bh = b[3] - b[1] + 34, fw = Math.max(bw, bh * asp) / (1 - shift), fh = fw / asp, cx = (b[0] + b[2]) / 2;
-      p.querySelector('svg').setAttribute('viewBox', `${(cx - fw / 2 + fw * shift / 2).toFixed(1)} ${(b[3] + 20 - fh).toFixed(1)} ${fw.toFixed(1)} ${fh.toFixed(1)}`); });
+    // renders (Alex 15 Dec): ONE frame for all three (same camera = same scale), floor on one line, each setup centred
+    const BW = Math.max(...P.map(p => p.bb[2] - p.bb[0])) + 36, BH = FLOOR_Y - TOP_Y + 4, fw = Math.max(BW, BH * asp), fh = fw / asp;
+    panels.forEach((p, i) => { const b = P[i].bb, cx = (b[0] + b[2]) / 2;
+      p.querySelector('svg').setAttribute('viewBox', `${(cx - fw / 2).toFixed(1)} ${(FLOOR_Y - fh).toFixed(1)} ${fw.toFixed(1)} ${fh.toFixed(1)}`); });
   }
   size(); addEventListener('resize', size);
   open(0);
