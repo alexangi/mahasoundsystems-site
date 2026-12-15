@@ -17,12 +17,12 @@ const rad = d => d * Math.PI / 180;
 export async function makeBox(canvas, { phone = false, onReady } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio, phone ? 2 : 2));
-  renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.25;
+  renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.15;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   let dirty = true;
   const scene = new THREE.Scene();
   const pm = new THREE.PMREMGenerator(renderer);
-  scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.2;
+  scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.12;
   const cam = new THREE.PerspectiveCamera(16, 1, 5, 6000); cam.up.set(0, 0, -1);
 
   // light: a soft key from the far left, as on the drawing, a weak fill from the DJ's side
@@ -30,8 +30,8 @@ export async function makeBox(canvas, { phone = false, onReady } = {}) {
   key.castShadow = true; const sc = key.shadow.camera; Object.assign(sc, { left: -260, right: 260, top: 260, bottom: -260, near: 10, far: 900 });
   key.shadow.mapSize.set(phone ? 2048 : 4096, phone ? 2048 : 4096); key.shadow.radius = 6; key.shadow.blurSamples = 16; key.shadow.bias = -0.0004; key.shadow.normalBias = 0.05;
   scene.add(key, key.target);
-  const fill = new THREE.DirectionalLight(0xdfe6ff, 0.35); fill.position.set(220, 120, 600); scene.add(fill);
-  const side = new THREE.DirectionalLight(0xe8ecf4, 0.6); side.position.set(520, 40, 180); side.target.position.set(20, -40, 212); scene.add(side, side.target);  // lifts the right side of the body, as on the drawing
+  const fill = new THREE.DirectionalLight(0xfffaf2, 0.3); fill.position.set(220, 120, 600); scene.add(fill);
+  const side = new THREE.DirectionalLight(0xfffaf2, 0.45); side.position.set(520, 40, 180); side.target.position.set(20, -40, 212); scene.add(side, side.target);  // lifts the right side of the body, as on the drawing
   // floor under the box: only its shadow shows, on the page's own black
   { // a soft shadow under the box, as on the drawing (the key light's own shadow stays on the box only)
     const cv = document.createElement('canvas'); cv.width = 128; cv.height = 512; const c = cv.getContext('2d'); const id = c.createImageData(128, 512), sm = (e0, e1, v) => { const t = Math.min(1, Math.max(0, (v - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
@@ -47,11 +47,11 @@ export async function makeBox(canvas, { phone = false, onReady } = {}) {
   root.traverse(o => { if (o.name) proto[o.name] = proto[o.name] || o; });
   const box = new THREE.Group(); scene.add(box);
   const take = n => { const o = proto[n]; o.removeFromParent(); return o; };
-  const body = take('body'); body.traverse(m => { if (m.isMesh) { m.material = new THREE.MeshStandardMaterial({ color: 0x0c0c0d, metalness: .8, roughness: .4 }); m.receiveShadow = true; m.castShadow = true; } }); box.add(body);
+  const body = take('body'); body.traverse(m => { if (m.isMesh) { m.material = new THREE.MeshStandardMaterial({ color: 0x0b0b0b, metalness: .5, roughness: .5 }); m.receiveShadow = true; m.castShadow = true; } }); box.add(body);
   for (let t = 0; t < 3; t++) {
     const p = take('plate' + t);
     p.traverse(m => { if (m.isMesh) { m.receiveShadow = true;
-      m.material = new THREE.MeshPhysicalMaterial({ map: tx[2 * t], aoMap: tx[2 * t + 1], aoMapIntensity: 1, roughnessMap: tx[2 * t + 1], metalnessMap: tx[2 * t + 1], roughness: 1.0, metalness: .3, anisotropy: .55, anisotropyRotation: Math.PI / 2 }); } });
+      m.material = new THREE.MeshPhysicalMaterial({ map: tx[2 * t], aoMap: tx[2 * t + 1], aoMapIntensity: 1, roughnessMap: tx[2 * t + 1], metalnessMap: tx[2 * t + 1], roughness: 1.0, metalness: .2, anisotropy: .55, anisotropyRotation: Math.PI / 2 }); } });
     box.add(p);
   }
   const mats = {}; root.traverse(o => { if (o.isMesh) { const n = o.material.name; mats[n] = o.material; } });
