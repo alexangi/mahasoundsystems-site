@@ -286,7 +286,7 @@ section[aria-label="One system, three rooms"],section[aria-label="Every top has 
    <li style="--y:66.00%"><i>03</i><b>12 inch woofer</b><span>handover to the top at 100 Hz</span></li>
    <li style="--y:80.00%"><i>04</i><b>Full width slot port</b><span>tuned to 35 Hz</span></li>
   </ol>
-  <img src="stack-hero.svg?v=3" alt="DERU, one side stacked and one with its top on a pole. Callouts: twin slot ports, coaxial driver, 12 inch woofer, full width slot port" width="1057" height="1387">
+  <img src="stack-hero.svg?v=4" alt="DERU, one side stacked and one with its top on a pole. Callouts: twin slot ports, coaxial driver, 12 inch woofer, full width slot port" width="1057" height="1387">
  </figure>
 </section>
 
@@ -314,7 +314,7 @@ section[aria-label="One system, three rooms"],section[aria-label="Every top has 
    <figure><img src="response.svg" alt="Response graph: the sub (green) hands over to the top (rust) at 100 Hz, the sum (black) stays flat" loading="lazy" width="418" height="250"><figcaption>Below 100 Hz the sub takes over. The top stays clean at volume.</figcaption></figure>
    <figure><img src="coax.svg" alt="Section of a 10 inch coaxial driver: the horn sits in the centre of the cone, so highs and mids leave from one point" loading="lazy" width="340" height="260"><figcaption>A 10 inch coax. Highs and mids leave from one point.</figcaption></figure>
    <figure><img src="rear.svg?v=3" alt="Rear of a top on its sub, each with its DSP plate amp" loading="lazy" width="176" height="312"><figcaption>A DSP plate amp in every box. A limiter on every driver.</figcaption></figure>
-   <figure><img src="stack-one.webp?v=3" alt="A top standing flush on its sub, the same width" loading="lazy" width="495" height="816"><figcaption>Birch front, black body, one width. Built by hand in Singapore.</figcaption></figure>
+   <figure><img src="stack-one.webp?v=4" alt="A top standing flush on its sub, the same width" loading="lazy" width="495" height="816"><figcaption>Birch front, black body, one width. Built by hand in Singapore.</figcaption></figure>
   </div>
  </div>
 </section>
@@ -404,7 +404,7 @@ fit(); addEventListener('resize', fit); document.fonts && document.fonts.ready.t
 (function(){function f(){var c=document.createElement('canvas').getContext('2d');document.querySelectorAll('main h1, main h2, main .fit').forEach(function(e){var t=e.firstChild&&e.firstChild.nodeType===3?e.firstChild.textContent:e.textContent;t=(t||'').trim();if(!t)return;var s=getComputedStyle(e);if(parseFloat(s.fontSize)<40)return;c.font=s.fontStyle+' '+s.fontWeight+' '+s.fontStretch+' '+s.fontSize+' '+s.fontFamily;var m=c.measureText(t[0]);var off=-m.actualBoundingBoxLeft;if(off>0&&off<parseFloat(s.fontSize)*.15)e.style.marginLeft=(-off).toFixed(1)+'px';});}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);addEventListener('load',f);addEventListener('resize',f);})();</script>
 
-<script src="/notes/setups.js?v=36" defer></script>
+<script src="/notes/setups.js?v=37" defer></script>
 <style id="d3css">
 .d3{margin-top:30px}.d3h{display:flex;align-items:center;gap:12px;margin:0;font:600 14px/1.3 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
 #deru3d{position:relative;height:clamp(420px,min(46vw,calc(100svh - 230px)),760px);touch-action:pan-y}#deru3d canvas{display:block;width:100%;height:100%}
@@ -422,7 +422,7 @@ const save = navigator.connection && navigator.connection.saveData;
 if (d3 && gl && !save) {
   const io = new IntersectionObserver(async es => { if (!es.some(e => e.isIntersecting)) return; io.disconnect();
     try {
-      const { mount } = await import('/deru/3d/deru3d.js?v=9');
+      const { mount } = await import('/deru/3d/deru3d.js?v=10');
       d3.hidden = false; document.body.classList.add('has3d');
       const D = await mount(host);
       const pick = a => { arts.forEach(x => { x.classList.toggle('on', x === a); x.setAttribute('aria-pressed', x === a); }); D.show(a.dataset.k); };
