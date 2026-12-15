@@ -7,9 +7,10 @@
 (function () {
   'use strict';
   var N = 9, R2 = 22, RING = 16, TAU = 0.150, CORE = 1.5, GROW = 3.1, TICKB = 204, REST = 13, BASE = 0.42,
-      READY = 0, WARMING = 1, DEAD = 2, OFF = 3, NUM_MS = 1000, BLOOM_MS = 420, FLASH_MS = 90, OFF_MS = 500, NONE = 255;
+      READY = 0, WARMING = 1, FAULTY = 2, DEAD = FAULTY, OFF = 3, NUM_MS = 1000, BLOOM_MS = 420, FLASH_MS = 90, OFF_MS = 500, NONE = 255;
   var DOT_GAP = 334, DOT_TICK = 60, DOT_TAU = 0.160;
   var DIGIT = [[7, 5, 5, 5, 7], [2, 6, 2, 2, 7], [7, 1, 7, 4, 7], [7, 1, 7, 1, 7], [5, 5, 7, 1, 1], [7, 4, 7, 1, 7], [7, 4, 7, 5, 7], [7, 1, 1, 1, 1], [7, 5, 7, 5, 7], [7, 5, 7, 1, 7]];
+  var WORN_T = [[0,0,77,104,77,77,77,0,0],[0,106,114,121,141,90,109,77,0],[77,111,140,114,119,169,118,77,77],[77,110,158,207,231,207,139,98,77],[91,115,201,165,255,165,201,115,91],[77,98,139,207,231,207,158,110,77],[77,77,118,169,119,114,140,111,77],[0,77,109,90,141,121,114,106,0],[0,0,77,77,77,104,77,0,0]];
   var ERA_NUM = [0, 90, 80, 70], u8 = function (x) { return Math.max(0, Math.min(255, Math.floor(x))); };
 
   function lampInit() { return { round: 0, glow: 0, wide: 0, env: 0, tick: 0, hot: 0, state: 0, ph: 0, num: NONE, prog: 0, bloom: 0, r: 0, g: 0, w: 0, ms: 0, numT: 0, bloomT: 0, flashT: 0, offT: 0, on: 0, era: 0, first: 1, k: Math.exp(-0.001 / TAU) }; }
@@ -18,7 +19,7 @@
   function dotMs(d, kick, x) { if (d.gap) d.gap--; if (kick && !d.gap) { d.gap = DOT_GAP; d.tick = DOT_TICK; } d.env *= d.k; if (kick && x > d.env) d.env = x; var t = d.tick ? 1 : 0; if (d.tick) d.tick--; return t; }
 
   // dulu_lamp_ms, once a millisecond
-  function lampMs(s, env, tick, lit, era, cart, warmPct, hotter, lift, hot, state, warm) {
+  function lampMs(s, env, tick, lit, era, cart, worn, warmPct, hotter, lift, hot, state, warm) {
     var on = lit && state === READY ? 1 : 0, r = 0, g = 0, w = 0;
     if (s.first) { s.first = 0; s.era = era; s.on = on; }
     if (era !== s.era) { s.era = era; if (state === READY) s.numT = NUM_MS; }
@@ -31,6 +32,7 @@
     s.r = r + (s.r - r) * s.k; s.g = g + (s.g - g) * s.k; s.w = w + (s.w - w) * s.k;
     s.round = u8(255 * s.r + 0.5); s.glow = u8(255 * s.g + 0.5); s.wide = u8(255 * s.w + 0.5);
     s.env = u8(255 * env + 0.5); s.tick = (tick || s.flashT) ? 1 : 0;
+    s.worn = on && worn && cart > 0 ? 1 : 0;
     s.hot = hot ? 1 : 0; s.state = state; s.ms = (s.ms + 1) & 0xffff; s.ph = (s.ms >> 3) & 255;
     s.num = s.numT && state === READY ? ERA_NUM[era & 3] : NONE;
     s.bloom = s.bloomT ? Math.floor(1 + (254 * (BLOOM_MS - s.bloomT)) / BLOOM_MS) : 0;
@@ -38,7 +40,7 @@
     else { s.offT = 0; s.prog = state === WARMING ? u8(warm) : 0; }
     if (s.numT) s.numT--; if (s.bloomT) s.bloomT--; if (s.flashT) s.flashT--;
   }
-  function bytes(s) { return [s.round, s.glow, s.wide, s.env, s.tick, s.hot, s.state, s.ph, s.num, s.prog, s.bloom]; }
+  function bytes(s) { return [s.round, s.glow, s.wide, s.env, s.tick, s.hot, s.state, s.ph, s.num, s.prog, s.bloom, s.worn]; }
 
   // dulu_lamp_px: the picture from the eleven bytes; rgb = 81 x 3
   function px(b, rgb) {
@@ -65,6 +67,7 @@
       else { var sq = Math.max(ai, aj), d = sq + (Math.sqrt(q) - sq) * r;
         v = (a + 0.5 * soft - d) / soft; if (v < 0) v = 0; if (v > 1) v = 1; v *= e;
         if (b[10]) { var pos = (b[10] - 1) / 254, x = Math.abs(Math.sqrt(q) - 5.2 * pos); x = (1 - x / 0.9) * (1 - 0.6 * pos); if (x > v) v = x; }
+        if (b[11]) v = v * WORN_T[j + 4][i + 4] / 255;   // WORN: uneven, fainter to the rim (Alex 15 Dec, pick B)
         rgb[o] = u8(cr * v + 0.5); rgb[o + 1] = u8(cg * v + 0.5); rgb[o + 2] = u8(cb * v + 0.5); }
       if (q >= RING) {
         if (b[6] === DEAD) { if (ph < 128) { rgb[o] = 255; rgb[o + 1] = 40; rgb[o + 2] = 30; } else rgb[o] = rgb[o + 1] = rgb[o + 2] = 0; }
@@ -109,7 +112,7 @@
         var tms = now - (n - 1 - k), bb = n > 1 ? beat(tms, deck) : B0, kick = 0;
         if (bb.ph < lastBeat - 0.05 || (lastBeat < 0)) kick = 1; lastBeat = bb.ph;
         var tk = dotMs(d, kick && !still1, 0.9), env = still1 ? 0.6 : d.env;
-        lampMs(s, env, still1 ? 1 : tk, c.lit ? 1 : 0, c.era, c.cart, c.warm, c.hotter, c.lift, c.hot, c.state || READY, c.warm01 || 0);
+        lampMs(s, env, still1 ? 1 : tk, c.lit ? 1 : 0, c.era, c.cart, c.worn ? 1 : 0, c.warm, c.hotter, c.lift, c.hot, c.state || READY, c.warm01 || 0);
       }
       var b = bytes(s); px(b, rgb);
       var key = rgb.join(','); if (key === prev) return; prev = key;
@@ -138,8 +141,8 @@
 
   // settings of a box state (unit.js's DULU.base shape) for one deck
   var CART = [0, 24, 57, 80];
-  function fromBox(c, n) { return { lit: !!c['d' + n], era: c.era | 0, cart: CART[c.era & 3] * (c.worn ? 1.5 : 1), warm: +c.warm || 0, hotter: c.hot ? 1 : 0, lift: +c['dyn' + n] || 0, hot: c.peak ? 1 : 0,
+  function fromBox(c, n) { return { lit: !!c['d' + n], era: c.era | 0, cart: CART[c.era & 3] * (c.worn ? 1.5 : 1), worn: c.worn ? 1 : 0, warm: +c.warm || 0, hotter: c.hot ? 1 : 0, lift: +c['dyn' + n] || 0, hot: c.peak ? 1 : 0,
     state: c.warmOk === 'wait' ? WARMING : READY, warm01: c.warmOk === 'wait' ? ((performance.now() / 8) % 255) : 0 }; }
 
-  window.DULU_LAMP = { init: lampInit, ms: lampMs, px: px, bytes: bytes, add: add, fromBox: fromBox, CART: CART, beat: beat, dotInit: dotInit, dotMs: dotMs, READY: READY, WARMING: WARMING, OFF: OFF, DEAD: DEAD, NONE: NONE };
+  window.DULU_LAMP = { init: lampInit, ms: lampMs, px: px, bytes: bytes, add: add, fromBox: fromBox, CART: CART, beat: beat, dotInit: dotInit, dotMs: dotMs, READY: READY, WARMING: WARMING, OFF: OFF, DEAD: FAULTY, FAULTY: FAULTY, NONE: NONE };
 })();

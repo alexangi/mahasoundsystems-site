@@ -1,20 +1,31 @@
-// The lamp on the hero (Alex 14 Dec; 15 Dec: show Disco biscuit and say "preset"): the box's one lamp, same law as the plugin (/lamp.js).
-// Silent page: preset 04 Disco biscuit on an idle beat. Tap: plays the track through Disco biscuit, then DECK on/off.
+// The hero's listen card (Alex 15 Dec: press DECK, hear the difference). The lamp runs the box's law (/lamp.js).
+// Play/pause, DECK on/off and three plugin presets drive the page's one player (listen.js, window.duluDeck).
 (function () {
-  var host = document.getElementById('hLamp'), st = document.getElementById('hSt'), hint = document.getElementById('hHint'), b = document.getElementById('hBtn');
+  var host = document.getElementById('hLamp'), st = document.getElementById('hSt'), b = document.getElementById('hBtn'), dk = document.getElementById('hDeck'),
+      pp = document.getElementById('hPlay'), tr = document.getElementById('hTr'), pos = document.getElementById('hPos'), ch = [].slice.call(document.querySelectorAll('.hch button'));
   if (!host || !window.DULU_LAMP) return;
-  var L = window.DULU_LAMP, DB = 3;   // index of 04 Disco biscuit in listen.js: ERA 70s, PEAK LIFT +2, WARMTH 300 %, HOTTER off
-  var IDLE = { lit: 1, era: 3, cart: L.CART[3], warm: 300, hotter: 0, lift: 2 };
-  var lastSay = '', lastHint = '';
-  function say(a, h, playing, on) { if (a !== lastSay) st.textContent = lastSay = a; if (h !== lastHint) { hint.textContent = lastHint = h; b.setAttribute('aria-label', playing ? h : 'Play a track through VST preset 04, Disco biscuit'); b.setAttribute('aria-pressed', playing && on ? 'true' : 'false'); } }
+  var started = 0, L = window.DULU_LAMP, IDLE = { lit: 1, era: 3, cart: L.CART[3], warm: 300, hotter: 0, lift: 2 }, last = '';
+  function D() { return window.duluDeck && window.duluDeck.st(); }
   function get() {
-    var D = window.duluDeck && window.duluDeck.st(), o;
-    if (D && D.playing) { var p = D.p || {};
-      o = { lit: D.dulu ? 1 : 0, era: p.era | 0, cart: L.CART[p.era & 3] * (p.worn ? 1.5 : 1), warm: +p.warm || 0, hotter: p.hot ? 1 : 0, lift: +p.dyn || 0 };
-      say(D.dulu ? 'VST preset ' + p.n + '\u00a0· ' + p.name : 'DECK off · straight through', D.dulu ? 'Tap: DECK off' : 'Tap: DECK on', 1, D.dulu); }
-    else { o = {}; for (var k in IDLE) o[k] = IDLE[k]; say('VST preset 04\u00a0· Disco biscuit', 'Tap the lamp to hear it', 0, 0); }
-    o.hot = 0; o.state = L.READY; return o;
+    var d = D(), o, p;
+    if (d && d.playing) { p = d.p || {}; o = { lit: d.dulu ? 1 : 0, era: p.era | 0, cart: L.CART[p.era & 3] * (p.worn ? 1.5 : 1), worn: p.worn ? 1 : 0, warm: +p.warm || 0, hotter: p.hot ? 1 : 0, lift: +p.dyn || 0 }; }
+    else { o = {}; for (var k in IDLE) o[k] = IDLE[k]; }
+    o.hot = 0; o.state = L.READY; ui(d); return o;
+  }
+  function ui(d) {
+    var on = !d || d.dulu, playing = !!(d && d.playing), p = d && d.p, txt = on ? 'Plugin preset ' + (p && started ? p.n + ' · ' + p.name : '04 · Disco biscuit') : 'DECK off · the original, bit for bit';
+    var key = txt + playing + on + (p ? p.n : '');
+    if (key !== last) { last = key; st.textContent = txt;
+      dk.setAttribute('aria-pressed', on ? 'true' : 'false'); dk.setAttribute('aria-label', on ? 'DECK: DULU on' : 'DECK: off, the original');
+      pp.setAttribute('aria-pressed', playing ? 'true' : 'false'); pp.setAttribute('aria-label', playing ? 'Pause' : 'Play'); b.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+      ch.forEach(function (c) { c.setAttribute('aria-pressed', (started ? p && +c.dataset.k === parseInt(p.n, 10) - 1 : +c.dataset.k === 3) ? 'true' : 'false'); }); if (0) ch.forEach(function (c) { c.setAttribute('aria-pressed', p && +c.dataset.k === parseInt(p.n, 10) - 1 ? 'true' : 'false'); });
+      if (window.duluDeck && window.duluDeck.info) { var i = window.duluDeck.info(); if (i.title) tr.textContent = i.title; } }
+    if (d && pos && d.t != null && window.duluDeck.info) { var len = window.duluDeck.info().len; pos.style.width = len ? Math.min(100, d.t / len * 100).toFixed(1) + '%' : '0'; }
   }
   L.add(host, host.querySelector('g.lp'), 13, 13, get, 1);
-  b.addEventListener('click', function () { if (window.duluDeck) window.duluDeck.tap(DB); });
+  function go(f) { var x = window.duluDeck; if (!x) return; if (!started) { started = 1; last = ''; if (!x.st().playing) { x.pick(3); return; } } f(x); }
+  pp.addEventListener('click', function () { go(function (x) { var d = x.st(); if (!d.playing && !d.dulu) x.deck(); x.pp(); }); });
+  b.addEventListener('click', function () { go(function (x) { x.pp(); }); });
+  dk.addEventListener('click', function () { go(function (x) { if (!x.st().playing) { x.pick(x.info().cur); if (x.st().dulu) x.deck(); } else x.deck(); }); });
+  ch.forEach(function (c) { c.addEventListener('click', function () { go(function (x) { x.pick(+c.dataset.k); }); }); });
 })();
