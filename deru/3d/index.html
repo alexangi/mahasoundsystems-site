@@ -37,7 +37,7 @@ h1{font:900 clamp(30px,4vw,56px)/1 Archivo,sans-serif;font-stretch:125%;letter-s
 <div id="deru3d"><div class="fb"><img src="/notes/setup-listen.webp?v=8" alt="DERU, listening setup: tops on their subs"></div></div>
 </main>
 <script type="module">
-import { mount } from './deru3d.js?v=11';
+import { mount } from './deru3d.js?v=12';
 const host = document.getElementById('deru3d'), btns = [...document.querySelectorAll('.bar button')];
 const fb = host.querySelector('img');
 btns.forEach(b => b.addEventListener('click', () => { btns.forEach(x => x.setAttribute('aria-pressed', x === b)); fb.src = '/notes/setup-' + b.dataset.k + '.webp?v=8'; if (window.D3) D3.show(b.dataset.k); }));
