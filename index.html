@@ -281,7 +281,6 @@ v.addEventListener('ended',()=>{if(!side.classList.contains('playing'))return;si
 
 
 
-<section class="setb gut" aria-label="Three setups"><p class="setk">DERU · One set of boxes, three rooms</p><p class="setd">Three DSP settings on the amps, one per setup, keep tops and subs in time.</p><div id="setups"></div></section>
 <section class="follow gut" id="follow" aria-label="Follow the project">
  <div class="su on-birch" data-src="home" data-pick="sessions"></div>
  <div class="fb"><h2>Follow the build.</h2><a class="ig" href="https://instagram.com/mahasoundsystems" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg><span>@mahasoundsystems</span></a></div>
@@ -395,10 +394,6 @@ const fit=()=>{if(innerWidth<=860)return;const P=pic.getBoundingClientRect(),k=b
 T.forEach(t=>{t.setAttribute('dx',0);const r=t.getBoundingClientRect();let d=0;if(r.right>P.right-m)d=(P.right-m-r.right)/k;if(r.left+d*k<P.left+m)d=(P.left+m-r.left)/k;t.setAttribute('dx',d.toFixed(1));});};
 addEventListener('resize',fit);(document.fonts?document.fonts.ready:Promise.resolve()).then(fit);addEventListener('load',fit);})();</script>
 
-<script>/* home: on laptops the setups accordion takes the DERU drawing's place in the top half (Alex 14 Dec); phones keep the band */
-(()=>{if(innerWidth<=860)return;const s=document.getElementById('setups'),pic=document.querySelector('.snd .pic'),band=document.querySelector('.setb');if(!s||!pic)return;
-pic.querySelectorAll(':scope>img').forEach(i=>i.style.display='none');s.dataset.fill='1';s.style.cssText='position:absolute;inset:0;margin:0';pic.style.overflow='visible';pic.appendChild(s);if(band)band.remove();let lh=0;new ResizeObserver(()=>{const h=Math.round(s.clientHeight);if(h!==lh){lh=h;dispatchEvent(new Event('resize'));}}).observe(s);})();</script>
-<script src="/notes/setups.js?v=38" defer></script>
 
 
 </body>
