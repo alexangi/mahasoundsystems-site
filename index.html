@@ -9,13 +9,13 @@
 <meta name="description" content="Independent, non-commercial sound project from Singapore. DERU: a compact soundsystem for cafés, bars and intimate rooms, hand-built by DJ Alex Maha.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Michroma&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE a DJ's own sound project: short, sure, a little rough; never a shop
    IDEA two sides of one bench: boxes you hear in the room, devices you touch in the booth
    PICTURE the first screen split down the middle: birch with the DERU stack drawing, black with the DULU strip lit
    COLOUR birch #e8e0ce and near-black #0c0c0d as the two halves, rust and LED orange as the only accents
-   TYPE Archivo expanded 900 for the names, Archivo for text, Michroma for small labels
+   TYPE Archivo expanded 900 for the names, Archivo for text, Archivo caps for small labels (Alex 16 Dec: no Michroma on the site)
    LAYOUT first screen: one line of intro over two equal halves; phone: the halves stack */
 :root{--bg:#0c0c0d;--ink:#f1ede4;--soft:#b9b4a9;--birch:#e8e0ce;--birch-ink:#1e1d1b;--rust:#9a4a1f;--led:#ff8a10;--line:#2b2b2e}
 *{box-sizing:border-box;min-width:0}
@@ -29,7 +29,7 @@ h1,h2,h3{margin:0;font-stretch:125%;font-weight:800;letter-spacing:-.02em;line-h
 .btn:hover{background:#fff}
 .btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
 .btn.ghost:hover{background:var(--ink);color:var(--bg)}
-.lbl{font:400 12px/1.3 Michroma,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.lbl{font:600 semi-expanded 12px/1.3 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase}
 
 nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:62px}
 nav img{width:118px;height:auto}
@@ -114,8 +114,8 @@ footer p{margin:0;max-width:52em}
 .acc-s{all:unset;cursor:pointer;position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;padding:14px 0}
 .acc-p.on .acc-s{inset:auto auto 0 0;width:56px;height:100%;pointer-events:none}
 .acc-s:focus-visible{outline:3px solid #ff8a10;outline-offset:-3px}
-.acc-k{writing-mode:vertical-rl;transform:rotate(180deg);font:400 15px Michroma,sans-serif;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
-.acc-n{font:400 11px Michroma,sans-serif;letter-spacing:.1em;order:2}
+.acc-k{writing-mode:vertical-rl;transform:rotate(180deg);font:600 semi-expanded 15px Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.acc-n{font:600 semi-expanded 11px Archivo,sans-serif;letter-spacing:.1em;order:2}
 .acc-b{position:absolute;inset:0;opacity:0;transition:opacity .35s}
 .acc-p.on .acc-b{opacity:1;transition-delay:.2s}
 .acc-b svg{position:absolute;left:56px;right:0;bottom:0;width:calc(100% - 56px);height:100%}
@@ -140,7 +140,7 @@ footer p{margin:0;max-width:52em}
 @media(max-width:600px){.acc{height:62vw;min-height:250px;gap:4px}.acc-p{flex-basis:40px}.acc-p.on .acc-s{width:40px}.acc-b svg{left:40px;width:calc(100% - 40px)}.acc-k{font-size:12px}.acc-n{font-size:9px}.sb .acc-p{flex-basis:56px}}
 @media(max-width:600px){.acc-k{font-size:10px!important;letter-spacing:.08em!important}}
 @media(prefers-reduced-motion:reduce){.acc-p,.acc-b{transition:none}}
-.setb{background:var(--birch,#e8e0ce);color:#1e1d1b;padding-top:clamp(36px,5vw,72px);padding-bottom:clamp(36px,5vw,72px)}.setb .setd{margin:-10px 0 18px;font-size:15px;color:#1e1d1bcc}.setb .setk{font:400 13px Michroma,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9a4a1f;margin:0 0 18px}
+.setb{background:var(--birch,#e8e0ce);color:#1e1d1b;padding-top:clamp(36px,5vw,72px);padding-bottom:clamp(36px,5vw,72px)}.setb .setd{margin:-10px 0 18px;font-size:15px;color:#1e1d1bcc}.setb .setk{font:600 semi-expanded 13px Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9a4a1f;margin:0 0 18px}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -158,7 +158,7 @@ footer p{margin:0;max-width:52em}
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://mahasoundsystems.com/#site","name":"MAHA Soundsystems","url":"https://mahasoundsystems.com/","inLanguage":"en-SG","publisher":{"@id":"https://mahasoundsystems.com/#org"}},{"@type":"Organization","@id":"https://mahasoundsystems.com/#org","name":"MAHA Soundsystems","url":"https://mahasoundsystems.com/","logo":"https://mahasoundsystems.com/maha.png","image":"https://mahasoundsystems.com/og-home.jpg","description":"An independent, non-commercial sound project for music in Singapore. It designs and hand-builds gear for DJs and the rooms they play in, starting with the DERU Soundsystem.","foundingLocation":{"@type":"Place","name":"Singapore"},"areaServed":"Singapore","founder":{"@id":"https://mahasoundsystems.com/about/#alex"},"sameAs":["https://instagram.com/mahasoundsystems"]},{"@type":"WebPage","@id":"https://mahasoundsystems.com/#page","url":"https://mahasoundsystems.com/","name":"MAHA Soundsystems","description":"An independent, non-commercial sound project from Singapore: soundsystems and booth gear for the rooms DJs play in.","isPartOf":{"@id":"https://mahasoundsystems.com/#site"},"inLanguage":"en-SG","publisher":{"@id":"https://mahasoundsystems.com/#org"},"about":{"@id":"https://mahasoundsystems.com/#org"}}]}</script>
 
 <style>/* R12: 44 px tap areas */.labs summary,.perbox summary,.cart summary{min-height:44px;display:flex;align-items:center}footer p a{display:inline-block;padding:12px 2px;margin:-12px 0}@media(max-width:760px){.sdots button{width:44px!important;height:44px!important}.swd i{width:10px;height:10px}}</style>
-<style>.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.mline{margin:0;padding-top:72px;padding-bottom:6px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-size:15px;font-weight:400;line-height:1.3}.mline b{font:400 11px Michroma,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--led)}.mline span{color:var(--soft)}@media(max-width:600px){.mline{font-size:14px;padding-top:66px}}</style>
+<style>.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.mline{margin:0;padding-top:72px;padding-bottom:6px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-size:15px;font-weight:400;line-height:1.3}.mline b{font:600 semi-expanded 11px Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--led)}.mline span{color:var(--soft)}@media(max-width:600px){.mline{font-size:14px;padding-top:66px}}</style>
 <style>/* R10 footer */nav .links .nn{display:inline-block;line-height:1}nav .links .nn small{display:block;font-size:9px;opacity:.6;letter-spacing:.06em;margin-top:4px;text-transform:uppercase;white-space:nowrap}nav .links{align-items:flex-start!important}nav .links a{line-height:1!important}nav .links a[aria-current]{text-decoration:none!important;opacity:1!important}nav .links a[aria-current] .nn{color:#ff9a2e}nav .links a:last-child{margin-left:6px}@media(max-width:380px){nav img{width:76px!important}nav .links{gap:8px!important;font-size:12px!important}}nav .links .nn{display:block;letter-spacing:.04em;line-height:1}@media(max-width:600px){nav{flex-wrap:nowrap!important}nav .links{gap:10px!important;font-size:12.5px!important}nav .links .nn small{white-space:normal;width:10.5em;font-size:7.5px;line-height:1.3;margin-top:3px}}footer>p:not(.fl){font-size:12px;line-height:1.6;opacity:.85}footer .fl{display:flex;flex-wrap:wrap;gap:0 16px;margin:8px 0 0}footer .fl a{white-space:nowrap}@media(max-width:600px){footer .fl{gap:0 12px;font-size:14px}}</style>
 <style>/* phone: both products on the first screen (9 Dec). pa = halves side by side, pb = two stacked bands */
 .side .m{display:none}
@@ -197,7 +197,7 @@ footer p{margin:0;max-width:52em}
 <style>/* F2: phone menu words stay under their own name (review 3) */@media(max-width:899px){nav .links .nn small{font-size:8.5px!important;letter-spacing:.02em!important}}</style>
 <style>/* DERU drawing higher and bigger (Alex 13 Dec) */@media(min-width:861px){.split .snd .pic{overflow:visible!important}.split.pb .snd .pic>img,.split .snd .pic>img{height:auto!important;left:56%!important;right:auto!important;bottom:0!important;top:auto!important;transform:translateX(-50%)!important}}</style>
 <style>/* booth drawing zoomed on the box (Alex 14 Dec): labels at the top of the picture row, CDJ labels and the sides cropped, the unit whole */@media(min-width:861px){.split .dj .pic{overflow:hidden}.split .dj .ov{top:10px!important;bottom:auto!important;width:calc((100cqh - 10px) / .935 * 820 / 570)!important;max-width:none!important;transform:translateX(-44%)!important}}</style>
-<style>/* DERU lines beside the wordmark (Alex 14 Dec) */@media(min-width:861px){.snd .hd{display:grid;grid-template-columns:auto 1fr;column-gap:clamp(20px,2.2vw,40px);align-items:end;align-content:start}.snd .hd .lbl{grid-column:1/-1}.snd>.pic{grid-row:3}.snd>.go{grid-row:4}.snd .hd .sub{margin:0;align-self:end}.snd .hd .sub p{font-size:clamp(12.5px,.9vw,16px);line-height:1.35;max-width:none}.snd .hd .sub small{display:block;font:400 11px Michroma,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--led,#c2532b);margin-bottom:.5em}}</style>
+<style>/* DERU lines beside the wordmark (Alex 14 Dec) */@media(min-width:861px){.snd .hd{display:grid;grid-template-columns:auto 1fr;column-gap:clamp(20px,2.2vw,40px);align-items:end;align-content:start}.snd .hd .lbl{grid-column:1/-1}.snd>.pic{grid-row:3}.snd>.go{grid-row:4}.snd .hd .sub{margin:0;align-self:end}.snd .hd .sub p{font-size:clamp(12.5px,.9vw,16px);line-height:1.35;max-width:none}.snd .hd .sub small{display:block;font:600 semi-expanded 11px Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--led,#c2532b);margin-bottom:.5em}}</style>
 <style>/* DERU line: one line, ink, not orange (Alex 15 Dec) */.snd .hd .sub small{color:var(--birch-ink)!important;white-space:nowrap;margin:0!important}.snd .m{white-space:nowrap}@media(min-width:861px){.snd .hd.stk .sub{grid-column:1/-1;grid-row:3;margin-top:14px!important;transform:none!important}}</style>
 <script>/* keep the DERU line on one line: tighten, shrink a little, else put it under DERU */
 (()=>{function fit(){const hd=document.querySelector('.snd .hd'),sm=hd&&hd.querySelector('.sub small');if(!sm)return;hd.classList.remove('stk');sm.style.fontSize='';sm.style.letterSpacing='';if(innerWidth<=860)return;
@@ -219,7 +219,7 @@ addEventListener('load',al);addEventListener('resize',al);document.fonts&&docume
 <style>/* teaser: square cut on laptops and phones, reel kept for later; tap to play, controls after (Alex 15 Dec) */
 .split .dj.tz .pic{position:relative}
 .split .dj.tz video{cursor:pointer;position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(100cqw,100cqh);height:auto;aspect-ratio:1;border-radius:4px;background:#050505;display:block}
-.split .dj.tz .tplay{position:absolute;left:12px;top:calc(min(100cqw,100cqh) - 56px);height:44px;display:inline-flex;align-items:center;gap:8px;color:#f1ede4;background:#0c0c0dcc;border:1px solid #f1ede466;border-radius:999px;padding:0 16px 0 14px;font:400 10.5px Michroma,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}.split .dj.tz .tplay:hover{border-color:#f1ede4}
+.split .dj.tz .tplay{position:absolute;left:12px;top:calc(min(100cqw,100cqh) - 56px);height:44px;display:inline-flex;align-items:center;gap:8px;color:#f1ede4;background:#0c0c0dcc;border:1px solid #f1ede466;border-radius:999px;padding:0 16px 0 14px;font:600 semi-expanded 10.5px Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}.split .dj.tz .tplay:hover{border-color:#f1ede4}
 .split .dj.tz .tplay:hover{border-color:#f1ede4}
 .split .dj.tz.playing .tplay{display:none}
 @media(max-width:860px){
@@ -248,12 +248,12 @@ v.addEventListener('ended',()=>{if(!side.classList.contains('playing'))return;si
 @media(max-width:860px){.split.pb .dj.tz{background:#060606}.split.pb .dj.tz video{border-radius:0;background:#060606}}
 </style>
 <style>/* release date under the teaser (Alex 15 Dec "write VST release date") */
-.split .dj.tz .rel{margin:0;font:400 12px Michroma,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#ff9a2e;-webkit-text-stroke:.3px currentColor}
+.split .dj.tz .rel{margin:0;font:600 semi-expanded 12px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#ff9a2e;-webkit-text-stroke:.3px currentColor}
 @media(min-width:861px){.split .dj.tz .rel{position:absolute;right:calc(50% - min(50cqw,50cqh) + 16px);top:min(calc(min(100cqw,100cqh) + 12px),calc(100cqh - 58px));height:44px;display:flex;align-items:center;padding:0 12px;background:#060606d9;z-index:2;white-space:nowrap}}
 .split .dj.tz .rm{display:none}@media(max-width:860px){.split.pb .dj.tz .pic .rel{display:none}.split.pb .dj.tz .rm{display:block}.split .dj.tz .rm{margin:12px 0 0;font-size:min(11px,2.6vw);letter-spacing:.04em;white-space:nowrap}}
 </style>
 <style id="onesys">@media(min-width:861px){.snd .hd .sub small{position:relative;top:-.55em}}</style>
-<style id="align">/* Alex 15 Dec: logo, eyebrow, DERU, setup title on one left edge */.split .snd{--px:max(5vw,16px)!important}.acc.v2 .acc-t,.acc.v2.fill .acc-t{left:0!important}@media(max-width:860px){.split .side.snd{padding-left:max(5vw,16px)!important}}</style></head>
+<style id="align">/* Alex 15 Dec: logo, eyebrow, DERU, setup title on one left edge */.split .snd{--px:max(5vw,16px)!important}.acc.v2 .acc-t,.acc.v2.fill .acc-t{left:0!important}@media(max-width:860px){.split .side.snd{padding-left:max(5vw,16px)!important}}</style><style id="compactfollow">/* one compact sign-up band (Alex 16 Dec, direction A) */.follow{padding-top:clamp(40px,5vw,72px)!important;padding-bottom:clamp(40px,5vw,72px)!important;align-items:center!important}.follow h2{font-size:clamp(32px,3.6vw,56px)!important;line-height:1.02!important}.follow .su{padding:clamp(20px,2.4vw,32px)!important}</style></head>
 <body>
 <nav class="gut" aria-label="Main">
  <a href="./" aria-current="page"><img src="maha.png" alt="MAHA soundsystems, home" width="720" height="227"></a>
@@ -274,7 +274,7 @@ v.addEventListener('ended',()=>{if(!side.classList.contains('playing'))return;si
  <div class="side dj tz">
   <div class="hd"><p class="lbl"><span>02 · Booth</span><span>Teaser · headphones on</span></p></div>
   <p class="m">Teaser. Headphones on.</p>
-  <div class="pic"><video src="teaser-sq.mp4?v=4" poster="teaser-sq.jpg?v=2" width="720" height="720" playsinline muted loop preload="none" aria-label="Booth teaser, 45 seconds, with sound"></video><button class="tplay" type="button" aria-label="Sound on, play from the start"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.8a6 6 0 0 1 0 8.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><span>Sound on</span></button><p class="rel">VST plugin + standalone app · 12 Jan 2027</p></div>
+  <div class="pic"><video src="teaser-sq.mp4?v=5" poster="teaser-sq.jpg?v=2" width="720" height="720" playsinline muted loop preload="none" aria-label="Booth teaser, 45 seconds, with sound"></video><button class="tplay" type="button" aria-label="Sound on, play from the start"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.8a6 6 0 0 1 0 8.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><span>Sound on</span></button><p class="rel">VST plugin + standalone app · 12 Jan 2027</p></div>
    <p class="rel rm" aria-hidden="true">VST plugin + standalone app · 12 Jan 2027</p>
  </div>
 </section>
@@ -350,16 +350,16 @@ v.addEventListener('ended',()=>{if(!side.classList.contains('playing'))return;si
 .igg a{position:relative;display:block;aspect-ratio:1;overflow:hidden;border-radius:4px;background:#d8ccb2;color:#fff;text-decoration:none}
 .igg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.3,1),filter .4s}
 .igg a:hover img,.igg a:focus-visible img{transform:scale(1.06)}
-.igg .cap{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;font:400 10px/1.3 Michroma,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:linear-gradient(#0000,#000c);opacity:0;transition:opacity .3s}
+.igg .cap{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;font:600 semi-expanded 10px/1.3 Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:linear-gradient(#0000,#000c);opacity:0;transition:opacity .3s}
 .igg a:hover .cap,.igg a:focus-visible .cap{opacity:1}
 .igg.a{grid-template-columns:repeat(3,1fr);gap:10px}.igg.a .cap{opacity:1}
 .igg.a a{box-shadow:0 0 0 1px #1e1d1b1f}
 .igg.b{gap:3px}.igg.b a{border-radius:0}.igg.b .cap{font:500 12px/1.35 inherit;text-transform:none;letter-spacing:0;font-family:inherit}
-.igg .ghd{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;font:400 11px Michroma,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--rust);margin-bottom:4px}
+.igg .ghd{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;font:600 semi-expanded 11px Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--rust);margin-bottom:4px}
 .igg .ghd span:last-child{color:#1e1d1b99}
 @media(max-width:760px){.follow .fb{order:0!important}.follow .igg{order:1!important}.follow .su{order:2!important}.igg .cap{font-size:8px!important;padding:16px 6px 6px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.igg.b .cap{display:none}}
 </style>
-<script src="ig.js?v=2"></script><script src="signup.js?v=10"></script>
+<script src="ig.js?v=2"></script><script src="signup.js?v=11"></script>
 <script>/* DERU drawing zooms like DULU's (Alex 10 Dec): pointer zoom on desktop, scroll zoom on phones */
 (() => { const side = document.querySelector('.side.snd'), pic = side && side.querySelector('.pic'), img = pic && pic.querySelector('img');
   if (!img || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -398,7 +398,7 @@ addEventListener('resize',fit);(document.fonts?document.fonts.ready:Promise.reso
 <script>/* home: on laptops the setups accordion takes the DERU drawing's place in the top half (Alex 14 Dec); phones keep the band */
 (()=>{if(innerWidth<=860)return;const s=document.getElementById('setups'),pic=document.querySelector('.snd .pic'),band=document.querySelector('.setb');if(!s||!pic)return;
 pic.querySelectorAll(':scope>img').forEach(i=>i.style.display='none');s.dataset.fill='1';s.style.cssText='position:absolute;inset:0;margin:0';pic.style.overflow='visible';pic.appendChild(s);if(band)band.remove();let lh=0;new ResizeObserver(()=>{const h=Math.round(s.clientHeight);if(h!==lh){lh=h;dispatchEvent(new Event('resize'));}}).observe(s);})();</script>
-<script src="/notes/setups.js?v=41" defer></script>
+<script src="/notes/setups.js?v=42" defer></script>
 <style id="h3css">/* Alex 15 Dec: no accordion on home; one window, the four boxes reorganise when a setup name is clicked */
 #setups .acc,#setups .acc-cap{display:none}
 .snd .pic.p3>img{display:none}.snd .pic.p3 .h3w{height:min(124vw,640px);color:#1e1d1b}
@@ -443,9 +443,9 @@ const IC = { listen: '<rect x="6" y="4" width="13" height="11"/><rect x="6" y="1
   club: '<rect x="19" y="24" width="13" height="16"/><rect x="32" y="24" width="13" height="16"/><rect x="1" y="2" width="11" height="9"/><path d="M6.5 11v20M6.5 31l-5 8M6.5 31l5 8"/><rect x="52" y="2" width="11" height="9"/><path d="M57.5 11v20M57.5 31l-5 8M57.5 31l5 8"/>' };
 // same names and lines as notes/setups.js
 const SET = [
-  { id: 'listen', k: 'Monitoring/Listening', t: 'Tops on their subs', d: 'Efficient and articulate drivers at ear level.' },
-  { id: 'party', k: 'Intimate party', t: 'Tops on poles', d: 'Compact and punchy, set up in minutes.' },
-  { id: 'club', k: 'Compact club', t: 'Subs coupled, tops on tripods', d: 'Coupled subs, deep and tight with the kick.' }];
+  { id: 'listen', k: 'Listening', t: 'Tops on their subs', d: 'Efficient and articulate drivers at ear level.' },
+  { id: 'party', k: 'Party', t: 'Tops on poles', d: 'Compact and punchy, set up in minutes.' },
+  { id: 'club', k: 'Club', t: 'Subs coupled, tops on tripods', d: 'Coupled subs, deep and tight with the kick.' }];
 // no 3D (no WebGL, data saver, or it fails): no setups section at all; laptops keep the DERU picture
 const no3d = () => { const b = document.querySelector('.setb'); if (b) b.remove(); if (root) root.remove();
   document.querySelectorAll('.snd .pic>img').forEach(i => i.style.display = ''); };

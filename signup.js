@@ -1,4 +1,4 @@
-// Shared "Share your interest" sign-up (same fields and Formspree endpoint as the DULU page).
+// Shared sign-up. One headline per page (Alex 16 Dec, direction A): the page says "Follow the build.", the card only adds data-title when it stands alone (same fields and Formspree endpoint as the DULU page).
 // Use: <div class="su" data-src="home" data-pick="sessions"></div>  (pick: plugin, box, sessions, or all = sessions form + VST plugin tick; data-nobox leaves the box tick out)
 (function () {
   const URL = 'https://formspree.io/f/xpprqayq';
@@ -7,7 +7,7 @@
 .su h3{font-size:clamp(28px,3vw,44px);font-weight:900;font-stretch:112%;line-height:1.1;margin:0 0 8px}
 .su p{margin:0 0 18px;max-width:32em;font-size:clamp(15px,1.2vw,18px)}
 .su form{display:grid;gap:14px}
-.su{min-width:0;color-scheme:light}.su form,.su fieldset{min-width:0}.su fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.su legend{font:400 11px Michroma,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--rust,#9a4a1f);margin-bottom:10px}
+.su{min-width:0;color-scheme:light}.su form,.su fieldset{min-width:0}.su fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.su legend{font:600 semi-expanded 11px Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--rust,#9a4a1f);margin-bottom:10px}
 .su fieldset label{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:16px 14px 14px;border:1.5px solid #c4b99f;border-radius:12px;background:rgba(255,255,255,.35);cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
 .su fieldset label:hover{transform:translateY(-2px);border-color:var(--birch-ink,#1e1d1b)}
 .su fieldset input{position:absolute;opacity:0;pointer-events:none}
@@ -22,7 +22,7 @@
 .su .row{display:flex;gap:8px;flex-wrap:wrap}.su input[type=email]{flex:1 1 180px;min-width:0;min-height:56px;font:inherit;font-size:17px;padding:0 16px;border:1.5px solid var(--birch-ink,#1e1d1b);border-radius:4px;background:#fff;color:#1e1d1b}
 .su button{min-height:56px;padding:0 26px;font:inherit;font-size:17px;font-weight:800;border:0;border-radius:4px;background:var(--birch-ink,#1e1d1b);color:var(--birch,#e8e0ce);cursor:pointer}
 .su .tick{display:flex;gap:12px;align-items:center;font-size:14.5px;cursor:pointer;min-height:44px}.su .tick input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--rust,#9a4a1f)}
-.su .osp{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.su .osp[hidden]{display:none}.su .osp>span{font:400 11px Michroma,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--rust,#9a4a1f);margin-right:4px;flex-basis:100%}
+.su .osp{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.su .osp[hidden]{display:none}.su .osp>span{font:600 semi-expanded 11px Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--rust,#9a4a1f);margin-right:4px;flex-basis:100%}
 .su .osp label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid #c4b99f;border-radius:999px;background:rgba(255,255,255,.35);font-weight:700;cursor:pointer}.su .osp label:has(input:checked){border-color:var(--rust,#9a4a1f);background:#fff;box-shadow:0 0 0 1px var(--rust,#9a4a1f)}.su .osp input{width:18px;height:18px;margin:0;accent-color:var(--rust,#9a4a1f)}
 .su .msg{min-height:1.2em;margin:0;font-size:14px}.su .msg:empty{display:none}.su form>.sr-only{position:absolute}.su .msg.bad{color:#a12a12}
 .su .alt{margin:12px 0 0;font-size:14px}.su .pv{margin:8px 0 0;font-size:12.5px;line-height:1.45;opacity:.8!important}.su .alt a{color:inherit}
@@ -35,7 +35,7 @@
     const pub = el.dataset.pick === 'sessions';
     const all = el.dataset.pick === 'all'; // public form + a third tick for the VST plugin + standalone app (Alex 16 Dec)
     const box = (k, t, d) => `<label><input type="checkbox" name="${k}" checked>${IC[k]}<span><b>${t}</b><small>${d}</small></span></label>`;
-    el.innerHTML = `<h3>Share your interest.</h3><p>Tell us what you want to follow. We write to you only about that.</p>
+    el.innerHTML = `${el.dataset.title ? '<h3>' + el.dataset.title + '</h3>' : ''}<p>Tick what you want to follow. We write to you only about that.</p>
 <form novalidate><fieldset><legend>I am interested in</legend>${all ? box('box', 'New builds', 'Follow what MAHA builds next') + box('sessions', 'Listening sessions', 'Hear DERU in a room') + box('plugin', 'VST plugin + standalone app', 'Free, Windows and Mac') : pub ? box('box', 'New builds', 'Follow what MAHA builds next') + box('sessions', 'Listening sessions', 'Hear DERU in a room') : box('plugin', 'The free VST plugin and standalone app', 'Beta for your DAW or rekordbox') + (el.dataset.nobox ? '' : box('box', 'The prototype build', 'Follow the box being made')) + box('sessions', 'Listening sessions', 'Hear DERU and DULU in a room')}</fieldset>
 <div class="osp" ${pub ? "hidden " : ""}role="radiogroup" aria-label="My computer is"><span>My computer is</span><label><input type="radio" name="os${n}" value="windows">Windows</label><label><input type="radio" name="os${n}" value="mac">Mac</label></div>
 <label class="tick"><input type="checkbox" name="consent"><span>Email me about what I picked. I can unsubscribe at any time.</span></label>
