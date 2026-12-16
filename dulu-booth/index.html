@@ -1217,12 +1217,12 @@ function go(i) {
 { const a0 = U.apply; U.apply = st => { const c = a0(st); if (B3) B3.setState(c); return c; }; }
 /* laptop hero: while the 3D loads, show a still of it framed exactly as fit() will frame it (Alex 16 Dec: "colors are different") */
 const P3 = {"iw": 412.5, "ih": 783.0, "bx": 10.0, "by": 0.0, "bw": 389.1, "bh": 746.0};
-function poster3() { const im = $('u3p'); if (B3 || !L.desk || !L.vw || active > 0 || stage.classList.contains('s3d')) { stage.classList.remove('p3w'); return; }
+function poster3() { const im = $('u3p'); if (B3 || !L.desk || !L.vw || active > 0 || scrollY > 40 || (location.hash && location.hash !== '#top') || stage.classList.contains('s3d')) { stage.classList.remove('p3w'); return; }
   const R = [Math.max(40, L.vw * .04), L.top + 64, L.cl - Math.max(60, L.vw * .04), L.vh - 64], s = Math.min((R[2] - R[0]) / P3.bw, (R[3] - R[1]) / P3.bh);
   im.style.width = (P3.iw * s) + 'px'; im.style.left = ((R[0] + R[2]) / 2 - (P3.bx + P3.bw / 2) * s) + 'px'; im.style.top = ((R[1] + R[3]) / 2 - (P3.by + P3.bh / 2) * s) + 'px';
   if (!im.src) im.src = '../dulu/3d/poster.webp?v=1'; stage.classList.add('p3w'); }
 const has3 = window.WebGLRenderingContext && !new URLSearchParams(location.search).has('flat');
-if (has3) { requestAnimationFrame(poster3); addEventListener('resize', poster3); addEventListener('scroll', () => { if (active > 0) stage.classList.remove('p3w'); }, {passive: true}); setTimeout(() => { if (!B3) stage.classList.remove('p3w'); }, 12000); }
+if (has3) { requestAnimationFrame(poster3); addEventListener('resize', poster3); addEventListener('scroll', () => { if (scrollY > 40 || active > 0) stage.classList.remove('p3w'); }, {passive: true}); setTimeout(() => { if (!B3) stage.classList.remove('p3w'); }, 12000); }
 if (has3) import('../dulu/3d/box3d.js?v=11').then(m => m.makeBox($('u3d'), {phone: !L.desk})).then(b => {
   b.setState(U.state); B3 = b; tagsOn(); U.spot(null); U.rings([]); sync3d(); requestAnimationFrame(() => { stage.classList.add('s3d'); place(); draw3d(); tagEls.forEach(e => { const y = toScreen(0, STEPS[e.dataset.i].tag[1])[1]; e.style.top = (y - 7) + 'px'; }); });
 }).catch(e => { stage.classList.remove('p3w'); console.log('3D box off:', e && e.message); });
