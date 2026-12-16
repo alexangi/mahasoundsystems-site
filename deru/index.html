@@ -511,7 +511,7 @@ const no3d = (() => { try { return sessionStorage.getItem('no3d'); } catch (e) {
 if (hero && d3 && uses && gl && !save && !no3d) {
   const io = new IntersectionObserver(async es => { if (!es.some(e => e.isIntersecting)) return; io.disconnect();
     try {
-      const { mount } = await import('/deru/3d/deru3d.js?v=14');
+      const { mount } = await import('/deru/3d/deru3d.js?v=15');
       const small = matchMedia('(max-width: 860px)').matches || (navigator.deviceMemory || 8) <= 4;
       const mount3 = async (h, o) => { try { return await mount(h, { ...o, lite: small }); } catch (e) { console.warn(e); h.querySelectorAll('canvas').forEach(c => c.remove()); return mount(h, { ...o, lite: true }); } };
       const stage = document.createElement('div'); stage.className = 'stage';
