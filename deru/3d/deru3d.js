@@ -9,7 +9,7 @@ import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 const W = 368, SUBTOP = 609, M10_INS = 112, SUB_INS = 134.5, POLE_H = 640, GAP = 520;
 const TILT = 10 * Math.PI / 180, CY = 220, TRI_TOP = 1657.4;
 const ZT = TRI_TOP - 10;                     // top's feet on the tripod (cone centre 1.8 m)
-const ROOT = new URL('.', import.meta.url).href, AV = '?v=5';   // bump when the baked parts change
+const ROOT = new URL('.', import.meta.url).href, AV = '?v=6';   // bump when the baked parts change
 const EXPO = 3.0, ENVK = 1.0, KEYK = 0.5, SHOP = 0.22;   // poles/tripods tone, studio light, shadow light, floor shadow
 
 // target place of each part per setup: [x, y(up), z(depth, +toward viewer), tiltX, yaw]
@@ -147,10 +147,27 @@ export async function mount(host, opts = {}) {
   addEventListener('pointermove', e => { if (!drag) return; az = drag.az - (e.clientX - drag.x) * 0.006; el = Math.min(0.6, Math.max(0.02, drag.el + (e.clientY - drag.y) * 0.004)); });
   cv.addEventListener('wheel', e => { if (!host.classList.contains('used')) return; e.preventDefault(); zoomK = Math.min(1.8, Math.max(0.45, zoomK * (1 + e.deltaY * 0.001))); }, { passive: false });
 
+  // callouts that ride on the boxes (Alex 16 Dec): opts.marks = [{ el, part, at: [x, y, z] in the box's own mm, side: { listen: 'r'|'l', ... } }]
+  // el gets --x/--y (the point on screen) and --len (to just past the box edge on its side); hidden while the boxes move
+  const pv3 = new THREE.Vector3(), kids = {};
+  function scr(part, x, y, z) { const g = kids[part] || (kids[part] = P[part].children[0]); g.updateWorldMatrix(true, false);
+    pv3.set(x, y, z).applyMatrix4(g.matrixWorld).project(camera); return [(pv3.x + 1) / 2 * host.clientWidth, (1 - pv3.y) / 2 * host.clientHeight]; }
+  let wasMoving = null;
+  function marks(moving) {
+    if (!opts.marks) return;
+    if (moving !== wasMoving) { host.classList.toggle('moving', moving); wasMoving = moving; }
+    for (const m of opts.marks) {
+      const part = typeof m.part === 'object' ? (m.part[vk[1]] || m.part.def) : m.part;
+      const side = (m.side && m.side[vk[1]]) || m.side?.def || 'r', [x, y] = scr(part, ...m.at);
+      const [ex, ey] = side === 'u' ? scr(part, m.at[0], (part.startsWith('top') ? 325 : 610) + 18, m.at[2]) : scr(part, side === 'r' ? W + 14 : -14, m.at[1], m.at[2]);
+      m.el.style.setProperty('--x', x.toFixed(1) + 'px'); m.el.style.setProperty('--y', y.toFixed(1) + 'px');
+      m.el.style.setProperty('--len', Math.max(18, side === 'u' ? y - ey : Math.abs(ex - x)).toFixed(1) + 'px'); m.el.dataset.side = side;
+    }
+  }
   const start = clock();
   function loop() { const now = clock();
     if (!user) { const k = Math.min(1, (now - start) / 2600); intro = -0.30 * Math.pow(1 - k, 3); }  // turns a little as it loads, then stops
-    if (vis) { apply((now - t0) / DUR); place((now - t0) / DUR); renderer.render(scene, camera); }
+    if (vis) { apply((now - t0) / DUR); place((now - t0) / DUR); renderer.render(scene, camera); marks(now - t0 < DUR); }
     requestAnimationFrame(loop);
   }
   // follow the host's size (the home strip grows as it opens) and only draw while on screen

@@ -418,16 +418,23 @@ pic.querySelectorAll(':scope>img').forEach(i=>i.style.display='none');s.dataset.
 .h3tabs{flex-direction:column;flex-wrap:nowrap;gap:4px;grid-column:1;grid-row:1}
 .h3tabs button{flex-direction:column;align-items:flex-start;gap:3px;padding:8px 0 9px;border-bottom:0;border-left:3px solid transparent;padding-left:12px}
 .h3tabs button[aria-selected=true]{border-left-color:#9a4a1f}
+.h3tabs button{flex-direction:row;align-items:center;gap:12px}.h3tabs button>span{display:flex;flex-direction:column;gap:3px}
+.h3tabs .ic{flex:none;width:44px;height:29px;stroke:currentColor;fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.h3tabs button[aria-selected=true] .ic{stroke:#9a4a1f}
 .h3sub{grid-column:1;grid-row:2;padding-left:15px;margin-top:14px}
 .h3{grid-column:2;grid-row:1/3;margin-top:0;height:100%}
 .h3hint{top:0}
 }
-@media(max-width:860px){.h3w{height:min(112vw,580px)}.h3tabs{gap:4px 14px}.h3tabs button{font-size:15px}.h3sub{font-size:12px}.h3{margin-top:30px}}
+@media(max-width:860px){.h3tabs .ic{display:none}.h3tabs button>span{display:contents}.h3w{height:min(112vw,580px)}.h3tabs{gap:4px 14px}.h3tabs button{font-size:15px}.h3sub{font-size:12px}.h3{margin-top:30px}}
 </style>
 <script type="module">
 const root = document.getElementById('setups');
 const gl = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
 const save = navigator.connection && navigator.connection.saveData;
+// small front drawings of each setup (same as the DERU page), so the names read as "the boxes will move"
+const IC = { listen: '<rect x="6" y="4" width="13" height="11"/><rect x="6" y="15" width="13" height="25"/><rect x="45" y="4" width="13" height="11"/><rect x="45" y="15" width="13" height="25"/>',
+  party: '<rect x="6" y="26" width="13" height="14"/><path d="M12.5 26V13"/><rect x="6" y="2" width="13" height="11"/><rect x="45" y="26" width="13" height="14"/><path d="M51.5 26V13"/><rect x="45" y="2" width="13" height="11"/>',
+  club: '<rect x="19" y="24" width="13" height="16"/><rect x="32" y="24" width="13" height="16"/><rect x="1" y="2" width="11" height="9"/><path d="M6.5 11v20M6.5 31l-5 8M6.5 31l5 8"/><rect x="52" y="2" width="11" height="9"/><path d="M57.5 11v20M57.5 31l-5 8M57.5 31l5 8"/>' };
 // same names and lines as notes/setups.js
 const SET = [
   { id: 'listen', k: 'Monitoring/Listening', t: 'Tops on their subs', d: 'Efficient drivers at ear level.' },
@@ -441,7 +448,7 @@ if (root && gl && !save) {
   const io = new IntersectionObserver(async es => { if (!es.some(e => e.isIntersecting)) return; io.disconnect();
     const w = document.createElement('div'); w.className = 'h3w';
     w.innerHTML = '<div class="h3tabs" role="tablist" aria-label="DERU setups">' + SET.map((s, i) =>
-      `<button type="button" role="tab" aria-selected="${i === 0}"><small>0${i + 1}</small>${s.k}</button>`).join('') + '</div>' +
+      `<button type="button" role="tab" aria-selected="${i === 0}"><svg class="ic" viewBox="0 0 64 42" aria-hidden="true">${IC[s.id]}</svg><span><small>0${i + 1}</small>${s.k}</span></button>`).join('') + '</div>' +
       '<p class="h3sub"></p><div class="h3" role="img" aria-label="DERU in 3D: the same four boxes, arranged for the setup you pick">' +
       '<p class="h3hint"><svg viewBox="0 0 22 10" aria-hidden="true"><path d="M1 5h20M5 1 1 5l4 4M17 1l4 4-4 4" fill="none" stroke="#9a4a1f" stroke-width="1.6"/></svg>Drag to turn</p></div>';
     const host = w.querySelector('.h3'), tabs = [...w.querySelectorAll('.h3tabs button')], sub = w.querySelector('.h3sub');
@@ -458,7 +465,7 @@ if (root && gl && !save) {
     host.addEventListener('pointerdown', () => touched = true);
     pick(0);
     try {
-      const { mount } = await import('/deru/3d/deru3d.js?v=11');
+      const { mount } = await import('/deru/3d/deru3d.js?v=12');
       root.appendChild(w); root.classList.add('has3d');
       D = await mount(host, { trans: new URLSearchParams(location.search).get('t') || 'crew' });
       // first view: the boxes move to setup 2 and back once, so people see they reorganise (as the accordion did)
