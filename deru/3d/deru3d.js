@@ -130,7 +130,9 @@ export async function mount(host, opts = {}) {
     fit = Math.max(1, 1.35 / camera.aspect) * (opts.zoom || 1);
   }
   function place(k) {
-    const e = ease(Math.min(1, Math.max(0, k))), a = VIEW[vk[0]], b = VIEW[vk[1]];
+    const a = VIEW[vk[0]], b = VIEW[vk[1]];
+    // crew: widening, the camera gets there before the tops go up; closing in, it waits until they are down
+    const e = mode === 'crew' ? (fitD(b) < fitD(a) ? seg(k, 0.55, 1) : seg(k, 0, 0.45)) : ease(Math.min(1, Math.max(0, k)));
     tgt.y = a[0] + (b[0] - a[0]) * e + 240 * (mode === 'crew' && vk[0] !== vk[1] ? Math.sin(Math.PI * Math.min(1, Math.max(0, k))) : 0);
     const kk = Math.min(1, Math.max(0, k)), mv = vk[0] !== vk[1], sw = mode === 'orbit' && mv ? Math.sin(Math.PI * kk) : 0, pb = mode === 'crew' && mv ? Math.sin(Math.PI * kk) : 0;
     if (!user) { az = a[3] + (b[3] - a[3]) * e + intro - 0.85 * sw; el = a[4] + (b[4] - a[4]) * e + 0.16 * sw; }
