@@ -478,7 +478,7 @@ if (root && !save) {
     host.addEventListener('pointerdown', () => touched = true);
     pick(0);
     try {
-      const { mount } = await import('/deru/3d/deru3d.js?v=18');
+      const { mount } = await import('/deru/3d/deru3d.js?v=20');
       const small = matchMedia('(max-width: 860px)').matches || (navigator.deviceMemory || 8) <= 4;
       const mount3 = async (h, o) => { try { return await mount(h, { ...o, lite: small }); } catch (e) { console.warn(e); h.querySelectorAll('canvas').forEach(c => c.remove()); return mount(h, { ...o, lite: true }); } };
       // phones (Alex 16 Dec card): the 3D takes the place of the DERU picture at the top of home; the lower setups band goes
