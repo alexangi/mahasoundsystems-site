@@ -413,6 +413,15 @@ pic.querySelectorAll(':scope>img').forEach(i=>i.style.display='none');s.dataset.
 .h3hint{position:absolute;right:0;top:-26px;display:flex;align-items:center;gap:8px;margin:0;font:600 12px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#1e1d1b;pointer-events:none;transition:opacity .4s}
 .h3hint svg{position:static!important;width:22px!important;height:10px!important}
 .h3.used .h3hint{opacity:0}
+@media(min-width:861px){   /* Alex 16 Dec: setup names in a left column, the 3D wide on the right */
+.h3w{display:grid;grid-template-columns:minmax(150px,30%) 1fr;grid-template-rows:auto 1fr;column-gap:24px}
+.h3tabs{flex-direction:column;flex-wrap:nowrap;gap:4px;grid-column:1;grid-row:1}
+.h3tabs button{flex-direction:column;align-items:flex-start;gap:3px;padding:8px 0 9px;border-bottom:0;border-left:3px solid transparent;padding-left:12px}
+.h3tabs button[aria-selected=true]{border-left-color:#9a4a1f}
+.h3sub{grid-column:1;grid-row:2;padding-left:15px;margin-top:14px}
+.h3{grid-column:2;grid-row:1/3;margin-top:0;height:100%}
+.h3hint{top:0}
+}
 @media(max-width:860px){.h3w{height:min(112vw,580px)}.h3tabs{gap:4px 14px}.h3tabs button{font-size:15px}.h3sub{font-size:12px}.h3{margin-top:30px}}
 </style>
 <script type="module">
