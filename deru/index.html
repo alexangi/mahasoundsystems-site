@@ -264,6 +264,7 @@ section[aria-label="One system, three rooms"],section[aria-label="Every top has 
 @media(min-width:1101px){#numbers .drw .elevfig .elev{height:min(470px,60vh)!important}#numbers .drw>.nums{align-self:center}}
 @media(max-width:1100px){#numbers .drw{max-width:760px}}
 </style>
+<style id="galcss">.gal h2{margin-bottom:clamp(16px,2vw,28px)}.galg{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(10px,1.2vw,18px)}.galg figure{margin:0;grid-column:span 2}.galg .g-m10,.galg .g-sub{grid-column:span 3}.galg img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:4px;background:#e8e0ce}.galg figcaption{font:500 13px/1.3 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--grey);margin-top:8px}@media(max-width:760px){.galg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin-right:calc(-1 * var(--sp,20px));padding-right:var(--sp,20px);scrollbar-width:none}.galg::-webkit-scrollbar{display:none}.galg figure{flex:0 0 86%;scroll-snap-align:start}}</style>
 </head>
 <body>
 <nav class="gut" aria-label="Main">
@@ -303,9 +304,9 @@ section[aria-label="One system, three rooms"],section[aria-label="Every top has 
  <div class="d3" hidden><p class="d3h"><svg width="34" height="18" viewBox="0 0 34 18" aria-hidden="true"><path d="M3 9h28M3 9l5-5M3 9l5 5M31 9l-5-5M31 9l-5 5" stroke="#9a4a1f" stroke-width="1.8" fill="none"/></svg><span>Pick a room. Drag to turn the boxes.</span></p><div id="deru3d" aria-label="DERU in 3D, the same four boxes set up for the room you pick"></div></div>
  
  <div class="uses">
-  <article data-k="listen"><div class="setpic" data-i="0"></div><h3 class="rn">Monitoring/ Listening</h3><span class="mono">Tops on their subs · desk and nearfield</span><p>Efficient drivers at ear level.<br>Clear and close, with real bass under it.</p></article>
-  <article data-k="party"><div class="setpic" data-i="1"></div><h3 class="rn">Intimate party</h3><span class="mono">Tops on poles/shelves · bar and lounge</span><p>Compact and fun, set up in minutes.<br>Warm and loud enough for a room of people.</p></article>
-  <article data-k="club"><div class="setpic" data-i="2"></div><h3 class="rn">Compact club</h3><span class="mono">Subs coupled, tops on tripods</span><p>Coupled subs for the most bass and rumble.<br>Tight with the kick, limiters keep it clean all night.</p></article>
+  <article data-k="listen"><div class="setpic" data-i="0"></div><h3 class="rn">Monitoring/ Listening</h3><span class="mono">Tops on their subs · desk and nearfield</span><p>Efficient and articulate drivers at ear level.<br>Clear and close, with real bass under it.</p></article>
+  <article data-k="party"><div class="setpic" data-i="1"></div><h3 class="rn">Intimate party</h3><span class="mono">Tops on poles/shelves · bar and lounge</span><p>Compact and punchy, set up in minutes.<br>Warm and loud enough for a room of people.</p></article>
+  <article data-k="club"><div class="setpic" data-i="2"></div><h3 class="rn">Compact club</h3><span class="mono">Subs coupled, tops on tripods</span><p>Coupled subs, deep and tight with the kick.<br>Limiters keep it clean all night.</p></article>
  </div>
 </section>
 
@@ -319,6 +320,11 @@ section[aria-label="One system, three rooms"],section[aria-label="Every top has 
    <figure><img src="stack-one.webp?v=6" alt="A top standing flush on its sub, the same width" loading="lazy" width="495" height="816"><figcaption>Birch front, black body, one width. Built by hand in Singapore.</figcaption></figure>
   </div>
  </div>
+</section>
+
+<section class="band gut gal" id="pictures" aria-label="The boxes and the rooms">
+ <h2>Four boxes, three rooms.</h2>
+ <div class="galg"><figure class="g-listen"><img src="pic-listen.webp?v=1" alt="Render of the listening setup: two tops on their subs, birch fronts, black bodies" loading="lazy" decoding="async" width="1800" height="1200"><figcaption>Listening</figcaption></figure><figure class="g-party"><img src="pic-party.webp?v=1" alt="Render of the party setup: tops on poles above their subs" loading="lazy" decoding="async" width="1800" height="1200"><figcaption>Party</figcaption></figure><figure class="g-club"><img src="pic-club.webp?v=1" alt="Render of the club setup: two subs side by side, tops on tripods" loading="lazy" decoding="async" width="1800" height="1200"><figcaption>Club</figcaption></figure><figure class="g-m10"><img src="pic-m10.webp?v=1" alt="Render of the M10-COAX top: 10 inch coaxial driver in a birch front" loading="lazy" decoding="async" width="1800" height="1200"><figcaption>M10-COAX</figcaption></figure><figure class="g-sub"><img src="pic-sub.webp?v=1" alt="Render of the M12-SUB: 12 inch woofer above the port slot" loading="lazy" decoding="async" width="1800" height="1200"><figcaption>M12-SUB</figcaption></figure></div>
 </section>
 
 <section class="band gut" id="numbers" aria-label="The numbers">
@@ -407,7 +413,7 @@ fit(); addEventListener('resize', fit); document.fonts && document.fonts.ready.t
 (function(){function f(){var c=document.createElement('canvas').getContext('2d');document.querySelectorAll('main h1, main h2, main .fit').forEach(function(e){var t=e.firstChild&&e.firstChild.nodeType===3?e.firstChild.textContent:e.textContent;t=(t||'').trim();if(!t)return;var s=getComputedStyle(e);if(parseFloat(s.fontSize)<40)return;c.font=s.fontStyle+' '+s.fontWeight+' '+s.fontStretch+' '+s.fontSize+' '+s.fontFamily;var m=c.measureText(t[0]);var off=-m.actualBoundingBoxLeft;if(off>0&&off<parseFloat(s.fontSize)*.15)e.style.marginLeft=(-off).toFixed(1)+'px';});}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);addEventListener('load',f);addEventListener('resize',f);})();</script>
 
-<script src="/notes/setups.js?v=40" defer></script>
+<script src="/notes/setups.js?v=41" defer></script>
 <style id="d3css">
 .d3{margin-top:30px}.d3h{display:flex;align-items:center;gap:12px;margin:0;font:600 14px/1.3 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
 #deru3d{position:relative;height:clamp(420px,min(46vw,calc(100svh - 230px)),760px);touch-action:pan-y}#deru3d canvas{display:block;width:100%;height:100%}
