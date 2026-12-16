@@ -279,6 +279,6 @@ img{display:block;max-width:100%;height:auto}
   });
 }
 </script>
-<script>/* past dates leave "Next" and lose the upcoming mark by themselves (16 Dec) */{const d=new Date(),t=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');document.querySelectorAll('[data-date]').forEach(e=>{if(e.dataset.date<t){if(e.tagName==='LI')e.remove();else e.classList.remove('up')}});const n=document.querySelectorAll('.next li');n.forEach((e,i)=>{if(i>2)e.remove()});}</script>
+<script>/* past dates leave "Next" and lose the upcoming mark by themselves (16 Dec) */{const d=new Date(),t=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');document.querySelectorAll('[data-date]').forEach(e=>{if(e.dataset.date<t){if(e.tagName==='LI')e.remove();else e.classList.remove('up')}});const n=document.querySelectorAll('.next li');n.forEach((e,i)=>{if(i>1)e.remove()});}</script>
 </body>
 </html>
