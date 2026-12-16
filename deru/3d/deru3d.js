@@ -26,9 +26,13 @@ function places(kind) {
 }
 
 export async function mount(host, opts = {}) {
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  // lite: small phones / weak GPUs (and frame capture): 1x pixels, smaller shadow map; no antialias if the GPU refuses it
+  const lite = !!(window.__dlite || opts.lite);
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ antialias: !lite, alpha: true, powerPreference: 'default' }); }
+  catch (e) { renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, powerPreference: 'low-power' }); }
   // thin tripod legs stay clean on plain screens too: draw at least 1.5x
-  renderer.setPixelRatio(window.__dlite ? 1 : Math.min(2, Math.max(1.5, devicePixelRatio || 1)));   // __dlite: preview-clip capture in software GL
+  renderer.setPixelRatio(window.__dlite ? 1 : lite ? Math.min(1.5, devicePixelRatio || 1) : Math.min(2, Math.max(1.5, devicePixelRatio || 1)));   // __dlite: preview-clip capture in software GL
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   // same look as the stills: Blender renders with AgX at +1.6 stops (Alex 15 Dec "fix rendering")
   renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = EXPO;   // only poles and tripods; the boxes carry their own light
@@ -41,7 +45,7 @@ export async function mount(host, opts = {}) {
   scene.environment = pm.fromEquirectangular(hdr).texture; hdr.dispose(); scene.environmentIntensity = ENVK;
   // the window light again, only for the shadows it casts on the floor and on the other boxes
   const key = new THREE.DirectionalLight(0xffffff, KEYK); key.position.set(-1100, 4200, 1700); key.castShadow = true;
-  key.shadow.mapSize.set(window.__dlite ? 1024 : 2048, window.__dlite ? 1024 : 2048); key.shadow.radius = 14; key.shadow.blurSamples = window.__dlite ? 8 : 20; key.shadow.bias = -0.0004;
+  key.shadow.mapSize.set(lite ? 1024 : 2048, lite ? 1024 : 2048); key.shadow.radius = 14; key.shadow.blurSamples = lite ? 8 : 20; key.shadow.bias = -0.0004;
   Object.assign(key.shadow.camera, { left: -2200, right: 2200, top: 2600, bottom: -800, near: 100, far: 9000 });
   scene.add(key, key.target); key.target.position.set(0, 500, -200);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(12000, 12000), new THREE.ShadowMaterial({ opacity: SHOP }));

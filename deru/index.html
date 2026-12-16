@@ -486,7 +486,9 @@ const no3d = (() => { try { return sessionStorage.getItem('no3d'); } catch (e) {
 if (hero && d3 && uses && gl && !save && !no3d) {
   const io = new IntersectionObserver(async es => { if (!es.some(e => e.isIntersecting)) return; io.disconnect();
     try {
-      const { mount } = await import('/deru/3d/deru3d.js?v=12');
+      const { mount } = await import('/deru/3d/deru3d.js?v=13');
+      const small = matchMedia('(max-width: 860px)').matches || (navigator.deviceMemory || 8) <= 4;
+      const mount3 = async (h, o) => { try { return await mount(h, { ...o, lite: small }); } catch (e) { console.warn(e); h.querySelectorAll('canvas').forEach(c => c.remove()); return mount(h, { ...o, lite: true }); } };
       const stage = document.createElement('div'); stage.className = 'stage';
       stage.append(...d3.childNodes); d3.remove(); hero.append(stage);
       const hs = stage.querySelector('.d3h span'); if (hs) hs.textContent = 'Drag to turn';
@@ -500,7 +502,7 @@ if (hero && d3 && uses && gl && !save && !no3d) {
         a.insertAdjacentHTML('beforeend', '<span class="go">Set it up →</span>'); });
       col.insertBefore(uses, col.querySelector('.row'));
       document.body.classList.add('has3d'); dispatchEvent(new Event('resize'));
-      const D = await mount(host, { trans: 'crew', marks });
+      const D = await mount3(host, { trans: 'crew', marks });
       const pick = a => { arts.forEach(x => { x.classList.toggle('on', x === a); x.setAttribute('aria-pressed', x === a); }); D.show(a.dataset.k); };
       arts.forEach((a, i) => { a.setAttribute('role', 'button'); a.tabIndex = 0; a.setAttribute('aria-pressed', i === 0);
         a.addEventListener('click', () => pick(a)); a.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(a); } }); });
