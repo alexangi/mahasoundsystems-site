@@ -9,7 +9,7 @@ import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 const W = 368, SUBTOP = 609, M10_INS = 112, SUB_INS = 134.5, POLE_H = 640, GAP = 520;
 const TILT = 10 * Math.PI / 180, CY = 220, TRI_TOP = 1657.4;
 const ZT = TRI_TOP - 10;                     // top's feet on the tripod (cone centre 1.8 m)
-const ROOT = new URL('.', import.meta.url).href, AV = '?v=8';   // bump when the baked parts change
+const ROOT = new URL('.', import.meta.url).href, AV = '?v=10';   // bump when the baked parts change
 const EXPO = 3.0, ENVK = 1.0, KEYK = 0.5, SHOP = 0.22;   // poles/tripods tone, studio light, shadow light, floor shadow
 
 // target place of each part per setup: [x, y(up), z(depth, +toward viewer), tiltX, yaw]
