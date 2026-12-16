@@ -400,7 +400,7 @@ addEventListener('resize',fit);(document.fonts?document.fonts.ready:Promise.reso
 pic.querySelectorAll(':scope>img').forEach(i=>i.style.display='none');s.dataset.fill='1';s.style.cssText='position:absolute;inset:0;margin:0';pic.style.overflow='visible';pic.appendChild(s);if(band)band.remove();let lh=0;new ResizeObserver(()=>{const h=Math.round(s.clientHeight);if(h!==lh){lh=h;dispatchEvent(new Event('resize'));}}).observe(s);})();</script>
 <script src="/notes/setups.js?v=39" defer></script>
 <style id="h3css">/* Alex 15 Dec: no accordion on home; one window, the four boxes reorganise when a setup name is clicked */
-#setups.has3d .acc,#setups.has3d .acc-cap{display:none}
+#setups .acc,#setups .acc-cap{display:none}   /* Alex 16 Dec: no DERU accordion on home, the 3D window only */
 .h3w{position:relative;display:flex;flex-direction:column;height:100%}
 .h3tabs{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0}@media(min-width:861px){.h3tabs{flex-wrap:nowrap}}
 .h3tabs button{all:unset;cursor:pointer;display:flex;align-items:baseline;gap:8px;padding:6px 0 7px;border-bottom:3px solid transparent;font:900 clamp(13px,1.05vw,19px)/1.1 Archivo,sans-serif;font-stretch:115%;letter-spacing:-.01em;color:#1e1d1b;opacity:.45;transition:opacity .2s,border-color .2s}
@@ -424,6 +424,10 @@ const SET = [
   { id: 'listen', k: 'Monitoring/Listening', t: 'Tops on their subs', d: '96 dB drivers, NCORE® Class D amplifier.' },
   { id: 'party', k: 'Intimate party', t: 'Tops on poles', d: 'Compact and fun, set up in minutes.' },
   { id: 'club', k: 'Compact club', t: 'Subs coupled, tops on tripods', d: 'Coupled subs for the most bass and rumble.' }];
+// no 3D (no WebGL, data saver, or it fails): no setups section at all; laptops keep the DERU picture
+const no3d = () => { const b = document.querySelector('.setb'); if (b) b.remove(); if (root) root.remove();
+  document.querySelectorAll('.snd .pic>img').forEach(i => i.style.display = ''); };
+if (!root || !gl || save) no3d();
 if (root && gl && !save) {
   const io = new IntersectionObserver(async es => { if (!es.some(e => e.isIntersecting)) return; io.disconnect();
     const w = document.createElement('div'); w.className = 'h3w';
@@ -454,7 +458,7 @@ if (root && gl && !save) {
           setTimeout(() => { if (touched) return; D.show('party'); setTimeout(() => { if (!touched) D.show(SET[cur].id); }, 2600); }, 1800); }, { threshold: .5 });
         seen.observe(host);
       }
-    } catch (e) { console.warn(e); root.classList.remove('has3d'); w.remove(); }
+    } catch (e) { console.warn(e); no3d(); }
   }, { rootMargin: '600px 0px' });
   io.observe(root.parentElement || root);
 }
