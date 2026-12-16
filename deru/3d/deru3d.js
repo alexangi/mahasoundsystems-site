@@ -9,7 +9,7 @@ import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 const W = 368, SUBTOP = 609, M10_INS = 112, SUB_INS = 134.5, POLE_H = 640, GAP = 520;
 const TILT = 10 * Math.PI / 180, CY = 220, TRI_TOP = 1657.4;
 const ZT = TRI_TOP - 10;                     // top's feet on the tripod (cone centre 1.8 m)
-const ROOT = new URL('.', import.meta.url).href, AV = '?v=6';   // bump when the baked parts change
+const ROOT = new URL('.', import.meta.url).href, AV = '?v=8';   // bump when the baked parts change
 const EXPO = 3.0, ENVK = 1.0, KEYK = 0.5, SHOP = 0.22;   // poles/tripods tone, studio light, shadow light, floor shadow
 
 // target place of each part per setup: [x, y(up), z(depth, +toward viewer), tiltX, yaw]
@@ -53,9 +53,9 @@ export async function mount(host, opts = {}) {
 
   const camera = new THREE.PerspectiveCamera(26, 1, 50, 40000);
   const tl = new THREE.TextureLoader();
-  const tex = (f, srgb) => { const t = tl.load(ROOT + f + AV); t.flipY = false; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 8; return t; };
+  const tex = (f, srgb) => { const t = tl.load(ROOT + f + AV); t.flipY = false; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy()); return t; };
   // boxes carry the stills' own light (baked in Cycles through the same AgX view), so they are drawn as they are
-  const baked = n => new THREE.MeshBasicMaterial({ map: tex(n + '-lit.webp', 1), toneMapped: false });
+  const baked = n => new THREE.MeshBasicMaterial({ map: tex(n + (lite ? '-lit-2k.webp' : '-lit.webp'), 1), toneMapped: false });
   const metal = new THREE.MeshStandardMaterial({ color: 0x161616, roughness: 0.35, metalness: 0.7 });
   const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
   const load = (f, mat) => loader.loadAsync(ROOT + f + AV).then(g => { const o = g.scene; o.traverse(m => { if (m.isMesh) { m.material = mat; m.castShadow = m.receiveShadow = true; } }); return o; });
@@ -75,7 +75,7 @@ export async function mount(host, opts = {}) {
 
   // [look-at height, width, height] of each setup in mm: the camera fits it in the canvas whatever its shape
   // + camera turn and height per setup: Listening straight on, Club 3/4 from the left and a little above (Alex 15 Dec)
-  const VIEW = { listen: [450, 1500, 1120, -0.04, 0.12], party: [790, 1350, 1620, -0.32, 0.14], club: [950, 2500, 2150, -0.55, 0.24] };
+  const VIEW = { listen: [450, 1500, 1120, -0.04, 0.12], party: [800, 1400, 1900, -0.32, 0.14], club: [950, 2500, 2150, -0.55, 0.24] };
   const fitD = v => { const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)); return 1.22 * Math.max(v[2] / (2 * t), v[1] / (2 * t * camera.aspect)); };
   let vk = ['listen', 'listen'];
   // how the boxes go from one setup to the next (Alex 16 Dec: three options to choose from)

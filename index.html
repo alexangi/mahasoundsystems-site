@@ -249,7 +249,16 @@ v.addEventListener('ended',()=>{if(!side.classList.contains('playing'))return;si
 .split .dj.tz .rm{display:none}@media(max-width:860px){.split.pb .dj.tz .pic .rel{display:none}.split.pb .dj.tz .rm{display:block}.split .dj.tz .rm{margin:12px 0 0;font-size:min(11px,2.6vw);letter-spacing:.04em;white-space:nowrap}}
 </style>
 <style id="onesys">@media(min-width:861px){.snd .hd .sub small{position:relative;top:-.55em}}</style>
-<style id="align">/* Alex 15 Dec: logo, eyebrow, DERU, setup title on one left edge */.split .snd{--px:max(5vw,16px)!important}.acc.v2 .acc-t,.acc.v2.fill .acc-t{left:0!important}@media(max-width:860px){.split .side.snd{padding-left:max(5vw,16px)!important}}</style><style id="compactfollow">/* one compact sign-up band (Alex 16 Dec, direction A) */.follow{padding-top:clamp(40px,5vw,72px)!important;padding-bottom:clamp(40px,5vw,72px)!important;align-items:center!important}.follow h2{font-size:clamp(32px,3.6vw,56px)!important;line-height:1.02!important}.follow .su{padding:clamp(20px,2.4vw,32px)!important}</style></head>
+<style id="align">/* Alex 15 Dec: logo, eyebrow, DERU, setup title on one left edge */.split .snd{--px:max(5vw,16px)!important}.acc.v2 .acc-t,.acc.v2.fill .acc-t{left:0!important}@media(max-width:860px){.split .side.snd{padding-left:max(5vw,16px)!important}}</style><style id="compactfollow">/* one compact sign-up band (Alex 16 Dec, direction A) */.follow{padding-top:clamp(40px,5vw,72px)!important;padding-bottom:clamp(40px,5vw,72px)!important;align-items:center!important}.follow h2{font-size:clamp(32px,3.6vw,56px)!important;line-height:1.02!important}.follow .su{padding:clamp(20px,2.4vw,32px)!important}</style><style id="homehd">/* Alex 16 Dec: home DERU panel uses the DERU page header wording and look */
+.snd .brand .w1{position:relative;width:fit-content}.snd .hb{margin-bottom:clamp(14px,1.6vw,24px)!important}
+.snd .nmh{position:absolute;right:.03em;bottom:100%;margin-bottom:.12em;font:400 max(11px,.075em)/1 Archivo,sans-serif;font-style:normal;letter-spacing:.04em;color:#6f6a62;white-space:nowrap}
+.snd .hb{display:inline-block;width:max-content;max-width:100%;margin-top:clamp(6px,.8vw,12px)}
+.snd .hb .hs{margin:0;font:800 clamp(26px,2.9vw,52px)/1 Archivo,sans-serif;font-stretch:115%;letter-spacing:-.01em;color:#1e1d1b}
+.snd .hb .hc{margin:clamp(10px,1.1vw,16px) 0 0;padding:clamp(6px,.6vw,10px) 0;border-top:1px solid #1e1d1b;border-bottom:1px solid #1e1d1b;font:800 clamp(14px,1.25vw,22px)/1.15 Archivo,sans-serif;font-stretch:112%;color:#9a4a1f}
+@media(min-width:861px){.snd .hd .hb{grid-column:1/-1}.snd .brand .w1{font-size:calc(var(--H) * 1.464)!important}.snd .brand{height:auto!important}}
+@media(max-width:860px){.snd .hb .hs{font-size:clamp(22px,6.4vw,30px)}.snd .hb .hc{font-size:clamp(13px,3.8vw,17px)}}
+</style>
+</head>
 <body>
 <nav class="gut" aria-label="Main">
  <a href="./" aria-current="page"><img src="maha.png" alt="MAHA soundsystems, home" width="720" height="227"></a>
@@ -262,8 +271,7 @@ v.addEventListener('ended',()=>{if(!side.classList.contains('playing'))return;si
 <section class="split pb" aria-label="The two sides of MAHA">
  <a class="side snd" href="deru/">
   <div class="hd"><p class="lbl"><span>01 · Soundsystems</span><span>In the room</span></p>
-  <h2 class="brand"><span class="wd"><span class="w1">DERU</span></span><span class="sr-only"> Soundsystem</span></h2><div class="sub"><p><small>One system · 3 configurations</small></p></div></div>
-  <p class="m">One system · 3 configurations</p>
+  <h2 class="brand"><span class="wd"><span class="w1">DERU<i class="nmh">Malay for “roar”</i></span></span><span class="sr-only"> Soundsystem</span></h2><div class="hb" aria-hidden="false"><p class="hs" aria-hidden="true">Soundsystem</p><p class="hc">Four boxes, one system, three configurations.</p></div></div>
   <div class="pic"><img src="deru/stack-pair.webp?v=6" alt="DERU Soundsystem: one side stacked, the other side with the top on a pole, birch fronts and black bodies" width="900" height="1181"></div>
   <span class="go">See the<br class="pbr"> system</span>
  </a>
@@ -277,7 +285,7 @@ v.addEventListener('ended',()=>{if(!side.classList.contains('playing'))return;si
 
 
 
-<section class="setb gut" aria-label="Three setups"><p class="setk">DERU · One set of boxes, three rooms</p><p class="setd">Three DSP settings on the amps, one per setup, keep tops and subs in time.</p><div id="setups"></div></section>
+<section class="setb gut" aria-label="Three setups"><p class="setk">DERU · Four boxes, one system, three configurations</p><p class="setd">Three DSP settings on the amps, one per setup, keep tops and subs in time.</p><div id="setups"></div></section>
 <section class="follow gut" id="follow" aria-label="Follow the project">
  <div class="su on-birch" data-src="home" data-pick="sessions"></div>
  <div class="fb"><h2>Follow the build.</h2><a class="ig" href="https://instagram.com/mahasoundsystems" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg><span>@mahasoundsystems</span></a></div>
@@ -409,7 +417,10 @@ pic.querySelectorAll(':scope>img').forEach(i=>i.style.display='none');s.dataset.
 .h3tabs button:hover{opacity:.8}.h3tabs button[aria-selected=true]{opacity:1;border-bottom-color:#9a4a1f}
 .h3tabs button:focus-visible{outline:3px solid #ff8a10;outline-offset:3px}
 .h3sub{margin:10px 0 0;font:400 14px/1.4 'IBM Plex Mono',ui-monospace,monospace;color:#9a4a1f;min-height:1.4em}.h3sub i{font-style:normal;color:#1e1d1bcc;font-family:inherit}
-.h3sub .dsp{font-style:normal;display:inline-block;padding:1px 6px;margin-right:6px;border:1px solid currentColor;border-radius:3px;font-weight:600}
+.h3tabs .tk{font:inherit;line-height:1.05}.h3tabs .nb{font:900 34px/1 Archivo,sans-serif;font-stretch:115%;min-width:24px;color:currentColor}.h3tabs button[aria-selected=true] .nb{color:#9a4a1f}
+@media(min-width:861px){.h3tabs button{padding-top:6px!important;padding-bottom:6px!important;gap:10px!important}.h3tabs .ic{width:36px!important;height:24px!important}}
+@media(max-width:860px){.h3tabs .nb{font-size:22px;min-width:0}.h3tabs button{align-items:center!important;gap:6px!important}}
+.h3sub .dsp{font-style:normal;display:table;padding:1px 6px;margin:0 0 8px;border:1px solid currentColor;border-radius:3px;font-weight:600}
 .h3{position:relative;flex:1 1 auto;min-height:0;margin-top:34px;touch-action:pan-y}.h3 canvas{display:block;width:100%;height:100%}
 .h3hint{position:absolute;right:0;top:-26px;display:flex;align-items:center;gap:8px;margin:0;font:600 12px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#1e1d1b;pointer-events:none;transition:opacity .4s}
 .h3hint svg{position:static!important;width:22px!important;height:10px!important}
@@ -450,7 +461,7 @@ if (root && gl && !save) {
   const io = new IntersectionObserver(async es => { if (!es.some(e => e.isIntersecting)) return; io.disconnect();
     const w = document.createElement('div'); w.className = 'h3w';
     w.innerHTML = '<div class="h3tabs" role="tablist" aria-label="DERU setups">' + SET.map((s, i) =>
-      `<button type="button" role="tab" aria-selected="${i === 0}"><svg class="ic" viewBox="0 0 64 42" aria-hidden="true">${IC[s.id]}</svg><span><small>0${i + 1}</small>${s.k}</span></button>`).join('') + '</div>' +
+      `<button type="button" role="tab" aria-selected="${i === 0}"><b class="nb" aria-hidden="true">${i + 1}</b><svg class="ic" viewBox="0 0 64 42" aria-hidden="true">${IC[s.id]}</svg><span><b class="tk">${s.k.replace('/', '/<br>').replace(' ', '<br>')}</b></span></button>`).join('') + '</div>' +
       '<p class="h3sub"></p><div class="h3" role="img" aria-label="DERU in 3D: the same four boxes, arranged for the setup you pick">' +
       '<p class="h3hint"><svg viewBox="0 0 22 10" aria-hidden="true"><path d="M1 5h20M5 1 1 5l4 4M17 1l4 4-4 4" fill="none" stroke="#9a4a1f" stroke-width="1.6"/></svg>Drag to turn</p></div>';
     const host = w.querySelector('.h3'), tabs = [...w.querySelectorAll('.h3tabs button')], sub = w.querySelector('.h3sub');
@@ -467,7 +478,7 @@ if (root && gl && !save) {
     host.addEventListener('pointerdown', () => touched = true);
     pick(0);
     try {
-      const { mount } = await import('/deru/3d/deru3d.js?v=13');
+      const { mount } = await import('/deru/3d/deru3d.js?v=14');
       const small = matchMedia('(max-width: 860px)').matches || (navigator.deviceMemory || 8) <= 4;
       const mount3 = async (h, o) => { try { return await mount(h, { ...o, lite: small }); } catch (e) { console.warn(e); h.querySelectorAll('canvas').forEach(c => c.remove()); return mount(h, { ...o, lite: true }); } };
       // phones (Alex 16 Dec card): the 3D takes the place of the DERU picture at the top of home; the lower setups band goes
