@@ -400,7 +400,12 @@ addEventListener('resize',fit);(document.fonts?document.fonts.ready:Promise.reso
 pic.querySelectorAll(':scope>img').forEach(i=>i.style.display='none');s.dataset.fill='1';s.style.cssText='position:absolute;inset:0;margin:0';pic.style.overflow='visible';pic.appendChild(s);if(band)band.remove();let lh=0;new ResizeObserver(()=>{const h=Math.round(s.clientHeight);if(h!==lh){lh=h;dispatchEvent(new Event('resize'));}}).observe(s);})();</script>
 <script src="/notes/setups.js?v=40" defer></script>
 <style id="h3css">/* Alex 15 Dec: no accordion on home; one window, the four boxes reorganise when a setup name is clicked */
-#setups .acc,#setups .acc-cap{display:none}   /* Alex 16 Dec: no DERU accordion on home, the 3D window only */
+#setups .acc,#setups .acc-cap{display:none}
+.snd .pic.p3>img{display:none}.snd .pic.p3 .h3w{height:min(124vw,640px);color:#1e1d1b}
+.split .side.snd.t3{display:flex!important;flex-direction:column!important;height:auto!important;min-height:0!important}
+.split .snd.t3 .pic.p3{position:relative!important;grid-column:auto!important;grid-row:auto!important;margin:14px 0 6px!important;container-type:normal!important;overflow:visible!important;width:100%}
+.split .snd.t3 .go{margin-top:8px}
+.split.pb:has(.snd.t3){grid-template-rows:auto auto!important}   /* Alex 16 Dec: no DERU accordion on home, the 3D window only */
 .h3w{position:relative;display:flex;flex-direction:column;height:100%}
 .h3tabs{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0}@media(min-width:861px){.h3tabs{flex-wrap:nowrap}}
 .h3tabs button{all:unset;cursor:pointer;display:flex;align-items:baseline;gap:8px;padding:6px 0 7px;border-bottom:3px solid transparent;font:900 clamp(13px,1.05vw,19px)/1.1 Archivo,sans-serif;font-stretch:115%;letter-spacing:-.01em;color:#1e1d1b;opacity:.45;transition:opacity .2s,border-color .2s}
@@ -429,6 +434,7 @@ pic.querySelectorAll(':scope>img').forEach(i=>i.style.display='none');s.dataset.
 </style>
 <script type="module">
 const root = document.getElementById('setups');
+const topPic = matchMedia('(max-width: 860px)').matches ? document.querySelector('.snd .pic') : null;
 const gl = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
 const save = navigator.connection && navigator.connection.saveData;
 // small front drawings of each setup (same as the DERU page), so the names read as "the boxes will move"
@@ -468,7 +474,9 @@ if (root && gl && !save) {
       const { mount } = await import('/deru/3d/deru3d.js?v=13');
       const small = matchMedia('(max-width: 860px)').matches || (navigator.deviceMemory || 8) <= 4;
       const mount3 = async (h, o) => { try { return await mount(h, { ...o, lite: small }); } catch (e) { console.warn(e); h.querySelectorAll('canvas').forEach(c => c.remove()); return mount(h, { ...o, lite: true }); } };
-      root.appendChild(w); root.classList.add('has3d');
+      // phones (Alex 16 Dec card): the 3D takes the place of the DERU picture at the top of home; the lower setups band goes
+      if (topPic) { topPic.classList.add('p3'); topPic.closest('.snd').classList.add('t3'); topPic.appendChild(w); root.closest('.setb').hidden = true; } else root.appendChild(w);
+      root.classList.add('has3d');
       D = await mount3(host, { trans: new URLSearchParams(location.search).get('t') || 'crew' });
       // first view: the boxes move to setup 2 and back once, so people see they reorganise (as the accordion did)
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -478,7 +486,7 @@ if (root && gl && !save) {
       }
     } catch (e) { console.warn(e); no3d(); }
   }, { rootMargin: '600px 0px' });
-  io.observe(root.parentElement || root);
+  io.observe(topPic || root.parentElement || root);
 }
 </script>
 
