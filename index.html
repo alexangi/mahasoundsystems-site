@@ -425,7 +425,7 @@ pic.querySelectorAll(':scope>img').forEach(i=>i.style.display='none');s.dataset.
 .h3{grid-column:2;grid-row:1/3;margin-top:0;height:100%}
 .h3hint{top:0}
 }
-@media(max-width:860px){.h3tabs .ic{display:none}.h3tabs button>span{display:contents}.h3w{height:min(112vw,580px)}.h3tabs{gap:4px 14px}.h3tabs button{font-size:15px}.h3sub{font-size:12px}.h3{margin-top:30px}}
+@media(max-width:860px){.h3 {order:-1;margin-top:0!important}.h3hint{top:0!important}.h3tabs{margin-top:10px}.h3tabs .ic{display:none}.h3tabs button>span{display:contents}.h3w{height:min(124vw,640px)}.h3tabs{gap:4px 14px}.h3tabs button{font-size:15px}.h3sub{font-size:12px}.h3{margin-top:30px}}
 </style>
 <script type="module">
 const root = document.getElementById('setups');
@@ -465,9 +465,11 @@ if (root && gl && !save) {
     host.addEventListener('pointerdown', () => touched = true);
     pick(0);
     try {
-      const { mount } = await import('/deru/3d/deru3d.js?v=12');
+      const { mount } = await import('/deru/3d/deru3d.js?v=13');
+      const small = matchMedia('(max-width: 860px)').matches || (navigator.deviceMemory || 8) <= 4;
+      const mount3 = async (h, o) => { try { return await mount(h, { ...o, lite: small }); } catch (e) { console.warn(e); h.querySelectorAll('canvas').forEach(c => c.remove()); return mount(h, { ...o, lite: true }); } };
       root.appendChild(w); root.classList.add('has3d');
-      D = await mount(host, { trans: new URLSearchParams(location.search).get('t') || 'crew' });
+      D = await mount3(host, { trans: new URLSearchParams(location.search).get('t') || 'crew' });
       // first view: the boxes move to setup 2 and back once, so people see they reorganise (as the accordion did)
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         const seen = new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; seen.disconnect();
