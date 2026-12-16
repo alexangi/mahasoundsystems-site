@@ -15,7 +15,7 @@ Static site, GitHub Pages from `main` (CNAME mahasoundsystems.com). No build ste
 - "More vinyl than vinyl" is internal only. Never "gooey" (use "warm"). Never "restore", "revive", "back to life".
 - No driver or amp model numbers on the DERU pages. Page name "DERU Soundsystem".
 - Say "intimate rooms", not "small rooms", in new copy. "For the rooms we play in" (never "actually").
-- Home DERU line is "One system · 3 configurations" (Alex, 15 Dec).
+- DERU claim on home and DERU page is "Four boxes, one system, three configurations." (Alex, 16 Dec; approved, not a triplet tic).
 - Say "VST plugin" and "standalone app", never just "plugin" or "app" (Alex, 15 Dec). Lamp: "Plain digital" for DECK off; "Faulty valve" for the blinking rim.
 
 ## DULU is hidden (Alex, 15 Dec 2026)
