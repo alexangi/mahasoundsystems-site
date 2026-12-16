@@ -456,14 +456,14 @@ const SET = [
 // no 3D (no WebGL, data saver, or it fails): no setups section at all; laptops keep the DERU picture
 const no3d = () => { const b = document.querySelector('.setb'); if (b) b.remove(); if (root) root.remove();
   document.querySelectorAll('.snd .pic>img').forEach(i => i.style.display = ''); };
-if (!root || !gl || save) no3d();
-if (root && gl && !save) {
+if (!root || save) no3d();   // stills now (Alex 16 Dec): no WebGL needed
+if (root && !save) {
   const io = new IntersectionObserver(async es => { if (!es.some(e => e.isIntersecting)) return; io.disconnect();
     const w = document.createElement('div'); w.className = 'h3w';
     w.innerHTML = '<div class="h3tabs" role="tablist" aria-label="DERU setups">' + SET.map((s, i) =>
       `<button type="button" role="tab" aria-selected="${i === 0}"><b class="nb" aria-hidden="true">${i + 1}</b><svg class="ic" viewBox="0 0 64 42" aria-hidden="true">${IC[s.id]}</svg><span><b class="tk">${s.k.replace('/', '/<br>').replace(' ', '<br>')}</b></span></button>`).join('') + '</div>' +
-      '<p class="h3sub"></p><div class="h3" role="img" aria-label="DERU in 3D: the same four boxes, arranged for the setup you pick">' +
-      '<p class="h3hint"><svg viewBox="0 0 22 10" aria-hidden="true"><path d="M1 5h20M5 1 1 5l4 4M17 1l4 4-4 4" fill="none" stroke="#9a4a1f" stroke-width="1.6"/></svg>Drag to turn</p></div>';
+      '<p class="h3sub"></p><div class="h3" role="img" aria-label="Renders of DERU: the same four boxes, set up for the room you pick">' +
+      '</div>';
     const host = w.querySelector('.h3'), tabs = [...w.querySelectorAll('.h3tabs button')], sub = w.querySelector('.h3sub');
     // the DERU half is a link: picking a setup or turning the boxes is not a click through
     w.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); });
@@ -478,19 +478,13 @@ if (root && gl && !save) {
     host.addEventListener('pointerdown', () => touched = true);
     pick(0);
     try {
-      const { mount } = await import('/deru/3d/deru3d.js?v=15');
+      const { mount } = await import('/deru/3d/deru3d.js?v=18');
       const small = matchMedia('(max-width: 860px)').matches || (navigator.deviceMemory || 8) <= 4;
       const mount3 = async (h, o) => { try { return await mount(h, { ...o, lite: small }); } catch (e) { console.warn(e); h.querySelectorAll('canvas').forEach(c => c.remove()); return mount(h, { ...o, lite: true }); } };
       // phones (Alex 16 Dec card): the 3D takes the place of the DERU picture at the top of home; the lower setups band goes
       if (topPic) { topPic.classList.add('p3'); topPic.closest('.snd').classList.add('t3'); topPic.appendChild(w); root.closest('.setb').hidden = true; } else root.appendChild(w);
       root.classList.add('has3d');
       D = await mount3(host, { trans: new URLSearchParams(location.search).get('t') || 'crew' });
-      // first view: the boxes move to setup 2 and back once, so people see they reorganise (as the accordion did)
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const seen = new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; seen.disconnect();
-          setTimeout(() => { if (touched) return; D.show('party'); setTimeout(() => { if (!touched) D.show(SET[cur].id); }, 2600); }, 1800); }, { threshold: .5 });
-        seen.observe(host);
-      }
     } catch (e) { console.warn(e); no3d(); }
   }, { rootMargin: '600px 0px' });
   io.observe(topPic || root.parentElement || root);

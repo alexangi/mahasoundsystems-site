@@ -320,7 +320,7 @@ section[aria-label="One system, three rooms"],section[aria-label="Every top has 
 <section class="band gut" aria-label="One system, three rooms">
  <h2>One system, three configurations.</h2>
  <p class="roomd">One DSP setting per room on the amps. Each room tuned with our own calculator and a REW measurement.</p>
- <div class="d3" hidden><p class="d3h"><svg width="34" height="18" viewBox="0 0 34 18" aria-hidden="true"><path d="M3 9h28M3 9l5-5M3 9l5 5M31 9l-5-5M31 9l-5 5" stroke="#9a4a1f" stroke-width="1.8" fill="none"/></svg><span>Pick a room. Drag to turn the boxes.</span></p><div id="deru3d" aria-label="DERU in 3D, the same four boxes set up for the room you pick"></div></div>
+ <div class="d3" hidden><p class="d3h"><span>Pick a room.</span></p><div id="deru3d" role="img" aria-label="Renders of DERU: the same four boxes, set up for the room you pick"></div></div>
  
  <div class="uses">
   <article data-k="listen"><div class="setpic" data-i="0"></div><h3 class="rn">Listening</h3><span class="mono">Tops on their subs · desk and nearfield</span><p>Efficient and articulate drivers at ear level.<br>Clear and close, with real bass under it.</p></article>
@@ -508,16 +508,15 @@ const IC = { listen: '<rect x="6" y="4" width="13" height="11"/><rect x="6" y="1
 const AT = [['topL', [346, 205, 4], { def: 'u' }], ['topL', [252, 98, 4], {}],
             [{ club: 'subR', def: 'subL' }, [296, 386, 4], {}], [{ club: 'subR', def: 'subL' }, [184, 70, 4], {}]];
 const no3d = (() => { try { return sessionStorage.getItem('no3d'); } catch (e) { return null; } })();
-if (hero && d3 && uses && gl && !save && !no3d) {
+if (hero && d3 && uses && !save && !no3d) {   // stills now (Alex 16 Dec): no WebGL needed
   const io = new IntersectionObserver(async es => { if (!es.some(e => e.isIntersecting)) return; io.disconnect();
     try {
-      const { mount } = await import('/deru/3d/deru3d.js?v=15');
+      const { mount } = await import('/deru/3d/deru3d.js?v=18');
       const small = matchMedia('(max-width: 860px)').matches || (navigator.deviceMemory || 8) <= 4;
       const mount3 = async (h, o) => { try { return await mount(h, { ...o, lite: small }); } catch (e) { console.warn(e); h.querySelectorAll('canvas').forEach(c => c.remove()); return mount(h, { ...o, lite: true }); } };
       const stage = document.createElement('div'); stage.className = 'stage';
       stage.append(...d3.childNodes); d3.remove(); hero.append(stage);
-      const hs = stage.querySelector('.d3h span'); if (hs) hs.textContent = 'Drag to turn';
-      const marks = leg.map((li, n) => { const el = document.createElement('div'); el.className = 'mk'; el.setAttribute('aria-hidden', 'true');
+            const marks = leg.map((li, n) => { const el = document.createElement('div'); el.className = 'mk'; el.setAttribute('aria-hidden', 'true');
         el.innerHTML = `<s></s><b>${li.querySelector('b').textContent}<small>${li.querySelector('span').textContent}</small></b><i>${li.querySelector('i').textContent}</i>`;
         host.append(el); return { el, part: AT[n][0], at: AT[n][1], side: AT[n][2] }; });
       const key = document.createElement('ol'); key.className = 'key'; key.setAttribute('aria-hidden', 'true');
