@@ -155,6 +155,7 @@ footer{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between;a
 footer img{width:140px;filter:brightness(.12)}
 footer p{margin:0;max-width:50em}
 .perbox{margin-top:18px}.perbox summary{cursor:pointer;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--rust);padding:6px 0}.perbox table{margin-top:8px}
+.per td.mono{font-size:15px}@media(max-width:600px){.per td.mono{font-size:13px}.per th[scope=row]{white-space:normal;max-width:96px}}
 .sysT td{line-height:1.6}
 .rooms.merged{margin-top:clamp(44px,5vw,72px);border-top:2px solid var(--birch-ink,#1e1d1b);padding-top:clamp(24px,3vw,40px)}.rooms.merged h3{font-size:clamp(26px,2.6vw,40px);font-weight:900;font-stretch:112%;margin:0 0 10px}
 /* setups accordion (shared with /notes/) */
@@ -299,7 +300,7 @@ section[aria-label="One system, three rooms"],section[aria-label="Every top has 
 <section class="band gut" aria-label="One system, three rooms">
  <h2>One system, three rooms.</h2>
  <p class="roomd">One DSP setting per room on the amps. Each room tuned with our own calculator and a REW measurement.</p>
- <div class="d3" hidden><p class="d3h"><svg width="34" height="18" viewBox="0 0 34 18" aria-hidden="true"><path d="M3 9h28M3 9l5-5M3 9l5 5M31 9l-5-5M31 9l-5 5" stroke="#9a4a1f" stroke-width="1.8" fill="none"/></svg><span>Pick a room below. Drag to turn the boxes.</span></p><div id="deru3d" aria-label="DERU in 3D, the same four boxes set up for the room you pick"></div></div>
+ <div class="d3" hidden><p class="d3h"><svg width="34" height="18" viewBox="0 0 34 18" aria-hidden="true"><path d="M3 9h28M3 9l5-5M3 9l5 5M31 9l-5-5M31 9l-5 5" stroke="#9a4a1f" stroke-width="1.8" fill="none"/></svg><span>Pick a room. Drag to turn the boxes.</span></p><div id="deru3d" aria-label="DERU in 3D, the same four boxes set up for the room you pick"></div></div>
  
  <div class="uses">
   <article data-k="listen"><div class="setpic" data-i="0"></div><h3 class="rn">Monitoring/ Listening</h3><span class="mono">Tops on their subs · desk and nearfield</span><p>Efficient drivers at ear level.<br>Clear and close, with real bass under it.</p></article>
@@ -328,13 +329,13 @@ section[aria-label="One system, three rooms"],section[aria-label="Every top has 
    <div class="scroll"><table class="sysT">
     <thead><tr><th scope="col" colspan="2">Full system: 2 tops + 2 subs</th></tr></thead>
     <tbody>
-     <tr><th scope="row">Range</th><td class="mono">30 Hz to 18 kHz</td></tr>
-     <tr><th scope="row">Max SPL, 1 m</th><td class="mono">130 dB</td></tr>
-     <tr><th scope="row">Crossovers</th><td class="mono">100 Hz sub to top, 1.2 kHz in the coax</td></tr>
-     <tr><th scope="row">Amp power</th><td class="mono">1,560 W in four DSP plate amps</td></tr>
-     <tr><th scope="row">Size</th><td class="mono">two stacks, 368 × 930 × 520 mm each</td></tr>
-     <tr><th scope="row">Cabinets</th><td class="mono">18 mm birch</td></tr>
-     <tr><th scope="row">Weight</th><td class="mono">M10-COAX 12.5 kg<br>M12-SUB 34 kg</td></tr>
+     <tr><th scope="row">Range</th><td class="mono">30&nbsp;Hz to 18&nbsp;kHz</td></tr>
+     <tr><th scope="row">Max SPL, 1 m</th><td class="mono">130&nbsp;dB</td></tr>
+     <tr><th scope="row">Crossovers</th><td class="mono">100&nbsp;Hz sub to top, 1.2&nbsp;kHz in the coax</td></tr>
+     <tr><th scope="row">Amp power</th><td class="mono">1,560&nbsp;W in four DSP plate amps</td></tr>
+     <tr><th scope="row">Size</th><td class="mono">two stacks, 368 × 930 × 520&nbsp;mm each</td></tr>
+     <tr><th scope="row">Cabinets</th><td class="mono">18&nbsp;mm birch</td></tr>
+     <tr><th scope="row">Weight</th><td class="mono">M10-COAX 12.5&nbsp;kg<br>M12-SUB 34&nbsp;kg</td></tr>
     </tbody>
    </table></div>
    <p class="note sm">Theoretical maximum: both stacks, 1 m, at the limiters.</p>
@@ -342,15 +343,15 @@ section[aria-label="One system, three rooms"],section[aria-label="Every top has 
    <div class="scroll per"><table>
     <thead><tr><th scope="col"></th><th scope="col">M10-COAX</th><th scope="col">M12-SUB</th></tr></thead>
     <tbody>
-     <tr><th scope="row">Driver</th><td>10 inch coaxial</td><td>12 inch woofer</td></tr>
-     <tr><th scope="row">Sensitivity, 1 W / 1 m</th><td class="mono">96 dB</td><td class="mono">91 dB</td></tr>
-     <tr><th scope="row">Amp</th><td>NCORE® Class D, DSP plate amp</td><td>NCORE® Class D, DSP plate amp</td></tr>
-     <tr><th scope="row">Power</th><td class="mono">300 W LF + 80 W HF</td><td class="mono">400 W</td></tr>
-     <tr><th scope="row">Tuning</th><td class="mono">70 Hz, twin slots</td><td class="mono">35 Hz, front slot</td></tr>
-     <tr><th scope="row">Filters</th><td class="mono">100 Hz HP, 1.2 kHz coax</td><td class="mono">28 Hz HP, 100 Hz LP</td></tr>
-     <tr><th scope="row">Max SPL, 1 m</th><td class="mono">121 dB</td><td class="mono">117 dB</td></tr>
-          <tr><th scope="row">W × H × D</th><td class="mono">368 × 315 × 260 mm</td><td class="mono">368 × 590 × 520 mm</td></tr>
-     <tr><th scope="row">Weight</th><td class="mono">12.5 kg</td><td class="mono">34 kg</td></tr>
+     <tr><th scope="row">Driver</th><td class="mono">10&nbsp;inch coaxial</td><td class="mono">12&nbsp;inch woofer</td></tr>
+     <tr><th scope="row">Sensitivity, 1 W / 1 m</th><td class="mono">96&nbsp;dB</td><td class="mono">91&nbsp;dB</td></tr>
+     <tr><th scope="row">Amp</th><td class="mono">NCORE® Class D, DSP plate amp</td><td class="mono">NCORE® Class D, DSP plate amp</td></tr>
+     <tr><th scope="row">Power</th><td class="mono">300&nbsp;W LF + 80&nbsp;W HF</td><td class="mono">400&nbsp;W</td></tr>
+     <tr><th scope="row">Tuning</th><td class="mono">70&nbsp;Hz, twin slots</td><td class="mono">35&nbsp;Hz, front slot</td></tr>
+     <tr><th scope="row">Filters</th><td class="mono">100&nbsp;Hz HP, 1.2&nbsp;kHz coax</td><td class="mono">28&nbsp;Hz HP, 100&nbsp;Hz LP</td></tr>
+     <tr><th scope="row">Max SPL, 1 m</th><td class="mono">121&nbsp;dB</td><td class="mono">117&nbsp;dB</td></tr>
+          <tr><th scope="row">W × H × D</th><td class="mono">368 × 315 × 260&nbsp;mm</td><td class="mono">368 × 590 × 520&nbsp;mm</td></tr>
+     <tr><th scope="row">Weight</th><td class="mono">12.5&nbsp;kg</td><td class="mono">34&nbsp;kg</td></tr>
     </tbody>
    </table></div>
    </details>
@@ -416,6 +417,13 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);addEventLis
 .has3d .uses article:hover,.has3d .uses article:focus-visible{opacity:.85}
 .has3d .uses article.on{opacity:1;border-top-color:var(--rust);border-top-width:4px;padding-top:14px}
 .has3d .uses{margin-top:10px}
+@media(min-width:821px){   /* Alex 16 Dec: rooms in a left column, the 3D wide on the right */
+.has3d .band:has(>.d3){display:grid;grid-template-columns:minmax(240px,28%) 1fr;column-gap:clamp(28px,4vw,64px);align-items:start}
+.has3d .band:has(>.d3)>:not(.d3):not(.uses){grid-column:1/-1}
+.has3d .band:has(>.d3)>.uses{grid-column:1;grid-row:3;display:flex;flex-direction:column;gap:0;margin-top:30px}
+.has3d .band:has(>.d3)>.uses article{padding:16px 0 18px}
+.has3d .band:has(>.d3)>.d3{grid-column:2;grid-row:3}
+}
 @media(max-width:820px){#deru3d{height:62svh}.has3d .uses{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.has3d .uses article p,.has3d .uses article .mono{display:none}.has3d .uses h3.rn{font-size:17px!important;margin:6px 0 0}}
 </style>
 <script type="module">
