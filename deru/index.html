@@ -280,8 +280,9 @@ section[aria-label="One system, three rooms"],section[aria-label="Every top has 
 #numbers tbody th,#numbers tbody td{padding-top:7px!important;padding-bottom:7px!important;line-height:1.4!important}@media(max-width:600px){#numbers .sysT tbody tr{padding:7px 0!important}#numbers .sysT tbody th,#numbers .sysT tbody td{padding:0!important}}
 .hero h1 .fit{position:relative}.hero h1 .fit .nm{right:.03em!important;left:auto!important;top:auto!important;bottom:100%!important;margin-bottom:.16em;text-transform:none!important;letter-spacing:.04em!important;font-size:max(13px,.07em)!important;font-weight:400!important;line-height:1;white-space:nowrap}
 .galg figcaption{font:800 clamp(17px,1.4vw,22px)/1.2 Archivo,sans-serif!important;font-stretch:112%!important;letter-spacing:-.005em!important;text-transform:none!important;color:var(--ink)!important;margin-top:10px!important}
-.tops{gap:clamp(28px,4vw,72px)!important}@media(max-width:820px){.tops{gap:32px 22px!important}}
+.tops{gap:clamp(28px,4vw,72px)!important}@media(min-width:821px){.tops{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}}   /* Alex 16 Dec: the visible cards fill the width (3 with the 3D on, 4 without) */@media(max-width:820px){.tops{gap:32px 22px!important}}
 .hero .row{margin-bottom:clamp(28px,3.2vw,48px)!important}
+.hero .built{margin:10px 0 8px!important}   /* Alex 16 Dec: less space under the Singapore line */
 </style>
 <style>.su .alt{display:none}</style></head>
 <body>
@@ -293,8 +294,8 @@ section[aria-label="One system, three rooms"],section[aria-label="Every top has 
 <main>
 <section class="hero gut" aria-label="DERU Soundsystem">
  <div>
-  <h1 style="position:relative"><b class="fit" data-max="230">DERU<i class="nm">Malay for “roar”</i></b> <span>Soundsystem</span></h1>
-  <p class="claim"><b class="fit" data-max="30"><em>Four boxes, one system, three configurations.</em></b></p>
+  <h1 style="position:relative"><b class="fit" data-max="230">DERU<i class="nm"><span class="sr-only">, </span>Malay for “roar”</i></b> <span>Soundsystem</span></h1>
+  <p class="claim"><b class="fit" data-max="30"><em>Four boxes, one system, three&nbsp;configurations.</em></b></p>
   <p class="lede">Custom tuned to the venue, for the rooms we play in.</p>
   <p class="built"><i></i>The first pair is built and playing in Singapore.</p>
   <div class="row"><a class="btn" href="#numbers">Specifications</a><a class="btn ghost" href="#listen">Come and listen</a></div>

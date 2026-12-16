@@ -252,10 +252,10 @@ v.addEventListener('ended',()=>{if(!side.classList.contains('playing'))return;si
 <style id="align">/* Alex 15 Dec: logo, eyebrow, DERU, setup title on one left edge */.split .snd{--px:max(5vw,16px)!important}.acc.v2 .acc-t,.acc.v2.fill .acc-t{left:0!important}@media(max-width:860px){.split .side.snd{padding-left:max(5vw,16px)!important}}</style><style id="compactfollow">/* one compact sign-up band (Alex 16 Dec, direction A) */.follow{padding-top:clamp(40px,5vw,72px)!important;padding-bottom:clamp(40px,5vw,72px)!important;align-items:center!important}.follow h2{font-size:clamp(32px,3.6vw,56px)!important;line-height:1.02!important}.follow .su{padding:clamp(20px,2.4vw,32px)!important}</style><style id="homehd">/* Alex 16 Dec: home DERU panel uses the DERU page header wording and look */
 .snd .brand .w1{position:relative;width:fit-content}.snd .hb{margin-bottom:clamp(14px,1.6vw,24px)!important}
 .snd .nmh{position:absolute;right:.03em;bottom:100%;margin-bottom:.12em;font:400 max(11px,.075em)/1 Archivo,sans-serif;font-style:normal;letter-spacing:.04em;color:#6f6a62;white-space:nowrap}
-.snd .hb{display:inline-block;width:max-content;max-width:100%;margin-top:clamp(6px,.8vw,12px)}
+.snd .hd .hb{grid-column:1/-1}.snd .hb{display:inline-block;width:max-content;max-width:100%;margin-top:clamp(6px,.8vw,12px)}
 .snd .hb .hs{margin:0;font:800 clamp(26px,2.9vw,52px)/1 Archivo,sans-serif;font-stretch:115%;letter-spacing:-.01em;color:#1e1d1b}
 .snd .hb .hc{margin:clamp(10px,1.1vw,16px) 0 0;padding:clamp(6px,.6vw,10px) 0;border-top:1px solid #1e1d1b;border-bottom:1px solid #1e1d1b;font:800 clamp(14px,1.25vw,22px)/1.15 Archivo,sans-serif;font-stretch:112%;color:#9a4a1f}
-@media(min-width:861px){.snd .hd .hb{grid-column:1/-1}.snd .brand .w1{font-size:calc(var(--H) * 1.464)!important}.snd .brand{height:auto!important}}
+@media(min-width:861px){body:has(.has3d) .snd .brand .w1{font-size:calc(var(--H) * 1.464)!important}.snd .brand{height:auto!important}}
 @media(max-width:860px){.snd .hb .hs{font-size:clamp(22px,6.4vw,30px)}.snd .hb .hc{font-size:clamp(13px,3.8vw,17px)}}
 </style>
 </head>
@@ -271,7 +271,7 @@ v.addEventListener('ended',()=>{if(!side.classList.contains('playing'))return;si
 <section class="split pb" aria-label="The two sides of MAHA">
  <a class="side snd" href="deru/">
   <div class="hd"><p class="lbl"><span>01 · Soundsystems</span><span>In the room</span></p>
-  <h2 class="brand"><span class="wd"><span class="w1">DERU<i class="nmh">Malay for “roar”</i></span></span><span class="sr-only"> Soundsystem</span></h2><div class="hb" aria-hidden="false"><p class="hs" aria-hidden="true">Soundsystem</p><p class="hc">Four boxes, one system, three configurations.</p></div></div>
+  <h2 class="brand"><span class="wd"><span class="w1">DERU<i class="nmh"><span class="sr-only">, </span>Malay for “roar”</i></span></span><span class="sr-only"> Soundsystem</span></h2><div class="hb" aria-hidden="false"><p class="hs" aria-hidden="true">Soundsystem</p><p class="hc">Four boxes, one system, three configurations.</p></div></div>
   <div class="pic"><img src="deru/stack-pair.webp?v=6" alt="DERU Soundsystem: one side stacked, the other side with the top on a pole, birch fronts and black bodies" width="900" height="1181"></div>
   <span class="go">See the<br class="pbr"> system</span>
  </a>
