@@ -234,8 +234,8 @@
       var Ri = R * 0.46; g.fillStyle = '#0a0a0b'; g.beginPath(); g.arc(cx, cy, Ri, 0, 7); g.fill();
       g.strokeStyle = cr(0.12); g.lineWidth = 3; g.beginPath(); g.arc(cx, cy, Ri - 5, 0, 7); g.stroke();
       g.strokeStyle = ORANGE; g.beginPath(); g.arc(cx, cy, Ri - 5, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * t / TRACK.L); g.stroke();
-      var ang = -Math.PI / 2 + 2 * Math.PI * (t / 1.8); g.strokeStyle = '#fff'; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); g.moveTo(cx + Math.cos(ang) * (Ri - 12), cy + Math.sin(ang) * (Ri - 12)); g.lineTo(cx + Math.cos(ang) * (Ri - 24), cy + Math.sin(ang) * (Ri - 24)); g.stroke(); g.lineCap = 'butt';
-      g.font = '9px ' + MI; g.fillStyle = cr(0.6); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(playing ? 'PLAY' : 'PAUSE', cx, cy + 2); }
+      var ang = -Math.PI / 2 + 2 * Math.PI * (t / 1.8); g.strokeStyle = '#fff'; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); g.moveTo(cx + Math.cos(ang) * (Ri * 0.64), cy + Math.sin(ang) * (Ri * 0.64)); g.lineTo(cx + Math.cos(ang) * (Ri * 0.27), cy + Math.sin(ang) * (Ri * 0.27)); g.stroke(); g.lineCap = 'butt';
+      g.font = Math.min(9, Math.round(Ri * 0.27)) + 'px ' + MI; g.fillStyle = cr(0.6); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(playing ? 'PLAY' : 'PAUSE', cx, cy + 2); }
   }
 
   // ---------- the DULU box: the real face artwork (the app's panel_bg, 72 x 226 mm), with what moves on it drawn on top, as the app does ----------

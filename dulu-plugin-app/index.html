@@ -222,10 +222,11 @@ footer p{margin:0;max-width:52em}
 .get p{margin:0 0 12px;max-width:28em}
 .get .su{background:#f3eee2;box-shadow:inset 0 0 0 1px #cfc4ab}
 .notes{color:var(--dim);font-size:13px;padding-top:36px;padding-bottom:8px;line-height:1.6}.notes p{margin:0 0 8px;max-width:80em}.notes a{color:inherit}
+/* compact presets (Alex 16 Dec) */.pre{gap:8px}.pre button{grid-template-columns:auto minmax(0,1fr);column-gap:10px;row-gap:1px;padding:10px 12px}.pre .n{grid-row:1/span 2;font-size:20px;align-self:center}.pre b{margin-top:0;font-size:15.5px}.pre .m,.pre .f,.pre .fx{grid-column:2}.pre .f{margin-top:3px;font-size:13px}
 @media(max-width:1100px){.pre{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.hero{grid-template-columns:1fr}.hero h1{max-width:none}.pl{grid-template-columns:1fr}.ways{grid-template-columns:1fr}.get{grid-template-columns:1fr}
  .shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw,16px);margin:0 calc(max(5vw,16px) * -1);padding:0 max(5vw,16px) 8px}.shots figure{flex:0 0 72%;scroll-snap-align:start}}
-@media(max-width:600px){.lid{border-radius:9px 9px 0 0}.scr img{height:96%}.deckp{padding:18px}.pre .f{display:none}.pre button{padding:12px}}
+@media(max-width:600px){.lid{border-radius:9px 9px 0 0}.scr img{height:96%}.deckp{padding:18px}.pre .f{display:none}.pre button{padding:8px 10px;column-gap:8px}.pre .n{font-size:17px}.pre b{font-size:14.5px}.pre .m{font-size:11.5px}}
 @media(prefers-reduced-motion:reduce){.dkb i{transition:none}}
 </style>
 </head>
