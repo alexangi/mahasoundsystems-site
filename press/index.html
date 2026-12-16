@@ -73,15 +73,11 @@ nav .links a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px
 .ov .cin{stroke:#d8d2c6;stroke-dasharray:2.4 1.6;stroke-dashoffset:-.8}.ov .cout{stroke:#ff8a10;stroke-dasharray:2.4 1.6;stroke-dashoffset:-.8}
 .snd{background:var(--birch);color:var(--birch-ink)}
 .snd .lbl{color:var(--rust)}
-.dj{background:radial-gradient(55% 60% at 50% 60%,#222226,#0c0c0d 75%);color:var(--ink)}
+.dj{background:#0c0c0d;color:var(--ink)}
 .dj .lbl{color:var(--led)}
 .dj .sub p{color:var(--soft)}.dj .sub p b{color:var(--ink)}
 @media(max-width:860px){.split{display:block;height:auto}.side{display:flex;flex-direction:column}.side .pic{container-type:normal;margin-top:18px}.snd .pic>img{position:static;width:100%;height:auto;max-height:72svh}.ov{position:relative;left:auto;bottom:auto;transform:none;width:100%}.brand{flex-wrap:wrap;height:auto;row-gap:14px}.snd{--H:min(64px,calc((100vw - 44px) / 6.7))}.snd .brand{flex-wrap:nowrap;height:var(--H)}.brand .tag{flex-basis:100%;margin:0}.side .go{justify-self:start}.side .lbl{font-size:10.5px}}
 
-.glow{opacity:0;transition:opacity .45s}.on>.glow{opacity:1}
-.beat>.glow{animation:beat .484s infinite}
-@keyframes beat{0%{opacity:1}55%{opacity:.1}100%{opacity:.1}}
-@media(prefers-reduced-motion:reduce){.beat>.glow{animation:none;opacity:1}}
 
 .what{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,7vw,120px);border-top:1px solid var(--line);padding-top:clamp(52px,7vw,104px);padding-bottom:clamp(52px,7vw,104px)}
 .what h2{font-size:clamp(38px,4.4vw,72px)}
@@ -218,7 +214,7 @@ footer p{margin:0;max-width:52em}
 .sc .acc-p:not(.on) .acc-b svg{left:50%;width:170%;transform:translateX(-50%)}
 .sc .acc-p:not(.on) .acc-s{background:linear-gradient(90deg,#1e1d1bcc 0,#1e1d1b00 70px)}
 .sc .acc-p:not(.on) .acc-s{align-items:flex-start;padding-left:14px}
-.sc .acc-p:not(.on) .acc-k{font-size:17px;text-shadow:0 1px 6px #000}}
+.sc .acc-p:not(.on) .acc-k{font-size:17px}}
 @media(max-width:600px){.acc{height:62vw;min-height:250px;gap:4px}.acc-p{flex-basis:40px}.acc-p.on .acc-s{width:40px}.acc-b svg{left:40px;width:calc(100% - 40px)}.acc-k{font-size:12px}.acc-n{font-size:9px}.sb .acc-p{flex-basis:56px}}
 @media(prefers-reduced-motion:reduce){.acc-p,.acc-b{transition:none}}
 .nts .dgw{grid-column:1/-1;background:#0f0f11;border:1px solid var(--line);padding:16px}.nts .dg{width:100%;height:auto;display:block}
