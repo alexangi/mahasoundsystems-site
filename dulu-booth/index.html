@@ -1014,6 +1014,7 @@ const cards = [...document.querySelectorAll('.card')];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // each step: the band of the strip it lights (mm from the far end), rings round its parts, where the leader points, and its moves
+// every step starts from the whole box at rest, so it lights only what it explains, whichever way you arrive (Alex 17 Dec)
 const STEPS = [
   {t: [[0, {...base}], [500, {d1: 1}], [950, {d2: 1}], [1500, {era: 2, dyn1: 3, dyn2: 2.5, beat: 1}], [2100, {warm: 300}], [2700, {hv1: 1}]]},
   {band: [388, 427], full: 1, rings: [[11.2, 404, 7.6], [28.8, 404, 7.6]], at: [28.8, 404, 7.6], tag: ['IN · DECK', 404],
@@ -1021,13 +1022,13 @@ const STEPS = [
   {band: [317.5, 389], rings: [[14.74, 338.24, 12.4], [9.8, 376.2, 4.6]], at: [14.74, 338.24, 12.4], tag: ['CARTRIDGE', 345],
    scrub: 1, t: [[0, {...base, d1: 1, d2: 1}]]},
   {band: [178.5, 317.5], rings: [[14.74, 271.04, 12.4], [24.54, 207.04, 12.4]], at: [24.54, 207.04, 12.4], tag: ['DYNAMICS', 244.5], zf: 1.4,
-   t: [[0, {d1: 1, d2: 1, era: 3, worn: 1, beat: 1, dyn1: 0, dyn2: 0, hv1: 0, hv2: 0, sn1: 0, sn2: 0}], [450, {dyn1: 3, dyn2: 3}], [1400, {dyn1: 4.5}], [2200, {hv1: 1}], [3000, {sn2: 1}]]},
+   t: [[0, {...base, d1: 1, d2: 1, beat: 1}], [450, {dyn1: 3, dyn2: 3}], [1400, {dyn1: 4.5}], [2200, {hv1: 1}], [3000, {sn2: 1}]]},
   {band: [-4, 178.5], rings: [[20, 47, 30], [19.6, 136.08, 15], [30.2, 166.6, 4.6]], at: [19.6, 136.08, 15], tag: ['WARMTH', 139.5], minZ: .8,  // warmth + valves in one step (Alex 10 Dec)
-   t: [[0, {d1: 1, d2: 1, beat: 0, hot: 0, warm: 0}], [450, {warm: 150}], [1200, {warm: 300}], [2100, {warm: 500}], [2900, {hot: 1}]]},
+   t: [[0, {...base, d1: 1, d2: 1}], [450, {warm: 150}], [1200, {warm: 300}], [2100, {warm: 500}], [2900, {hot: 1}]]},
   {band: [-4, 80], rings: [[20, 8.6, 6]], at: [20, 8.6, 6], tag: ['OUT', 9],
-   t: [[0, {d1: 1, d2: 1, warm: 300, era: 2}], [1600, {d2: 0}], [2800, {d2: 1}]]},
+   t: [[0, {...base, d1: 1, d2: 1, warm: 300}], [1600, {d2: 0}], [2800, {d2: 1}]]},
   {band: [-4, 80], rings: [[20, 32, 13.4], [20, 62, 13.4]], at: [20, 62, 13.4], tag: ['LAMPS', 47], lab: 'The lights',  // every lamp state (Alex 15 Dec)
-   t: [[0, {d1: 1, d2: 1, warm: 400, hot: 0, warmOk: 'wait', peak: 0}], [1700, {warmOk: 1}], [2500, {peak: 1}], [3300, {peak: 0}], [4100, {peak: 1}], [4500, {peak: 0}]]},
+   t: [[0, {...base, d1: 1, d2: 1, warm: 400, warmOk: 'wait'}], [1700, {warmOk: 1}], [2500, {peak: 1}], [3300, {peak: 0}], [4100, {peak: 1}], [4500, {peak: 0}]]},
   {t: [[0, {...base, d1: 1, d2: 0, era: 3, dyn1: 2, warm: 300, beat: 1}], [600, {hv1: 1}], [1000, {sn1: 1}]]}  // the player is deck 1: only deck 1 lit (Alex 16 Dec)
 ];
 const N = STEPS.length;
@@ -1451,6 +1452,7 @@ document.addEventListener('click',()=>{n.classList.remove('open');b.setAttribute
 .tcover{display:block;position:absolute;left:0;right:0;top:0;height:calc(var(--navh,62px) + 56px);background:#0e0e0f;z-index:7;pointer-events:none}
 html.tsnap{scroll-snap-type:y proximity}
 .snapm{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;scroll-snap-stop:always;pointer-events:none}
+html.tsnap #hear{scroll-snap-align:start;scroll-snap-stop:always}html.tsnap #specs{scroll-snap-align:start}/* the player holds like a tour step (Alex 17 Dec) */
 }
 @media(max-width:359px){.rail{padding-left:4px!important;gap:2px!important}.rail .dots button{width:17px!important}}
 </style>
