@@ -7,6 +7,7 @@
 - [Home](https://mahasoundsystems.com/): what MAHA is, the DERU Soundsystem, how to follow the project
 - [DERU Soundsystem](https://mahasoundsystems.com/deru/): four boxes, two 10 inch coaxial tops on two 12 inch subs, DSP amps, three setups for intimate rooms; figures and specs
 - [About](https://mahasoundsystems.com/about/): who Alex Maha is and why MAHA builds for intimate rooms
+- [Notes](https://mahasoundsystems.com/notes/): bench notes. Series "Where the vinyl sound comes from": part 1 the needle (Shure SC35C, Studio Sound 1979 lab traces); more parts follow
 - [Press](https://mahasoundsystems.com/press/): short and long descriptions, key facts, logo and renders, free to use
 
 ## Facts
