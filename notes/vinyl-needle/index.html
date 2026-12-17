@@ -54,9 +54,9 @@ footer p{margin:0;max-width:52em}
 /* N1 menu */nav .links .nn small .sh{display:none}@media(max-width:600px){nav .links .nn small{width:auto!important;white-space:nowrap!important;font-size:10px!important;letter-spacing:.06em!important;line-height:1.2!important}nav .links .nn small .lg{display:none}nav .links .nn small .sh{display:inline}}
 
 
-.kick{font:600 13px/1.3 Archivo,sans-serif;font-stretch:112%;letter-spacing:.14em;text-transform:uppercase;color:var(--led);margin:0 0 14px}
+.kick{font:600 15px/1.3 Archivo,sans-serif;font-stretch:112%;letter-spacing:.14em;text-transform:uppercase;color:var(--led);margin:0 0 14px}
 .kick a{text-decoration:none}.kick a:hover{text-decoration:underline;text-underline-offset:4px}
-.mono{font:400 14px/1.6 "IBM Plex Mono",monospace;color:var(--soft)}
+.mono{font:400 15.5px/1.6 "IBM Plex Mono",monospace;color:var(--soft)}
 /* article top */
 .n-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(28px,5vw,80px);align-items:end;padding-top:clamp(24px,4vw,64px);padding-bottom:clamp(36px,5vw,72px);border-bottom:1px solid var(--line)}
 .n-top h1{font-size:clamp(44px,6vw,96px);font-weight:900;line-height:.95;margin:0 0 24px}
@@ -64,22 +64,23 @@ footer p{margin:0;max-width:52em}
 .n-top .meta{display:flex;gap:6px 22px;flex-wrap:wrap}
 .n-top figure{margin:0}
 .n-top figure img{width:100%;filter:grayscale(1) contrast(1.05)}
-figcaption{font:400 12.5px/1.5 "IBM Plex Mono",monospace;color:var(--soft);margin-top:10px}
+figcaption{font:400 14px/1.5 "IBM Plex Mono",monospace;color:var(--soft);margin-top:10px}
 /* jump row */
 .n-jump{height:auto;padding-top:0;padding-bottom:0;display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));border-bottom:1px solid var(--line)}
 .n-jump a{display:block;padding:18px 18px 18px 0;text-decoration:none;border-right:1px solid var(--line);margin-right:18px}
 .n-jump a:last-child{border-right:0}
-.n-jump i{font:600 12px Archivo,sans-serif;font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--led);display:block;margin-bottom:4px}
-.n-jump b{font-weight:800;font-stretch:112%;font-size:clamp(16px,1.3vw,19px)}
+.n-jump i{font:600 14px Archivo,sans-serif;font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--led);display:block;margin-bottom:4px}
+.n-jump b{font-weight:800;font-stretch:112%;font-size:clamp(18px,1.4vw,21px)}
 .n-jump a:hover b{text-decoration:underline;text-underline-offset:4px}
 /* sections */
 .n-sec{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,88px);align-items:start;padding-top:clamp(44px,6vw,96px);padding-bottom:clamp(44px,6vw,96px);border-bottom:1px solid var(--line);scroll-margin-top:12px}
 .n-sec:nth-of-type(even) .tx{order:2}
-.n-sec .no{font:400 13px "IBM Plex Mono",monospace;color:var(--soft);display:block;margin-bottom:10px}
+.n-sec:nth-of-type(even){grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.n-sec .no{font:400 14px "IBM Plex Mono",monospace;color:var(--soft);display:block;margin-bottom:10px}
 .n-sec h2{font-size:clamp(32px,3.8vw,60px);font-weight:900;margin:0 0 18px}
 .n-sec p.hear{font-size:clamp(18px,1.45vw,21px);line-height:1.5;margin:0 0 26px;max-width:26em}
 .nerd{border-top:2px solid var(--led);padding-top:12px;max-width:30em}
-.nerd b{display:block;font:600 11.5px Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--led);margin-bottom:6px}
+.nerd b{display:block;font:600 14px Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--led);margin-bottom:6px}
 .nerd p{margin:0}
 .n-sec figure{margin:0;background:#f4f1ea;padding:clamp(10px,1.4vw,18px)}
 .n-sec figure img{width:100%}
@@ -95,10 +96,10 @@ figcaption{font:400 12.5px/1.5 "IBM Plex Mono",monospace;color:var(--soft);margi
 .parts li{border-top:1px solid var(--line)}
 .parts li:last-child{border-bottom:1px solid var(--line)}
 .parts a,.parts span.row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:4px 16px;align-items:baseline;padding:16px 0;text-decoration:none}
-.parts i{font:400 13px "IBM Plex Mono",monospace;font-style:normal;color:var(--led)}
+.parts i{font:400 15px "IBM Plex Mono",monospace;font-style:normal;color:var(--led)}
 .parts b{font-weight:800;font-stretch:115%;font-size:clamp(20px,1.8vw,27px)}
-.parts small{font:400 13px "IBM Plex Mono",monospace;color:var(--soft)}
-.parts .sub{grid-column:2/4;color:var(--soft);font-size:15.5px}
+.parts small{font:400 15px "IBM Plex Mono",monospace;color:var(--soft)}
+.parts .sub{grid-column:2/4;color:var(--soft);font-size:17px}
 .parts a:hover b{text-decoration:underline;text-underline-offset:5px}
 .parts [aria-current] b{color:var(--led)}
 .parts .soon{opacity:.5}
@@ -119,13 +120,16 @@ figcaption{font:400 12.5px/1.5 "IBM Plex Mono",monospace;color:var(--soft);margi
 .cards .pic{aspect-ratio:1/1;overflow:hidden;background:#1a1a1c;margin-bottom:14px}
 .cards .pic img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:transform .4s}
 .cards a:hover .pic img{transform:scale(1.03)}
-.cards i{font:400 13px "IBM Plex Mono",monospace;font-style:normal;color:var(--led)}
+.cards i{font:400 15px "IBM Plex Mono",monospace;font-style:normal;color:var(--led)}
 .cards b{display:block;line-height:1.05;font-weight:800;font-stretch:115%;font-size:clamp(22px,2vw,30px);margin:6px 0 6px}
-.cards p{margin:0;color:var(--soft);font-size:15.5px}
+.cards p{margin:0;color:var(--soft);font-size:17px}
 .cards .soon{opacity:.55}
 .cards .soon .pic{display:flex;align-items:center;justify-content:center;border:1px solid var(--line);background:none}
-.cards .soon .pic span{font:400 13px "IBM Plex Mono",monospace;color:var(--soft)}
-@media(max-width:860px){.n-top,.n-sec,.n-next,.srcs{grid-template-columns:1fr}.n-sec:nth-of-type(even) .tx{order:0}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.n-jump{grid-template-columns:repeat(2,minmax(0,1fr))}.n-jump a{border-right:0;border-bottom:1px solid var(--line)}}
+.cards .soon .pic span{font:400 15px "IBM Plex Mono",monospace;color:var(--soft)}
+footer>p:not(.fl){font-size:14px!important}footer .fl{font-size:16px}
+.n-sec figure a{display:block;cursor:zoom-in}
+@media(max-width:860px){.n-sec figure{margin:0 calc(max(5vw,16px) * -1);padding:10px}}
+@media(max-width:860px){.n-top,.n-sec,.n-sec:nth-of-type(even),.n-next,.srcs{grid-template-columns:1fr}.n-sec:nth-of-type(even) .tx{order:0}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.n-jump{grid-template-columns:repeat(2,minmax(0,1fr))}.n-jump a{border-right:0;border-bottom:1px solid var(--line)}}
 @media(max-width:480px){.cards{grid-template-columns:1fr}.cards .pic{aspect-ratio:4/3}}
 
 </style>
@@ -147,23 +151,23 @@ figcaption{font:400 12.5px/1.5 "IBM Plex Mono",monospace;color:var(--soft);margi
 <nav class="n-jump gut" aria-label="In this part" style="--c:4"><a href="#s1"><i>Low end</i><b>The sub swells.</b></a><a href="#s2"><i>Hat dirt</i><b>Hats pick up crunch.</b></a><a href="#s3"><i>Width</i><b>The stereo pulls in.</b></a><a href="#s4"><i>Attack</i><b>Every hit rings a little.</b></a></nav>
 <section class="n-sec gut" id="s1">
  <div class="tx"><p class="kick">Low end</p><h2>The sub swells.</h2><p class="hear">Arm and cartridge resonate low, between 20 and 30 Hz. The sub grows and hangs on after the drop, and the top end rolls off a touch.</p><div class="nerd"><b>For audio nerds</b><p class="mono">Resonance: +5 dB (L) / +3 dB (R) at 20 to 30 Hz. −1 dB at 20 kHz.</p></div></div>
- <figure><img src="/notes/vinyl/p1-1.webp" alt="Studio Sound 1979 frequency response trace of the Shure SC35C, peak at 25 Hz circled" width="805" height="500" loading="lazy"><figcaption>Studio Sound, May 1979, p. 74</figcaption></figure>
+ <figure><a href="/notes/vinyl/p1-1.webp" aria-label="Open the scan full size"><img src="/notes/vinyl/p1-1.webp" alt="Studio Sound 1979 frequency response trace of the Shure SC35C, peak at 25 Hz circled" width="805" height="500" loading="lazy"></a><figcaption>Studio Sound, May 1979, p. 74 · tap to enlarge</figcaption></figure>
 </section>
 <section class="n-sec gut" id="s2">
  <div class="tx"><p class="kick">Hat dirt</p><h2>Hats pick up crunch.</h2><p class="hear">Distortion climbs with frequency. The brighter the hat or the vocal S, the more crunch rides on it.</p><div class="nerd"><b>For audio nerds</b><p class="mono">2nd harmonic, plotted +20 dB: 1.1 / 1.4 % at 1 kHz, 10 / 10 % at 10 kHz (L / R).</p></div></div>
- <figure><img src="/notes/vinyl/p1-2.webp" alt="Second harmonic distortion trace rising from 1 % to 10 %" width="646" height="500" loading="lazy"><figcaption>Studio Sound, May 1979, p. 74</figcaption></figure>
+ <figure><a href="/notes/vinyl/p1-2.webp" aria-label="Open the scan full size"><img src="/notes/vinyl/p1-2.webp" alt="Second harmonic distortion trace rising from 1 % to 10 %" width="646" height="500" loading="lazy"></a><figcaption>Studio Sound, May 1979, p. 74 · tap to enlarge</figcaption></figure>
 </section>
 <section class="n-sec gut" id="s3">
  <div class="tx"><p class="kick">Width</p><h2>The stereo pulls in.</h2><p class="hear">A little of each channel leaks into the other. Pads and reverbs draw towards the centre, and the mix folds to mono without a hole.</p><div class="nerd"><b>For audio nerds</b><p class="mono">Crosstalk: 40 / 30 dB at 1 kHz, 28 / 25 dB at 10 kHz, about 15 dB at the band edges. Shure’s spec: 20 dB. Band average: about 22 dB.</p></div></div>
- <figure><img src="/notes/vinyl/p1-3.webp" alt="Crosstalk trace across the band, 30 dB and 15 dB points circled" width="936" height="472" loading="lazy"><figcaption>Studio Sound, May 1979, p. 76</figcaption></figure>
+ <figure><a href="/notes/vinyl/p1-3.webp" aria-label="Open the scan full size"><img src="/notes/vinyl/p1-3.webp" alt="Crosstalk trace across the band, 30 dB and 15 dB points circled" width="936" height="472" loading="lazy"></a><figcaption>Studio Sound, May 1979, p. 76 · tap to enlarge</figcaption></figure>
 </section>
 <section class="n-sec gut" id="s4">
  <div class="tx"><p class="kick">Attack</p><h2>Every hit rings a little.</h2><p class="hear">Kick clicks and hats carry a small zing on top of the transient.</p><div class="nerd"><b>For audio nerds</b><p class="mono">Square wave from a test record. The overshoot after each step is the stylus and its mount ringing.</p></div></div>
- <figure><img src="/notes/vinyl/p1-4.webp" alt="Oscilloscope photo of a square wave with overshoot on each edge" width="936" height="498" loading="lazy"><figcaption>Studio Sound, May 1979, p. 76</figcaption></figure>
+ <figure><a href="/notes/vinyl/p1-4.webp" aria-label="Open the scan full size"><img src="/notes/vinyl/p1-4.webp" alt="Oscilloscope photo of a square wave with overshoot on each edge" width="936" height="498" loading="lazy"></a><figcaption>Studio Sound, May 1979, p. 76 · tap to enlarge</figcaption></figure>
 </section>
 <section class="n-sec gut n-quote" id="s5">
  <div class="tx"><p class="kick">The 1979 verdict</p><h2>Clean separation, heavy tracking.</h2><p class="hear">Sub bass about 2 dB heavier on one side. By 1979 standards, left and right stay well apart: the reason it is one of DULU’s models. The flaw: it tracks at 4.5 g.</p></div>
- <figure><img src="/notes/vinyl/p1-5.webp" alt="Scan of Hugh Ford’s 1979 review text on the Shure SC35C" width="936" height="477" loading="lazy"><figcaption>Hugh Ford, Studio Sound, May 1979, p. 76</figcaption></figure>
+ <figure><a href="/notes/vinyl/p1-5.webp" aria-label="Open the scan full size"><img src="/notes/vinyl/p1-5.webp" alt="Scan of Hugh Ford’s 1979 review text on the Shure SC35C" width="936" height="477" loading="lazy"></a><figcaption>Hugh Ford, Studio Sound, May 1979, p. 76 · tap to enlarge</figcaption></figure>
 </section>
 <section class="n-next gut" aria-label="The series">
  <div><p class="kick">Where the vinyl sound comes from</p><h2><a href="/notes/vinyl-groove/">Next: part 2, the record groove.</a></h2><p class="mono" style="margin-top:12px">What the cut does to the sound before any needle touches it.</p></div>
