@@ -83,6 +83,12 @@ figcaption{font:500 12px/1.4 Archivo,system-ui,sans-serif;font-stretch:100%;lett
 .nerd{border-top:2px solid var(--led);padding-top:12px;max-width:30em}
 .nerd b{display:block;font:600 14px Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--led);margin-bottom:6px}
 .nerd p{margin:0}
+.nerd table{width:100%;border-collapse:collapse;font:400 15px/1.4 Archivo,sans-serif}
+.nerd th{font:600 12.5px Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-align:left;color:var(--soft);padding:0 10px 8px 0}
+.nerd th:first-child{color:var(--led)}
+.nerd td{padding:7px 10px 7px 0;border-top:1px solid var(--line);color:var(--soft)}
+.nerd td:first-child{color:var(--ink)}
+.nerd:has(table){border-top:0;padding-top:0}
 .n-sec figure{margin:0;background:#f4f1ea;padding:clamp(10px,1.4vw,18px)}
 .n-sec figure img{width:100%}
 .n-sec figure figcaption{color:#6b675f}
@@ -148,32 +154,32 @@ footer>p:not(.fl){font-size:14px!important}footer .fl{font-size:16px}
  <h1>The needle.</h1>
  <p class="lede">A 1970s broadcast and disco cartridge on a 1979 lab bench. Four marks it leaves on the sound, read from the lab’s own traces.</p>
  <p class="meta mono"><span>17 Dec 2026</span><span>4 findings, period scans</span><span><a href="https://instagram.com/mahasoundsystems">Also on Instagram</a></span></p></div>
- <figure><img src="/notes/vinyl/p1-cover.webp" alt="Shure SC35C cartridge, period product photo" width="493" height="498"><figcaption>Shure SC35C. Studio Sound magazine, May 1979.</figcaption></figure>
+ <figure><img src="/notes/vinyl/p1-cover.webp" alt="Shure SC35C cartridge, period product photo" width="374" height="350"><figcaption>Shure SC35C. Studio Sound magazine, May 1979</figcaption></figure>
 </header>
-<nav class="n-jump gut" aria-label="In this part" style="--c:4"><a href="#s1"><i>Low end</i><b>The sub swells.</b></a><a href="#s2"><i>Hat dirt</i><b>Hats pick up crunch.</b></a><a href="#s3"><i>Width</i><b>The stereo pulls in.</b></a><a href="#s4"><i>Attack</i><b>Every hit rings a little.</b></a></nav>
+<nav class="n-jump gut" aria-label="In this part" style="--c:4"><a href="#s1"><i>1.1 Low end</i><b>The sub swells.</b></a><a href="#s2"><i>1.2 Harmonics</i><b>Hats pick up crunch.</b></a><a href="#s3"><i>1.3 Width</i><b>The stereo pulls in.</b></a><a href="#s4"><i>1.4 Attack</i><b>Every hit rings a little.</b></a></nav>
 <section class="n-sec gut" id="s1">
- <div class="tx"><p class="kick">Low end</p><h2>The sub swells.</h2><p class="hear">Arm and cartridge resonate low, between 20 and 30 Hz. The sub grows and hangs on after the drop, and the top end rolls off a touch.</p><div class="nerd"><b>For audio nerds</b><p class="mono">Arm and cartridge resonance in the lab’s SME 3009 arm: +5 dB (L) / +3 dB (R) at 20 to 30 Hz. Another arm moves it. −1 dB at 20 kHz.</p></div></div>
- <figure><a href="/notes/vinyl/p1-1.webp" aria-label="Open the scan full size"><img src="/notes/vinyl/p1-1.webp" alt="Studio Sound 1979 frequency response trace of the Shure SC35C, peak at 25 Hz circled" width="805" height="500" loading="lazy"></a><figcaption>Lab chart, Studio Sound magazine, May 1979, p. 74</figcaption></figure>
+ <div class="tx"><p class="kick">1.1 Low end</p><h2>The sub swells.</h2><p class="hear">Arm and cartridge resonate low, between 20 and 30 Hz. The sub grows and hangs on after the drop, and the top end rolls off a touch.</p><div class="nerd"><table><thead><tr><th>For audio nerds</th><th>Measured</th><th>Where</th></tr></thead><tbody><tr><td>Low-end rise</td><td>+5 dB L / +3 dB R</td><td>20 to 30 Hz</td></tr><tr><td>Top end</td><td>−1 dB</td><td>20 kHz</td></tr><tr><td>Arm used</td><td>SME 3009</td><td>other arms move the rise</td></tr></tbody></table></div></div>
+ <figure><a href="/notes/vinyl/p1-1.webp" aria-label="Open the scan full size"><img src="/notes/vinyl/p1-1.webp" alt="Studio Sound 1979 frequency response trace of the Shure SC35C, peak at 25 Hz circled" width="948" height="477" loading="lazy"></a><figcaption>Fig. 1 Frequency response, Shure SC35C. Studio Sound magazine, May 1979</figcaption></figure>
 </section>
 <section class="n-sec gut" id="s2">
- <div class="tx"><p class="kick">Hat dirt</p><h2>Hats pick up crunch.</h2><p class="hear">Distortion climbs with frequency. The brighter the hat or the vocal S, the more crunch rides on it.</p><div class="nerd"><b>For audio nerds</b><p class="mono">2nd harmonic, plotted +20 dB: 1.1 / 1.4 % at 1 kHz, 10 / 10 % at 10 kHz (L / R), rising where hats live.</p></div></div>
- <figure><a href="/notes/vinyl/p1-2.webp" aria-label="Open the scan full size"><img src="/notes/vinyl/p1-2.webp" alt="Second harmonic distortion trace rising from 1 % to 10 %" width="646" height="500" loading="lazy"></a><figcaption>Lab chart, Studio Sound magazine, May 1979, p. 74</figcaption></figure>
+ <div class="tx"><p class="kick">1.2 Harmonics</p><h2>Hats pick up crunch.</h2><p class="hear">Distortion climbs with frequency. The brighter the hat or the vocal S, the more crunch rides on it.</p><div class="nerd"><table><thead><tr><th>For audio nerds</th><th>Measured</th><th>Where</th></tr></thead><tbody><tr><td>2nd harmonic</td><td>1.1 / 1.4 %</td><td>1 kHz, L / R</td></tr><tr><td>2nd harmonic</td><td>10 / 10 %</td><td>10 kHz, L / R</td></tr><tr><td>On the chart</td><td>plotted +20 dB</td><td>to make it visible</td></tr></tbody></table></div></div>
+ <figure><a href="/notes/vinyl/p1-2.webp" aria-label="Open the scan full size"><img src="/notes/vinyl/p1-2.webp" alt="Second harmonic distortion trace rising from 1 % to 10 %" width="902" height="522" loading="lazy"></a><figcaption>Fig. 2 2nd harmonic distortion, Shure SC35C. Studio Sound magazine, May 1979</figcaption></figure>
 </section>
 <section class="n-sec gut" id="s3">
- <div class="tx"><p class="kick">Width</p><h2>The stereo pulls in.</h2><p class="hear">A little of each channel leaks into the other. Pads and reverbs sit a little closer in, and the mix folds to mono without a hole.</p><div class="nerd"><b>For audio nerds</b><p class="mono">Crosstalk: 40 / 30 dB at 1 kHz, 28 / 25 dB at 10 kHz, about 15 dB at the band edges. Shure’s spec: 20 dB at 1 kHz, 10 dB at 10 kHz.</p></div></div>
- <figure><a href="/notes/vinyl/p1-3.webp" aria-label="Open the scan full size"><img src="/notes/vinyl/p1-3.webp" alt="Crosstalk trace across the band, 30 dB and 15 dB points circled" width="936" height="472" loading="lazy"></a><figcaption>Lab chart, Studio Sound magazine, May 1979, p. 76</figcaption></figure>
+ <div class="tx"><p class="kick">1.3 Width</p><h2>The stereo pulls in.</h2><p class="hear">A little of each channel leaks into the other. Pads and reverbs sit a little closer in, and the mix folds to mono without a hole.</p><div class="nerd"><table><thead><tr><th>For audio nerds</th><th>Measured</th><th>Where</th></tr></thead><tbody><tr><td>Separation</td><td>40 / 30 dB</td><td>1 kHz, L / R</td></tr><tr><td>Separation</td><td>28 / 25 dB</td><td>10 kHz, L / R</td></tr><tr><td>Separation</td><td>about 15 dB</td><td>band edges</td></tr><tr><td>Shure spec</td><td>20 / 10 dB</td><td>1 kHz / 10 kHz</td></tr></tbody></table></div></div>
+ <figure><a href="/notes/vinyl/p1-3.webp" aria-label="Open the scan full size"><img src="/notes/vinyl/p1-3.webp" alt="Crosstalk trace across the band, 30 dB and 15 dB points circled" width="948" height="370" loading="lazy"></a><figcaption>Fig. 3 Crosstalk (lower trace), Shure SC35C. Studio Sound magazine, May 1979</figcaption></figure>
 </section>
 <section class="n-sec gut" id="s4">
- <div class="tx"><p class="kick">Attack</p><h2>Every hit rings a little.</h2><p class="hear">Kick clicks and hats carry a small zing on top of the transient.</p><div class="nerd"><b>For audio nerds</b><p class="mono">Square wave from a test record. The overshoot after each step is the stylus and its mount ringing.</p></div></div>
- <figure><a href="/notes/vinyl/p1-4.webp" aria-label="Open the scan full size"><img src="/notes/vinyl/p1-4.webp" alt="Oscilloscope photo of a square wave with overshoot on each edge" width="936" height="498" loading="lazy"></a><figcaption>Scope trace, Studio Sound magazine, May 1979, p. 76</figcaption></figure>
+ <div class="tx"><p class="kick">1.4 Attack</p><h2>Every hit rings a little.</h2><p class="hear">Kick clicks and hats carry a small zing on top of the transient.</p><div class="nerd"><b>For audio nerds</b><p class="mono">The overshoot after each step is the stylus and its mount ringing.</p></div></div>
+ <figure><a href="/notes/vinyl/p1-4.webp" aria-label="Open the scan full size"><img src="/notes/vinyl/p1-4.webp" alt="Oscilloscope photo of a square wave with overshoot on each edge" width="930" height="600" loading="lazy"></a><figcaption>Fig. 4 Square wave from a test record. Studio Sound magazine, May 1979</figcaption></figure>
 </section>
 <section class="n-sec gut n-quote" id="s5">
  <div class="tx"><p class="kick">The 1979 verdict</p><h2>Clean separation, heavy tracking.</h2><p class="hear">Fat sub bass, one side about 2 dB heavier. Stereo separation the lab called excellent, still far less than a digital track. The flaw: it tracks at 4.5 g, which the lab found wanting.</p></div>
- <figure><a href="/notes/vinyl/p1-5.webp" aria-label="Open the scan full size"><img src="/notes/vinyl/p1-5.webp" alt="Scan of Hugh Ford’s 1979 review text on the Shure SC35C" width="936" height="477" loading="lazy"></a><figcaption>Hugh Ford, Studio Sound magazine, May 1979, p. 76</figcaption></figure>
+ <figure><a href="/notes/vinyl/p1-5.webp" aria-label="Open the scan full size"><img src="/notes/vinyl/p1-5.webp" alt="Scan of Hugh Ford’s 1979 review text on the Shure SC35C" width="948" height="490" loading="lazy"></a><figcaption>Hugh Ford, Studio Sound magazine, May 1979, p. 76</figcaption></figure>
 </section>
 <section class="n-next gut" aria-label="The series">
  <div><p class="kick">Where does the “vinyl sound” come from?</p><h2><a href="/notes/vinyl-groove/">Next: part 2, the record groove.</a></h2><p class="mono" style="margin-top:12px">What the cut does before you press play.</p></div>
- <ol class="parts"><li><a href="/notes/vinyl-needle/" aria-current="page"><i>Part 1</i><b>The needle.</b><small>17 Dec</small></a></li><li><a href="/notes/vinyl-groove/"><i>Part 2</i><b>The record groove.</b><small>22 Dec</small></a></li><li><a href="/notes/vinyl-master/"><i>Part 3</i><b>The master.</b><small>27 Dec</small></a></li><li><span class="row soon"><i>Part 4</i><b>The valve.</b><small>29 Dec</small></span></li></ol>
+ <ol class="parts"><li><a href="/notes/vinyl-needle/" aria-current="page"><i>Part 1</i><b>The needle.</b><small>17 Dec</small><span class="sub"><em>A 1979 lab test of a disco cartridge</em></span></a></li><li><a href="/notes/vinyl-groove/"><i>Part 2</i><b>The record groove.</b><small>22 Dec</small><span class="sub"><em>What the cut does to the sound</em></span></a></li><li><a href="/notes/vinyl-master/"><i>Part 3</i><b>The master.</b><small>27 Dec</small><span class="sub"><em>The tape before the lathe</em></span></a></li><li><span class="row soon"><i>Part 4</i><b>The valve.</b><small>29 Dec</small><span class="sub"><em>Why overload can sound warm</em></span></span></li></ol>
 </section>
 <section class="srcs gut" aria-label="Sources">
  <h2>Sources</h2>
