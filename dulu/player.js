@@ -3,10 +3,10 @@
 (function () {
   var P = [
     ['01', '01-gentle-warm', 'Dancing shoes', '90s · punch 1 · valve 200', 'A touch of record, still bright.'],
-    ['02', '02-club-classic', 'Smiley', '80s · punch 2.5 · valve 200 · body', 'Pressed, solid in the middle.'],
-    ['03', '03-80s-punch', 'Bump', '80s dub · punch 3 · valve 200', 'Kicks land harder and sharper.'],
-    ['04', '04-dusty-70s', 'Disco biscuit', '70s · punch 2.5 · valve 300', 'Vintage, centred, still punching.'],
-    ['05', '06-loud-master', 'Sorted', '00s · punch 4.5 · valve off', 'Loud masters get room to breathe.'],
+    ['02', '02-club-classic', 'Smiley', '80s · punch 2.5 heavy · valve 200 · body', 'Pressed, solid in the middle.'],
+    ['03', '03-80s-punch', 'Bump', '80s dub · punch 3 heavy snap · valve 200', 'Kicks land harder and sharper.'],
+    ['04', '04-dusty-70s', 'Disco biscuit', '70s · punch 2.5 snap · valve 300', 'Vintage, centred, still punching.'],
+    ['05', '06-loud-master', 'Sorted', '00s · punch 4.5 heavy · valve off', 'Loud masters get room to breathe.'],
     ['06', '05-vinyl-warm-up', 'Loved up', '90s worn · punch 2 · valve 300 · body', 'Soft, worn in and wrapped in valve.'],
     ['07', '07-pure-valve', 'Rush', '00s dub · punch 0 · valve 500 · bite', 'The valve pushed into distortion.', 1],
     ['08', '08-afters', 'Afters', '70s worn · punch 1 · valve 400 · bite', 'A dusty old record into a hot valve.', 1]
