@@ -4,7 +4,7 @@
   var host = document.getElementById('hLamp'), st = document.getElementById('hSt'), b = document.getElementById('hBtn'), dk = document.getElementById('hDeck'),
       pp = document.getElementById('hPlay'), tr = document.getElementById('hTr'), pos = document.getElementById('hPos'), ch = [].slice.call(document.querySelectorAll('.hch button'));
   if (!host || !window.DULU_LAMP) return;
-  var started = 0, L = window.DULU_LAMP, IDLE = { lit: 1, era: 3, cart: L.CART[3], warm: 300, hotter: 0, lift: 2 }, last = '';
+  var started = 0, L = window.DULU_LAMP, IDLE = { lit: 1, era: 3, cart: L.CART[3], warm: 300, hotter: 0, lift: 2.5 }, last = '';
   function D() { return window.duluDeck && window.duluDeck.st(); }
   function get() {
     var d = D(), o, p;
@@ -13,6 +13,7 @@
     o.hot = 0; o.state = L.READY; ui(d); return o;
   }
   function ui(d) {
+    if (d && d.playing) started = 1;  // a setting picked in the lower list counts too
     var on = !d || d.dulu, playing = !!(d && d.playing), p = d && d.p, txt = on ? 'Setting ' + (p && started ? p.n + ' · ' + p.name : '04 · Disco biscuit') : 'ON dark · the original, bit for bit';
     var key = txt + playing + on + (p ? p.n : '');
     if (key !== last) { last = key; st.textContent = txt;

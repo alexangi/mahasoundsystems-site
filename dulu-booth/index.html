@@ -916,7 +916,7 @@ if(sw)sw.addEventListener('scroll',()=>{const cs=[...sw.children];let k=0,best=1
 </script>
 <script src="../signup.js?v=12"></script><script src="../ig.js?v=2"></script><script src="../lamp.js?v=9"></script><script src="../unit.js?v=12"></script>
 <script src="../booths.js?v=2"></script>
-<script src="../dulu/listen.js?v=23"></script><script src="../dulu/hlamp.js?v=10"></script><script>/* step 06: every state of the lamp (Alex 15 Dec), same law as the box (/lamp.js) */
+<script src="../dulu/listen.js?v=23"></script><script src="../dulu/hlamp.js?v=11"></script><script>/* step 06: every state of the lamp (Alex 15 Dec), same law as the box (/lamp.js) */
 (function(){var g=document.getElementById('lgrid'),L=window.DULU_LAMP;if(!g||!L)return;
 var SV='<svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12.6" fill="#050505" stroke="#e8e0ce" stroke-width=".45"/><circle cx="13" cy="13" r="11.9" fill="#000" stroke="#2c2c30" stroke-width=".3"/><circle cx="13" cy="13" r="11.4" fill="#070708"/><g class="lp"></g></svg>';
 var B={lit:1,era:0,cart:L.CART[0],warm:0,hotter:0,lift:0,hot:0,state:L.READY,warm01:0},T0=performance.now();
@@ -944,7 +944,7 @@ let tourActive = () => -1;
 const playStep = i => i === 0 || i === STEPS.length - 1;
 let played = false;  // only once the visitor has touched a player: until then the tour shows its own moves
 addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('#listen, .lp, .card.hero')) played = true; }, true);
-addEventListener('dulustate', e => { if (played && playStep(tourActive())) U.apply(e.detail); });
+addEventListener('dulustate', e => { if (played && playStep(tourActive())) { timers.forEach(clearTimeout); timers = []; U.apply(e.detail); } });
 const VIEW = DULU.VIEW;
 const cards = [...document.querySelectorAll('.card')];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -963,7 +963,7 @@ const STEPS = [
   {band: [-4, 72], rings: [[20, 5, 5]], at: [20, 5, 5], tag: ['OUT', 9], t: [[0, {...base, d1: 1, warm: 300}], [1600, {d1: 0}], [2800, {d1: 1}]]},
   {band: [-4, 72], rings: [AT.lamp], at: AT.lamp, tag: ['LAMP', 51], lab: 'The lights',  // every lamp state (Alex 15 Dec)
    t: [[0, {...base, d1: 1, warm: 400, warmOk: 'wait'}], [1700, {warmOk: 1}], [2500, {peak: 1}], [3300, {peak: 0}], [4100, {peak: 1}], [4500, {peak: 0}]]},
-  {t: [[0, {...base, d1: 1, era: 3, dyn1: 2, warm: 300, beat: 1}], [600, {hv1: 1}], [1000, {sn1: 1}]]}
+  {t: [[0, {...base, d1: 1, era: 3, dyn1: 2.5, warm: 300, beat: 1}], [800, {sn1: 1}]]}
 ];
 const N = STEPS.length;
 // a step with scrub takes four steps' worth of scrolling: the scroll itself turns ERA, one needle at a time

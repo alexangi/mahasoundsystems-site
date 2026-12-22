@@ -29,7 +29,7 @@
     b.addEventListener('click', function () { setPreset(i); });
     pre.appendChild(b);
   });
-  var ctx = null, gOn, gOff, srcs = [], cur = 3, tr = 0, dulu = true, playing = false, t0 = 0, off0 = 0, len = 1, token = 0, cache = {}, raf = 0;
+  var PAD = 0.5, ctx = null, gOn, gOff, srcs = [], cur = 3, tr = 0, dulu = true, playing = false, t0 = 0, off0 = 0, len = 1, token = 0, cache = {}, raf = 0;
   function decode(b) { return new Promise(function (res, rej) { var q = ctx.decodeAudioData(b, res, rej); if (q && q.then) q.then(res, rej); }); }
   function get(url) { if (!cache[url]) cache[url] = fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(decode).catch(function (e) { delete cache[url]; throw e; }); return cache[url]; }
   function urls(ti, i) { var t = T[ti]; return [t.dir + P[i][1] + '-on.mp3?v=944', t.dir + t.off]; }
@@ -38,9 +38,9 @@
   function start(at) {
     var my = ++token; var u = urls(tr, cur);
     return Promise.all(u.map(get)).then(function (b) {
-      if (my !== token) return; stop(); len = Math.min(b[0].duration, b[1].duration);
+      if (my !== token) return; stop(); len = T[tr].L;  // each clip has half a second of spare music at both ends: loop only the eight bars
       var when = ctx.currentTime + 0.03; off0 = (at || 0) % len; t0 = when;
-      [[b[0], gOn], [b[1], gOff]].forEach(function (x) { var s = ctx.createBufferSource(); s.buffer = x[0]; s.loop = true; s.loopEnd = len; s.connect(x[1]); s.start(when, off0); srcs.push(s); });
+      [[b[0], gOn], [b[1], gOff]].forEach(function (x) { var s = ctx.createBufferSource(); s.buffer = x[0]; s.loop = true; s.loopStart = PAD; s.loopEnd = PAD + len; s.connect(x[1]); s.start(when, PAD + off0); srcs.push(s); });
       playing = true; dp.classList.add('playing'); $('pp').setAttribute('aria-label', 'Pause'); tick();
       get(urls(tr, (cur + 1) % P.length)[0]).catch(function () {});
     }).catch(function () { $('dst').textContent = 'The sound did not load. Check your connection and press play again.'; });
