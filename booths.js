@@ -45,7 +45,7 @@ function xone(x,y){ // Xone:96 336 x 410
   s.push(r(100,374,140,12,3), r(160,370,20,20,3,'fill="#2a2a30"'));                // crossfader
   return `<g transform="translate(${x} ${y})">${s.join('')}</g>`;
 }
-const SIZE={v10:[437.6,467],cdj:[329,453],cdjx:[344.6,490.4],a9:[407.4,458.3],xone:[336,410],dulu:[40,425]};
+const SIZE={v10:[437.6,467],cdj:[329,453],cdjx:[344.6,490.4],a9:[407.4,458.3],xone:[336,410],dulu:[40,453]};
 const NAME={v10:'DJM-V10',cdj:'CDJ-3000',cdjx:'CDJ-3000X',a9:'DJM-A9',xone:'XONE:96',dulu:'DULU'};
 function build(svg,items){
   const G=14, Dmax=Math.max(...items.map(k=>SIZE[k][1]));
@@ -59,8 +59,8 @@ function build(svg,items){
   svg.setAttribute('preserveAspectRatio','xMidYMax meet');
   svg.setAttribute('viewBox',`-10 -10 ${x+20} ${Dmax+70}`);
   svg.innerHTML=`<g fill="none" stroke="${ST}" stroke-width="2.4" font-family="Michroma,sans-serif" font-size="${x>1500?22:19}" letter-spacing="2" text-anchor="middle">${out.join('')}</g>`;
-  units.forEach(([ux,uy])=>{const u=document.createElementNS(NS,'svg');u.setAttribute('x',ux-4);u.setAttribute('y',uy-2-24);u.setAttribute('width',68);u.setAttribute('height',460);svg.appendChild(u);
-    const U=DULU.draw(u);U.apply({...DULU.base,d1:1,d2:1,era:2,dyn1:3,dyn2:2.5,warm:350});});
+  units.forEach(([ux,uy])=>{const u=document.createElementNS(NS,'svg');u.setAttribute('x',ux-4);u.setAttribute('y',uy-2);u.setAttribute('width',68);u.setAttribute('height',488);svg.appendChild(u);
+    const U=DULU.draw(u);U.apply({...DULU.base,d1:1,era:2,dyn1:3,warm:350});});
 }
 window.BOOTHS={build};
 })();

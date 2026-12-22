@@ -1,6 +1,6 @@
-/* DULU, the lamp, for the website. The law is a line-for-line port of the plugin's dulu_lamp.h (build after 0.9.38; Alex's pick, 14 Dec 2026):
-   one lamp per deck in the valve's hole, 69 lights in a 9 x 9 window. Plain MP3 / DECK off: a cold white 3 x 3 square that ticks on the kick.
-   CARTRIDGE rounds it, WARMTH turns it amber, PEAK LIFT makes it wider on the kick. IN LEVEL HIGH = the 7 rim lights at the bottom (the IN end) red, steady (spec 0.3.24, plugin a20a191). Faulty valve: every second ring light blinks red (spec 0.3.23, plugin c3dbb00).
+/* DULU, the lamp, for the website. The law is a line-for-line port of the box's and the VST plugin's dulu_lamp.h (0.9.43, 22 Dec 2026):
+   one lamp, 69 lights in a 9 x 9 window. ON dark = plain digital: a cold white 3 x 3 square that ticks on the kick.
+   CARTRIDGE rounds it and warms the white, VALVE turns it amber, PUNCH makes it wider on the kick. Input too high = the 7 rim lights at the bottom (the IN end) red, steady. Faulty valve: every second ring light blinks red.
    The site has no kick detector (the box and plugin use dulu_dot.h on the kick band): here the kick comes from the beat grid of the track that
    is playing (window.duluDeck), or from an idle 122 BPM clock, and the tick and swell follow dulu_dot.h's timings (60 ms tick, 0.16 s fall).
    Drawing follows the plugin's lampDraw (MDuluUI): window radius 11.4 mm, pitch 2*R*0.86/9, dot radius 0.36 pitch, unlit dots white at 3.5 %. */
@@ -48,7 +48,7 @@
     var t = 1 - (1 - r) * (1 - g) * (1 - w), m = t * 3 > 1 ? 1 : t * 3;
     var e = (b[4] ? TICKB : REST) / 255 * (1 - m) + (BASE + (1 - BASE) * env) * m;
     var a = CORE + GROW * (0.35 * t + 0.65 * w * (0.4 + 0.6 * env)) + 0.25 * g, soft = 0.12 + 2.4 * g;
-    var ph = b[7], tri = ph < 128 ? ph * 2 : (255 - ph) * 2, pg = b[9] / 255, c = g + 0.25 * t; if (c > 1) c = 1;
+    var ph = b[7], tri = ph < 128 ? ph * 2 : (255 - ph) * 2, pg = b[9] / 255, c = g + 0.25 * t + 0.35 * r; if (c > 1) c = 1;
     var cr = 207 + 48 * c, cg = 216 - 62 * c, cb = 226 - 195 * c, i, j;
     for (j = -4; j <= 4; j++) for (i = -4; i <= 4; i++) {
       var o = ((j + 4) * N + (i + 4)) * 3, q = i * i + j * j, ai = Math.abs(i), aj = Math.abs(j), v;
@@ -141,7 +141,7 @@
   function add(host, g, x, y, get, deck) { var o = { host: host, vis: !io, lamp: Lamp(g, x, y, get, deck) }; L.push(o); if (io) io.observe(host); o.lamp.step(performance.now()); kick(); return o.lamp; }
 
   // settings of a box state (unit.js's DULU.base shape) for one deck
-  var CART = [0, 24, 57, 80];
+  var CART = [16, 24, 57, 80];   // the 00s is a light modern cartridge too (22 Dec 2026)
   function fromBox(c, n) { return { lit: !!c['d' + n], era: c.era | 0, cart: CART[c.era & 3] * (c.worn ? 1.5 : 1), worn: c.worn ? 1 : 0, warm: +c.warm || 0, hotter: c.hot ? 1 : 0, lift: +c['dyn' + n] || 0, hot: c.peak ? 1 : 0,
     state: c.warmOk === 'wait' ? WARMING : READY, warm01: c.warmOk === 'wait' ? ((performance.now() / 8) % 255) : 0 }; }
 

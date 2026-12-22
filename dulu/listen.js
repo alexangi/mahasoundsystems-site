@@ -1,28 +1,28 @@
 // DULU player v3 (11 Dec, Alex: "exactly like the app", "a CDJ going through the DULU box, presets like an old synth", "no bullshit").
-// A CDJ-style deck plays the track; it goes through DULU (on) or straight past it (DECK OFF, bypass). Both renders play in sync from
-// the 0.9.36 plugin, so switching is instant and the loudness stays the same. Every picture is measured from the sound you are hearing,
+// A CDJ-style deck plays the track; it goes through DULU (on) or straight past it (ON dark, bypass). Both renders play in sync from
+// the 0.9.43 engine, so switching is instant and the loudness stays the same. Every picture is measured from the sound you are hearing,
 // the same way the app's LIVE page measures it (src/live.h): nothing is drawn from stored numbers.
 (function () {
   var P = [
-    { n: '01', f: '01-gentle-warm', name: 'Dancing shoes', era: 1, worn: 0, dyn: 1.0, hv: 0, sn: 0, warm: 200, hot: 0, vk: 0.1837, pts: ["A touch of record, still bright.", "The lightest needle, a small lift, a little valve.", "Leave it on all night."], hear: 'A light warming for any track. Put it on and leave it on.' },
-    { n: '02', f: '02-club-classic', name: 'Smiley', era: 2, worn: 0, dyn: 2.5, hv: 1, sn: 0, warm: 200, hot: 0, vk: 0.2104, pts: ["Pressed, solid in the middle.", "Softer top, kicks held longer.", "House and disco that sound too clean."], hear: 'Clearly vinyl: a solid centre, a softer top, kicks with weight.' },
-    { n: '03', f: '03-80s-punch', name: 'Bump', era: 2, worn: 0, dyn: 2.7, hv: 1, sn: 1, warm: 200, hot: 0, vk: 0.2041, pts: ["Kicks land harder and sharper.", "Both punch buttons on: weight plus snap.", "Tracks that lack hit next to loud ones."], hear: 'Both punch buttons: every kick lands harder and sharper.' },
-    { n: '04', f: '04-dusty-70s', name: 'Disco biscuit', era: 3, worn: 0, dyn: 2.0, hv: 1, sn: 1, warm: 300, hot: 0, vk: 0.2953, pts: ["Vintage, narrow, still punching.", "The oldest needle, plus more valve.", "Funk, breaks, edits, rare grooves."], hear: 'The oldest needle: narrow, soft and vintage, and still punching.' },
-    { n: '05', f: '06-loud-master', name: 'Sorted', era: 0, worn: 0, dyn: 4.5, hv: 1, sn: 0, warm: 0, hot: 0, vk: 0, pts: ["Loud masters breathe again.", "No colour, only the biggest lift.", "Peak-time techno that feels flat."], hear: 'No colour, only lift: kicks come back on loud, flat masters.' },
-    { n: '06', f: '05-vinyl-warm-up', name: 'Loved up', era: 1, worn: 0, dyn: 3.5, hv: 0, sn: 0, warm: 400, hot: 0, vk: 0.3954, pts: ["Soft and wrapped in valve.", "A light needle with a lot of valve.", "Openings, deep house, slow builds."], hear: 'A soft record wrapped in a thick valve. For openings and slow builds.' },
-    { n: '07', f: '07-pure-valve', name: 'Rush', era: 0, worn: 0, dyn: 0, hv: 0, sn: 0, warm: 500, hot: 1, vk: 0.5073, pts: ["The valve pushed into distortion.", "Full valve, run hot.", "In for the breakdown, out for the drop."], hear: 'Effect, not a warming: the valve pushed into distortion. In for the breakdown, out for the drop.' },
-    { n: '08', f: '08-afters', name: 'Afters', era: 3, worn: 1, dyn: 1.0, hv: 0, sn: 0, warm: 400, hot: 1, vk: 0.4, pts: ["A dusty old record into a hot valve.", "Worn 70s needle, valve run hot.", "The last record at sunrise."], hear: 'Effect, not a warming: a worn 70s needle into a hot valve. For the last record, not the whole set.' }
+    { n: '01', f: '01-gentle-warm', name: 'Dancing shoes', era: 1, worn: 0, dyn: 1.0, hv: 0, sn: 0, warm: 200, hot: 0, pts: ["A touch of record, still bright.", "A light needle, a small lift, a little valve.", "Leave it on all night."], hear: 'A light warming for any track. Put it on and leave it on.' },
+    { n: '02', f: '02-club-classic', name: 'Smiley', era: 2, worn: 0, dyn: 2.5, hv: 1, sn: 0, warm: 200, hot: 0, pts: ["Pressed, solid in the middle.", "Softer top, kicks with weight.", "House and disco that sound too clean."], hear: 'Clearly vinyl: a solid centre, a softer top, kicks with weight.' },
+    { n: '03', f: '03-80s-punch', name: 'Bump', era: 2, worn: 0, dyn: 2.7, hv: 1, sn: 1, warm: 200, hot: 0, pts: ["Kicks land harder and sharper.", "HEAVY and SNAP both on.", "Tracks that lack hit next to loud ones."], hear: 'HEAVY and SNAP on: every kick lands harder and sharper.' },
+    { n: '04', f: '04-dusty-70s', name: 'Disco biscuit', era: 3, worn: 0, dyn: 2.0, hv: 1, sn: 1, warm: 300, hot: 0, pts: ["Vintage, centred, still punching.", "The oldest needle, plus more valve.", "Funk, breaks, edits, rare grooves."], hear: 'The oldest needle: soft, vintage, everything pulled to the centre, and still punching.' },
+    { n: '05', f: '06-loud-master', name: 'Sorted', era: 0, worn: 0, dyn: 4.5, hv: 1, sn: 0, warm: 0, hot: 0, pts: ["Loud masters breathe again.", "The lightest needle, and the biggest lift.", "Peak-time techno that feels flat."], hear: 'The lightest needle and the biggest lift: kicks come back on loud, flat masters.' },
+    { n: '06', f: '05-vinyl-warm-up', name: 'Loved up', era: 1, worn: 0, dyn: 3.5, hv: 0, sn: 0, warm: 400, hot: 0, pts: ["Soft and wrapped in valve.", "A light needle with a lot of valve.", "Openings, deep house, slow builds."], hear: 'A soft record wrapped in a thick valve. For openings and slow builds.' },
+    { n: '07', f: '07-pure-valve', name: 'Rush', era: 0, worn: 0, dyn: 0, hv: 0, sn: 0, warm: 500, hot: 1, pts: ["The valve pushed into distortion.", "Full valve, BITE on.", "In for the breakdown, out for the drop."], hear: 'Effect, not a warming: the valve pushed into distortion. In for the breakdown, out for the drop.' },
+    { n: '08', f: '08-afters', name: 'Afters', era: 3, worn: 1, dyn: 1.0, hv: 0, sn: 0, warm: 400, hot: 1, pts: ["A dusty old record into a hot valve.", "Worn 70s needle, BITE on.", "The last record at sunrise."], hear: 'Effect, not a warming: a worn 70s needle into a hot valve. For the last record, not the whole set.' }
   ];
   // the tracks on the deck: a page can bring its own (window.DULU_TRACKS); each has its renders in dir: NN-slug-on/off/valve.mp3, vk = valve layer scale per preset
   // rights-cleared tracks only (CC BY / CC0 from Free Music Archive, licence pages checked 13 Dec 2026); 8-bar excerpts, off.mp3 = the original, one per track
   var FMA = function (u) { return '<a href="https://freemusicarchive.org/music/' + u + '" rel="noopener" target="_blank">Free Music Archive</a>'; };
-  var BY4 = '<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a>', CC0 = '<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener" target="_blank">CC0</a>', CH = '. 8-bar excerpt; DECK ON processed by DULU 0.9.36.';
+  var BY4 = '<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a>', CC0 = '<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener" target="_blank">CC0</a>', CH = '. 8-bar excerpt; ON lit is DULU 0.9.43.';
   var TRACKS = window.DULU_TRACKS || [
-    { title: 'Single Lane Tunnel \u00b7 Nihilore', artist: 'Nihilore', credit: 'Nihilore, \u201cSingle Lane Tunnel\u201d, from ' + FMA('Nihilore/best-of-2020-2024/single-lane-tunnel/') + ', ' + BY4 + CH, bpm: 122.0, L: 15.73771, dir: '/dulu/audio/nihilore/', off: 'off.mp3', vk: [0.10996, 0.19733, 0.20463, 0.26879, 0, 0.36976, 0.33393, 0.4852] },
-    { title: 'Nightrise \u00b7 Jens East', artist: 'Jens East', credit: 'Jens East, \u201cNightrise\u201d, from ' + FMA('Jens_East_ft_Henk/Nightrise_1702/Jens_East_-_Nightrise/') + ', ' + BY4 + CH, bpm: 125.0, L: 15.36, dir: '/dulu/audio/jens-east/', off: 'off.mp3', vk: [0.09873, 0.13756, 0.14402, 0.19237, 0, 0.33111, 0.37909, 0.39821] },
-    { title: 'Atlantide \u00b7 Keith Jars', artist: 'Keith Jars', credit: 'Keith Jars, \u201cAtlantide\u201d, from ' + FMA('Keith_Jars/Huesca_ep1_1801/02Keith_Jars-Atlantide/') + ', ' + CC0 + CH, bpm: 124.98, L: 15.362449, dir: '/dulu/audio/keith-jars/', off: 'off.mp3', vk: [0.09939, 0.11426, 0.11172, 0.16068, 0, 0.2622, 0.39442, 0.31848] },
-    { title: 'Dimension \u00b7 Creo', artist: 'Creo', credit: 'Creo, \u201cDimension\u201d, from ' + FMA('Creo/Dimension/Dimension/') + ', ' + BY4 + CH, bpm: 115.0, L: 16.695646, dir: '/dulu/audio/creo/', off: 'off.mp3', vk: [0.10285, 0.13223, 0.13623, 0.22247, 0, 0.32336, 0.38526, 0.72305] },
-    { title: 'pvc \u00b7 voide', artist: 'voide', credit: 'voide, \u201cpvc\u201d, from ' + FMA('voide/soft-retaliation/pvc/') + ', ' + BY4 + CH, bpm: 130.01, L: 14.768095, dir: '/dulu/audio/voide/', off: 'off.mp3', vk: [0.09398, 0.09133, 0.10845, 0.17594, 0, 0.2908, 0.36722, 0.40778] }
+    { title: 'Single Lane Tunnel \u00b7 Nihilore', artist: 'Nihilore', credit: 'Nihilore, \u201cSingle Lane Tunnel\u201d, from ' + FMA('Nihilore/best-of-2020-2024/single-lane-tunnel/') + ', ' + BY4 + CH, bpm: 122.0, L: 15.73771, dir: '/dulu/audio/nihilore/', off: 'off.mp3?v=943', vk: [0.16286, 0.226, 0.23664, 0.31599, 0, 0.6103, 0.81579, 0.9472] },
+    { title: 'Nightrise \u00b7 Jens East', artist: 'Jens East', credit: 'Jens East, \u201cNightrise\u201d, from ' + FMA('Jens_East_ft_Henk/Nightrise_1702/Jens_East_-_Nightrise/') + ', ' + BY4 + CH, bpm: 125.0, L: 15.36, dir: '/dulu/audio/jens-east/', off: 'off.mp3?v=943', vk: [0.1422, 0.1745, 0.18208, 0.24066, 0, 0.43987, 1.06579, 0.93321] },
+    { title: 'Atlantide \u00b7 Keith Jars', artist: 'Keith Jars', credit: 'Keith Jars, \u201cAtlantide\u201d, from ' + FMA('Keith_Jars/Huesca_ep1_1801/02Keith_Jars-Atlantide/') + ', ' + CC0 + CH, bpm: 124.98, L: 15.362449, dir: '/dulu/audio/keith-jars/', off: 'off.mp3?v=943', vk: [0.12377, 0.15834, 0.16351, 0.22052, 0, 0.38838, 0.84096, 0.71098] },
+    { title: 'Dimension \u00b7 Creo', artist: 'Creo', credit: 'Creo, \u201cDimension\u201d, from ' + FMA('Creo/Dimension/Dimension/') + ', ' + BY4 + CH, bpm: 115.0, L: 16.695646, dir: '/dulu/audio/creo/', off: 'off.mp3?v=943', vk: [0.20895, 0.18468, 0.19326, 0.31187, 0, 0.47773, 1.61041, 1.19606] },
+    { title: 'pvc \u00b7 voide', artist: 'voide', credit: 'voide, \u201cpvc\u201d, from ' + FMA('voide/soft-retaliation/pvc/') + ', ' + BY4 + CH, bpm: 130.01, L: 14.768095, dir: '/dulu/audio/voide/', off: 'off.mp3?v=943', vk: [0.1259, 0.1569, 0.16059, 0.21952, 0, 0.42745, 0.82682, 0.64051] }
   ];
   var tr = 0, TRACK = TRACKS[0];
   var VK = function (i) { return TRACK.vk[i] || 0; };
@@ -133,7 +133,7 @@
     line(hiEnv); g.strokeStyle = cr(0.35); g.lineWidth = 0.8; g.stroke(); line(loEnv); g.stroke();
     for (var h = histN - 1; h >= 1; h--) { line(hist[(histPos - h + NH) % NH]); g.strokeStyle = 'rgba(245,158,11,' + (0.32 * (1 - h / NH)) + ')'; g.lineWidth = 0.9; g.stroke(); }
     line(dShow); g.strokeStyle = 'rgba(245,158,11,.18)'; g.lineWidth = 5; g.stroke(); line(dShow); g.strokeStyle = ORANGE; g.lineWidth = 1.8; g.stroke();
-    var ye = Z(dShow[NB - 12]); g.font = '9px ' + MI; g.fillStyle = ORANGE; g.textAlign = 'right'; g.textBaseline = 'bottom'; g.fillText(dulu ? 'DULU' : 'DECK OFF · BYPASS', sx1 - 4, ye < Z(0) - 14 || ye > Z(0) + 14 ? ye - 3 : Z(0) + 16); g.textAlign = 'left'; g.font = '7px ' + MI; var lw2 = g.measureText('YOUR DIGITAL TRACK').width; g.fillStyle = 'rgba(14,14,14,.82)'; g.fillRect(sx0 + 1, Z(0) - 12, lw2 + 6, 9); g.fillStyle = cr(0.9); g.fillText('YOUR DIGITAL TRACK', sx0 + 4, Z(0) - 3);
+    var ye = Z(dShow[NB - 12]); g.font = '9px ' + MI; g.fillStyle = ORANGE; g.textAlign = 'right'; g.textBaseline = 'bottom'; g.fillText(dulu ? 'DULU' : 'OFF · BYPASS', sx1 - 4, ye < Z(0) - 14 || ye > Z(0) + 14 ? ye - 3 : Z(0) + 16); g.textAlign = 'left'; g.font = '7px ' + MI; var lw2 = g.measureText('YOUR DIGITAL TRACK').width; g.fillStyle = 'rgba(14,14,14,.82)'; g.fillRect(sx0 + 1, Z(0) - 12, lw2 + 6, 9); g.fillStyle = cr(0.9); g.fillText('YOUR DIGITAL TRACK', sx0 + 4, Z(0) - 3);
   }
 
   // BEFORE / AFTER: stereo grooves, top end, what the valve adds (the app's livePics)
@@ -238,58 +238,10 @@
       g.font = Math.min(9, Math.round(Ri * 0.27)) + 'px ' + MI; g.fillStyle = cr(0.6); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(playing ? 'PLAY' : 'PAUSE', cx, cy + 2); }
   }
 
-  // ---------- the DULU box: the real face artwork (the app's panel_bg, 72 x 226 mm), with what moves on it drawn on top, as the app does ----------
-  // Positions in mm from src/MDuluUI.cpp. The PRESET block (two red digits, up, down, OK) is the box's option C, placed under the name.
-  var SV = 'http://www.w3.org/2000/svg', bx = $('lpBox'), el = {};
-  function mk(tag, at, par) { var e = document.createElementNS(SV, tag); for (var k in at) e.setAttribute(k, at[k]); (par || bx).appendChild(e); return e; }
-  var K_WARM = [19.5, 84, 11], K_DYN = [19.5, 132, 9], K_ERA = [19.5, 181.5, 9], N_RC = 43.5, N_L_TONE = 74, N_B_HOT = 97, N_L_PUNCH = 122.5, N_B_HV = 133.5, N_B_SN = 140.8, N_L_DULU = 168.5, N_B_WORN = 197.5,
-      N_DECK = [10.5, 217], N_LWARM = [44.1, 56.5], N_LPEAK = [55.9, 56.5], EANG = [45, 75, 105, 135], WPCT = [0, 100, 200, 300, 400, 500], WANG = [-150, -50, 0, 50, 100, 150];
-  var LC = [null, '#22c55e', '#f5cf0b', '#ff8a10', '#e5484d'];
-  var SEG = { a: [.6, 0, 3.2, 0], b: [3.8, .6, 3.8, 2.9], c: [3.8, 3.7, 3.8, 6.0], d: [.6, 6.6, 3.2, 6.6], e: [0, 3.7, 0, 6.0], f: [0, .6, 0, 2.9], g: [.6, 3.3, 3.2, 3.3] };
-  var DIG = ['abcdef', 'bc', 'abged', 'abgcd', 'fgbc', 'afgcd', 'afgedc', 'abc', 'abcdefg', 'abfgcd'];
-  function ptrEl(k, h) { var tx = k[0] - 0.068 * h, ty = k[1] - 0.084 * h, rt = k[2] * 0.93, g = mk('g', { 'class': 'kn', style: 'transform-origin:' + tx + 'px ' + ty + 'px' });
-    mk('line', { x1: tx, y1: ty - rt * 0.18, x2: tx, y2: ty - rt * 0.86, stroke: '#f6f4ee', 'stroke-width': k[2] > 10 ? 0.95 : 0.8, 'stroke-linecap': 'round' }, g); return g; }
-  function lampEl(x, y) { var g = mk('g', { opacity: 0 }); var c1 = mk('circle', { cx: x, cy: y, r: 5.2 }, g), c2 = mk('circle', { cx: x, cy: y, r: 1.6 }, g); return { g: g, halo: c1, core: c2, c: -1 }; }
-  function setLamp(L, c) { if (L.c === c) return; L.c = c; if (!c) { L.g.setAttribute('opacity', 0); return; } L.g.setAttribute('opacity', 1); L.halo.setAttribute('fill', 'url(#lh' + c + ')'); L.core.setAttribute('fill', 'url(#lc' + c + ')'); }
-  function litEl(y) { var x = N_RC - 0.25; y -= 0.3; var g = mk('g', { opacity: 0 }); mk('circle', { cx: x, cy: y, r: 1.9, fill: 'url(#bh)' }, g); mk('circle', { cx: x, cy: y, r: 0.95, fill: 'url(#bc)' }, g); return g; }
-  function btn(x, y, r, label, fn) { var g = mk('g', { 'class': 'bb', tabindex: '0', role: 'button', 'aria-label': label });
-    mk('circle', { cx: x, cy: y, r: r + 0.5, fill: '#0b0b0c' }, g); mk('circle', { cx: x, cy: y, r: r, fill: 'url(#cap)', stroke: '#5a5a60', 'stroke-width': 0.25 }, g); mk('circle', { cx: x, cy: y, r: r + 2.2, fill: 'transparent' }, g);
-    g.addEventListener('click', fn); g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } }); return g; }
-  function buildBox() {
-    var d = '<radialGradient id="cap" cx=".42" cy=".35" r=".75"><stop offset="0" stop-color="#4a4a50"/><stop offset="1" stop-color="#151517"/></radialGradient>' +
-      '<radialGradient id="bh"><stop offset=".4" stop-color="#ff8a10" stop-opacity=".45"/><stop offset="1" stop-color="#ff8a10" stop-opacity="0"/></radialGradient><radialGradient id="bc" cx=".4" cy=".37" r=".6"><stop offset="0" stop-color="#ffd9a0"/><stop offset="1" stop-color="#ff8a10"/></radialGradient>' +
-      '<radialGradient id="dk"><stop offset=".28" stop-color="#eef4ff" stop-opacity=".9"/><stop offset="1" stop-color="#eef4ff" stop-opacity="0"/></radialGradient><radialGradient id="ed"><stop offset=".2" stop-color="#f59e0b" stop-opacity=".9"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>';
-    for (var c = 1; c <= 4; c++) { var q = LC[c]; d += '<radialGradient id="lh' + c + '"><stop offset=".23" stop-color="' + q + '" stop-opacity=".8"/><stop offset="1" stop-color="' + q + '" stop-opacity="0"/></radialGradient><radialGradient id="lc' + c + '" cx=".4" cy=".38" r=".62"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="' + q + '"/></radialGradient>'; }
-    mk('defs', {}).innerHTML = d + '<filter id="sg" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation=".35" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>';
-    mk('image', { href: (window.DULU_IMG != null ? window.DULU_IMG : '/dulu/') + 'box-face.jpg', x: 0, y: 0, width: 72, height: 226, preserveAspectRatio: 'none' });
-    // spacing (Alex 13 Dec): the DULU name sits 3 mm higher so MAHA mark, name and PRESET are evenly spaced.
-    // Paint over the name with the empty brushed strip from between mark and name, then draw the name 3 mm up.
-    var FACE = (window.DULU_IMG != null ? window.DULU_IMG : '/dulu/') + 'box-face.jpg';
-    var crop = function (sx, sy, w, h, dx, dy) { var v = mk('svg', { x: dx, y: dy, width: w, height: h, viewBox: sx + ' ' + sy + ' ' + w + ' ' + h, preserveAspectRatio: 'none', overflow: 'hidden' }); mk('image', { href: FACE, x: 0, y: 0, width: 72, height: 226, preserveAspectRatio: 'none' }, v); };
-    for (var yy = 27.5; yy < 46.5; yy += 3.8) crop(1.5, 24.4, 27.5, 3.8, 1.5, yy);
-    crop(1.5, 29.5, 27.5, 16.4, 1.5, 26.5);
-    el.hot = mk('image', { href: (window.DULU_IMG != null ? window.DULU_IMG : '/dulu/') + 'box-face-hot.jpg', x: 26, y: 0, width: 46, height: 62, preserveAspectRatio: 'none', opacity: 0.3 });
-    el.kw = ptrEl(K_WARM, 12); el.kd = ptrEl(K_DYN, 11); el.ke = ptrEl(K_ERA, 11);
-    el.era = mk('g', {}); mk('circle', { cx: 0, cy: 0, r: 1.7, fill: 'url(#ed)' }, el.era); mk('circle', { cx: 0, cy: 0, r: 0.55, fill: '#ffd98a' }, el.era);
-    el.hv = litEl(N_B_HV); el.sn = litEl(N_B_SN); el.wn = litEl(N_B_WORN); el.ht = litEl(N_B_HOT);
-    el.lTone = lampEl(N_RC, N_L_TONE); el.lPunch = lampEl(N_RC, N_L_PUNCH); el.lDulu = lampEl(N_RC, N_L_DULU); el.lWarm = lampEl(N_LWARM[0], N_LWARM[1]); el.lPeak = lampEl(N_LPEAK[0], N_LPEAK[1]); setLamp(el.lWarm, 1);
-    // PRESET (option C): two red digits, up, down, OK
-    mk('rect', { x: 3.4, y: 47.2, width: 12.6, height: 8.8, rx: 0.6, fill: '#0d0303', stroke: '#3a3a40', 'stroke-width': 0.3 });
-    el.seg = []; for (var g = 0; g < 2; g++) { var gg = mk('g', { transform: 'translate(' + (5.3 + g * 5.4) + ',48.3) skewX(-6)', filter: 'url(#sg)' }); var segs = {};
-      for (var s in SEG) { var q2 = SEG[s]; segs[s] = mk('line', { x1: q2[0], y1: q2[1], x2: q2[2], y2: q2[3], stroke: '#2a0806', 'stroke-width': 0.85, 'stroke-linecap': 'round' }, gg); } el.seg.push(segs); }
-    var t = mk('text', { x: 9.7, y: 58.4, 'class': 'bl', 'text-anchor': 'middle' }); t.textContent = 'PRESET';
-    btn(20.4, 49.1, 2.0, 'Next preset', function () { browse(1); }); mk('path', { d: 'M19.3 49.8l1.1-1.6 1.1 1.6z', fill: '#d8d2c6', 'pointer-events': 'none' });
-    btn(20.4, 54.5, 2.0, 'Previous preset', function () { browse(-1); }); mk('path', { d: 'M19.3 53.8l1.1 1.6 1.1-1.6z', fill: '#d8d2c6', 'pointer-events': 'none' });
-    btn(26.6, 51.8, 2.4, 'OK: load the preset', function () { load(sel); }); var ok = mk('text', { x: 26.6, y: 52.45, 'class': 'bk', 'text-anchor': 'middle', 'pointer-events': 'none' }); ok.textContent = 'OK';
-    // DECK: lit white when DULU is in, as the app and the website box
-    el.deck = mk('g', { opacity: 1, 'pointer-events': 'none' }); mk('circle', { cx: N_DECK[0] - 0.4, cy: N_DECK[1] - 0.5, r: 8.5, fill: 'url(#dk)' }, el.deck); mk('circle', { cx: N_DECK[0] - 0.4, cy: N_DECK[1] - 0.5, r: 2.6, fill: '#fff' }, el.deck); mk('circle', { cx: N_DECK[0] - 0.4, cy: N_DECK[1] - 0.5, r: 1, fill: '#d5d9e0' }, el.deck);
-    var dg = mk('g', { 'class': 'bb', tabindex: '0', role: 'button', 'aria-label': 'DECK: DULU on or bypass' }); mk('circle', { cx: N_DECK[0], cy: N_DECK[1], r: 6, fill: 'transparent' }, dg);
-    dg.addEventListener('click', toggle); dg.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
-  }
-  function setDigits(nstr, dim) { for (var d = 0; d < 2; d++) { var on = DIG[+nstr[d]]; for (var s in SEG) el.seg[d][s].setAttribute('stroke', on.indexOf(s) >= 0 && !dim ? '#ff3b2f' : '#2a0806'); } }
-  function wAng(w) { for (var k = 1; k < 6; k++) if (w <= WPCT[k]) return WANG[k - 1] + (WANG[k] - WANG[k - 1]) * (w - WPCT[k - 1]) / 100; return 150; }
-  // the real box (Alex 13 Dec): the page's own drawing of the unit, standing upright on the left, deck 1 in use
-  // presets accordion (Alex 13 Dec): the open preset shows the three parts of the box it sets (CARTRIDGE, DYNAMICS deck 1, WARMTH) + its one-liner
+  // ---------- the DULU box: the page's own drawing (/unit.js) ----------
+  var SV = 'http://www.w3.org/2000/svg';
+  // the real box (Alex 13 Dec): the page's own drawing of the unit, standing upright on the left
+  // presets accordion (Alex 13 Dec): the open preset shows the three parts of the box it sets (CARTRIDGE, PUNCH, VALVE) + its one-liner
   var UB = [], uLive = {}, acc = $('lpAcc');
   (function () { if (!acc || !window.DULU) return; box.classList.add('real');
     var V = window.DULU.VIEW;
@@ -317,32 +269,18 @@
   function hideLens() { if (!lens) return; lens.el.classList.remove('on'); lens.col.classList.remove('zoom'); }
   function lensNext() { clearTimeout(lensT); if (hoverY !== null) return; var q = lensQ.shift(); if (!q) { lensT = setTimeout(hideLens, 300); return; } showLens(q[0], q[1]); lensT = setTimeout(lensNext, 1500); }
   function lensFor(a, b) { if (!a) return; var q = [];
-    if (a.d1 !== b.d1) q.push([404, b.d1 ? 'DECK · DULU' : 'DECK · BYPASS']);
-    if (a.era !== b.era || a.worn !== b.worn) q.push([352, 'CARTRIDGE']);
-    if (a.dyn1 !== b.dyn1 || a.hv1 !== b.hv1 || a.sn1 !== b.sn1) q.push([272, 'DYNAMICS']);
-    if (a.warm !== b.warm || a.hot !== b.hot) q.push([142, 'WARMTH']);
+    if (a.d1 !== b.d1) q.push([436, b.d1 ? 'ON · DULU' : 'ON DARK · BYPASS']);
+    if (a.era !== b.era || a.worn !== b.worn) q.push([385, 'CARTRIDGE']);
+    if (a.dyn1 !== b.dyn1 || a.hv1 !== b.hv1 || a.sn1 !== b.sn1) q.push([285, 'PUNCH']);
+    if (a.warm !== b.warm || a.hot !== b.hot) q.push([205, 'VALVE']);
     if (q.length) { lensQ = q; lensNext(); } }
-  function unitSet() { var p = P[cur], st = { d1: dulu ? 1 : 0, d2: 0, era: p.era, worn: p.worn, dyn1: p.dyn, dyn2: 0, hv1: p.hv, hv2: 0, sn1: p.sn, sn2: 0, warm: p.warm, hot: p.hot, warmOk: 1 };
+  function unitSet() { var p = P[cur], st = { d1: dulu ? 1 : 0, era: p.era, worn: p.worn, dub: 0, dyn1: p.dyn, hv1: p.hv, sn1: p.sn, warm: p.warm, hot: p.hot, body: 0, warmOk: 1 };
     UB.forEach(function (u) { u.apply(st); }); lensFor(prevSt, st); prevSt = st; window.duluState = st; try { dispatchEvent(new CustomEvent('dulustate', { detail: st })); } catch (e) {} }
-  function setBox() { unitSet();
-    var p = P[cur]; el.kw.style.transform = 'rotate(' + wAng(p.warm) + 'deg)'; el.kd.style.transform = 'rotate(' + (-150 + 300 / 4.5 * p.dyn) + 'deg)'; el.ke.style.transform = 'rotate(' + EANG[p.era] + 'deg)';
-    var a = EANG[p.era] * Math.PI / 180, ex = K_ERA[0] + 12.9 * Math.sin(a) + 7.0, ey = K_ERA[1] - 12.9 * Math.cos(a) + (p.era - 1.5) * 0.35; el.era.setAttribute('transform', 'translate(' + ex + ' ' + ey + ')');
-    el.hv.setAttribute('opacity', p.hv ? 1 : 0); el.sn.setAttribute('opacity', p.sn ? 1 : 0); el.wn.setAttribute('opacity', p.worn ? 1 : 0); el.ht.setAttribute('opacity', p.hot ? 1 : 0);
-    el.deck.setAttribute('opacity', dulu ? 1 : 0); box.classList.toggle('byp', !dulu);
-  }
-  var blinkT = 0, glowI = 0.3, musicPk = 0;
-  function browse(dir) { sel = (sel + dir + P.length) % P.length; chipState(); if (sel === cur) { blinkT = 0; setDigits(P[cur].n); } else blinkT = performance.now(); prefetch(sel); if (!raf) tick(performance.now()); }
+  function setBox() { unitSet(); box.classList.toggle('byp', !dulu); }
+  var blinkT = 0;
+  function browse(dir) { sel = (sel + dir + P.length) % P.length; chipState(); blinkT = sel === cur ? 0 : performance.now(); prefetch(sel); if (!raf) tick(performance.now()); }
   function boxLive(now) {
-    if (blinkT) setDigits(P[sel].n, Math.floor((now - blinkT) / 280) % 2 === 1);
-    var live = on(), p = P[cur], byp = !dulu, lv = function (x, t) { return x > t[2] ? 3 : x > t[1] ? 2 : x > t[0] ? 1 : 0; };
-    // the valve glows as the app draws it: with WARMTH and HOTTER, breathing with the music coming out
-    musicPk += ((live ? Math.pow(10, Lv.peakOut / 20) : 0) - musicPk) * 0.3;
-    var w = byp ? 0 : Math.min(1, p.warm / 500), vl = live && !byp && VK(cur) > 0 ? lv(Lv.valveDb[3], [-45, -30, -18]) : 0;
-    var I = Math.min(1, 0.22 + 0.45 * w + 0.15 * w * (vl / 3) + (p.hot && !byp ? 0.08 : 0) + (byp ? 0 : 0.30 * (0.3 + 0.7 * w) * musicPk)); glowI += (I - glowI) * 0.35; el.hot.setAttribute('opacity', glowI.toFixed(3));
-    setLamp(el.lTone, vl);                                                                 // valve tone: what the valve adds, measured
-    setLamp(el.lPunch, live && !byp && p.dyn > 0 ? lv(Lv.liftNow, [0.3, 1.0, 2.0]) : 0);   // punch: the kick lift happening now, measured
-    setLamp(el.lDulu, live && !byp && p.era > 0 ? lv(Lv.peakOut, [-30, -12, -4]) : 0);     // dulu level: how hard the music drives the cartridge stage
-    setLamp(el.lPeak, live && Lv.peakOut > -0.3 ? 3 : 0);                                  // peak: the output near full scale
+    var live = on(), p = P[cur], byp = !dulu;
     if (UB.length) { var bt = !!(live && !byp && p.dyn > 0 && Lv.liftNow > 0.6), pk = !!(live && Lv.peakOut > -0.3); if (bt !== uLive.beat || pk !== uLive.peak) { uLive = { beat: bt, peak: pk }; var lv2 = { beat: bt ? 1 : 0, peak: pk ? 1 : 0 }; UB.forEach(function (u) { u.apply(lv2); }); if (window.duluState) { window.duluState.beat = lv2.beat; window.duluState.peak = lv2.peak; } try { dispatchEvent(new CustomEvent('dulustate', { detail: lv2 })); } catch (e) {} } }
   }
   // ---------- presets row ----------
@@ -355,7 +293,7 @@
     if (ti == null) ti = tr; var T = TRACKS[ti], key = ti + ':' + i;
     if (!cache[key]) cache[key] = Promise.all(['on', 'off', 'valve'].map(function (t) {
       if (t === 'valve' && !(T.vk[i] > 0)) return null;
-      return fetch(t === 'off' ? offUrl(T, i) : T.dir + P[i].f + '-' + t + '.mp3').then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(decode);
+      return fetch(t === 'off' ? offUrl(T, i) : T.dir + P[i].f + '-' + t + '.mp3?v=943').then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(decode);
     })).catch(function (e) { delete cache[key]; throw e; });
     return cache[key];
   }
@@ -378,7 +316,7 @@
       var t = ctx.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(0, t + XF);
       var when = t + XF + 0.01;
       srcs.forEach(function (s) { try { s.stop(when); } catch (e) {} }); var old = srcs; setTimeout(function () { old.forEach(function (s) { s.disconnect(); }); }, 200);
-      cur = i; sel = i; blinkT = 0; setDigits(P[i].n); setBox(); chipState(); Lv.primed = false;
+      cur = i; sel = i; blinkT = 0; setBox(); chipState(); Lv.primed = false;
       if (!wave || wave.tr !== tr) { wave = buildWave(b[1]); wave.tr = tr; }
       srcs = []; [[b[0], gOn, an.on], [b[1], gOff, an.off], [b[2], null, an.v]].forEach(function (x) { if (!x[0]) return; var s = ctx.createBufferSource(); s.buffer = x[0]; s.loop = true; s.loopStart = PAD; s.loopEnd = PAD + TRACK.L;
         if (x[1]) s.connect(x[1]); s.connect(x[2].sp); s.start(when, PAD + at); srcs.push(s); });
@@ -399,7 +337,7 @@
   function setTrack(d) { tr = (tr + d + TRACKS.length) % TRACKS.length; TRACK = TRACKS[tr]; wave = null; Lv.primed = false;
     showTrack();
     pausedAt = 0; if (playing) start(cur, 0); else { setUi(); preWave(); } }
-  function load(i) { if (playing) start(i, pos()); else { cur = i; sel = i; blinkT = 0; setDigits(P[i].n); setBox(); chipState(); if (ctx) prefetch(i); } }
+  function load(i) { if (playing) start(i, pos()); else { cur = i; sel = i; blinkT = 0; setBox(); chipState(); if (ctx) prefetch(i); } }
   function play() { start(cur, pausedAt); }
   function pause() { pausedAt = pos(); token++; playing = false; stopSrc(); box.classList.remove('busy'); setUi(); }
   function cue() { if (playing) pause(); pausedAt = 0; setUi(); drawDeck(); }
@@ -427,17 +365,16 @@
   }
 
   // ---------- wiring ----------
-  buildBox();
   $('lpPlay').addEventListener('click', function () { playing ? pause() : play(); });
   $('lpCue').addEventListener('click', cue);
   $('lpDeckB').addEventListener('click', toggle);
   $('lpOver').addEventListener('click', function (e) { var r = this.getBoundingClientRect(), t = Math.max(0, Math.min(0.999, (e.clientX - r.left) / r.width)) * TRACK.L; if (playing) start(cur, t); else { pausedAt = t; setUi(); drawDeck(); } });
-  // bypass on the preset button itself (Alex 13 Dec): tap the playing preset again for DECK OFF, again for DULU; another preset turns DULU back on
+  // bypass on the preset button itself (Alex 13 Dec): tap the playing preset again for bypass, again for DULU; another preset turns DULU back on
   for (var c = 0; c < chips.length; c++) (function (k) { var em = document.createElement('em'); chips[k].appendChild(em); chips[k].addEventListener('click', function () {
     if (k === cur && playing) { toggle(); return; } if (!dulu) toggle(); load(k); if (!playing) play(); }); })(c);
   var hear = document.querySelectorAll('.ex .hear');
   for (var h = 0; h < hear.length; h++) (function (b) { b.addEventListener('click', function () { var i = +b.getAttribute('data-p'); cur = sel = i; start(i, playing ? pos() : pausedAt); box.scrollIntoView({ behavior: 'smooth', block: 'center' }); }); })(hear[h]);
-  // the lamp on the hero (Alex 14 Dec): state for it (playing, DULU in, beat, the loaded preset), tap = play with DULU on, then DECK on/off
+  // the lamp on the hero (Alex 14 Dec): state for it (playing, DULU in, beat, the loaded preset), tap = play with DULU on, then ON lit/dark
   window.duluDeck = { st: function () { var p = P[cur]; return { playing: playing, dulu: dulu, t: playing ? pos() : 0, bpm: TRACK.bpm, p: { n: p.n, name: p.name, era: p.era, worn: p.worn, dyn: p.dyn, warm: p.warm, hot: p.hot } }; }, tap: function (k) { if (!playing) { if (!dulu) toggle(); if (k != null) load(k); play(); } else toggle(); },
     pick: function (k) { if (!dulu) toggle(); load(k); if (!playing) play(); }, deck: function () { toggle(); }, pp: function () { if (playing) pause(); else play(); },
     info: function () { return { title: TRACK.title, len: TRACK.L || 0, cur: cur }; } };
@@ -453,7 +390,7 @@
   showTrack();
   $('lpTp').addEventListener('click', function () { setTrack(-1); }); $('lpTnx').addEventListener('click', function () { setTrack(1); });
   if (TRACKS.length < 2) box.classList.add('one');
-  setDigits(P[0].n); setBox(); chipState(); setUi(); tick(performance.now());
+  setBox(); chipState(); setUi(); tick(performance.now());
   // the overview shows before the first play: decode the original once, quietly
   function preWave() { var my = tr; fetch(offUrl(TRACK, cur)).then(function (r) { return r.arrayBuffer(); }).then(function (ab) {
     var AC = window.OfflineAudioContext || window.webkitOfflineAudioContext; var oc = new AC(2, 44100, 44100); return new Promise(function (res, rej) { var q = oc.decodeAudioData(ab, res, rej); if (q && q.then) q.then(res, rej); }); })

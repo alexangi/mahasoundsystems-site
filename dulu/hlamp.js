@@ -1,5 +1,5 @@
-// The hero's listen card (Alex 15 Dec: press DECK, hear the difference). The lamp runs the box's law (/lamp.js).
-// Play/pause, DECK on/off and three plugin presets drive the page's one player (listen.js, window.duluDeck).
+// The hero's listen card (Alex 15 Dec: press ON, hear the difference). The lamp runs the box's law (/lamp.js).
+// Play/pause, ON lit/dark and three plugin presets drive the page's one player (listen.js, window.duluDeck).
 (function () {
   var host = document.getElementById('hLamp'), st = document.getElementById('hSt'), b = document.getElementById('hBtn'), dk = document.getElementById('hDeck'),
       pp = document.getElementById('hPlay'), tr = document.getElementById('hTr'), pos = document.getElementById('hPos'), ch = [].slice.call(document.querySelectorAll('.hch button'));
@@ -13,10 +13,10 @@
     o.hot = 0; o.state = L.READY; ui(d); return o;
   }
   function ui(d) {
-    var on = !d || d.dulu, playing = !!(d && d.playing), p = d && d.p, txt = on ? 'Setting ' + (p && started ? p.n + ' · ' + p.name : '04 · Disco biscuit') : 'DECK off · the original, bit for bit';
+    var on = !d || d.dulu, playing = !!(d && d.playing), p = d && d.p, txt = on ? 'Setting ' + (p && started ? p.n + ' · ' + p.name : '04 · Disco biscuit') : 'ON dark · the original, bit for bit';
     var key = txt + playing + on + (p ? p.n : '');
     if (key !== last) { last = key; st.textContent = txt;
-      dk.setAttribute('aria-pressed', on ? 'true' : 'false'); dk.setAttribute('aria-label', on ? 'DECK: DULU on' : 'DECK: off, the original');
+      dk.setAttribute('aria-pressed', on ? 'true' : 'false'); dk.setAttribute('aria-label', on ? 'ON: lit, through DULU' : 'ON: dark, the original');
       pp.setAttribute('aria-pressed', playing ? 'true' : 'false'); pp.setAttribute('aria-label', playing ? 'Pause' : 'Play'); b.setAttribute('aria-label', playing ? 'Pause' : 'Play');
       ch.forEach(function (c) { c.setAttribute('aria-pressed', (started ? p && +c.dataset.k === parseInt(p.n, 10) - 1 : +c.dataset.k === 3) ? 'true' : 'false'); }); if (0) ch.forEach(function (c) { c.setAttribute('aria-pressed', p && +c.dataset.k === parseInt(p.n, 10) - 1 ? 'true' : 'false'); });
       if (window.duluDeck && window.duluDeck.info) { var i = window.duluDeck.info(); if (i.title) tr.textContent = i.title; } }

@@ -1,24 +1,24 @@
-// DULU VST plugin page player (16 Dec). Two renders of the same 8 bars play in sync: the original (DECK dark) and the
-// VST plugin's output for the chosen preset (DECK lit). DECK swaps between them in 12 ms; the loudness is the plugin's own level lock.
+// DULU VST plugin page player (16 Dec). Two renders of the same 8 bars play in sync: the original (ON dark) and the
+// VST plugin's output for the chosen preset (ON lit). ON swaps between them in 12 ms; the loudness is the plugin's own level lock.
 (function () {
   var P = [
-    ['01', '01-gentle-warm', 'Dancing shoes', '90s · lift 1 · warm 200', 'A touch of record, still bright.'],
-    ['02', '02-club-classic', 'Smiley', '80s · lift 2.5 · warm 200', 'Pressed, solid in the middle.'],
-    ['03', '03-80s-punch', 'Bump', '80s · lift 2.7 · warm 200', 'Kicks land harder and sharper.'],
-    ['04', '04-dusty-70s', 'Disco biscuit', '70s · lift 2 · warm 300', 'Vintage, narrow, still punching.'],
-    ['05', '06-loud-master', 'Sorted', '00s · lift 4.5 · warm off', 'Loud masters get room to breathe.'],
-    ['06', '05-vinyl-warm-up', 'Loved up', '90s · lift 3.5 · warm 400', 'Soft and wrapped in valve.'],
-    ['07', '07-pure-valve', 'Rush', '00s · lift 0 · warm 500 hot', 'The valve pushed into distortion.', 1],
-    ['08', '08-afters', 'Afters', '70s worn · lift 1 · warm 400 hot', 'A dusty old record into a hot valve.', 1]
+    ['01', '01-gentle-warm', 'Dancing shoes', '90s · punch 1 · valve 200', 'A touch of record, still bright.'],
+    ['02', '02-club-classic', 'Smiley', '80s · punch 2.5 · valve 200', 'Pressed, solid in the middle.'],
+    ['03', '03-80s-punch', 'Bump', '80s · punch 2.7 · valve 200', 'Kicks land harder and sharper.'],
+    ['04', '04-dusty-70s', 'Disco biscuit', '70s · punch 2 · valve 300', 'Vintage, centred, still punching.'],
+    ['05', '06-loud-master', 'Sorted', '00s · punch 4.5 · valve off', 'Loud masters get room to breathe.'],
+    ['06', '05-vinyl-warm-up', 'Loved up', '90s · punch 3.5 · valve 400', 'Soft and wrapped in valve.'],
+    ['07', '07-pure-valve', 'Rush', '00s · punch 0 · valve 500 · bite', 'The valve pushed into distortion.', 1],
+    ['08', '08-afters', 'Afters', '70s worn · punch 1 · valve 400 · bite', 'A dusty old record into a hot valve.', 1]
   ];
   var FMA = function (u) { return '<a href="https://freemusicarchive.org/music/' + u + '" rel="noopener" target="_blank">Free Music Archive</a>'; };
   var BY4 = '<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a>', CC0 = '<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener" target="_blank">CC0</a>', CH = '.';
   var T = [
-    { title: 'Single Lane Tunnel \u00b7 Nihilore', artist: 'Nihilore', credit: 'Nihilore, \u201cSingle Lane Tunnel\u201d, from ' + FMA('Nihilore/best-of-2020-2024/single-lane-tunnel/') + ', ' + BY4 + CH, bpm: 122.0, L: 15.73771, dir: '/dulu/audio/nihilore/', off: 'off.mp3', vk: [0.10996, 0.19733, 0.20463, 0.26879, 0, 0.36976, 0.33393, 0.4852] },
-    { title: 'Nightrise \u00b7 Jens East', artist: 'Jens East', credit: 'Jens East, \u201cNightrise\u201d, from ' + FMA('Jens_East_ft_Henk/Nightrise_1702/Jens_East_-_Nightrise/') + ', ' + BY4 + CH, bpm: 125.0, L: 15.36, dir: '/dulu/audio/jens-east/', off: 'off.mp3', vk: [0.09873, 0.13756, 0.14402, 0.19237, 0, 0.33111, 0.37909, 0.39821] },
-    { title: 'Atlantide \u00b7 Keith Jars', artist: 'Keith Jars', credit: 'Keith Jars, \u201cAtlantide\u201d, from ' + FMA('Keith_Jars/Huesca_ep1_1801/02Keith_Jars-Atlantide/') + ', ' + CC0 + CH, bpm: 124.98, L: 15.362449, dir: '/dulu/audio/keith-jars/', off: 'off.mp3', vk: [0.09939, 0.11426, 0.11172, 0.16068, 0, 0.2622, 0.39442, 0.31848] },
-    { title: 'Dimension \u00b7 Creo', artist: 'Creo', credit: 'Creo, \u201cDimension\u201d, from ' + FMA('Creo/Dimension/Dimension/') + ', ' + BY4 + CH, bpm: 115.0, L: 16.695646, dir: '/dulu/audio/creo/', off: 'off.mp3', vk: [0.10285, 0.13223, 0.13623, 0.22247, 0, 0.32336, 0.38526, 0.72305] },
-    { title: 'pvc \u00b7 voide', artist: 'voide', credit: 'voide, \u201cpvc\u201d, from ' + FMA('voide/soft-retaliation/pvc/') + ', ' + BY4 + CH, bpm: 130.01, L: 14.768095, dir: '/dulu/audio/voide/', off: 'off.mp3', vk: [0.09398, 0.09133, 0.10845, 0.17594, 0, 0.2908, 0.36722, 0.40778] }
+    { title: 'Single Lane Tunnel \u00b7 Nihilore', artist: 'Nihilore', credit: 'Nihilore, \u201cSingle Lane Tunnel\u201d, from ' + FMA('Nihilore/best-of-2020-2024/single-lane-tunnel/') + ', ' + BY4 + CH, bpm: 122.0, L: 15.73771, dir: '/dulu/audio/nihilore/', off: 'off.mp3?v=943', vk: [0.16286, 0.226, 0.23664, 0.31599, 0, 0.6103, 0.81579, 0.9472] },
+    { title: 'Nightrise \u00b7 Jens East', artist: 'Jens East', credit: 'Jens East, \u201cNightrise\u201d, from ' + FMA('Jens_East_ft_Henk/Nightrise_1702/Jens_East_-_Nightrise/') + ', ' + BY4 + CH, bpm: 125.0, L: 15.36, dir: '/dulu/audio/jens-east/', off: 'off.mp3?v=943', vk: [0.1422, 0.1745, 0.18208, 0.24066, 0, 0.43987, 1.06579, 0.93321] },
+    { title: 'Atlantide \u00b7 Keith Jars', artist: 'Keith Jars', credit: 'Keith Jars, \u201cAtlantide\u201d, from ' + FMA('Keith_Jars/Huesca_ep1_1801/02Keith_Jars-Atlantide/') + ', ' + CC0 + CH, bpm: 124.98, L: 15.362449, dir: '/dulu/audio/keith-jars/', off: 'off.mp3?v=943', vk: [0.12377, 0.15834, 0.16351, 0.22052, 0, 0.38838, 0.84096, 0.71098] },
+    { title: 'Dimension \u00b7 Creo', artist: 'Creo', credit: 'Creo, \u201cDimension\u201d, from ' + FMA('Creo/Dimension/Dimension/') + ', ' + BY4 + CH, bpm: 115.0, L: 16.695646, dir: '/dulu/audio/creo/', off: 'off.mp3?v=943', vk: [0.20895, 0.18468, 0.19326, 0.31187, 0, 0.47773, 1.61041, 1.19606] },
+    { title: 'pvc \u00b7 voide', artist: 'voide', credit: 'voide, \u201cpvc\u201d, from ' + FMA('voide/soft-retaliation/pvc/') + ', ' + BY4 + CH, bpm: 130.01, L: 14.768095, dir: '/dulu/audio/voide/', off: 'off.mp3?v=943', vk: [0.1259, 0.1569, 0.16059, 0.21952, 0, 0.42745, 0.82682, 0.64051] }
 
   ];
   var $ = function (id) { return document.getElementById(id); };
@@ -32,7 +32,7 @@
   var ctx = null, gOn, gOff, srcs = [], cur = 3, tr = 0, dulu = true, playing = false, t0 = 0, off0 = 0, len = 1, token = 0, cache = {}, raf = 0;
   function decode(b) { return new Promise(function (res, rej) { var q = ctx.decodeAudioData(b, res, rej); if (q && q.then) q.then(res, rej); }); }
   function get(url) { if (!cache[url]) cache[url] = fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(decode).catch(function (e) { delete cache[url]; throw e; }); return cache[url]; }
-  function urls(ti, i) { var t = T[ti]; return [t.dir + P[i][1] + '-on.mp3', t.dir + t.off]; }
+  function urls(ti, i) { var t = T[ti]; return [t.dir + P[i][1] + '-on.mp3?v=943', t.dir + t.off]; }
   function pos() { return playing ? (off0 + ctx.currentTime - t0) % len : off0; }
   function stop() { srcs.forEach(function (s) { try { s.stop(); } catch (e) {} }); srcs = []; }
   function start(at) {
@@ -51,8 +51,8 @@
   }
   function pause() { off0 = pos(); token++; stop(); playing = false; dp.classList.remove('playing'); $('pp').setAttribute('aria-label', 'Play'); }
   function setDeck(on, now) {
-    dulu = on; var k = $('dk'); k.setAttribute('aria-pressed', on ? 'true' : 'false'); k.setAttribute('aria-label', on ? 'DECK: through DULU' : 'DECK: your track, untouched');
-    $('dst').innerHTML = on ? '<b>DECK lit:</b> the track through DULU.' : '<b>DECK dark:</b> your track, untouched.';
+    dulu = on; var k = $('dk'); k.setAttribute('aria-pressed', on ? 'true' : 'false'); k.setAttribute('aria-label', on ? 'ON: through DULU' : 'ON is dark: your track, untouched');
+    $('dst').innerHTML = on ? '<b>ON lit:</b> the track through DULU.' : '<b>ON dark:</b> your track, untouched.';
     if (!ctx) return; var t = ctx.currentTime, x = now ? 0 : 0.012;
     gOn.gain.cancelScheduledValues(t); gOff.gain.cancelScheduledValues(t);
     gOn.gain.setValueAtTime(gOn.gain.value, t); gOff.gain.setValueAtTime(gOff.gain.value, t);
