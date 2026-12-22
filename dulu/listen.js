@@ -5,12 +5,12 @@
 (function () {
   var P = [
     { n: '01', f: '01-gentle-warm', name: 'Dancing shoes', era: 1, worn: 0, dyn: 1.0, hv: 0, sn: 0, warm: 200, hot: 0, pts: ["A touch of record, still bright.", "A light needle, a small lift, a little valve.", "Leave it on all night."], hear: 'A light warming for any track. Put it on and leave it on.' },
-    { n: '02', f: '02-club-classic', name: 'Smiley', era: 2, worn: 0, dyn: 2.5, hv: 1, sn: 0, warm: 200, hot: 0, pts: ["Pressed, solid in the middle.", "Softer top, kicks with weight.", "House and disco that sound too clean."], hear: 'Clearly vinyl: a solid centre, a softer top, kicks with weight.' },
-    { n: '03', f: '03-80s-punch', name: 'Bump', era: 2, worn: 0, dyn: 2.7, hv: 1, sn: 1, warm: 200, hot: 0, pts: ["Kicks land harder and sharper.", "HEAVY and SNAP both on.", "Tracks that lack hit next to loud ones."], hear: 'HEAVY and SNAP on: every kick lands harder and sharper.' },
-    { n: '04', f: '04-dusty-70s', name: 'Disco biscuit', era: 3, worn: 0, dyn: 2.0, hv: 1, sn: 1, warm: 300, hot: 0, pts: ["Vintage, centred, still punching.", "The oldest needle, plus more valve.", "Funk, breaks, edits, rare grooves."], hear: 'The oldest needle: soft, vintage, everything pulled to the centre, and still punching.' },
+    { n: '02', f: '02-club-classic', name: 'Smiley', era: 2, worn: 0, dyn: 2.5, hv: 1, sn: 0, warm: 200, hot: 0, body: 1, pts: ["Pressed, solid in the middle.", "Softer top, kicks held longer, a thicker valve.", "House and disco that sound too clean."], hear: 'Clearly vinyl: a solid centre and a softer top. Kicks with weight, and BODY runs the valve thick.' },
+    { n: '03', f: '03-80s-punch', name: 'Bump', era: 2, worn: 0, dub: 1, dyn: 3.0, hv: 1, sn: 1, warm: 200, hot: 0, pts: ["Kicks land harder and sharper.", "HEAVY and SNAP on, and DUB keeps the top open.", "Tracks that lack hit next to loud ones."], hear: 'HEAVY and SNAP on: every kick lands harder and sharper. DUB leaves the top open.' },
+    { n: '04', f: '04-dusty-70s', name: 'Disco biscuit', era: 3, worn: 0, dyn: 2.5, hv: 0, sn: 1, warm: 300, hot: 0, pts: ["Vintage, centred, still punching.", "The oldest needle brings the weight, SNAP the click.", "Funk, breaks, edits, rare grooves."], hear: 'The oldest needle: soft, vintage, everything pulled to the centre, and still punching.' },
     { n: '05', f: '06-loud-master', name: 'Sorted', era: 0, worn: 0, dyn: 4.5, hv: 1, sn: 0, warm: 0, hot: 0, pts: ["Loud masters get room to breathe.", "The lightest needle, and the biggest lift.", "Peak-time techno that feels flat."], hear: 'The lightest needle and the biggest lift: kicks come back on loud, flat masters.' },
-    { n: '06', f: '05-vinyl-warm-up', name: 'Loved up', era: 1, worn: 0, dyn: 3.5, hv: 0, sn: 0, warm: 400, hot: 0, pts: ["Soft and wrapped in valve.", "A light needle with a lot of valve.", "Openings, deep house, slow builds."], hear: 'A soft record wrapped in a thick valve. For openings and slow builds.' },
-    { n: '07', f: '07-pure-valve', name: 'Rush', era: 0, worn: 0, dyn: 0, hv: 0, sn: 0, warm: 500, hot: 1, pts: ["The valve pushed into distortion.", "Full valve, BITE on.", "In for the breakdown, out for the drop."], hear: 'An effect: the valve pushed into distortion. In for the breakdown, out for the drop.' },
+    { n: '06', f: '05-vinyl-warm-up', name: 'Loved up', era: 1, worn: 1, dyn: 2.0, hv: 0, sn: 0, warm: 300, hot: 0, body: 1, pts: ["Soft, worn in and wrapped in valve.", "A worn 90s needle and a thicker valve.", "Openings, deep house, slow builds."], hear: 'A much-played record wrapped in a thick valve. For openings and slow builds.' },
+    { n: '07', f: '07-pure-valve', name: 'Rush', era: 0, worn: 0, dub: 1, dyn: 0, hv: 0, sn: 0, warm: 500, hot: 1, pts: ["The valve pushed into distortion.", "Full valve with BITE, and DUB opens the top.", "In for the breakdown, out for the drop."], hear: 'An effect: the valve pushed into distortion, the top wide open. In for the breakdown, out for the drop.' },
     { n: '08', f: '08-afters', name: 'Afters', era: 3, worn: 1, dyn: 1.0, hv: 0, sn: 0, warm: 400, hot: 1, pts: ["A dusty old record into a hot valve.", "Worn 70s needle, BITE on.", "The last record at sunrise."], hear: 'An effect: a worn 70s needle into a hot valve. For the last record.' }
   ];
   // the tracks on the deck: a page can bring its own (window.DULU_TRACKS); each has its renders in dir: NN-slug-on/off/valve.mp3, vk = valve layer scale per preset
@@ -18,11 +18,11 @@
   var FMA = function (u) { return '<a href="https://freemusicarchive.org/music/' + u + '" rel="noopener" target="_blank">Free Music Archive</a>'; };
   var BY4 = '<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a>', CC0 = '<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener" target="_blank">CC0</a>', CH = '. 8-bar excerpt; ON lit is DULU 0.9.43.';
   var TRACKS = window.DULU_TRACKS || [
-    { title: 'Single Lane Tunnel \u00b7 Nihilore', artist: 'Nihilore', credit: 'Nihilore, \u201cSingle Lane Tunnel\u201d, from ' + FMA('Nihilore/best-of-2020-2024/single-lane-tunnel/') + ', ' + BY4 + CH, bpm: 122.0, L: 15.73771, dir: '/dulu/audio/nihilore/', off: 'off.mp3?v=943', vk: [0.16286, 0.226, 0.23664, 0.31599, 0, 0.6103, 0.81579, 0.9472] },
-    { title: 'Nightrise \u00b7 Jens East', artist: 'Jens East', credit: 'Jens East, \u201cNightrise\u201d, from ' + FMA('Jens_East_ft_Henk/Nightrise_1702/Jens_East_-_Nightrise/') + ', ' + BY4 + CH, bpm: 125.0, L: 15.36, dir: '/dulu/audio/jens-east/', off: 'off.mp3?v=943', vk: [0.1422, 0.1745, 0.18208, 0.24066, 0, 0.43987, 1.06579, 0.93321] },
-    { title: 'Atlantide \u00b7 Keith Jars', artist: 'Keith Jars', credit: 'Keith Jars, \u201cAtlantide\u201d, from ' + FMA('Keith_Jars/Huesca_ep1_1801/02Keith_Jars-Atlantide/') + ', ' + CC0 + CH, bpm: 124.98, L: 15.362449, dir: '/dulu/audio/keith-jars/', off: 'off.mp3?v=943', vk: [0.12377, 0.15834, 0.16351, 0.22052, 0, 0.38838, 0.84096, 0.71098] },
-    { title: 'Dimension \u00b7 Creo', artist: 'Creo', credit: 'Creo, \u201cDimension\u201d, from ' + FMA('Creo/Dimension/Dimension/') + ', ' + BY4 + CH, bpm: 115.0, L: 16.695646, dir: '/dulu/audio/creo/', off: 'off.mp3?v=943', vk: [0.20895, 0.18468, 0.19326, 0.31187, 0, 0.47773, 1.61041, 1.19606] },
-    { title: 'pvc \u00b7 voide', artist: 'voide', credit: 'voide, \u201cpvc\u201d, from ' + FMA('voide/soft-retaliation/pvc/') + ', ' + BY4 + CH, bpm: 130.01, L: 14.768095, dir: '/dulu/audio/voide/', off: 'off.mp3?v=943', vk: [0.1259, 0.1569, 0.16059, 0.21952, 0, 0.42745, 0.82682, 0.64051] }
+    { title: 'Single Lane Tunnel \u00b7 Nihilore', artist: 'Nihilore', credit: 'Nihilore, \u201cSingle Lane Tunnel\u201d, from ' + FMA('Nihilore/best-of-2020-2024/single-lane-tunnel/') + ', ' + BY4 + CH, bpm: 122.0, L: 15.73771, dir: '/dulu/audio/nihilore/', off: 'off.mp3?v=944', vk: [0.1608, 0.55759, 0.25868, 0.35627, 0, 0.81807, 0.85626, 0.93519] },
+    { title: 'Nightrise \u00b7 Jens East', artist: 'Jens East', credit: 'Jens East, \u201cNightrise\u201d, from ' + FMA('Jens_East_ft_Henk/Nightrise_1702/Jens_East_-_Nightrise/') + ', ' + BY4 + CH, bpm: 125.0, L: 15.36, dir: '/dulu/audio/jens-east/', off: 'off.mp3?v=944', vk: [0.14162, 0.4798, 0.20645, 0.26196, 0, 0.64883, 1.15107, 0.9294] },
+    { title: 'Atlantide \u00b7 Keith Jars', artist: 'Keith Jars', credit: 'Keith Jars, \u201cAtlantide\u201d, from ' + FMA('Keith_Jars/Huesca_ep1_1801/02Keith_Jars-Atlantide/') + ', ' + CC0 + CH, bpm: 124.98, L: 15.362449, dir: '/dulu/audio/keith-jars/', off: 'off.mp3?v=944', vk: [0.12014, 0.43254, 0.1719, 0.23861, 0, 0.6142, 0.8709, 0.6901] },
+    { title: 'Dimension \u00b7 Creo', artist: 'Creo', credit: 'Creo, \u201cDimension\u201d, from ' + FMA('Creo/Dimension/Dimension/') + ', ' + BY4 + CH, bpm: 115.0, L: 16.695646, dir: '/dulu/audio/creo/', off: 'off.mp3?v=944', vk: [0.2053, 0.51767, 0.21344, 0.30944, 0, 0.87999, 1.88503, 1.1752] },
+    { title: 'pvc \u00b7 voide', artist: 'voide', credit: 'voide, \u201cpvc\u201d, from ' + FMA('voide/soft-retaliation/pvc/') + ', ' + BY4 + CH, bpm: 130.01, L: 14.768095, dir: '/dulu/audio/voide/', off: 'off.mp3?v=944', vk: [0.12241, 0.43136, 0.19443, 0.24458, 0, 0.63525, 0.93925, 0.62278] }
   ];
   var tr = 0, TRACK = TRACKS[0];
   var VK = function (i) { return TRACK.vk[i] || 0; };
@@ -270,11 +270,11 @@
   function lensNext() { clearTimeout(lensT); if (hoverY !== null) return; var q = lensQ.shift(); if (!q) { lensT = setTimeout(hideLens, 300); return; } showLens(q[0], q[1]); lensT = setTimeout(lensNext, 1500); }
   function lensFor(a, b) { if (!a) return; var q = [];
     if (a.d1 !== b.d1) q.push([436, b.d1 ? 'ON · DULU' : 'ON DARK · BYPASS']);
-    if (a.era !== b.era || a.worn !== b.worn) q.push([385, 'CARTRIDGE']);
+    if (a.era !== b.era || a.worn !== b.worn || a.dub !== b.dub) q.push([385, 'CARTRIDGE']);
     if (a.dyn1 !== b.dyn1 || a.hv1 !== b.hv1 || a.sn1 !== b.sn1) q.push([285, 'PUNCH']);
-    if (a.warm !== b.warm || a.hot !== b.hot) q.push([205, 'VALVE']);
+    if (a.warm !== b.warm || a.hot !== b.hot || a.body !== b.body) q.push([205, 'VALVE']);
     if (q.length) { lensQ = q; lensNext(); } }
-  function unitSet() { var p = P[cur], st = { d1: dulu ? 1 : 0, era: p.era, worn: p.worn, dub: 0, dyn1: p.dyn, hv1: p.hv, sn1: p.sn, warm: p.warm, hot: p.hot, body: 0, warmOk: 1 };
+  function unitSet() { var p = P[cur], st = { d1: dulu ? 1 : 0, era: p.era, worn: p.worn, dub: p.dub || 0, dyn1: p.dyn, hv1: p.hv, sn1: p.sn, warm: p.warm, hot: p.hot, body: p.body || 0, warmOk: 1 };
     UB.forEach(function (u) { u.apply(st); }); lensFor(prevSt, st); prevSt = st; window.duluState = st; try { dispatchEvent(new CustomEvent('dulustate', { detail: st })); } catch (e) {} }
   function setBox() { unitSet(); box.classList.toggle('byp', !dulu); }
   var blinkT = 0;
@@ -293,7 +293,7 @@
     if (ti == null) ti = tr; var T = TRACKS[ti], key = ti + ':' + i;
     if (!cache[key]) cache[key] = Promise.all(['on', 'off', 'valve'].map(function (t) {
       if (t === 'valve' && !(T.vk[i] > 0)) return null;
-      return fetch(t === 'off' ? offUrl(T, i) : T.dir + P[i].f + '-' + t + '.mp3?v=943').then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(decode);
+      return fetch(t === 'off' ? offUrl(T, i) : T.dir + P[i].f + '-' + t + '.mp3?v=944').then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(decode);
     })).catch(function (e) { delete cache[key]; throw e; });
     return cache[key];
   }
