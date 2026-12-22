@@ -53,7 +53,7 @@
       const q = k => { const i = f.querySelector(`input[name=${k}]`); return !!(i && i.checked); };
       const email = f.querySelector('input[type=email]').value.trim(), plugin = q('plugin'), hardware = q('box'), sessions = q('sessions');
       if (!plugin && !hardware && !sessions) return say('Pick at least one thing to follow.', 'bad');
-      if (plugin && !f.querySelector(`input[name=os${n}]:checked`)) return say('Pick Windows or Mac so the right plugin comes to you.', 'bad');
+      if (plugin && !f.querySelector(`input[name=os${n}]:checked`)) return say('Pick Windows or Mac so the right VST plugin comes to you.', 'bad');
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return say('That email does not look complete. Check it and try again.', 'bad');
       if (!q('consent')) return say('Tick the box so we are allowed to email you.', 'bad');
       b.disabled = true; say('Sending...');
