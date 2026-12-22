@@ -7,9 +7,8 @@
 <title>DULU · Analogue warmth engine for selectors · MAHA Soundsystems</title>
 <meta name="claude:search" content="Project page for the DULU box by MAHA Soundsystems, a strip for one stereo channel on the insert of a DJ mixer: a CARTRIDGE dial with four needles, PUNCH, VALVE and one lamp. The whole 453 mm unit, drawn to scale, stays on screen while the page scrolls; each step lights its section. Then a player with eight settings on five tracks, the specs and the rear plate.">
 <meta name="description" content="DULU: analogue warmth engine for selectors. One box for the insert of a DJ mixer: four needles, a lift for the kick and one valve under glass. Box prototype by mid 2027. A MAHA Soundsystems project, Singapore.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Michroma&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Archivo;src:url(/fonts/archivo.woff2) format("woff2");font-weight:300 900;font-stretch:62% 125%;font-display:swap}@font-face{font-family:Michroma;src:url(/fonts/michroma.woff2) format("woff2");font-display:swap}</style>
 <style>
 /* VOICE blunt and technical, for DJs; a project, never a shop
    IDEA the real 453 mm strip stands upright and stays put; the page walks its signal path from the DJ's end to the valves
@@ -472,7 +471,7 @@ footer p{margin:0;max-width:52em}
 <style>/* plugin 0.9.35 screens + app coming (Alex 10 Dec) */.plug .fmts{font:600 semi-expanded 11px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)!important;margin-top:10px}.plug .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:820px;margin-top:26px}.plug .shots figure,.plug .appnext figure{margin:0}.plug .shots img,.plug .appnext img{width:100%;height:auto;display:block;border-radius:8px;border:1px solid #2e2e33}.plug .shots figcaption{font-size:14px;color:var(--soft);margin-top:10px;line-height:1.45}.plug .shots figcaption b{display:block;font:600 semi-expanded 11px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--led);margin-bottom:4px}.plug .appnext{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:28px;align-items:center;max-width:820px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}.plug .appnext h3{font-size:clamp(26px,2.6vw,36px);margin:6px 0 12px}.plug .appnext p{margin:0 0 10px}@media(max-width:600px){.plug .shots{grid-template-columns:repeat(3,72%);overflow-x:auto;scroll-snap-type:x mandatory;margin-left:calc(-1 * max(5vw,16px));margin-right:calc(-1 * max(5vw,16px));padding:0 max(5vw,16px);scrollbar-width:none}.plug .shots figure{scroll-snap-align:start}.plug .appnext{grid-template-columns:110px minmax(0,1fr);gap:16px}}</style>
 <style>/* seven presets in one row on wide screens (Alex 10 Dec) */@media(min-width:1500px){.ex ol{grid-template-columns:repeat(8,minmax(0,1fr))!important;gap:14px!important}.ex ol li{padding-left:16px!important;padding-right:16px!important}}@media(min-width:900px) and (max-width:1499px){.ex ol{grid-template-columns:repeat(4,minmax(0,1fr))!important}}</style>
 <style>/* smaller, further from the logo, each line on its DULU baseline (Alex 10 Dec) */.mean{font-size:8px!important;margin-left:22px!important;display:block!important;position:relative;padding:0!important;min-width:24em}.mean li{position:absolute;left:0;line-height:1;bottom:calc(var(--b) - .2em)}.mean li:nth-child(1){--b:0%}.mean li:nth-child(2){--b:33.11%}.mean li:nth-child(3){--b:0%}.hname .hlogo{flex-shrink:0}@media(max-width:899px){.mean{font-size:7.5px!important;margin-left:12px!important;min-width:0;flex:1}}@media(max-width:520px){.mean{font-size:6.5px!important;letter-spacing:.06em!important;margin-left:8px!important}.mean li::before{display:none!important}}@media(max-width:374px){.mean{font-size:6px!important;letter-spacing:.04em!important;margin-left:0!important}}</style>
-<style>/* F2: phone menu words stay under their own name (review 3) */@media(max-width:899px){nav .links .nn small{font-size:8.5px!important;letter-spacing:.02em!important}}</style>
+<style>/* F2: phone menu words stay under their own name (review 3) */@media(max-width:899px){nav .links .nn small{font-size:10px!important;letter-spacing:.02em!important}}</style>
 <style>/* F3: name lines readable (review 3) */.mean{font-size:13px!important;font-weight:400!important;letter-spacing:.1em!important;min-width:27em!important}.mean li{bottom:calc(var(--b) - .22em)!important}@media(max-width:899px){.hname{flex-wrap:wrap!important}.mean{flex:0 0 100%!important;min-width:0!important;margin:10px 0 0!important;font-size:12px!important;letter-spacing:.08em!important;display:grid!important;gap:4px}.mean li{position:static!important}.mean li::before{display:none!important}}</style>
 <style>/* F7: needle comparison readable on desktop (review 3) */@media(min-width:901px){.cmp:not([data-on="0"])>span:not(.rl){opacity:.78}.cmp .fv{font-size:12px!important;letter-spacing:0!important}.wv{font-size:12px!important;letter-spacing:0!important;line-height:1.5!important}.cmp .nm{font-size:11px!important}.cmp .ch small{font-size:11px}.cmp .rl{font-size:10.5px!important}}</style>
 <style>/* player v3: a CDJ-style deck through DULU, the app's LIVE page (Alex 11 Dec) */
@@ -722,7 +721,10 @@ html body #listen.real .lpacc{padding:4px 8px 5px!important}html body #listen .l
 @media(max-width:899px) and (max-height:780px){.c2h .ch img{width:40px}.srow{padding-top:4px}.card .xlede{display:none}}
 @media(prefers-reduced-motion:reduce){.dyfx .dv,.sc .mk,.sc .wa,.sc .wm{transition:none}}
 </style>
-<style>/* short phones: the valve drawing leaves room for the three rows */@media(max-width:899px) and (max-height:780px){.card[data-step="4"] .wrow .vcut{height:200px!important;width:auto!important}}</style></head>
+<style>/* short phones: the valve drawing leaves room for the three rows */@media(max-width:899px) and (max-height:780px){.card[data-step="4"] .wrow .vcut{height:200px!important;width:auto!important}}</style><style>.w8 main{visibility:hidden}</style><script>/* the page top is laid out once, with its fonts, then shown: nothing jumps while loading (review 22 Dec). Shown after 1.6 s whatever happens. */
+document.documentElement.classList.add('w8');window.show8=()=>document.documentElement.classList.remove('w8');setTimeout(show8,1600);
+window.ready8=()=>Promise.all([document.fonts.load('900 40px Archivo'),document.fonts.load('400 14px Michroma')]).then(()=>document.fonts.ready).catch(()=>{}).then(()=>{dispatchEvent(new Event('resize'));requestAnimationFrame(()=>requestAnimationFrame(show8))});</script>
+</head>
 <body>
 <nav class="gut" aria-label="Main">
  <a href="../"><img src="../maha.png" alt="MAHA soundsystems, home" width="720" height="227"></a>
@@ -912,7 +914,7 @@ html body #listen.real .lpacc{padding:4px 8px 5px!important}html body #listen .l
 {const sw=document.getElementById('cSw'),dots=[...document.querySelectorAll('#cDots i')];
 if(sw)sw.addEventListener('scroll',()=>{const cs=[...sw.children];let k=0,best=1e9;cs.forEach((c,j)=>{const d=Math.abs(c.getBoundingClientRect().left-sw.getBoundingClientRect().left);if(d<best){best=d;k=j;}});dots.forEach((d,j)=>d.classList.toggle('on',j===k));},{passive:true});}
 </script>
-<script src="../signup.js?v=11"></script><script src="../ig.js?v=2"></script><script src="../lamp.js?v=9"></script><script src="../unit.js?v=12"></script>
+<script src="../signup.js?v=12"></script><script src="../ig.js?v=2"></script><script src="../lamp.js?v=9"></script><script src="../unit.js?v=12"></script>
 <script src="../booths.js?v=2"></script>
 <script src="../dulu/listen.js?v=22"></script><script src="../dulu/hlamp.js?v=10"></script><script>/* step 06: every state of the lamp (Alex 15 Dec), same law as the box (/lamp.js) */
 (function(){var g=document.getElementById('lgrid'),L=window.DULU_LAMP;if(!g||!L)return;
@@ -1324,5 +1326,6 @@ const dc=document.querySelector('article.card[data-step="3"]'),dl=[...dc.querySe
 const pick=k=>{dl.forEach(l=>{const o=l.dataset.k===k;l.classList.toggle('on',o);l.setAttribute('aria-pressed',o)});dg.forEach(g=>g.classList.toggle('on',g.dataset.k===k))};
 dl.forEach(l=>{l.addEventListener('click',()=>pick(l.dataset.k));l.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();pick(l.dataset.k)}})});pick('lift');
 document.querySelectorAll('#cmp .ch').forEach(c=>c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();c.click()}}));}</script>
+<script>ready8()</script>
 </body>
 </html>

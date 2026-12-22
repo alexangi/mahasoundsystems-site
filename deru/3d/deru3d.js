@@ -23,11 +23,13 @@ export async function mount(host, opts = {}) {
   const imgs = {};
   for (const k of KINDS) {
     const im = new Image(); im.className = 'dst'; im.alt = ''; im.decoding = 'async'; im.draggable = false;
-    im.src = ROOT + 'still-' + k + '.webp' + AV; host.prepend(im); imgs[k] = im;
+    host.prepend(im); imgs[k] = im;
   }
   let cur = 'listen';
-  imgs[cur].classList.add('on');
-  try { await imgs[cur].decode(); } catch (e) {}
+  // the place is laid out first, the picture fades in when it is ready (no jump while loading)
+  // the shown picture loads first, the other two after it
+  const load = k => { if (!imgs[k].src) imgs[k].src = ROOT + 'still-' + k + '.webp' + AV; };
+  load(cur); imgs[cur].decode().catch(() => {}).then(() => { imgs[cur].classList.add('on'); KINDS.forEach(load); });
   // where the picture sits inside the host (object-fit: contain)
   // fit each picture to its boxes so they fill the panel (Alex 17 Dec: "make the pics bigger, take the space", "take more space").
   // FB = boxes + floor shadow below them, OL = left edge of the boxes (picture px, still-*.webp at 2400x1800).
@@ -62,8 +64,8 @@ export async function mount(host, opts = {}) {
   addEventListener('resize', lay); lay();
   host.classList.add('ready');
   return {
-    show(kind) { if (!imgs[kind] || kind === cur) return;
-      host.classList.add('moving'); imgs[cur].classList.remove('on'); cur = kind; imgs[cur].classList.add('on');
+    show(kind) { if (!imgs[kind] || kind === cur) return; load(kind);
+      host.classList.add('moving'); KINDS.forEach(k => imgs[k].classList.remove('on')); cur = kind; imgs[cur].classList.add('on');
       setTimeout(() => { marks(); host.classList.remove('moving'); }, 460); },
     set trans(v) {}, reset() {}
   };

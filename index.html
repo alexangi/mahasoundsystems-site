@@ -4,12 +4,14 @@
 <meta charset="utf-8"><script type="importmap">{"imports":{"three":"/vendor/three/three.module.min.js","three/addons/":"/vendor/three/addons/"}}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MAHA Soundsystems · DJ soundsystems built in Singapore</title>
+<link rel="preload" href="/deru/3d/still-listen.webp?v=4" as="image" fetchpriority="high">
+<link rel="modulepreload" href="/deru/3d/deru3d.js?v=21">
 <link rel="canonical" href="https://mahasoundsystems.com/">
 <meta name="claude:search" content="Home page of MAHA Soundsystems, an independent non-commercial sound project from Singapore. The first screen is split in two: Soundsystems on birch, with the drawing of the DERU Soundsystem stack, and a short teaser video for the booth on black. Below, how to follow the project.">
 <meta name="description" content="Independent, non-commercial sound project from Singapore. DERU: a compact soundsystem for cafés, bars and intimate rooms, hand-built by DJ Alex Maha.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/plexmono-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Archivo;src:url(/fonts/archivo.woff2) format("woff2");font-weight:300 900;font-stretch:62% 125%;font-display:swap}@font-face{font-family:"IBM Plex Mono";src:url(/fonts/plexmono-400.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"IBM Plex Mono";src:url(/fonts/plexmono-500.woff2) format("woff2");font-weight:500;font-display:swap}</style>
 <style>
 /* VOICE a DJ's own sound project: short, sure, a little rough; never a shop
    IDEA two sides of one bench: boxes you hear in the room, devices you touch in the booth
@@ -190,7 +192,7 @@ footer p{margin:0;max-width:52em}
 .pb .snd .go{margin-top:10px!important}
 }
 </style><style>/* menu: JOIN THE PLUGIN BETA (Alex 10 Dec) */nav .links .jb span{white-space:nowrap}@media(max-width:600px){nav .links .jb span{display:block;font-size:9.5px;line-height:1.35;letter-spacing:0}}</style>
-<style>/* F2: phone menu words stay under their own name (review 3) */@media(max-width:899px){nav .links .nn small{font-size:8.5px!important;letter-spacing:.02em!important}}</style>
+<style>/* F2: phone menu words stay under their own name (review 3) */@media(max-width:899px){nav .links .nn small{font-size:10px!important;letter-spacing:.02em!important}}</style>
 <style>/* DERU drawing higher and bigger (Alex 13 Dec) */@media(min-width:861px){.split .snd .pic{overflow:visible!important}.split.pb .snd .pic>img,.split .snd .pic>img{height:auto!important;left:56%!important;right:auto!important;bottom:0!important;top:auto!important;transform:translateX(-50%)!important}}</style>
 <style>/* booth drawing zoomed on the box (Alex 14 Dec): labels at the top of the picture row, CDJ labels and the sides cropped, the unit whole */@media(min-width:861px){.split .dj .pic{overflow:hidden}.split .dj .ov{top:10px!important;bottom:auto!important;width:calc((100cqh - 10px) / .935 * 820 / 570)!important;max-width:none!important;transform:translateX(-44%)!important}}</style>
 <style>/* DERU lines beside the wordmark (Alex 14 Dec) */@media(min-width:861px){.snd .hd{display:grid;grid-template-columns:auto 1fr;column-gap:clamp(20px,2.2vw,40px);align-items:end;align-content:start}.snd .hd .lbl{grid-column:1/-1}.snd>.pic{grid-row:3}.snd>.go{grid-row:4}.snd .hd .sub{margin:0;align-self:end}.snd .hd .sub p{font-size:clamp(12.5px,.9vw,16px);line-height:1.35;max-width:none}.snd .hd .sub small{display:block;font:600 semi-expanded 11px Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--led,#cf7440);margin-bottom:.5em}}</style>
@@ -273,7 +275,26 @@ h1.intro{display:block!important;text-align:left}h1.intro span{display:inline!im
 .follow .fe[open] summary{margin-bottom:14px}
 .follow .fe .su{max-width:560px}
 </style>
-<script>addEventListener('DOMContentLoaded',()=>{if(location.hash==='#follow'){const d=document.querySelector('.follow .fe');if(d)d.open=true}})</script>
+<script>addEventListener('DOMContentLoaded',()=>{const d=document.querySelector('.follow .fe');if(d&&location.hash==='#follow')d.open=true;
+// "Email me on the day": opens the form with only the VST plugin ticked
+if(d)document.querySelectorAll('.tell').forEach(t=>t.addEventListener('click',e=>{e.stopPropagation();d.open=true;d.querySelectorAll('fieldset input').forEach(i=>{const w=i.name==='plugin';if(i.checked!==w){i.checked=w;i.dispatchEvent(new Event('change'))}})}))})</script>
+<style>.w8 main{visibility:hidden}</style><script>/* the page top is laid out once, with its fonts, then shown: nothing jumps while loading (review 22 Dec). Shown after 1.6 s whatever happens. */
+document.documentElement.classList.add('w8');window.show8=()=>document.documentElement.classList.remove('w8');setTimeout(show8,1600);
+window.ready8=()=>Promise.all([document.fonts.load('900 40px Archivo'),document.fonts.load('400 14px "IBM Plex Mono"')]).then(()=>document.fonts.ready).catch(()=>{}).then(()=>{dispatchEvent(new Event('resize'));requestAnimationFrame(()=>requestAnimationFrame(show8))});</script>
+<style>/* same rules deru3d.js adds, here from the start so the picture's place is kept */
+@media(max-width:900px){.stills{height:auto!important;min-height:0!important;aspect-ratio:1/1;flex:none!important}}@media(max-width:860px){.h3w:has(>.stills){height:auto!important}.h3.stills{margin-top:6px!important}}.d3h{display:none!important}</style>
+<style>/* 22 Dec review: email link under the date, Notes row */
+.tell{display:inline-block;padding:12px 0;font-weight:600;font-size:16px;color:#f2ede4;text-underline-offset:5px;position:relative;z-index:3}
+.tell:hover{color:#cf7440}
+@media(min-width:861px){.dj.tz>.tell{display:none}.split .dj.tz .pic .rel{flex-direction:column;align-items:flex-end;justify-content:center;gap:4px;height:52px;padding:0 12px}.pic .tell{padding:2px 0;font:600 15px/1.3 Archivo,sans-serif;letter-spacing:0;text-transform:none;-webkit-text-stroke:0}}
+.hn{background:#f3eee2;color:#1e1d1b;padding-top:clamp(28px,3.5vw,48px);padding-bottom:clamp(28px,3.5vw,48px)}
+.hn a{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(18px,3vw,48px);align-items:center;color:inherit;text-decoration:none}
+.hn img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+.hn span{display:block}.hn small{display:block;font:600 semi-expanded 12.5px Archivo,sans-serif;letter-spacing:.05em;color:#9a4a1f;margin-bottom:10px}
+.hn b{display:block;font-weight:900;font-stretch:115%;font-size:clamp(25px,3vw,46px);line-height:1.08;letter-spacing:-.02em;margin-bottom:12px}
+.hn u{font-weight:600;font-size:17px;text-underline-offset:5px}
+@media(max-width:600px){.hn a{grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:start}}
+</style>
 </head>
 <body>
 <nav class="gut" aria-label="Main">
@@ -294,17 +315,21 @@ h1.intro{display:block!important;text-align:left}h1.intro span{display:inline!im
  <div class="side dj tz">
   <div class="hd"><p class="lbl"><span>02 · Booth</span><span>Teaser · headphones on</span></p></div>
   <p class="m">Teaser. Headphones on.</p>
-  <div class="pic"><video src="teaser-sq.mp4?v=5" poster="teaser-sq.jpg?v=3" width="720" height="720" playsinline muted loop preload="none" aria-label="Booth teaser, 45 seconds, with sound"></video><button class="tplay" type="button" aria-label="Sound on, play from the start"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.8a6 6 0 0 1 0 8.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><span>Sound on</span></button><p class="rel">VST plugin + standalone app · 12 Jan 2027</p></div>
+  <div class="pic"><video src="teaser-sq.mp4?v=6" poster="teaser-sq.jpg?v=3" width="720" height="720" playsinline muted loop preload="none" aria-label="Booth teaser, 45 seconds, with sound"></video><button class="tplay" type="button" aria-label="Sound on, play from the start"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.8a6 6 0 0 1 0 8.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><span>Sound on</span></button><p class="rel"><span>VST plugin + standalone app · 12 Jan 2027</span><a class="tell" href="#follow">Email me on the day</a></p></div>
    <p class="rel rm" aria-hidden="true">VST plugin + standalone app · 12 Jan 2027</p>
+  <a class="tell" href="#follow">Email me on the day</a>
  </div>
 </section>
 
 
 
+<section class="hn gut" aria-label="Notes">
+ <a href="notes/"><img src="notes/vinyl/p1-cover.webp" alt="" width="374" height="350" loading="lazy"><span><small>Notes · 4 short reads</small><b>Where does the “vinyl sound” come from?</b><u>Read the notes</u></span></a>
+</section>
 <section class="setb gut" aria-label="Three setups"><p class="setk">DERU · Four boxes, one system, three configurations</p><p class="setd">Three DSP settings on the amps, one per setup, keep tops and subs in time.</p><div id="setups"></div></section>
 <section class="follow gut" id="follow" aria-label="Follow the project">
  <div class="fl"><h2>Follow the build.</h2><a class="ig" href="https://instagram.com/mahasoundsystems" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg><span>@mahasoundsystems</span></a>
- <details class="fe"><summary>Or by email</summary><div class="su on-birch" data-src="home" data-pick="sessions"></div></details></div>
+ <details class="fe"><summary>Or by email</summary><div class="su on-birch" data-src="home" data-pick="all" data-off="plugin" data-when="12 Jan 2027, Windows and Mac"></div></details></div>
 </section>
 </main>
 
@@ -379,7 +404,7 @@ h1.intro{display:block!important;text-align:left}h1.intro span{display:inline!im
 .igg .ghd span:last-child{color:#1e1d1b99}
 @media(max-width:760px){.follow .fb{order:0!important}.follow .igg{order:1!important}.follow .su{order:2!important}.igg .cap{font-size:8px!important;padding:16px 6px 6px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.igg.b .cap{display:none}}
 </style>
-<script src="ig.js?v=2"></script><script src="signup.js?v=11"></script>
+<script src="ig.js?v=2"></script><script src="signup.js?v=12"></script>
 <script>/* DERU drawing zooms like DULU's (Alex 10 Dec): pointer zoom on desktop, scroll zoom on phones */
 (() => { const side = document.querySelector('.side.snd'), pic = side && side.querySelector('.pic'), img = pic && pic.querySelector('img');
   if (!img || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -472,7 +497,7 @@ const SET = [
 // no 3D (no WebGL, data saver, or it fails): no setups section at all; laptops keep the DERU picture
 const no3d = () => { const b = document.querySelector('.setb'); if (b) b.remove(); if (root) root.remove();
   document.querySelectorAll('.snd .pic>img').forEach(i => i.style.display = ''); };
-if (!root || save) no3d();   // stills now (Alex 16 Dec): no WebGL needed
+if (!root || save) { no3d(); ready8(); }   // stills now (Alex 16 Dec): no WebGL needed
 if (root && !save) {
   const io = new IntersectionObserver(async es => { if (!es.some(e => e.isIntersecting)) return; io.disconnect();
     const w = document.createElement('div'); w.className = 'h3w';
@@ -494,14 +519,16 @@ if (root && !save) {
     host.addEventListener('pointerdown', () => touched = true);
     pick(0);
     try {
-      const { mount } = await import('/deru/3d/deru3d.js?v=20');
+      const lib = import('/deru/3d/deru3d.js?v=21'); lib.catch(() => {});   // layout first, pictures as they arrive
+      host.classList.add('stills');
       const small = matchMedia('(max-width: 860px)').matches || (navigator.deviceMemory || 8) <= 4;
       const mount3 = async (h, o) => { try { return await mount(h, { ...o, lite: small }); } catch (e) { console.warn(e); h.querySelectorAll('canvas').forEach(c => c.remove()); return mount(h, { ...o, lite: true }); } };
       // phones (Alex 16 Dec card): the 3D takes the place of the DERU picture at the top of home; the lower setups band goes
       if (topPic) { topPic.classList.add('p3'); topPic.closest('.snd').classList.add('t3'); topPic.appendChild(w); root.closest('.setb').hidden = true; } else root.appendChild(w);
       root.classList.add('has3d');
-      D = await mount3(host, { trans: new URLSearchParams(location.search).get('t') || 'crew' });
-    } catch (e) { console.warn(e); no3d(); }
+      const { mount } = await lib;
+      D = await mount3(host, { trans: new URLSearchParams(location.search).get('t') || 'crew' }); ready8();
+    } catch (e) { console.warn(e); no3d(); show8(); }
   }, { rootMargin: '600px 0px' });
   io.observe(topPic || root.parentElement || root);
 }

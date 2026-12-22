@@ -4,12 +4,14 @@
 <meta charset="utf-8"><script type="importmap">{"imports":{"three":"/vendor/three/three.module.min.js","three/addons/":"/vendor/three/addons/"}}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DERU Soundsystem · compact soundsystem for intimate rooms · MAHA</title>
+<link rel="preload" href="/deru/3d/still-listen.webp?v=4" as="image" fetchpriority="high">
+<link rel="modulepreload" href="/deru/3d/deru3d.js?v=21">
 <link rel="canonical" href="https://mahasoundsystems.com/deru/">
 <meta name="claude:search" content="Project page for the DERU Soundsystem by MAHA Soundsystems, an independent non-commercial sound project in Singapore: two M10-COAX coaxial tops and two M12-SUB subwoofers voiced as one four-box system for the rooms we play in. It shows a numbered drawing of one stack, the key figures, a spec table, the theoretical maximum figures, why each part was chosen, the three modes and how to come to a listening session. Birch-coloured ground with near-black type and a rust accent, like a printed spec sheet.">
 <meta name="description" content="DERU Soundsystem: two coaxial tops and two 12 inch subs as one system, for cafés, bars and intimate rooms in Singapore. An independent sound project built in Singapore.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/plexmono-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Archivo;src:url(/fonts/archivo.woff2) format("woff2");font-weight:300 900;font-stretch:62% 125%;font-display:swap}@font-face{font-family:"IBM Plex Mono";src:url(/fonts/plexmono-400.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"IBM Plex Mono";src:url(/fonts/plexmono-500.woff2) format("woff2");font-weight:500;font-display:swap}</style>
 <style>
 /* VOICE plain, exact, no audiophile talk; a sound project, never a shop
    IDEA the printed spec sheet that comes with a pro speaker, on birch
@@ -17,7 +19,7 @@
    COLOUR birch #e8e0ce ground, ink #1e1d1b, rust #9a4a1f for the figures that matter
    TYPE Archivo expanded 900 for the name, Archivo for text, IBM Plex Mono for figures
    LAYOUT first screen: name and one-line claim left, drawing with its callouts right; phone: name, drawing, callouts */
-:root{color-scheme:light;--bg:#e8e0ce;--ink:#1e1d1b;--grey:#6a665d;--rust:#9a4a1f;--line:#c4b99f;--card:#efe9dc}
+:root{color-scheme:light;--bg:#e8e0ce;--ink:#1e1d1b;--grey:#625e55;--rust:#9a4a1f;--line:#c4b99f;--card:#efe9dc}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
@@ -227,7 +229,7 @@ footer p{margin:0;max-width:50em}
 <style>.nm{font-size:9.5px!important;font-weight:300!important;letter-spacing:.14em!important}@media(max-width:899px){.nm{font-size:8.5px!important}}</style>
 <style>/* numbers: front, side and chart on ONE line, tops and bottoms aligned (Alex 10 Dec) */@media(min-width:1101px){.drw{grid-template-columns:638fr 790fr 1250fr!important;align-items:stretch!important;gap:clamp(20px,2.2vw,44px)!important}.drw .elevfig .elev{height:auto!important;width:100%!important}.drw .resp.sm3{align-self:stretch!important;max-width:none!important;display:flex;flex-direction:column}.drw .resp.sm3 h3{margin-top:0}.drw .resp.sm3 img{flex:1 1 0;min-height:0;width:100%!important;height:0!important;object-fit:contain;object-position:left center}}</style>
 <style>/* name line close to DERU, drawings bigger (Alex 10 Dec) */.nm{top:.75em!important}@media(max-width:860px){.nm{top:-.9em!important}}@media(max-width:860px){section.hero>figure.fig{grid-template-columns:1fr!important}section.hero>figure.fig img{grid-row:1;width:100%!important;height:auto!important;max-height:none!important}section.hero>figure.fig .legend{grid-row:2;width:100%!important;grid-template-columns:1fr 1fr!important}}@media(min-width:861px){section.hero{padding-top:12px!important;padding-bottom:12px!important}section.hero>figure.fig{margin-top:0!important}.hero.al>div:first-child{min-height:0!important}section.hero>figure.fig img{height:min(calc(100svh - 190px),980px)!important}}</style>
-<style>/* F2: phone menu words stay under their own name (review 3) */@media(max-width:899px){nav .links .nn small{font-size:8.5px!important;letter-spacing:.02em!important}}</style>
+<style>/* F2: phone menu words stay under their own name (review 3) */@media(max-width:899px){nav .links .nn small{font-size:10px!important;letter-spacing:.02em!important}}</style>
 <style>/* F3: name line readable and clear of the title (review 3) */.nm{font-size:13px!important;font-weight:400!important;letter-spacing:.1em!important;top:-.6em!important}@media(max-width:860px){.nm{font-size:12px!important;top:-1.9em!important}}</style>
 <style>/* F6 reduced motion */@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}</style>
 <style>/* F10 status line */.built{display:flex;align-items:flex-start;gap:10px;margin:16px 0 26px!important;font-size:15.5px;line-height:1.4;font-weight:600;color:var(--ink)}.built i{flex:none;margin-top:.42em;width:9px;height:9px;border-radius:50%;background:#3f9a4a;box-shadow:0 0 0 3px rgba(63,154,74,.18)}</style>
@@ -284,7 +286,21 @@ section[aria-label="One system, three rooms"],section[aria-label="Every top has 
 .hero .row{margin-bottom:clamp(28px,3.2vw,48px)!important}
 .hero .built{margin:10px 0 8px!important}   /* Alex 16 Dec: less space under the Singapore line */
 </style>
-<style>.su .alt{display:none}</style></head>
+<style>.su .alt{display:none}</style><style>.w8 main{visibility:hidden}</style><script>/* the page top is laid out once, with its fonts, then shown: nothing jumps while loading (review 22 Dec). Shown after 1.6 s whatever happens. */
+document.documentElement.classList.add('w8');window.show8=()=>document.documentElement.classList.remove('w8');setTimeout(show8,1600);
+window.ready8=()=>Promise.all([document.fonts.load('900 40px Archivo'),document.fonts.load('400 14px "IBM Plex Mono"')]).then(()=>document.fonts.ready).catch(()=>{}).then(()=>{dispatchEvent(new Event('resize'));requestAnimationFrame(()=>requestAnimationFrame(show8))});</script>
+<style>/* same rules deru3d.js adds, here from the start so the picture's place is kept */
+@media(max-width:900px){.stills{height:auto!important;min-height:0!important;aspect-ratio:1/1;flex:none!important}}@media(max-width:860px){.h3w:has(>.stills){height:auto!important}.h3.stills{margin-top:6px!important}}.d3h{display:none!important}</style>
+<style>/* 22 Dec review: workshop photos, sign-up spacing, third figure on phones */
+.wsp{padding-top:clamp(28px,3.6vw,64px);padding-bottom:clamp(8px,1vw,16px)}
+.wsp div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.2vw,18px)}
+.wsp img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.wsp p{margin:12px 0 0;font-size:16px;color:var(--grey)}
+@media(max-width:600px){.wsp div{grid-template-columns:1fr 1fr}.wsp img:first-child{grid-column:1/-1}}
+#listen .hostq{margin-top:26px}
+@media(max-width:820px){.has3d .tops figure:nth-child(3){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:22px;align-items:end}.has3d .tops figure:nth-child(3) img{height:210px}}
+</style>
+</head>
 <body>
 <nav class="gut" aria-label="Main">
  <a href="../"><img src="../maha.png" alt="MAHA soundsystems, home" width="720" height="227"></a>
@@ -316,6 +332,10 @@ section[aria-label="One system, three rooms"],section[aria-label="Every top has 
  <div><b>130 dB</b><span>theoretical max</span></div>
  <div><b>1,560 W</b><span>full system, four DSP amps</span></div>
  <div><b>3 DSP modes</b><span>listening, party, club</span></div>
+</section>
+<section class="wsp gut" aria-label="Photos of the first pair">
+ <div><img src="photos/deru-stack-workshop.webp" alt="Photo: a DERU top on its subwoofer in the workshop, birch fronts, black bodies" width="800" height="1000" loading="lazy" decoding="async"><img src="photos/deru-top-pole-workshop.webp" alt="Photo: a DERU top on its pole, coaxial driver between two slot ports" width="800" height="1000" loading="lazy" decoding="async"><img src="photos/deru-sub-workshop.webp" alt="Photo: a DERU subwoofer with the pole in its top plate" width="800" height="1000" loading="lazy" decoding="async"></div>
+ <p>The first pair in the workshop, Singapore.</p>
 </section>
 <section class="band gut" aria-label="One system, three rooms">
  <h2>One system, three configurations.</h2>
@@ -427,7 +447,7 @@ function fitDraw() { const hero = document.querySelector('.hero'), fig = hero &&
 const fit1 = fit; fit = function () { fit1(); fitDraw(); };
 fit(); addEventListener('resize', fit); document.fonts && document.fonts.ready.then(() => fit());
 </script>
-<script src="../ig.js?v=2"></script><script src="../signup.js?v=11"></script>
+<script src="../ig.js?v=2"></script><script src="../signup.js?v=12"></script>
 <script>/* optical left edge: big headings start their ink on the logo/content edge (Alex 10 Dec) */
 (function(){function f(){var c=document.createElement('canvas').getContext('2d');document.querySelectorAll('main h1, main h2, main .fit').forEach(function(e){var t=e.firstChild&&e.firstChild.nodeType===3?e.firstChild.textContent:e.textContent;t=(t||'').trim();if(!t)return;var s=getComputedStyle(e);if(parseFloat(s.fontSize)<40)return;c.font=s.fontStyle+' '+s.fontWeight+' '+s.fontStretch+' '+s.fontSize+' '+s.fontFamily;var m=c.measureText(t[0]);var off=-m.actualBoundingBoxLeft;if(off>0&&off<parseFloat(s.fontSize)*.15)e.style.marginLeft=(-off).toFixed(1)+'px';});}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);addEventListener('load',f);addEventListener('resize',f);})();</script>
@@ -511,7 +531,8 @@ const no3d = (() => { try { return sessionStorage.getItem('no3d'); } catch (e) {
 if (hero && d3 && uses && !save && !no3d) {   // stills now (Alex 16 Dec): no WebGL needed
   const io = new IntersectionObserver(async es => { if (!es.some(e => e.isIntersecting)) return; io.disconnect();
     try {
-      const { mount } = await import('/deru/3d/deru3d.js?v=20');
+      const lib = import('/deru/3d/deru3d.js?v=21'); lib.catch(() => {});   // layout first, pictures as they arrive
+      host.classList.add('stills');
       const small = matchMedia('(max-width: 860px)').matches || (navigator.deviceMemory || 8) <= 4;
       const mount3 = async (h, o) => { try { return await mount(h, { ...o, lite: small }); } catch (e) { console.warn(e); h.querySelectorAll('canvas').forEach(c => c.remove()); return mount(h, { ...o, lite: true }); } };
       const stage = document.createElement('div'); stage.className = 'stage';
@@ -525,16 +546,16 @@ if (hero && d3 && uses && !save && !no3d) {   // stills now (Alex 16 Dec): no We
       arts.forEach(a => { a.querySelector('.setpic')?.remove(); a.insertAdjacentHTML('afterbegin', `<svg class="ic" viewBox="0 0 64 42" aria-hidden="true">${IC[a.dataset.k]}</svg>`);
         a.insertAdjacentHTML('beforeend', '<span class="go">Set it up →</span>'); });
       col.insertBefore(uses, col.querySelector('.row'));
-      document.body.classList.add('has3d'); dispatchEvent(new Event('resize'));
-      const D = await mount3(host, { trans: 'crew', marks });
+      document.body.classList.add('has3d'); arts[0].classList.add('on');
+      const { mount } = await lib;
+      const D = await mount3(host, { trans: 'crew', marks }); ready8();
       const pick = a => { arts.forEach(x => { x.classList.toggle('on', x === a); x.setAttribute('aria-pressed', x === a); }); D.show(a.dataset.k); };
       arts.forEach((a, i) => { a.setAttribute('role', 'button'); a.tabIndex = 0; a.setAttribute('aria-pressed', i === 0);
         a.addEventListener('click', () => pick(a)); a.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(a); } }); });
-      arts[0].classList.add('on');
     } catch (e) { console.warn(e); try { sessionStorage.setItem('no3d', '1'); } catch (_) {} location.reload(); }
   }, { rootMargin: '600px 0px' });
   io.observe(hero);
-}
+} else ready8();
 </script>
 
 </body>
