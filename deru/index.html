@@ -291,12 +291,7 @@ document.documentElement.classList.add('w8');window.show8=()=>document.documentE
 window.ready8=()=>Promise.all([document.fonts.load('900 40px Archivo'),document.fonts.load('400 14px "IBM Plex Mono"')]).then(()=>document.fonts.ready).catch(()=>{}).then(()=>{dispatchEvent(new Event('resize'));requestAnimationFrame(()=>requestAnimationFrame(show8))});</script>
 <style>/* same rules deru3d.js adds, here from the start so the picture's place is kept */
 @media(max-width:900px){.stills{height:auto!important;min-height:0!important;aspect-ratio:1/1;flex:none!important}}@media(max-width:860px){.h3w:has(>.stills){height:auto!important}.h3.stills{margin-top:6px!important}}.d3h{display:none!important}</style>
-<style>/* 22 Dec review: workshop photos, sign-up spacing, third figure on phones */
-.wsp{padding-top:clamp(28px,3.6vw,64px);padding-bottom:clamp(8px,1vw,16px)}
-.wsp div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.2vw,18px)}
-.wsp img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
-.wsp p{margin:12px 0 0;font-size:16px;color:var(--grey)}
-@media(max-width:600px){.wsp div{grid-template-columns:1fr 1fr}.wsp img:first-child{grid-column:1/-1}}
+<style>/* 22 Dec review: sign-up spacing, third figure on phones */
 #listen .hostq{margin-top:26px}
 @media(min-width:601px) and (max-width:900px){.igs .ft{display:none}}
 @media(max-width:820px){.has3d .tops figure:nth-child(3){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:22px;align-items:end}.has3d .tops figure:nth-child(3) img{height:210px}}
@@ -333,10 +328,6 @@ window.ready8=()=>Promise.all([document.fonts.load('900 40px Archivo'),document.
  <div><b>130 dB</b><span>theoretical max</span></div>
  <div><b>1,560 W</b><span>full system, four DSP amps</span></div>
  <div><b>3 DSP modes</b><span>listening, party, club</span></div>
-</section>
-<section class="wsp gut" aria-label="Photos of the first pair">
- <div><img src="photos/deru-stack-workshop.webp" alt="Photo: a DERU top on its subwoofer in the workshop, birch fronts, black bodies" width="800" height="1000" loading="lazy" decoding="async"><img src="photos/deru-top-pole-workshop.webp" alt="Photo: a DERU top on its pole, coaxial driver between two slot ports" width="800" height="1000" loading="lazy" decoding="async"><img src="photos/deru-sub-workshop.webp" alt="Photo: a DERU subwoofer with the pole in its top plate" width="800" height="1000" loading="lazy" decoding="async"></div>
- <p>The first pair in the workshop, Singapore.</p>
 </section>
 <section class="band gut" aria-label="One system, three rooms">
  <h2>One system, three configurations.</h2>
