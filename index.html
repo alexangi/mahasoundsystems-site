@@ -10,7 +10,7 @@ addEventListener('online',function(){document.querySelectorAll('img[data-u]').fo
 <title>MAHA Soundsystems · DJ soundsystems built in Singapore</title>
 <link rel="preload" href="/deru/3d/still-listen-m.webp?v=5" as="image" fetchpriority="high" media="(max-width:860px)">
 <link rel="preload" href="/deru/3d/still-listen.webp?v=5" as="image" fetchpriority="high" media="(min-width:860.1px)">
-<link rel="modulepreload" href="/deru/3d/deru3d.js?v=22">
+<link rel="modulepreload" href="/deru/3d/deru3d.js?v=24">
 <link rel="canonical" href="https://mahasoundsystems.com/">
 <meta name="claude:search" content="Home page of MAHA Soundsystems, an independent non-commercial sound project from Singapore. The first screen is split in two: Soundsystems on birch, with the drawing of the DERU Soundsystem stack, and a short teaser video for the booth on black. Below, how to follow the project.">
 <meta name="description" content="Independent, non-commercial sound project from Singapore. DERU: a compact soundsystem for cafés, bars and intimate rooms, hand-built by DJ Alex Maha.">
@@ -458,6 +458,7 @@ pic.querySelectorAll(':scope>img').forEach(i=>i.style.display='none');s.dataset.
 .split .snd.t3 .go{margin-top:8px}
 .split.pb:has(.snd.t3){grid-template-rows:auto auto!important}   /* Alex 16 Dec: no DERU accordion on home, the 3D window only */
 .h3w{position:relative;display:flex;flex-direction:column;height:100%}
+@media(min-width:861px){.h3.stills{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px);mask-image:linear-gradient(90deg,transparent,#000 14px)}}
 .h3tabs{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0}@media(min-width:861px){.h3tabs{flex-wrap:nowrap}}
 .h3tabs button{all:unset;cursor:pointer;display:flex;align-items:baseline;gap:8px;padding:6px 0 7px;border-bottom:3px solid transparent;font:900 clamp(13px,1.05vw,19px)/1.1 Archivo,sans-serif;font-stretch:115%;letter-spacing:-.01em;color:#1e1d1b;opacity:.45;transition:opacity .2s,border-color .2s}
 .h3tabs button small{font:400 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.06em;color:#9a4a1f}
@@ -525,7 +526,7 @@ if (root && !save) {
     host.addEventListener('pointerdown', () => touched = true);
     pick(0);
     try {
-      const lib = import('/deru/3d/deru3d.js?v=22'); lib.catch(() => {});   // layout first, pictures as they arrive
+      const lib = import('/deru/3d/deru3d.js?v=24'); lib.catch(() => {});   // layout first, pictures as they arrive
       host.classList.add('stills');
       const small = matchMedia('(max-width: 860px)').matches || (navigator.deviceMemory || 8) <= 4;
       const mount3 = async (h, o) => { try { return await mount(h, { ...o, lite: small }); } catch (e) { console.warn(e); h.querySelectorAll('canvas').forEach(c => c.remove()); return mount(h, { ...o, lite: true }); } };
