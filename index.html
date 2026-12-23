@@ -8,9 +8,9 @@ setTimeout(function(){i.src=u+(u.indexOf('?')<0?'?':'&')+'r='+(n+1)},Math.min(80
 addEventListener('online',function(){document.querySelectorAll('img[data-u]').forEach(function(i){if(!i.naturalWidth){i.dataset.r=0;i.src=i.dataset.u+(i.dataset.u.indexOf('?')<0?'?':'&')+'o='+Date.now()}})});</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MAHA Soundsystems · DJ soundsystems built in Singapore</title>
-<link rel="preload" href="/deru/3d/still-listen-m.webp?v=6" as="image" fetchpriority="high" media="(max-width:860px)">
-<link rel="preload" href="/deru/3d/still-listen.webp?v=6" as="image" fetchpriority="high" media="(min-width:860.1px)">
-<link rel="modulepreload" href="/deru/3d/deru3d.js?v=23">
+<link rel="preload" href="/deru/3d/still-listen-m.webp?v=5" as="image" fetchpriority="high" media="(max-width:860px)">
+<link rel="preload" href="/deru/3d/still-listen.webp?v=5" as="image" fetchpriority="high" media="(min-width:860.1px)">
+<link rel="modulepreload" href="/deru/3d/deru3d.js?v=22">
 <link rel="canonical" href="https://mahasoundsystems.com/">
 <meta name="claude:search" content="Home page of MAHA Soundsystems, an independent non-commercial sound project from Singapore. The first screen is split in two: Soundsystems on birch, with the drawing of the DERU Soundsystem stack, and a short teaser video for the booth on black. Below, how to follow the project.">
 <meta name="description" content="Independent, non-commercial sound project from Singapore. DERU: a compact soundsystem for cafés, bars and intimate rooms, hand-built by DJ Alex Maha.">
@@ -449,7 +449,7 @@ addEventListener('resize',fit);(document.fonts?document.fonts.ready:Promise.reso
 <script>/* home: on laptops the setups accordion takes the DERU drawing's place in the top half (Alex 14 Dec); phones keep the band */
 (()=>{if(innerWidth<=860)return;const s=document.getElementById('setups'),pic=document.querySelector('.snd .pic'),band=document.querySelector('.setb');if(!s||!pic)return;
 pic.querySelectorAll(':scope>img').forEach(i=>i.style.display='none');s.dataset.fill='1';s.style.cssText='position:absolute;inset:0;margin:0';pic.style.overflow='visible';pic.appendChild(s);if(band)band.remove();let lh=0;new ResizeObserver(()=>{const h=Math.round(s.clientHeight);if(h!==lh){lh=h;dispatchEvent(new Event('resize'));}}).observe(s);})();</script>
-<script src="/notes/setups.js?v=43" defer></script>
+<script src="/notes/setups.js?v=42" defer></script>
 <style id="h3css">/* Alex 15 Dec: no accordion on home; one window, the four boxes reorganise when a setup name is clicked */
 #setups .acc,#setups .acc-cap{display:none}
 .snd .pic.p3>img{display:none}.snd .pic.p3 .h3w{height:min(124vw,640px);color:#1e1d1b}
@@ -492,7 +492,7 @@ const topPic = matchMedia('(max-width: 860px)').matches ? document.querySelector
 const gl = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
 const save = navigator.connection && navigator.connection.saveData;
 // small front drawings of each setup (same as the DERU page), so the names read as "the boxes will move"
-const IC = { listen: '<path d="M14 19H50M17 19V40H47V19"/><rect x="18" y="8" width="11" height="11"/><rect x="35" y="8" width="11" height="11"/><rect x="2" y="22" width="11" height="18"/><rect x="51" y="22" width="11" height="18"/>',
+const IC = { listen: '<rect x="6" y="4" width="13" height="11"/><rect x="6" y="15" width="13" height="25"/><rect x="45" y="4" width="13" height="11"/><rect x="45" y="15" width="13" height="25"/>',
   party: '<rect x="6" y="26" width="13" height="14"/><path d="M12.5 26V13"/><rect x="6" y="2" width="13" height="11"/><rect x="45" y="26" width="13" height="14"/><path d="M51.5 26V13"/><rect x="45" y="2" width="13" height="11"/>',
   club: '<rect x="19" y="24" width="13" height="16"/><rect x="32" y="24" width="13" height="16"/><rect x="1" y="2" width="11" height="9"/><path d="M6.5 11v20M6.5 31l-5 8M6.5 31l5 8"/><rect x="52" y="2" width="11" height="9"/><path d="M57.5 11v20M57.5 31l-5 8M57.5 31l5 8"/>' };
 // same names as notes/setups.js
@@ -525,7 +525,7 @@ if (root && !save) {
     host.addEventListener('pointerdown', () => touched = true);
     pick(0);
     try {
-      const lib = import('/deru/3d/deru3d.js?v=23'); lib.catch(() => {});   // layout first, pictures as they arrive
+      const lib = import('/deru/3d/deru3d.js?v=22'); lib.catch(() => {});   // layout first, pictures as they arrive
       host.classList.add('stills');
       const small = matchMedia('(max-width: 860px)').matches || (navigator.deviceMemory || 8) <= 4;
       const mount3 = async (h, o) => { try { return await mount(h, { ...o, lite: small }); } catch (e) { console.warn(e); h.querySelectorAll('canvas').forEach(c => c.remove()); return mount(h, { ...o, lite: true }); } };
