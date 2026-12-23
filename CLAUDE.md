@@ -8,6 +8,8 @@ Static site, GitHub Pages from `main` (CNAME mahasoundsystems.com). No build ste
 - Batch changes. Bump `?v=` on any changed `.js` file.
 
 ## Public wording (copy-guard checks these)
+- FEW WORDS (Alex, 23 Dec 2026): everything shown must be understood without many words. Marketing, functions and features. If a picture needs a sentence, fix the picture. Keep some mystery; never add explanations back unless he asks.
+- The DULU box is a "project", never "prototype" or "not built yet". No box dates, no "made by hand" for it. Name line: Malay for "back then".
 - MAHA is an artistic, non-commercial project for music development in Singapore. No prices, buy, order, pre-order, deposit, waitlist-to-buy, sales or "better value" wording.
 - Nothing may look AI-made: no glow, haze, bloom, blur or pulse effects; no copy tics (triplets, "X, not Y", "Free, no catch", "Built to...", "Designed to..."); no icon-tile templates; real photos and real hardware cues.
 - "VALVE INSIDE" or "the warmth of a valve". Never "real valve". Never show the distance between the valves.
