@@ -16,6 +16,7 @@ Static site, GitHub Pages from `main` (CNAME mahasoundsystems.com). No build ste
 - Product name in text is "DULU" (once). The logo stays the original three-line DULU DULU DULU artwork. Logos come from the plugin panel PNG, never redrawn.
 - "More vinyl than vinyl" is internal only. Never "gooey" (use "warm"). Never "restore", "revive", "back to life".
 - No driver or amp model numbers on the DERU pages. Page name "DERU Soundsystem".
+- Never name the building type of the example room (Alex, 24 Dec): say "intimate" or "compact venue".
 - Say "intimate rooms", not "small rooms", in new copy. "For the rooms we play in" (never "actually").
 - DERU claim on home and DERU page is "Four boxes, one system, three configurations." (Alex, 16 Dec; approved, not a triplet tic).
 - Say "VST plugin" and "standalone app", never just "plugin" or "app" (Alex, 15 Dec). Lamp: "Plain digital" for DECK off; "Faulty valve" for the blinking rim.
