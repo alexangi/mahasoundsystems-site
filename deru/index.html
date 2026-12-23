@@ -2,10 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><script type="importmap">{"imports":{"three":"/vendor/three/three.module.min.js","three/addons/":"/vendor/three/addons/"}}</script>
+<script>/* pictures that fail on a weak connection are asked for again */
+addEventListener('error',function(e){var i=e.target;if(!i||i.tagName!=='IMG'||!i.isConnected||i.closest('.dst'))return;var n=+(i.dataset.r||0),u=i.dataset.u||i.getAttribute('src');if(n>5||!u||u.indexOf('data:')===0)return;i.dataset.r=n+1;i.dataset.u=u;
+setTimeout(function(){i.src=u+(u.indexOf('?')<0?'?':'&')+'r='+(n+1)},Math.min(8000,800*Math.pow(2,n)))},true);
+addEventListener('online',function(){document.querySelectorAll('img[data-u]').forEach(function(i){if(!i.naturalWidth){i.dataset.r=0;i.src=i.dataset.u+(i.dataset.u.indexOf('?')<0?'?':'&')+'o='+Date.now()}})});</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DERU Soundsystem · compact soundsystem for intimate rooms · MAHA</title>
-<link rel="preload" href="/deru/3d/still-listen.webp?v=4" as="image" fetchpriority="high">
-<link rel="modulepreload" href="/deru/3d/deru3d.js?v=21">
+<link rel="preload" href="/deru/3d/still-listen-m.webp?v=5" as="image" fetchpriority="high" media="(max-width:860px)">
+<link rel="preload" href="/deru/3d/still-listen.webp?v=5" as="image" fetchpriority="high" media="(min-width:860.1px)">
+<link rel="modulepreload" href="/deru/3d/deru3d.js?v=22">
 <link rel="canonical" href="https://mahasoundsystems.com/deru/">
 <meta name="claude:search" content="Project page for the DERU Soundsystem by MAHA Soundsystems, an independent non-commercial sound project in Singapore: two M10-COAX coaxial tops and two M12-SUB subwoofers voiced as one four-box system for the rooms we play in. It shows a numbered drawing of one stack, the key figures, a spec table, the theoretical maximum figures, why each part was chosen, the three modes and how to come to a listening session. Birch-coloured ground with near-black type and a rust accent, like a printed spec sheet.">
 <meta name="description" content="DERU Soundsystem: two coaxial tops and two 12 inch subs as one system, for cafés, bars and intimate rooms in Singapore. An independent sound project built in Singapore.">
@@ -505,7 +510,7 @@ const no3d = (() => { try { return sessionStorage.getItem('no3d'); } catch (e) {
 if (hero && d3 && uses && !save && !no3d) {   // stills now (Alex 16 Dec): no WebGL needed
   const io = new IntersectionObserver(async es => { if (!es.some(e => e.isIntersecting)) return; io.disconnect();
     try {
-      const lib = import('/deru/3d/deru3d.js?v=21'); lib.catch(() => {});   // layout first, pictures as they arrive
+      const lib = import('/deru/3d/deru3d.js?v=22'); lib.catch(() => {});   // layout first, pictures as they arrive
       host.classList.add('stills');
       const small = matchMedia('(max-width: 860px)').matches || (navigator.deviceMemory || 8) <= 4;
       const mount3 = async (h, o) => { try { return await mount(h, { ...o, lite: small }); } catch (e) { console.warn(e); h.querySelectorAll('canvas').forEach(c => c.remove()); return mount(h, { ...o, lite: true }); } };
@@ -521,11 +526,12 @@ if (hero && d3 && uses && !save && !no3d) {   // stills now (Alex 16 Dec): no We
         a.insertAdjacentHTML('beforeend', '<span class="go">Set it up →</span>'); });
       col.insertBefore(uses, col.querySelector('.row'));
       document.body.classList.add('has3d'); arts[0].classList.add('on');
-      const { mount } = await lib;
-      const D = await mount3(host, { trans: 'crew', marks }); ready8();
-      const pick = a => { arts.forEach(x => { x.classList.toggle('on', x === a); x.setAttribute('aria-pressed', x === a); }); D.show(a.dataset.k); };
+      let D = null, now = 'listen';
+      const pick = a => { now = a.dataset.k; arts.forEach(x => { x.classList.toggle('on', x === a); x.setAttribute('aria-pressed', x === a); }); if (D) D.show(now); };
       arts.forEach((a, i) => { a.setAttribute('role', 'button'); a.tabIndex = 0; a.setAttribute('aria-pressed', i === 0);
         a.addEventListener('click', () => pick(a)); a.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(a); } }); });
+      const { mount } = await lib;
+      D = await mount3(host, { trans: 'crew', marks }); D.show(now); ready8();   // a tap made while this was loading counts
     } catch (e) { console.warn(e); try { sessionStorage.setItem('no3d', '1'); } catch (_) {} location.reload(); }
   }, { rootMargin: '600px 0px' });
   io.observe(hero);

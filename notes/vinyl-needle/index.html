@@ -2,6 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* pictures that fail on a weak connection are asked for again */
+addEventListener('error',function(e){var i=e.target;if(!i||i.tagName!=='IMG'||!i.isConnected||i.closest('.dst'))return;var n=+(i.dataset.r||0),u=i.dataset.u||i.getAttribute('src');if(n>5||!u||u.indexOf('data:')===0)return;i.dataset.r=n+1;i.dataset.u=u;
+setTimeout(function(){i.src=u+(u.indexOf('?')<0?'?':'&')+'r='+(n+1)},Math.min(8000,800*Math.pow(2,n)))},true);
+addEventListener('online',function(){document.querySelectorAll('img[data-u]').forEach(function(i){if(!i.naturalWidth){i.dataset.r=0;i.src=i.dataset.u+(i.dataset.u.indexOf('?')<0?'?':'&')+'o='+Date.now()}})});</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The needle. Where does the “vinyl sound” come from? Part 1 · MAHA Soundsystems</title>
 <meta name="description" content="A 1970s broadcast and disco cartridge on a 1979 lab bench. Four marks it leaves on the sound, read from the lab’s own traces.">
