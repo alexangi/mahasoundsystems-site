@@ -728,7 +728,8 @@ html body #listen.real .lpacc{padding:4px 8px 5px!important}html body #listen .l
 <style>/* short phones: the valve drawing leaves room for the three rows */@media(max-width:899px) and (max-height:780px){.card[data-step="4"] .wrow .vcut{height:200px!important;width:auto!important}}</style><style>.w8 main{visibility:hidden}</style><script>/* the page top is laid out once, with its fonts, then shown: nothing jumps while loading (review 22 Dec). Shown after 1.6 s whatever happens. */
 document.documentElement.classList.add('w8');window.show8=()=>document.documentElement.classList.remove('w8');setTimeout(show8,1600);
 window.ready8=()=>Promise.all([document.fonts.load('900 40px Archivo'),document.fonts.load('400 14px Michroma')]).then(()=>document.fonts.ready).catch(()=>{}).then(()=>{dispatchEvent(new Event('resize'));requestAnimationFrame(()=>requestAnimationFrame(show8))});</script>
-<style>html body #listen#listen .cbtns{gap:18px!important}html body #cmp .srow{padding-bottom:8px!important}</style><style>/* narrow phones: the two small menu lines keep a gap (23 Dec) */@media(max-width:400px){html body nav .links .nn small{font-size:8px!important;letter-spacing:0!important}}</style></head>
+<style>html body #listen#listen .cbtns{gap:18px!important}html body #cmp .srow{padding-bottom:8px!important}</style><style>/* narrow phones: the two small menu lines keep a gap (23 Dec) */@media(max-width:400px){html body nav .links .nn small{font-size:8px!important;letter-spacing:0!important}}</style><style>/* even menu gaps (Alex 24 Dec) */nav .links a:last-child{margin-left:0!important}@media(max-width:600px){nav .links{gap:18px!important}}</style>
+</head>
 <body>
 <nav class="gut" aria-label="Main">
  <a href="../"><img src="../maha.png" alt="MAHA soundsystems, home" width="720" height="227"></a>
