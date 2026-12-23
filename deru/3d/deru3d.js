@@ -26,8 +26,6 @@ export async function mount(host, opts = {}) {
       + '@media(max-width:900px){.stills{height:auto!important;min-height:0!important;aspect-ratio:1/1;flex:none!important}}@media(max-width:860px){.h3w:has(>.stills){height:auto!important}.h3.stills{margin-top:6px!important}}.stills>.mk{z-index:1}.h3hint,.d3h{display:none!important}.stills{cursor:default!important}';
     document.head.append(st);
   }
-  const SHELF = !!opts.shelf, FILE = k => SHELF && k === 'listen' ? 'listen-shelf' : k;   // DERU page: Listening with the tops on the back-bar shelves, one sub in the corner, one next to the couch (Alex 24 Dec); home stays stacked
-  const pts = k => SHELF && k === 'listen' ? [[508, 742, 'l', 126], [632, 850, 'l', 126], [326, 1154, 'l', 126], [326, 1294, 'l', 126]] : PTS[k];
   const imgs = {}, ok = {};
   for (const k of KINDS) {
     const d = document.createElement('div'); d.className = 'dst'; d.dataset.k = k;
@@ -45,7 +43,7 @@ export async function mount(host, opts = {}) {
       const w = setTimeout(again, 15000 + 5000 * n);
       im.onerror = again;
       im.onload = () => { if (over) return; over = true; clearTimeout(w); im.decode().catch(() => {}).then(() => { imgs[k].append(im); done(true); }); };
-      im.src = ROOT + 'still-' + FILE(k) + SM + '.webp' + AV + (n ? '&r=' + n : '');
+      im.src = ROOT + 'still-' + k + SM + '.webp' + AV + (n ? '&r=' + n : '');
     });
   }
   const on = k => KINDS.forEach(j => imgs[j].classList.toggle('on', j === k));
@@ -55,8 +53,8 @@ export async function mount(host, opts = {}) {
   // fit each picture to its boxes so they fill the panel (Alex 17 Dec: "make the pics bigger, take the space", "take more space").
   // FB = boxes + floor shadow below them, OL = left edge of the boxes (picture px, still-*.webp at 2400x1800).
   // The side shadow may run under the label gutter; the panel bleeds to its section's edge (right; both sides on phones).
-  const FB = { listen: SHELF ? [118, 385, 2250, 1430] : [635, 323, 1823, 1395], party: [731, 284, 1673, 1520], club: [590, 215, 1910, 1519] };
-  const OL = { listen: SHELF ? 126 : 635, party: 731, club: 590 };
+  const FB = { listen: [635, 323, 1823, 1395], party: [731, 284, 1673, 1520], club: [590, 215, 1910, 1519] };
+  const OL = { listen: 635, party: 731, club: 590 };
   const labels = () => opts.marks && innerWidth >= 1060;   // page shows label text beside the boxes from 1060 px
   function bleed() { host.style.marginLeft = host.style.marginRight = '';
     const box = host.closest('.side,.hero,section'); if (!box) return;
@@ -64,7 +62,7 @@ export async function mount(host, opts = {}) {
     host.style.marginRight = -Math.max(0, B.right - H.right) + 'px';
     if (ph) host.style.marginLeft = -Math.max(0, H.left - B.left) + 'px'; }
   function rect(k = cur) { const w = host.clientWidth, h = host.clientHeight, [l, t, r, btm] = FB[k], bw = r - l, bh = btm - t;
-    const G = labels() ? (SHELF && innerWidth < 1400 ? 150 : 250) : 0, pad = Math.max(8, Math.min(w, h) * (innerWidth < 900 ? .05 : .025));
+    const G = labels() ? 250 : 0, pad = Math.max(8, Math.min(w, h) * (innerWidth < 900 ? .05 : .025));
     const s = Math.min((w - G - 2 * pad) / bw, (h - 2 * pad) / bh);
     const x0 = G + (w - G - bw * s) / 2 - l * s, y0 = (h - bh * s) / 2 - t * s;
     return { s, x0, y0, L: x0 + OL[k] * s - 22 }; }
@@ -72,7 +70,7 @@ export async function mount(host, opts = {}) {
     st.width = (IW * r.s).toFixed(1) + 'px'; st.height = (IH * r.s).toFixed(1) + 'px'; st.left = r.x0.toFixed(1) + 'px'; st.top = r.y0.toFixed(1) + 'px'; } }
   function marks() {
     if (!opts.marks) return;
-    const p = pts(cur), r = rect();
+    const p = PTS[cur], r = rect();
     opts.marks.forEach((m, n) => {
       const q = p[n]; m.el.style.display = q ? '' : 'none'; if (!q) return;
       const [x, y, side, end] = q, X = r.x0 + x * r.s, Y = r.y0 + y * r.s;
