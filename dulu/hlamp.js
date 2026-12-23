@@ -3,6 +3,7 @@
 (function () {
   var host = document.getElementById('hLamp'), st = document.getElementById('hSt'), b = document.getElementById('hBtn'), dk = document.getElementById('hDeck'),
       pp = document.getElementById('hPlay'), tr = document.getElementById('hTr'), pos = document.getElementById('hPos'), ch = [].slice.call(document.querySelectorAll('.hch button'));
+  var pl = document.getElementById('hPl');
   if (!host || !window.DULU_LAMP) return;
   var started = 0, L = window.DULU_LAMP, IDLE = { lit: 1, era: 3, cart: L.CART[3], warm: 300, hotter: 0, lift: 2.5 }, last = '';
   function D() { return window.duluDeck && window.duluDeck.st(); }
@@ -18,7 +19,7 @@
     var key = txt + playing + on + (p ? p.n : '');
     if (key !== last) { last = key; st.textContent = txt;
       dk.setAttribute('aria-pressed', on ? 'true' : 'false'); dk.setAttribute('aria-label', on ? 'ON: lit, through DULU' : 'ON: dark, the original');
-      pp.setAttribute('aria-pressed', playing ? 'true' : 'false'); pp.setAttribute('aria-label', playing ? 'Pause' : 'Play'); b.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+      pp.setAttribute('aria-pressed', playing ? 'true' : 'false'); pp.setAttribute('aria-label', playing ? 'Pause' : 'Play'); b.setAttribute('aria-label', playing ? 'Pause' : 'Play'); if (pl) pl.textContent = playing ? 'PAUSE' : 'PLAY';
       ch.forEach(function (c) { c.setAttribute('aria-pressed', (started ? p && +c.dataset.k === parseInt(p.n, 10) - 1 : +c.dataset.k === 3) ? 'true' : 'false'); }); if (0) ch.forEach(function (c) { c.setAttribute('aria-pressed', p && +c.dataset.k === parseInt(p.n, 10) - 1 ? 'true' : 'false'); });
       if (window.duluDeck && window.duluDeck.info) { var i = window.duluDeck.info(); if (i.title) tr.textContent = i.title; } }
     if (d && pos && d.t != null && window.duluDeck.info) { var len = window.duluDeck.info().len; pos.style.width = len ? Math.min(100, d.t / len * 100).toFixed(1) + '%' : '0'; }
