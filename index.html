@@ -10,7 +10,7 @@ addEventListener('online',function(){document.querySelectorAll('img[data-u]').fo
 <title>MAHA Soundsystems · DJ soundsystems built in Singapore</title>
 <link rel="preload" href="/deru/3d/still-listen-m.webp?v=5" as="image" fetchpriority="high" media="(max-width:860px)">
 <link rel="preload" href="/deru/3d/still-listen.webp?v=5" as="image" fetchpriority="high" media="(min-width:860.1px)">
-<link rel="modulepreload" href="/deru/3d/deru3d.js?v=24">
+<link rel="modulepreload" href="/deru/3d/deru3d.js?v=25">
 <link rel="canonical" href="https://mahasoundsystems.com/">
 <meta name="claude:search" content="Home page of MAHA Soundsystems, an independent non-commercial sound project from Singapore. The first screen is split in two: Soundsystems on birch, with the drawing of the DERU Soundsystem stack, and a short teaser video for the booth on black. Below, how to follow the project.">
 <meta name="description" content="Independent, non-commercial sound project from Singapore. DERU: a compact soundsystem for cafés, bars and intimate rooms, hand-built by DJ Alex Maha.">
@@ -526,7 +526,7 @@ if (root && !save) {
     host.addEventListener('pointerdown', () => touched = true);
     pick(0);
     try {
-      const lib = import('/deru/3d/deru3d.js?v=24'); lib.catch(() => {});   // layout first, pictures as they arrive
+      const lib = import('/deru/3d/deru3d.js?v=25'); lib.catch(() => {});   // layout first, pictures as they arrive
       host.classList.add('stills');
       const small = matchMedia('(max-width: 860px)').matches || (navigator.deviceMemory || 8) <= 4;
       const mount3 = async (h, o) => { try { return await mount(h, { ...o, lite: small }); } catch (e) { console.warn(e); h.querySelectorAll('canvas').forEach(c => c.remove()); return mount(h, { ...o, lite: true }); } };
