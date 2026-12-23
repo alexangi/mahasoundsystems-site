@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<script>/* pictures that fail on a weak connection are asked for again */
+addEventListener('error',function(e){var i=e.target;if(!i||i.tagName!=='IMG'||!i.isConnected||i.closest('.dst'))return;var n=+(i.dataset.r||0),u=i.dataset.u||i.getAttribute('src');if(n>5||!u||u.indexOf('data:')===0)return;i.dataset.r=n+1;i.dataset.u=u;
+setTimeout(function(){i.src=u+(u.indexOf('?')<0?'?':'&')+'r='+(n+1)},Math.min(8000,800*Math.pow(2,n)))},true);
+addEventListener('online',function(){document.querySelectorAll('img[data-u]').forEach(function(i){if(!i.naturalWidth){i.dataset.r=0;i.src=i.dataset.u+(i.dataset.u.indexOf('?')<0?'?':'&')+'o='+Date.now()}})});</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DULU · Analogue warmth engine for selectors · MAHA Soundsystems</title>
 <meta name="claude:search" content="Project page for the DULU box by MAHA Soundsystems, a strip for one stereo channel on the insert of a DJ mixer: a CARTRIDGE dial with four needles, PUNCH, VALVE and one lamp. The whole 453 mm unit, drawn to scale, stays on screen while the page scrolls; each step lights its section. Then a player with eight settings on five tracks, the specs and the rear plate.">

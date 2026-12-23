@@ -2,6 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* pictures that fail on a weak connection are asked for again */
+addEventListener('error',function(e){var i=e.target;if(!i||i.tagName!=='IMG'||!i.isConnected||i.closest('.dst'))return;var n=+(i.dataset.r||0),u=i.dataset.u||i.getAttribute('src');if(n>5||!u||u.indexOf('data:')===0)return;i.dataset.r=n+1;i.dataset.u=u;
+setTimeout(function(){i.src=u+(u.indexOf('?')<0?'?':'&')+'r='+(n+1)},Math.min(8000,800*Math.pow(2,n)))},true);
+addEventListener('online',function(){document.querySelectorAll('img[data-u]').forEach(function(i){if(!i.naturalWidth){i.dataset.r=0;i.src=i.dataset.u+(i.dataset.u.indexOf('?')<0?'?':'&')+'o='+Date.now()}})});</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alex Maha, builder and DJ · MAHA Soundsystems</title>
 <meta name="claude:search" content="About page of MAHA Soundsystems, an independent non-commercial sound project for music in Singapore: why it exists, what it makes (the DERU Soundsystem and free listening sessions) and how the work is done, by hand and simulated first.">
