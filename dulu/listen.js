@@ -228,12 +228,12 @@
         g.fillStyle = colAt(l, x / W < t / TRACK.L ? 0.45 : 0.95); g.fillRect(x, H - 1 - h, 1, h); }
       g.fillStyle = '#fff'; g.fillRect(Math.round(W * t / TRACK.L), 0, 1.5, H); }
     c = prep($('lpJog')); if (c) { g = c.g; W = c.W; H = c.H; var R = Math.min(W, H) / 2 - 3, cx = W / 2, cy = H / 2;
-      var rg = g.createRadialGradient(cx, cy - R * 0.3, R * 0.1, cx, cy, R); rg.addColorStop(0, '#34343a'); rg.addColorStop(1, '#17171a'); g.fillStyle = rg; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.fill();
+      var rg = g.createRadialGradient(cx, cy - R * 0.3, R * 0.1, cx, cy, R); rg.addColorStop(0, '#34343a'); rg.addColorStop(1, '#17171a'); g.fillStyle = rg; g.beginPath(); g.arc(cx, cy, Math.max(0, R), 0, 7); g.fill();
       g.strokeStyle = '#4a4a50'; g.lineWidth = 1.5; g.stroke();
       for (k = 0; k < 72; k++) { var an = k / 72 * 2 * Math.PI; g.strokeStyle = k % 6 ? '#2a2a2e' : '#3a3a40'; g.lineWidth = 2; g.beginPath(); g.moveTo(cx + Math.cos(an) * R * 0.9, cy + Math.sin(an) * R * 0.9); g.lineTo(cx + Math.cos(an) * R * 0.97, cy + Math.sin(an) * R * 0.97); g.stroke(); }
       var Ri = R * 0.46; g.fillStyle = '#0a0a0b'; g.beginPath(); g.arc(cx, cy, Ri, 0, 7); g.fill();
-      g.strokeStyle = cr(0.12); g.lineWidth = 3; g.beginPath(); g.arc(cx, cy, Ri - 5, 0, 7); g.stroke();
-      g.strokeStyle = ORANGE; g.beginPath(); g.arc(cx, cy, Ri - 5, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * t / TRACK.L); g.stroke();
+      g.strokeStyle = cr(0.12); g.lineWidth = 3; g.beginPath(); g.arc(cx, cy, Math.max(0, Ri - 5), 0, 7); g.stroke();
+      g.strokeStyle = ORANGE; g.beginPath(); g.arc(cx, cy, Math.max(0, Ri - 5), -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * t / TRACK.L); g.stroke();
       var ang = -Math.PI / 2 + 2 * Math.PI * (t / 1.8); g.strokeStyle = '#fff'; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); g.moveTo(cx + Math.cos(ang) * (Ri * 0.64), cy + Math.sin(ang) * (Ri * 0.64)); g.lineTo(cx + Math.cos(ang) * (Ri * 0.27), cy + Math.sin(ang) * (Ri * 0.27)); g.stroke(); g.lineCap = 'butt';
       g.font = Math.min(9, Math.round(Ri * 0.27)) + 'px ' + MI; g.fillStyle = cr(0.6); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(playing ? 'PLAY' : 'PAUSE', cx, cy + 2); }
   }
