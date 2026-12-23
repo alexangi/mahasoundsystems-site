@@ -2,7 +2,7 @@
 // Same API as the old WebGL module (deru3d-webgl.js, kept): mount(host, opts) -> { show(kind) }.
 // The three pictures are Cycles renders (deru_scene.py shots ph-listen / ph-party / ph-club, PHENV=site),
 // each room framed to fill the panel; picking a room fades to its picture. Callouts (opts.marks) sit on fixed points.
-const ROOT = new URL('.', import.meta.url).href, AV = '?v=5';
+const ROOT = new URL('.', import.meta.url).href, AV = '?v=6';
 const SM = innerWidth <= 860 ? '-m' : '';   // phones get the 1600 px file, less than half the weight
 // Small copies of Party and Club travel inside this file, so a tap always changes the picture, even when the connection drops.
 const LO = {
@@ -14,7 +14,7 @@ const IW = 2400, IH = 1800;   // picture size the points below are measured in
 // callout points per picture, in picture px: mark n -> [x, y, side, end] (end = x of the box edge for r/l, y of the label for u)
 // order = the page legend: 01 top slot ports, 02 coax, 03 sub woofer, 04 sub slot port (all on the left stack, labels to its left)
 const PTS = {
-  listen: [[762, 500, 'l', 540], [836, 612, 'l', 540], [792, 960, 'l', 540], [820, 1250, 'l', 540]],
+  listen: [[708, 468, 'l', 265], [830, 612, 'l', 265], [476, 1184, 'l', 265], [440, 1394, 'l', 265]],
   party:  [[802, 392, 'l', 680], [858, 530, 'l', 680], [850, 1220, 'l', 680], [860, 1414, 'l', 680]],
   club:   [[686, 318, 'l', 560], [768, 452, 'l', 560], [1150, 1200, 'l', 560], [1150, 1380, 'l', 560]]
 };
@@ -53,8 +53,8 @@ export async function mount(host, opts = {}) {
   // fit each picture to its boxes so they fill the panel (Alex 17 Dec: "make the pics bigger, take the space", "take more space").
   // FB = boxes + floor shadow below them, OL = left edge of the boxes (picture px, still-*.webp at 2400x1800).
   // The side shadow may run under the label gutter; the panel bleeds to its section's edge (right; both sides on phones).
-  const FB = { listen: [635, 323, 1823, 1395], party: [731, 284, 1673, 1520], club: [590, 215, 1910, 1519] };
-  const OL = { listen: 635, party: 731, club: 590 };
+  const FB = { listen: [250, 365, 2030, 1475], party: [731, 284, 1673, 1520], club: [590, 215, 1910, 1519] };
+  const OL = { listen: 265, party: 731, club: 590 };
   const labels = () => opts.marks && innerWidth >= 1060;   // page shows label text beside the boxes from 1060 px
   function bleed() { host.style.marginLeft = host.style.marginRight = '';
     const box = host.closest('.side,.hero,section'); if (!box) return;
@@ -62,7 +62,7 @@ export async function mount(host, opts = {}) {
     host.style.marginRight = -Math.max(0, B.right - H.right) + 'px';
     if (ph) host.style.marginLeft = -Math.max(0, H.left - B.left) + 'px'; }
   function rect(k = cur) { const w = host.clientWidth, h = host.clientHeight, [l, t, r, btm] = FB[k], bw = r - l, bh = btm - t;
-    const G = labels() ? 250 : 0, pad = Math.max(8, Math.min(w, h) * (innerWidth < 900 ? .05 : .025));
+    const G = labels() ? (innerWidth < 1300 ? 150 : 250) : 0, pad = Math.max(8, Math.min(w, h) * (innerWidth < 900 ? .05 : .025));
     const s = Math.min((w - G - 2 * pad) / bw, (h - 2 * pad) / bh);
     const x0 = G + (w - G - bw * s) / 2 - l * s, y0 = (h - bh * s) / 2 - t * s;
     return { s, x0, y0, L: x0 + OL[k] * s - 22 }; }
