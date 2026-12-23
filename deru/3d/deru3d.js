@@ -26,8 +26,8 @@ export async function mount(host, opts = {}) {
       + '@media(max-width:900px){.stills{height:auto!important;min-height:0!important;aspect-ratio:1/1;flex:none!important}}@media(max-width:860px){.h3w:has(>.stills){height:auto!important}.h3.stills{margin-top:6px!important}}.stills>.mk{z-index:1}.h3hint,.d3h{display:none!important}.stills{cursor:default!important}';
     document.head.append(st);
   }
-  const SHELF = !!opts.shelf, FILE = k => SHELF && k === 'listen' ? 'listen-shelf' : k;   // DERU page: Listening with the tops on the back-bar shelves, subs in the corners (Alex 24 Dec); home stays stacked
-  const pts = k => SHELF && k === 'listen' ? [[742, 736, 'l', 204], [872, 842, 'l', 204], [412, 1216, 'l', 204], [404, 1386, 'l', 204]] : PTS[k];
+  const SHELF = !!opts.shelf, FILE = k => SHELF && k === 'listen' ? 'listen-shelf' : k;   // DERU page: Listening with the tops on the back-bar shelves, one sub in the corner, one next to the couch (Alex 24 Dec); home stays stacked
+  const pts = k => SHELF && k === 'listen' ? [[508, 742, 'l', 126], [632, 850, 'l', 126], [326, 1154, 'l', 126], [326, 1294, 'l', 126]] : PTS[k];
   const imgs = {}, ok = {};
   for (const k of KINDS) {
     const d = document.createElement('div'); d.className = 'dst'; d.dataset.k = k;
@@ -55,8 +55,8 @@ export async function mount(host, opts = {}) {
   // fit each picture to its boxes so they fill the panel (Alex 17 Dec: "make the pics bigger, take the space", "take more space").
   // FB = boxes + floor shadow below them, OL = left edge of the boxes (picture px, still-*.webp at 2400x1800).
   // The side shadow may run under the label gutter; the panel bleeds to its section's edge (right; both sides on phones).
-  const FB = { listen: SHELF ? [195, 305, 2205, 1500] : [635, 323, 1823, 1395], party: [731, 284, 1673, 1520], club: [590, 215, 1910, 1519] };
-  const OL = { listen: SHELF ? 204 : 635, party: 731, club: 590 };
+  const FB = { listen: SHELF ? [118, 385, 2250, 1430] : [635, 323, 1823, 1395], party: [731, 284, 1673, 1520], club: [590, 215, 1910, 1519] };
+  const OL = { listen: SHELF ? 126 : 635, party: 731, club: 590 };
   const labels = () => opts.marks && innerWidth >= 1060;   // page shows label text beside the boxes from 1060 px
   function bleed() { host.style.marginLeft = host.style.marginRight = '';
     const box = host.closest('.side,.hero,section'); if (!box) return;
