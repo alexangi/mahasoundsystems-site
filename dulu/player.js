@@ -31,44 +31,56 @@
   });
   var PAD = 0.5, ctx = null, gOn, gOff, srcs = [], cur = 3, tr = 0, dulu = true, playing = false, t0 = 0, off0 = 0, len = 1, token = 0, cache = {}, raf = 0;
   function decode(b) { return new Promise(function (res, rej) { var q = ctx.decodeAudioData(b, res, rej); if (q && q.then) q.then(res, rej); }); }
-  function get(url) { if (!cache[url]) cache[url] = fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(decode).catch(function (e) { delete cache[url]; throw e; }); return cache[url]; }
+  function get(url) { if (!cache[url]) cache[url] = window.DULU_CLIP.get(url).then(function (b) { return decode(b.slice(0)); }).catch(function (e) { delete cache[url]; throw e; }); return cache[url]; }
   function urls(ti, i) { var t = T[ti]; return [t.dir + P[i][1] + '-on.mp3?v=944b', t.dir + t.off]; }
   function pos() { return playing ? (off0 + ctx.currentTime - t0) % len : off0; }
   function stop() { srcs.forEach(function (s) { try { s.stop(); } catch (e) {} }); srcs = []; }
+  var want = '', msg = '', NET = navigator.connection || {}, have = {};
+  // the button says how much of the sound is here; the words under it come back once it plays
+  function wait(u) { want = u || ''; dp.classList.toggle('loading', !!want); if (want) (function f() { if (!want) return; $('dst').textContent = window.DULU_CLIP.pct(want) + '%'; setTimeout(f, 120); })(); else said(); }
+  function said() { $('dst').innerHTML = dulu ? '<b>ON lit:</b> the track through DULU.' : '<b>ON dark:</b> your track, untouched.'; }
+  function hear(t, x) { var k = dulu ? 0 : 1; if (!have[k]) { if (playing) wait(urls(tr, cur)[k]); return; } if (playing && want) wait('');
+    [[gOn, dulu ? 1 : 0], [gOff, dulu ? 0 : 1]].forEach(function (g) { g[0].gain.cancelScheduledValues(t); g[0].gain.setValueAtTime(x ? g[0].gain.value : g[1], t); g[0].gain.linearRampToValueAtTime(g[1], t + (x || 0.0001)); }); }
+  function join(k, b, when, at) { var s = ctx.createBufferSource(); s.buffer = b; s.loop = true; s.loopStart = PAD; s.loopEnd = PAD + len; s.connect(k ? gOff : gOn); s.start(when, PAD + at); srcs.push(s); have[k] = 1; }
+  // each clip has half a second of spare music at both ends: loop only the eight bars.
+  // The one you asked to hear starts as soon as it is here; the other falls in, in time, when it lands.
   function start(at) {
-    var my = ++token; var u = urls(tr, cur);
-    return Promise.all(u.map(get)).then(function (b) {
-      if (my !== token) return; stop(); len = T[tr].L;  // each clip has half a second of spare music at both ends: loop only the eight bars
-      var when = ctx.currentTime + 0.03; off0 = (at || 0) % len; t0 = when;
-      [[b[0], gOn], [b[1], gOff]].forEach(function (x) { var s = ctx.createBufferSource(); s.buffer = x[0]; s.loop = true; s.loopStart = PAD; s.loopEnd = PAD + len; s.connect(x[1]); s.start(when, PAD + off0); srcs.push(s); });
+    var my = ++token, u = urls(tr, cur), k = dulu ? 0 : 1; wait(u[k]);
+    var lost = function () { if (my !== token) return; wait(''); $('dst').textContent = 'No signal'; msg = 1; };
+    return get(u[k]).then(function (b) {
+      if (my !== token) return; stop(); have = {}; msg = ''; len = T[tr].L;
+      var when = ctx.currentTime + 0.03; off0 = (at || 0) % len; t0 = when; join(k, b, when, off0);
       playing = true; dp.classList.add('playing'); $('pp').setAttribute('aria-label', 'Pause'); tick();
-      get(urls(tr, (cur + 1) % P.length)[0]).catch(function () {});
-    }).catch(function () { $('dst').textContent = 'The sound did not load. Check your connection and press play again.'; });
+      gOn.gain.cancelScheduledValues(0); gOff.gain.cancelScheduledValues(0); gOn.gain.setValueAtTime(k ? 0 : 1, when); gOff.gain.setValueAtTime(k ? 1 : 0, when); hear(when, 0);
+      return get(u[1 - k]).then(function (b2) { if (my !== token || !playing) return; var w = Math.max(when, ctx.currentTime) + 0.06; join(1 - k, b2, w, (off0 + w - when) % len); hear(w, 0.012);
+        if (!NET.saveData && !/2g|3g/.test(NET.effectiveType || '')) get(urls(tr, (cur + 1) % P.length)[0]).catch(function () {}); }, function () { if (want) lost(); });
+    }, lost);
   }
+  window.addEventListener('online', function () { if (msg && !playing) start(off0); });
+  function early() { if (!NET.saveData) setTimeout(function () { var u = urls(0, 3); window.DULU_CLIP.get(u[0]).then(function () { return window.DULU_CLIP.get(u[1]); }).catch(function () {}); }, 1200); }
+  if (document.readyState === 'complete') early(); else window.addEventListener('load', early);
   function init() {
-    if (ctx) return; var AC = window.AudioContext || window.webkitAudioContext; ctx = new AC();
+    if (ctx) return; try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+    var AC = window.AudioContext || window.webkitAudioContext; ctx = new AC();
     gOn = ctx.createGain(); gOff = ctx.createGain(); gOn.connect(ctx.destination); gOff.connect(ctx.destination); setDeck(dulu, true);
   }
-  function pause() { off0 = pos(); token++; stop(); playing = false; dp.classList.remove('playing'); $('pp').setAttribute('aria-label', 'Play'); }
+  function pause() { off0 = pos(); token++; stop(); have = {}; playing = false; wait(''); dp.classList.remove('playing'); $('pp').setAttribute('aria-label', 'Play'); }
   function setDeck(on, now) {
     dulu = on; var k = $('dk'); k.setAttribute('aria-pressed', on ? 'true' : 'false'); k.setAttribute('aria-label', on ? 'ON: through DULU' : 'ON is dark: your track, untouched');
-    $('dst').innerHTML = on ? '<b>ON lit:</b> the track through DULU.' : '<b>ON dark:</b> your track, untouched.';
-    if (!ctx) return; var t = ctx.currentTime, x = now ? 0 : 0.012;
-    gOn.gain.cancelScheduledValues(t); gOff.gain.cancelScheduledValues(t);
-    gOn.gain.setValueAtTime(gOn.gain.value, t); gOff.gain.setValueAtTime(gOff.gain.value, t);
-    gOn.gain.linearRampToValueAtTime(on ? 1 : 0, t + x + 0.0001); gOff.gain.linearRampToValueAtTime(on ? 0 : 1, t + x + 0.0001);
+    if (!want) said();
+    if (!ctx) return; if (playing) hear(ctx.currentTime, 0.012); else if (want) start(off0);
   }
   function setPreset(i) {
     cur = i; [].forEach.call(pre.children, function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
     if (!dulu) setDeck(true);
-    init(); if (ctx.state === 'suspended') ctx.resume(); start(playing ? pos() : 0);
+    init(); if (ctx.state !== 'running') ctx.resume(); start(playing ? pos() : 0);
   }
   function setTrack(d) {
     tr = (tr + d + T.length) % T.length; $('tn').textContent = T[tr].title; $('credit').innerHTML = 'Now playing: ' + T[tr].credit;
-    if (playing) start(0); else off0 = 0;
+    off0 = 0; if (playing || want) start(0);
   }
   function tick() { cancelAnimationFrame(raf); var f = function () { if (!playing) return; $('pos').style.width = (pos() / len * 100).toFixed(2) + '%'; raf = requestAnimationFrame(f); }; f(); }
-  $('pp').addEventListener('click', function () { init(); if (ctx.state === 'suspended') ctx.resume(); if (playing) pause(); else start(off0); });
+  $('pp').addEventListener('click', function () { init(); if (ctx.state !== 'running') ctx.resume(); if (playing) pause(); else start(off0); });
   $('dk').addEventListener('click', function () { setDeck(!dulu); });
   $('tp').addEventListener('click', function () { setTrack(-1); });
   $('tx').addEventListener('click', function () { setTrack(1); });

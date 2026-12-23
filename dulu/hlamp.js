@@ -16,10 +16,10 @@
   function ui(d) {
     if (d && d.playing) started = 1;  // a setting picked in the lower list counts too
     var on = !d || d.dulu, playing = !!(d && d.playing), p = d && d.p, txt = on ? 'Setting ' + (p && started ? p.n + ' · ' + p.name : '04 · Disco biscuit') : 'ON dark · the original, bit for bit';
-    var key = txt + playing + on + (p ? p.n : '');
+    var nt = d && d.note || ''; var key = txt + nt + playing + on + (p ? p.n : '');
     if (key !== last) { last = key; st.textContent = txt;
       dk.setAttribute('aria-pressed', on ? 'true' : 'false'); dk.setAttribute('aria-label', on ? 'ON: lit, through DULU' : 'ON: dark, the original');
-      pp.setAttribute('aria-pressed', playing ? 'true' : 'false'); pp.setAttribute('aria-label', playing ? 'Pause' : 'Play'); b.setAttribute('aria-label', playing ? 'Pause' : 'Play'); if (pl) pl.textContent = playing ? 'PAUSE' : 'PLAY';
+      pp.setAttribute('aria-pressed', playing ? 'true' : 'false'); pp.setAttribute('aria-label', playing ? 'Pause' : 'Play'); b.setAttribute('aria-label', playing ? 'Pause' : 'Play'); if (pl) pl.textContent = nt || (playing ? 'PAUSE' : 'PLAY');
       ch.forEach(function (c) { c.setAttribute('aria-pressed', (started ? p && +c.dataset.k === parseInt(p.n, 10) - 1 : +c.dataset.k === 3) ? 'true' : 'false'); }); if (0) ch.forEach(function (c) { c.setAttribute('aria-pressed', p && +c.dataset.k === parseInt(p.n, 10) - 1 ? 'true' : 'false'); });
       if (window.duluDeck && window.duluDeck.info) { var i = window.duluDeck.info(); if (i.title) tr.textContent = i.title; } }
     if (d && pos && d.t != null && window.duluDeck.info) { var len = window.duluDeck.info().len; pos.style.width = len ? Math.min(100, d.t / len * 100).toFixed(1) + '%' : '0'; }
@@ -29,5 +29,5 @@
   pp.addEventListener('click', function () { go(function (x) { var d = x.st(); if (!d.playing && !d.dulu) x.deck(); x.pp(); }); });
   b.addEventListener('click', function () { go(function (x) { x.pp(); }); });
   dk.addEventListener('click', function () { go(function (x) { if (!x.st().playing) { x.pick(x.info().cur); if (x.st().dulu) x.deck(); } else x.deck(); }); });
-  ch.forEach(function (c) { c.addEventListener('click', function () { go(function (x) { x.pick(+c.dataset.k); }); }); });
+  ch.forEach(function (c) { c.addEventListener('click', function () { var x = window.duluDeck; if (x) { started = 1; last = ''; x.pick(+c.dataset.k); } }); });
 })();
