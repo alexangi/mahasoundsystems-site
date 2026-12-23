@@ -36,7 +36,7 @@
     const all = el.dataset.pick === 'all'; // public form + a third tick for the VST plugin + standalone app (Alex 16 Dec)
     const off = (el.dataset.off || '').split(' ');   // data-off="plugin": that tick starts empty
     const box = (k, t, d) => `<label><input type="checkbox" name="${k}" ${off.includes(k) ? '' : 'checked'}>${IC[k]}<span><b>${t}</b><small>${d}</small></span></label>`;
-    el.innerHTML = `${el.dataset.title ? '<h3>' + el.dataset.title + '</h3>' : ''}<p>Tick what you want to follow. We write to you only about that.</p>
+    el.innerHTML = `${el.dataset.title ? '<h3>' + el.dataset.title + '</h3>' : ''}
 <form novalidate><fieldset><legend>I am interested in</legend>${all ? box('box', 'New builds', 'Follow what MAHA builds next') + box('sessions', 'Listening sessions', 'Hear DERU in a room') + box('plugin', 'VST plugin + standalone app', el.dataset.when || 'Free, Windows and Mac') : pub ? box('box', 'New builds', 'Follow what MAHA builds next') + box('sessions', 'Listening sessions', 'Hear DERU in a room') : box('plugin', 'The free VST plugin and standalone app', 'Beta for your DAW or rekordbox') + (el.dataset.nobox ? '' : box('box', 'The box project', 'Follow the box being made')) + box('sessions', 'Listening sessions', 'Hear DERU and DULU in a room')}</fieldset>
 <div class="osp" ${pub || off.includes('plugin') ? "hidden " : ""}role="radiogroup" aria-label="My computer is"><span>My computer is</span><label><input type="radio" name="os${n}" value="windows">Windows</label><label><input type="radio" name="os${n}" value="mac">Mac</label></div>
 <label class="tick"><input type="checkbox" name="consent"><span>Email me about what I picked. I can unsubscribe at any time.</span></label>
