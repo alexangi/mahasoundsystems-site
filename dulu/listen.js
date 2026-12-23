@@ -235,7 +235,7 @@
       g.strokeStyle = cr(0.12); g.lineWidth = 3; g.beginPath(); g.arc(cx, cy, Math.max(0, Ri - 5), 0, 7); g.stroke();
       g.strokeStyle = ORANGE; g.beginPath(); g.arc(cx, cy, Math.max(0, Ri - 5), -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * t / TRACK.L); g.stroke();
       var ang = -Math.PI / 2 + 2 * Math.PI * (t / 1.8); g.strokeStyle = '#fff'; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); g.moveTo(cx + Math.cos(ang) * (Ri * 0.64), cy + Math.sin(ang) * (Ri * 0.64)); g.lineTo(cx + Math.cos(ang) * (Ri * 0.27), cy + Math.sin(ang) * (Ri * 0.27)); g.stroke(); g.lineCap = 'butt';
-      g.font = Math.min(9, Math.round(Ri * 0.27)) + 'px ' + MI; g.fillStyle = cr(0.6); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(playing ? 'PLAY' : 'PAUSE', cx, cy + 2); }
+      g.font = Math.min(9, Math.round(Ri * 0.27)) + 'px ' + MI; g.fillStyle = cr(0.6); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(note() || (playing ? 'PLAY' : 'PAUSE'), cx, cy + 2); }
   }
 
   // ---------- the DULU box: the page's own drawing (/unit.js) ----------
@@ -289,15 +289,13 @@
 
   // ---------- audio ----------
   function decode(b) { return new Promise(function (res, rej) { var q = ctx.decodeAudioData(b, res, rej); if (q && q.then) q.then(res, rej); }); }
-  function fetchSet(i, ti) {
-    if (ti == null) ti = tr; var T = TRACKS[ti], key = ti + ':' + i;
-    if (!cache[key]) cache[key] = Promise.all(['on', 'off', 'valve'].map(function (t) {
-      if (t === 'valve' && !(T.vk[i] > 0)) return null;
-      return fetch(t === 'off' ? offUrl(T, i) : T.dir + P[i].f + '-' + t + '.mp3?v=944b').then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(decode);
-    })).catch(function (e) { delete cache[key]; throw e; });
-    return cache[key];
-  }
-  function prefetch(i) { if (ctx) fetchSet(i).catch(function () {}); }
+  function urlOf(k, i, T) { return k === 'off' ? offUrl(T, i) : T.dir + P[i].f + '-' + k + '.mp3?v=944b'; }
+  function buf(url) { if (!cache[url]) { cache[url] = window.DULU_CLIP.get(url).then(function (b) { return decode(b.slice(0)); }); cache[url].catch(function () { delete cache[url]; }); } return cache[url]; }
+  var load0 = '', failed = 0, have = {}, NET = navigator.connection || {};  // load0 = the file the ear is waiting for
+  function wait(url) { load0 = url || ''; failed = 0; box.classList.toggle('busy', !!url); if (url && !raf) tick(performance.now()); }
+  function lost() { wait(''); failed = 1; if (!raf) tick(performance.now()); }
+  function note() { return load0 ? window.DULU_CLIP.pct(load0) + '%' : failed ? 'NO SIGNAL' : ''; }
+  function prefetch(i) { if (ctx && !NET.saveData && !/2g|3g/.test(NET.effectiveType || '')) buf(urlOf('on', i, TRACK)).catch(function () {}); }
   function ensure() {
     if (ctx) return; try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
     var AC = window.AudioContext || window.webkitAudioContext; ctx = new AC();
@@ -308,24 +306,35 @@
     td = { oL: new Float32Array(32768), oR: new Float32Array(32768), iL: new Float32Array(32768), iR: new Float32Array(32768), vL: new Float32Array(16384), vR: new Float32Array(16384) };
   }
   function stopSrc() { srcs.forEach(function (s) { try { s.stop(); } catch (e) {} s.disconnect(); }); srcs = []; }
+  // which of the two you hear: DULU, or the original. If that one is still on its way, the other plays on until it lands.
+  function hear2(t, x) { var k = dulu ? 'on' : 'off'; if (!have[k]) { if (playing) wait(urlOf(k, cur, TRACK)); return; } if (playing) wait('');
+    [[gOn, dulu ? 1 : 0], [gOff, dulu ? 0 : 1]].forEach(function (g) { g[0].gain.cancelScheduledValues(t); g[0].gain.setValueAtTime(x ? g[0].gain.value : g[1], t); g[0].gain.linearRampToValueAtTime(g[1], t + (x || 0.0001)); }); }
+  function join(k, b, when, at) { var s = ctx.createBufferSource(); s.buffer = b; s.loop = true; s.loopStart = PAD; s.loopEnd = PAD + TRACK.L;
+    if (k !== 'valve') s.connect(k === 'on' ? gOn : gOff); s.connect(an[k === 'valve' ? 'v' : k].sp); s.start(when, PAD + at); srcs.push(s); have[k] = 1;
+    if (k === 'off' && (!wave || wave.tr !== tr)) { wave = buildWave(b); wave.tr = tr; } }
+  // the one you asked to hear starts as soon as it is here; the other two fall in, in time, when they land
   function start(i, at) {
-    ensure(); if (ctx.state === 'suspended') ctx.resume();
-    var my = ++token; box.classList.add('busy');
-    return fetchSet(i).then(function (b) {
-      if (my !== token) return; box.classList.remove('busy');
+    ensure(); if (ctx.state !== 'running') ctx.resume();
+    var my = ++token, T = TRACK, first = dulu ? 'on' : 'off'; sel = i; wait(urlOf(first, i, T)); chipState();
+    return buf(urlOf(first, i, T)).then(function (b) {
+      if (my !== token) return;
       var t = ctx.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(0, t + XF);
       var when = t + XF + 0.01;
       srcs.forEach(function (s) { try { s.stop(when); } catch (e) {} }); var old = srcs; setTimeout(function () { old.forEach(function (s) { s.disconnect(); }); }, 200);
-      cur = i; sel = i; blinkT = 0; setBox(); chipState(); Lv.primed = false;
-      if (!wave || wave.tr !== tr) { wave = buildWave(b[1]); wave.tr = tr; }
-      srcs = []; [[b[0], gOn, an.on], [b[1], gOff, an.off], [b[2], null, an.v]].forEach(function (x) { if (!x[0]) return; var s = ctx.createBufferSource(); s.buffer = x[0]; s.loop = true; s.loopStart = PAD; s.loopEnd = PAD + TRACK.L;
-        if (x[1]) s.connect(x[1]); s.connect(x[2].sp); s.start(when, PAD + at); srcs.push(s); });
-      if (!b[2]) { td.vL.fill(0); td.vR.fill(0); }
+      cur = i; sel = i; blinkT = 0; setBox(); Lv.primed = false; srcs = []; have = {};
+      td.vL.fill(0); td.vR.fill(0); td.iL.fill(0); td.iR.fill(0); td.oL.fill(0); td.oR.fill(0);
+      join(first, b, when, at); startAt = when; pausedAt = at; playing = true;
+      gOn.gain.cancelScheduledValues(t); gOff.gain.cancelScheduledValues(t); gOn.gain.setValueAtTime(first === 'on' ? 1 : 0, when); gOff.gain.setValueAtTime(first === 'on' ? 0 : 1, when);
+      hear2(when, 0);
       master.gain.setValueAtTime(0, when); master.gain.linearRampToValueAtTime(1, when + XF);
-      startAt = when; pausedAt = at; playing = true; setUi(); if (!raf) tick(performance.now());
-      prefetch((i + 1) % P.length); prefetch((i + P.length - 1) % P.length);
-    }, function () { if (my !== token) return; box.classList.remove('busy'); playing = false; setUi(); $('lpPName').textContent = 'Could not load the track. Try again.'; });
+      setUi(); if (!raf) tick(performance.now());
+      var rest = [first === 'on' ? 'off' : 'on']; if (T.vk[i] > 0) rest.push('valve');
+      Promise.all(rest.map(function (k) { return buf(urlOf(k, i, T)).then(function (b2) { if (my !== token || !playing) return;
+        var w = Math.max(when, ctx.currentTime) + 0.06; join(k, b2, w, (at + w - when) % T.L); if (k !== 'valve') hear2(w, XF); }); }))
+        .then(function () { if (my === token) { prefetch((i + 1) % P.length); prefetch((i + P.length - 1) % P.length); } }, function () { if (my === token && load0) lost(); });
+    }, function () { if (my !== token) return; lost(); });
   }
+  window.addEventListener('online', function () { if (failed && !playing) play(); });
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function showTrack() {
     $('lpTitle').textContent = TRACK.title; $('lpBpm').textContent = TRACK.bpm.toFixed(1); $('lpTn').textContent = (tr < 9 ? '0' : '') + (tr + 1);
@@ -336,14 +345,14 @@
   function offUrl(T, i) { return T.dir + (T.off || P[i].f + '-off.mp3'); }
   function setTrack(d) { tr = (tr + d + TRACKS.length) % TRACKS.length; TRACK = TRACKS[tr]; wave = null; Lv.primed = false;
     showTrack();
-    pausedAt = 0; if (playing) start(cur, 0); else { setUi(); preWave(); } }
-  function load(i) { if (playing) start(i, pos()); else { cur = i; sel = i; blinkT = 0; setBox(); chipState(); if (ctx) prefetch(i); } }
+    pausedAt = 0; if (playing || load0) start(cur, 0); else { setUi(); preWave(); } }
+  function load(i) { if (playing || load0) { if (!playing) cur = i; start(i, pos()); } else { cur = i; sel = i; blinkT = 0; setBox(); chipState(); if (ctx) prefetch(i); } }
   function play() { start(cur, pausedAt); }
-  function pause() { pausedAt = pos(); token++; playing = false; stopSrc(); box.classList.remove('busy'); setUi(); }
+  function pause() { pausedAt = pos(); token++; playing = false; stopSrc(); have = {}; wait(''); setUi(); }
   function cue() { if (playing) pause(); pausedAt = 0; setUi(); drawDeck(); }
   function toggle() {
     dulu = !dulu; setBox(); setUi(); Lv.primed = false; if (!ctx) return; var t = ctx.currentTime;
-    [[gOn, dulu ? 1 : 0], [gOff, dulu ? 0 : 1]].forEach(function (g) { g[0].gain.cancelScheduledValues(t); g[0].gain.setValueAtTime(g[0].gain.value, t); g[0].gain.linearRampToValueAtTime(g[1], t + XF); });
+    if (playing) hear2(t, XF); else if (load0) start(cur, pausedAt);
   }
   function setUi() { chipState();
     box.classList.toggle('playing', playing); $('lpPlay').setAttribute('aria-label', playing ? 'Pause' : 'Play'); $('lpPlay').setAttribute('aria-pressed', playing ? 'true' : 'false');
@@ -360,8 +369,8 @@
       measure(); }
     if (!playing) Lv.playing = false;
     drawDeck(); drawCurve(now); drawPics(); figs(); boxLive(now);
-    if (playing || blinkT || now - lastT < 1500) raf = requestAnimationFrame(tick);
-    if (playing || blinkT) lastT = now;
+    if (playing || blinkT || load0 || now - lastT < 1500) raf = requestAnimationFrame(tick);
+    if (playing || blinkT || load0) lastT = now;
   }
 
   // ---------- wiring ----------
@@ -375,7 +384,7 @@
   var hear = document.querySelectorAll('.ex .hear');
   for (var h = 0; h < hear.length; h++) (function (b) { b.addEventListener('click', function () { var i = +b.getAttribute('data-p'); cur = sel = i; start(i, playing ? pos() : pausedAt); box.scrollIntoView({ behavior: 'smooth', block: 'center' }); }); })(hear[h]);
   // the lamp on the hero (Alex 14 Dec): state for it (playing, DULU in, beat, the loaded preset), tap = play with DULU on, then ON lit/dark
-  window.duluDeck = { st: function () { var p = P[cur]; return { playing: playing, dulu: dulu, t: playing ? pos() : 0, bpm: TRACK.bpm, p: { n: p.n, name: p.name, era: p.era, worn: p.worn, dyn: p.dyn, warm: p.warm, hot: p.hot } }; }, tap: function (k) { if (!playing) { if (!dulu) toggle(); if (k != null) load(k); play(); } else toggle(); },
+  window.duluDeck = { st: function () { var p = P[cur]; return { playing: playing, note: note(), dulu: dulu, t: playing ? pos() : 0, bpm: TRACK.bpm, p: { n: p.n, name: p.name, era: p.era, worn: p.worn, dyn: p.dyn, warm: p.warm, hot: p.hot } }; }, tap: function (k) { if (!playing) { if (!dulu) toggle(); if (k != null) load(k); play(); } else toggle(); },
     pick: function (k) { if (!dulu) toggle(); load(k); if (!playing) play(); }, deck: function () { toggle(); }, pp: function () { if (playing) pause(); else play(); },
     info: function () { return { title: TRACK.title, len: TRACK.L || 0, cur: cur }; } };
   document.addEventListener('visibilitychange', function () { if (document.hidden && playing) pause(); });
@@ -392,8 +401,11 @@
   if (TRACKS.length < 2) box.classList.add('one');
   setBox(); chipState(); setUi(); tick(performance.now());
   // the overview shows before the first play: decode the original once, quietly
-  function preWave() { var my = tr; fetch(offUrl(TRACK, cur)).then(function (r) { return r.arrayBuffer(); }).then(function (ab) {
+  function preWave() { var my = tr; window.DULU_CLIP.get(offUrl(TRACK, cur)).then(function (raw) { var ab = raw.slice(0);
     var AC = window.OfflineAudioContext || window.webkitOfflineAudioContext; var oc = new AC(2, 44100, 44100); return new Promise(function (res, rej) { var q = oc.decodeAudioData(ab, res, rej); if (q && q.then) q.then(res, rej); }); })
     .then(function (b) { if (my === tr && !wave) { wave = buildWave(b); wave.tr = tr; if (!raf) tick(performance.now()); } }).catch(function () {}); }
   if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); preWave(); } }); io.observe(box); }
+  // the first setting's sound is fetched once the page is up, so PLAY answers at once
+  function early() { if (NET.saveData) return; setTimeout(function () { window.DULU_CLIP.get(urlOf('on', 3, TRACKS[0])).then(function () { return window.DULU_CLIP.get(offUrl(TRACKS[0], 3)); }).catch(function () {}); }, 1200); }
+  if (document.readyState === 'complete') early(); else window.addEventListener('load', early);
 })();
