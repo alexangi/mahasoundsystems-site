@@ -301,20 +301,21 @@ window.ready8=()=>Promise.all([document.fonts.load('900 40px Archivo'),document.
 .hn u{font-weight:600;font-size:17px;text-underline-offset:5px}
 @media(max-width:600px){.hn a{grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:start}}
 </style>
+<style>/* even menu gaps, no line under DERU (Alex 24 Dec) */nav .links a:last-child{margin-left:0!important}@media(max-width:600px){nav .links{gap:18px!important}}</style>
 </head>
 <body>
 <nav class="gut" aria-label="Main">
  <a href="./" aria-current="page"><img src="maha.png" alt="MAHA soundsystems, home" width="720" height="227"></a>
- <div class="links"><a href="deru/"><span class="nn">DERU<small><span class="lg">Soundsystem for intimate rooms</span><span class="sh">Soundsystem</span></small></span></a><a href="notes/"><span class="nn">NOTES</span></a><a href="about/"><span class="nn">ABOUT</span></a></div>
+ <div class="links"><a href="deru/"><span class="nn">DERU</span></a><a href="notes/"><span class="nn">NOTES</span></a><a href="about/"><span class="nn">ABOUT</span></a></div>
 </nav>
 
 <main>
-<h1 class="intro gut">MAHA Soundsystems. <span>Sound for the rooms we play in.</span></h1>
+<h1 class="intro gut"><b class="sr-only">MAHA Soundsystems. </b><span>Sound for the rooms we play in.</span></h1>
 
 <section class="split pb" aria-label="The two sides of MAHA">
  <a class="side snd" href="deru/">
   <div class="hd"><p class="lbl"><span>01 · Soundsystems</span><span>In the room</span></p>
-  <h2 class="brand"><span class="wd"><span class="w1">DERU<i class="nmh"><span class="sr-only">, </span>Malay for “roar”</i></span></span><span class="sr-only"> Soundsystem</span></h2><div class="hb" aria-hidden="false"><p class="hs" aria-hidden="true">Soundsystem</p><p class="hc">Four boxes, one system, three configurations.</p></div></div>
+  <h2 class="brand"><span class="wd"><span class="w1">DERU<i class="nmh"><span class="sr-only">, </span>Malay for “roar”</i></span></span><span class="sr-only"> Soundsystem</span></h2><div class="hb" aria-hidden="false"><p class="hc">Four boxes, one system, three&nbsp;configurations.</p></div></div>
   <div class="pic"><img src="deru/stack-pair.webp?v=6" alt="DERU Soundsystem: one side stacked, the other side with the top on a pole, birch fronts and black bodies" width="900" height="1181"></div>
   <span class="go">See the<br class="pbr"> system</span>
  </a>
