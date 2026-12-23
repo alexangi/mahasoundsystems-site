@@ -64,7 +64,7 @@ export async function mount(host, opts = {}) {
     host.style.marginRight = -Math.max(0, B.right - H.right) + 'px';
     if (ph) host.style.marginLeft = -Math.max(0, H.left - B.left) + 'px'; }
   function rect(k = cur) { const w = host.clientWidth, h = host.clientHeight, [l, t, r, btm] = FB[k], bw = r - l, bh = btm - t;
-    const G = labels() ? (SHELF && innerWidth < 1300 ? 150 : 250) : 0, pad = Math.max(8, Math.min(w, h) * (innerWidth < 900 ? .05 : .025));
+    const G = labels() ? (SHELF && innerWidth < 1400 ? 150 : 250) : 0, pad = Math.max(8, Math.min(w, h) * (innerWidth < 900 ? .05 : .025));
     const s = Math.min((w - G - 2 * pad) / bw, (h - 2 * pad) / bh);
     const x0 = G + (w - G - bw * s) / 2 - l * s, y0 = (h - bh * s) / 2 - t * s;
     return { s, x0, y0, L: x0 + OL[k] * s - 22 }; }
