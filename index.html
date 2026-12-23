@@ -510,7 +510,7 @@ if (root && !save) {
     const w = document.createElement('div'); w.className = 'h3w';
     w.innerHTML = '<div class="h3tabs" role="tablist" aria-label="DERU set-ups">' + SET.map((s, i) =>
       `<button type="button" role="tab" aria-selected="${i === 0}"><b class="nb" aria-hidden="true">${i + 1}</b><svg class="ic" viewBox="0 0 64 42" aria-hidden="true">${IC[s.id]}</svg><span><b class="tk">${s.k.replace('/', '/<br>').replace(' ', '<br>')}</b></span></button>`).join('') + '</div>' +
-      '<p class="h3sub"></p><div class="h3" role="img" aria-label="Renders of DERU: the same four boxes, set up for the room you pick">' +
+      '<p class="h3sub"></p><div class="h3" role="img" aria-label="Renders of DERU: the same four boxes, in the set-up you pick">' +
       '</div>';
     const host = w.querySelector('.h3'), tabs = [...w.querySelectorAll('.h3tabs button')], sub = w.querySelector('.h3sub');
     // the DERU half is a link: picking a setup or turning the boxes is not a click through
