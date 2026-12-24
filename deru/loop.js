@@ -35,12 +35,12 @@
   var box = document.querySelector('.loop'); if (!box) return;
   var c = navigator.connection || {}, slow = c.saveData || /2g/.test(c.effectiveType || '');
   if (slow || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var v = box.querySelector('video'), cap = box.querySelector('.cap'), seen = false, on = null;
-  var CUE = [[0, 'One room,<br>three set-ups.'], [1.4, ''], [2.5, '<b>Listening</b>About 20 people'], [4.9, ''], [6.1, '<b>Party</b>About 20 people'], [8.5, ''], [9.7, '<b>Club</b>About 50 people'], [12.4, '']];
+  var v = box.querySelector('video'), cap = box.querySelector('.cap'), on = null, seen = false, src = matchMedia('(min-width:861px)').matches ? v.dataset.wide : v.dataset.src;
+  var CUE = [[0, 'One room,<br>three set-ups.'], [1.6, ''], [2.9, '<b>Listening</b>About 20 people'], [5.1, ''], [6.5, '<b>Party</b>About 20 people'], [8.6, ''], [10, '<b>Club</b>About 50 people'], [12.7, '']];
   function words() { var t = v.currentTime, s = ''; CUE.forEach(function (q) { if (t >= q[0]) s = q[1]; }); if (s !== on) { on = s; if (s) cap.innerHTML = s; cap.classList.toggle('off', !s); } if (!v.paused) requestAnimationFrame(words); }
   v.addEventListener('playing', function () { box.classList.add('go1'); words(); });
   new IntersectionObserver(function (es) { var see = es[es.length - 1].isIntersecting;
-    if (see && !seen) { seen = true; window.CLIP.get(v.dataset.src).then(function (b) { v.src = URL.createObjectURL(new Blob([b], { type: 'video/mp4' })); if (vis) v.play().catch(function () {}); }, function () { seen = false; }); }
+    if (see && !seen) { seen = true; window.CLIP.get(src).then(function (b) { v.src = URL.createObjectURL(new Blob([b], { type: 'video/mp4' })); if (vis) v.play().catch(function () {}); }, function () { seen = false; }); }
     vis = see; if (v.src) { if (see) v.play().catch(function () {}); else v.pause(); } }, { threshold: .25 }).observe(box);
   var vis = false;
 })();
