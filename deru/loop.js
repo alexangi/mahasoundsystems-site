@@ -36,7 +36,7 @@
   var c = navigator.connection || {}, slow = c.saveData || /2g/.test(c.effectiveType || '');
   if (slow || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var v = box.querySelector('video'), cap = box.querySelector('.cap'), seen = false, on = null;
-  var CUE = [[0, 'One room,<br>three set-ups.'], [1.4, ''], [2.5, '<b>Listening</b>About 20 people'], [4.9, ''], [6.1, '<b>Party</b>About 20 people'], [8.5, ''], [9.7, '<b>Club</b>About 45 people'], [12.4, '']];
+  var CUE = [[0, 'One room,<br>three set-ups.'], [1.4, ''], [2.5, '<b>Listening</b>About 20 people'], [4.9, ''], [6.1, '<b>Party</b>About 20 people'], [8.5, ''], [9.7, '<b>Club</b>About 50 people'], [12.4, '']];
   function words() { var t = v.currentTime, s = ''; CUE.forEach(function (q) { if (t >= q[0]) s = q[1]; }); if (s !== on) { on = s; if (s) cap.innerHTML = s; cap.classList.toggle('off', !s); } if (!v.paused) requestAnimationFrame(words); }
   v.addEventListener('playing', function () { box.classList.add('go1'); words(); });
   new IntersectionObserver(function (es) { var see = es[es.length - 1].isIntersecting;
