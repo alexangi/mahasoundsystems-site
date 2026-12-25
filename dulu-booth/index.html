@@ -940,7 +940,7 @@ let tourActive = () => -1;
 // the player drives the box on the steps that have it: the first step and the last (Alex 15 Dec: "when I change the presets, nothing moves on the box")
 const playStep = i => i === 0 || i === STEPS.length - 1;
 let played = false;  // only once the visitor has touched a player: until then the tour shows its own moves
-addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('#listen, .lp, .card.hero')) played = true; }, true);
+for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, e => { if (ev === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return; if (e.target.closest && e.target.closest('#listen, .lp, .card.hero')) played = true; }, true);
 addEventListener('dulustate', () => { if (!L.desk && tourActive() === STEPS.length - 1) requestAnimationFrame(() => place()); });
 addEventListener('dulustate', e => { if (played && playStep(tourActive())) { timers.forEach(clearTimeout); timers = []; U.apply(e.detail); } });
 const VIEW = DULU.VIEW;
@@ -961,7 +961,7 @@ const STEPS = [
   {band: [-4, 72], rings: [], at: [33.2, 9, 1.6], tag: ['OUT', 9], t: [[0, {...base, d1: 1, warm: 300}], [1600, {d1: 0}], [2800, {d1: 1}]]},
   {band: [-4, 72], rings: [AT.lamp], at: AT.lamp, tag: ['LAMP', 51], lab: 'The lights',  // every lamp state (Alex 15 Dec)
    t: [[0, {...base, d1: 1, warm: 400, warmOk: 'wait'}], [1700, {warmOk: 1}], [2500, {peak: 1}], [3300, {peak: 0}], [4100, {peak: 1}], [4500, {peak: 0}]]},
-  {t: [[0, {...base, d1: 1, era: 3, dyn1: 2.5, warm: 300, beat: 1}], [800, {sn1: 1}]]}
+  {t: [[0, {...base, d1: 1, era: 3, dub: 1, dyn1: 2.5, warm: 300, beat: 1}], [800, {sn1: 1}]]}
 ];
 const N = STEPS.length;
 // a step with scrub takes four steps' worth of scrolling: the scroll itself turns ERA, one needle at a time

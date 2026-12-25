@@ -5,7 +5,7 @@
     ['01', '01-gentle-warm', 'Dancing shoes', '90s · punch 1.5 · valve 200', 'A touch of record, still bright.'],
     ['02', '02-club-classic', 'Smiley', '80s dub · punch 2.5 heavy · valve 200', 'Pressed, solid in the middle.'],
     ['03', '03-80s-punch', 'Bump', '80s dub · punch 3 heavy snap · valve 200', 'Kicks land harder and sharper.'],
-    ['04', '04-dusty-70s', 'Disco biscuit', '70s dub · punch 2.5 snap · valve 300', 'Vintage, centred, still punching.'],
+    ['04', '04-dusty-70s', 'Disco biscuit', '70s dub · punch 2.5 snap · valve 300', 'Vintage, and still punching.'],
     ['05', '06-loud-master', 'Sorted', '00s · punch 3.5 heavy · valve 100 body', 'Loud masters get room to breathe.'],
     ['06', '05-vinyl-warm-up', 'Loved up', '80s worn · punch 3 heavy · valve 400', 'Soft and wrapped in valve.'],
     ['07', '07-pure-valve', 'Rush', '00s dub · punch 2.3 heavy · valve 500 bite body', 'The valve pushed into distortion.', 1],
