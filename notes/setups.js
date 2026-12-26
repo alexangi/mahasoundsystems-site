@@ -9,8 +9,8 @@
   const POLE_X = 1897, CUP_Y = 1858, TOP_FOOT = 700, FLOOR = 2764;
   const SET = [
     { k: 'Listening', t: 'Tops on their subs', d: 'Sit down, hear every detail.', u: [{ s: -560, top: 1193 }, { s: 560, top: 1193 }] },
-    { k: 'Party', t: 'Tops on poles', d: 'Friends over, everyone dances.', u: [{ s: -600, top: 0, pole: 1 }, { s: 600, top: 0, pole: 1 }] },
-    { k: 'Club', t: 'Subs coupled, tops on tripods', d: 'Full dance floor, the most bass.', u: [{ s: -250.5, ts: -1150, top: -330, tri: 1, tilt: 6 }, { s: 250.5, ts: 1150, top: -330, tri: 1, tilt: 6 }] }
+    { k: 'Party', t: 'Tops on poles', d: 'Tables back, everyone dances.', u: [{ s: -600, top: 0, pole: 1 }, { s: 600, top: 0, pole: 1 }] },
+    { k: 'Club', t: 'Subs coupled, tops on tripods', d: 'Full dance floor, big bass.', u: [{ s: -250.5, ts: -1150, top: -330, tri: 1, tilt: 6 }, { s: 250.5, ts: 1150, top: -330, tri: 1, tilt: 6 }] }
   ];
   const el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
   // Tops pitched down toward the floor (Alex 14 Dec: "they only tilt 10 deg towards the floor").
