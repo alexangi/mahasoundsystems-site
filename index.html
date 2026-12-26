@@ -8,9 +8,9 @@ setTimeout(function(){i.src=u+(u.indexOf('?')<0?'?':'&')+'r='+(n+1)},Math.min(80
 addEventListener('online',function(){document.querySelectorAll('img[data-u]').forEach(function(i){if(!i.naturalWidth){i.dataset.r=0;i.src=i.dataset.u+(i.dataset.u.indexOf('?')<0?'?':'&')+'o='+Date.now()}})});</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MAHA Soundsystems · DJ soundsystems built in Singapore</title>
-<link rel="preload" as="image" href="/deru-loop.webp?v=3" media="(max-width:860px)"><link rel="preload" as="image" href="/deru-loop-w.webp?v=1" media="(min-width:861px)">
+<link rel="preload" as="image" href="/deru/sets/listening-m.webp?v=1" media="(max-width:860px)"><link rel="preload" as="image" href="/deru/sets/listening-w.webp?v=1" media="(min-width:861px)">
 <link rel="canonical" href="https://mahasoundsystems.com/">
-<meta name="claude:search" content="Home page of MAHA Soundsystems, an independent non-commercial sound project from Singapore. The first screen is split in two: Soundsystems on birch, with a short silent film of the DERU Soundsystem in three set-ups, and a short teaser video for the booth on black. Below, how to follow the project.">
+<meta name="claude:search" content="Home page of MAHA Soundsystems, an independent non-commercial sound project from Singapore. The first screen is split in two: Soundsystems on birch, with pictures of the DERU Soundsystem in three set-ups, and a short teaser video for the booth on black. Below, how to follow the project.">
 <meta name="description" content="Independent, non-commercial sound project from Singapore. DERU: a compact soundsystem for cafés, bars and intimate rooms, hand-built by DJ Alex Maha.">
 <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/plexmono-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -306,9 +306,9 @@ window.ready8=()=>Promise.all([document.fonts.load('900 40px Archivo'),document.
 .rl .brand{display:block!important;height:auto!important;margin:clamp(14px,1.6vw,22px) 0 0!important}
 .rl .brand .w1{display:block;font-size:clamp(76px,8.4vw,150px)!important;line-height:.74!important;margin-left:-.035em}
 .rl .hc{margin:0;font:800 clamp(16px,1.35vw,24px)/1.15 Archivo,sans-serif;font-stretch:112%;color:#9a4a1f;max-width:15em}
-.loop{position:relative;overflow:hidden;aspect-ratio:1;background:#cdc5b9}
+.loop{position:relative;overflow:hidden;aspect-ratio:1.08;background:#c9c7c4}
 .loop img,.loop video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.loop video{visibility:hidden}.loop.go1 video{visibility:visible}
+.loop picture{visibility:hidden}.loop picture.o{visibility:visible}
 .loop .cap{position:absolute;left:0;bottom:0;margin:0;background:#e8e0ce;color:#1e1d1b;padding:10px 18px 4px max(5vw,16px);font:800 20px/1.15 Archivo,sans-serif;font-stretch:112%}
 .loop .cap:has(b){font:400 15px/1.3 Archivo,sans-serif}.loop .cap b{display:block;font:800 22px/1.3 Archivo,sans-serif;font-stretch:112%}.loop .cap.off{visibility:hidden}
 .loop .rd{position:absolute;right:0;bottom:0;background:#e8e0ce;color:#4a463e;padding:5px 12px 3px;font:400 12.5px/1.3 Archivo,sans-serif}
@@ -329,9 +329,9 @@ window.ready8=()=>Promise.all([document.fonts.load('900 40px Archivo'),document.
 
 <section class="split pb" aria-label="The two sides of MAHA">
  <a class="side snd rl" href="deru/">
-  <div class="hd"><p class="lbl"><span>01 · Soundsystems</span><span>In the room</span></p>
-  <h2 class="brand"><span class="w1">DERU<i class="nmh"><span class="sr-only">, </span>Malay for “roar”</i></span><span class="sr-only"> Soundsystem</span></h2><p class="hc"><span>Four boxes,</span> <span>one system,</span> <span>three configurations.</span></p></div>
-  <div class="loop"><picture><source media="(min-width:861px)" srcset="deru-loop-w.webp?v=1" width="1080" height="772"><img src="deru-loop.webp?v=3" alt="Render: DERU, two tops on two subs. The film moves the same four boxes into three set-ups: Listening, Party and Club" width="720" height="720"></picture><video data-src="/deru-loop.mp4?v=3" data-wide="/deru-loop-w.mp4?v=1" width="720" height="720" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><p class="cap off" aria-hidden="true"></p><small class="rd" aria-hidden="true">Render</small></div>
+  <div class="hd"><p class="lbl"><span>01 · Soundsystems</span></p>
+  <h2 class="brand"><span class="w1">DERU<i class="nmh"><span class="sr-only">, </span>Malay for “roar”</i></span><span class="sr-only"> Soundsystem</span></h2><p class="hc"><span>One room,</span> <span>three set-ups.</span></p></div>
+  <div class="loop"><picture class=o><source media="(min-width:861px)" srcset="deru/sets/listening-w.webp?v=1" width="1400" height="1000"><img src="deru/sets/listening-m.webp?v=1" alt="DERU, Listening: tops on the subs" width="900" height="833" decoding="async"></picture><picture><source media="(min-width:861px)" srcset="deru/sets/party-w.webp?v=1" width="1400" height="1000"><img src="deru/sets/party-m.webp?v=1" alt="DERU, Party: tops on poles above the subs" width="900" height="833" loading=lazy decoding="async"></picture><picture><source media="(min-width:861px)" srcset="deru/sets/club-w.webp?v=1" width="1400" height="1000"><img src="deru/sets/club-m.webp?v=1" alt="DERU, Club: tops on stands, subs together" width="900" height="833" loading=lazy decoding="async"></picture><p class="cap" aria-hidden="true"><b>Listening</b>Sit down, hear every detail.</p><small class="rd">Montage</small></div>
   <span class="go">See the system</span>
  </a>
  <div class="side dj tz">
@@ -450,7 +450,7 @@ T.forEach(t=>{t.setAttribute('dx',0);const r=t.getBoundingClientRect();let d=0;i
 addEventListener('resize',fit);(document.fonts?document.fonts.ready:Promise.resolve()).then(fit);addEventListener('load',fit);})();</script>
 
 
-<script src="deru/loop.js?v=4"></script><script>ready8()</script>
+<script src="deru/sets.js?v=1"></script><script>ready8()</script>
 
 
 </body>
