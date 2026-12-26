@@ -15,9 +15,15 @@ function kit(cx,gy,s,g){const f=`url(#${g})`,X=(x,m)=>cx+(x+m)*s,Y=m=>gy-m*s,tub
  const pic=(n,x,z,h)=>`<image href="/img/reel/${n}.webp?v=1" x="${X(x,-184)}" y="${Y(z)}" width="${368*s}" height="${h*s}" preserveAspectRatio="none"/>`,sub=x=>pic('f12',x,20.7,20.7)+box('s',x,18);
  const ln=(x,a,b,c,d,w)=>`<path d="M${X(x,a)} ${Y(b)}L${X(x,c)} ${Y(d)}" stroke="var(--tx)" stroke-width="${w*s}"/>`;
  return{box,sub,top:(x,z,c='')=>`<g class="tp ${c}">${pic('f10',x,z+1.9,11.9)}${box('t',x,z)}</g>`,
+ // M10 leaning 5 degrees down to the floor, turning on the pole 130 mm behind the front: front edge 11 mm lower, 23 mm of its 260 mm deep top in view (18 mm birch edge, then black)
+ tilt:(x,z)=>{const y=z-11,t=y+317,q=(a,b,c,d)=>`M${X(x,-a)} ${Y(b)}L${X(x,a)} ${Y(b)}L${X(x,c)} ${Y(d)}L${X(x,-c)} ${Y(d)}Z`;return`<g class="tp"><path d="${q(183,t-3,176,t+22.7)}" fill="#2a2a2a"/><path d="${q(176.6,t+20.6,176,t+22.7)}" fill="#4a4a4a"/><path d="${q(183.6,t-3,183,t+2)}" fill="#e0c497"/>${pic('f10',x,y+1.9,11.9)}${box('t',x,y)}</g>`},
  stack:(x,c)=>sub(x)+`<g class="tp">${pic('gap',x,616,7)}${box('t',x,615)}</g>`,
  pole:x=>tube(x,0,1262,30,240)+tube(x,0,1064,36,460)+tube(x,-32,1066,26,24)+tube(x,0,1078,50,52)+tube(x,0,630,54,22),
- stand:x=>[-1,1].map(k=>ln(x,20*k,600,355*k,20,25)+ln(x,20*k,185,215*k,262,13)+ln(x,338*k,50,362*k,8,36)).join('')+tube(x,0,1732,30,740)+tube(x,0,1000,38,860)+tube(x,-44,985,30,24)+tube(x,0,1012,54,70)+tube(x,0,640,72,95)+tube(x,0,215,60,60)}}
+ // tripod after Alex's stand photo: low hub, wide legs 120 degrees apart, seen from a little above so the feet sit at different depths; o = -1 left, 1 right
+ stand:(x,o=Math.sign(x)||1)=>{const F0=35,R=420,bar=(a,b,c,d,w,r=0)=>{const x1=X(x,a*o),y1=Y(b),x2=X(x,c*o),y2=Y(d),l=Math.hypot(x2-x1,y2-y1),t=Math.atan2(y2-y1,x2-x1)*180/Math.PI-90;return`<rect x="${-w*s/2}" width="${w*s}" height="${l}" rx="${r*s}" fill="${f}" transform="translate(${x1} ${y1}) rotate(${t})"/>`},
+  hub=F0+300,P=[[.97,.21],[-.65,.75],[-.36,-.93]].map(([a,d])=>[a*R,F0+d*R*.09+15]),at=(p,t)=>[p[0]*t+Math.sign(p[0])*14*(1-t),hub+(p[1]-hub)*t],
+  leg=p=>bar(...at(p,0),...p,29)+bar(...at(p,.93),...at(p,1.035),38,12),br=p=>bar(0,F0+138,...at(p,.5),11);
+  return br(P[1])+leg(P[1])+br(P[0])+leg(P[0])+tube(x,0,1742,33,800)+tube(x,0,985,40,985-F0-118)+tube(x,0,1002,50,58)+tube(x,-34*o,985,22,13)+tube(x,-52*o,996,20,36)+tube(x,0,hub+42,58,66)+tube(x,-38*o,hub+30,22,13)+tube(x,-56*o,hub+41,20,36)+tube(x,0,F0+154,48,30)+br(P[2])+leg(P[2])}}}
 const LINE={listening:'Sit down, hear every detail.',party:'Tables back, everyone dances.',club:'Full dance floor, big bass.'};
 // one scene for any shape of screen; q = pixels per unit, B = room kept at the bottom, small = a sleeve on the wall
 function scene(n,pw,ph,{B,small,flat}={}){
@@ -34,11 +40,11 @@ function scene(n,pw,ph,{B,small,flat}={}){
   else{const gy=H-B-10,k=(gy-(small?50:40/q))/935,x=(W/2-SM)/k-184,K=kit(C,gy,k,g.i);const w=W-2*SM-736*k-120,r=word('LISTENING',C-w/2,gy-w*712/7079,{w});s+=r.s+K.stack(-x)+K.stack(x)+tx(LINE[n],C,gy-r.h-t*1.1,'text-anchor="middle"',fit(LINE[n],w))}
  }
  if(n=='party'){const w=p?W-2*M:0;
-  if(p){const r=word('PARTY',M,0,{w}),gy=H-B-r.h-8,k=Math.min((gy-T+(small?0:20))/1573,(W-2*M-60)/736),x=(W/2-M)/k-184,K=kit(C,gy,k,g.i);s+=word('PARTY',M,gy+8,{w}).s+[-x,x].map(v=>K.pole(v)+K.sub(v)+K.top(v,1254)).join('')}
-  else{const gy=H-B-10,k=(gy-40/q)/1573,x=(W/2-SM)/k-184,K=kit(C,gy,k,g.i),w=(x-184)*2*k-110,r=word('PARTY',C-w/2,gy-w*688/4400,{w});s+=r.s+[-x,x].map(v=>K.pole(v)+K.sub(v)+K.top(v,1254)).join('')+tx(LINE[n],C,gy-r.h-t*1.1,'text-anchor="middle"',fit(LINE[n],w))}}
+  if(p){const r=word('PARTY',M,0,{w}),gy=H-B-r.h-8,k=Math.min((gy-T)/1592,(W-2*M-60)/736),x=(W/2-M)/k-184,K=kit(C,gy,k,g.i);s+=word('PARTY',M,gy+8,{w}).s+[-x,x].map(v=>K.pole(v)+K.sub(v)+K.tilt(v,1254)).join('')}
+  else{const gy=H-B-10,k=(gy-40/q)/1586,x=(W/2-SM)/k-184,K=kit(C,gy,k,g.i),w=(x-184)*2*k-110,r=word('PARTY',C-w/2,gy-w*688/4400,{w});s+=r.s+[-x,x].map(v=>K.pole(v)+K.sub(v)+K.tilt(v,1254)).join('')+tx(LINE[n],C,gy-r.h-t*1.1,'text-anchor="middle"',fit(LINE[n],w))}}
  if(n=='club'){
-  if(p){const w=W-2*M,r=word('CLUB',M,0,{w}),gy=H-B-r.h-8,k=Math.min((gy-T)/2044,(W-2*M)/1900),x=(W/2-M)/k-364,K=kit(C,gy,k,g.i);s+=word('CLUB',M,gy+8,{w}).s+[-x,x].map(v=>K.stand(v)+K.top(v,1725)).join('')+K.sub(-187)+K.sub(187)}
-  else{const gy=H-B-10,k=(gy-40/q)/2044,K=kit(W*.5,gy,k,g.i),x=(W/2-SM)/k-184,w=(x-364)*2*k,lw=(x-184)*2*k-160,r=word('CLUB',C-lw/2,gy-592*k-60-lw*712/3558,{w:lw}),fit=r.h<gy-592*k-T*.6;const L2=fit?lw:(gy-592*k-60-T*.6)*3558/712,r2=word('CLUB',C-L2/2,gy-592*k-60-L2*712/3558,{w:L2});s+=r2.s+[-x,x].map(v=>K.stand(v)+K.top(v,1725)).join('')+K.sub(-187)+K.sub(187)+tx(LINE[n],C,gy-592*k-60-r2.h-t*1.1,'text-anchor="middle"')}}
+  if(p){const w=W-2*M,r=word('CLUB',M,0,{w}),gy=H-B-r.h-22,k=Math.min((gy-T)/2062,(W-2*M)/2190),x=Math.min((W/2-M)/k-424,760),K=kit(C,gy,k,g.i);s+=word('CLUB',M,gy+22,{w}).s+[-x,x].map(v=>K.stand(v)+K.tilt(v,1725)).join('')+K.sub(-187)+K.sub(187)}
+  else{const gy=H-B-10,k=(gy-40/q)/2058,K=kit(W*.5,gy,k,g.i),x=(W/2-SM)/k-184,w=(x-364)*2*k,lw=(x-184)*2*k-160,r=word('CLUB',C-lw/2,gy-592*k-60-lw*712/3558,{w:lw}),fit=r.h<gy-592*k-T*.6;const L2=fit?lw:(gy-592*k-60-T*.6)*3558/712,r2=word('CLUB',C-L2/2,gy-592*k-60-L2*712/3558,{w:L2});s+=r2.s+[-x,x].map(v=>K.stand(v)+K.tilt(v,1725)).join('')+K.sub(-187)+K.sub(187)+tx(LINE[n],C,gy-592*k-60-r2.h-t*1.1,'text-anchor="middle"')}}
  if(n=='bigt'||n=='bigs'){const k=Math.max(W/330,H/(n=='bigt'?300:500));s+=n=='bigt'?kit(C,H/2+160*k,k,g.i).box('t',0,0):kit(C,H/2+342*k,k,g.i).box('s',0,0)}
  if(n=='jan'){
   if(p){const y=stackW([['12',small?.62:.8],['JAN',1]],M,T,W-2*M,26);if(!small){const z=Math.min(W-2*M,H-y-B*.95-t*2.4);s+=tx('VST plugin + standalone app',M,y+t*1.7);h=vid((W-2*M-z)/2*0+M,y+t*2.5,z,z,W,H)}}
