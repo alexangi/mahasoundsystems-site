@@ -10,7 +10,7 @@ B.forEach((b, n) => b.onclick = () => { stop(); go(n); });
 s.addEventListener('touchstart', e => { x = e.touches[0].clientX; y = e.touches[0].clientY; }, {passive: true});
 s.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - x, v = e.changedTouches[0].clientY - y; if (Math.abs(d) > 40 && Math.abs(d) > Math.abs(v) * 1.5) { stop(); go(i + (d < 0 ? 1 : -1)); } }, {passive: true});
 if (!still) t = setInterval(() => { const r = s.getBoundingClientRect(); if (!document.hidden && r.top < innerHeight * .7 && r.bottom > innerHeight * .3) go(i + 1); }, 2500);
-SCENE.run(draw, () => { SCENE.flip(top); $('.logo').classList.toggle('dk', top.classList.contains('w')); P.forEach(SCENE.flip); go(i); });
+SCENE.run(draw, () => { SCENE.flip(top); $('.logo').classList.toggle('dk', top.classList.contains('w')); P.forEach((p, n) => n == 1 || SCENE.flip(p)); go(i); });
 let r; addEventListener('resize', () => { clearTimeout(r); r = setTimeout(draw, 150); });
 draw(); go(0);
 }

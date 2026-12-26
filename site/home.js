@@ -1,7 +1,7 @@
 // MAHA home, cut like the reel: the picture stays, every scroll is a cut
 {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const N = [['one', 'k'], ['listening', 'w'], ['party', 'k'], ['club', 'w'], ['jan', 'k'], ['notes', 'w'], ['about', 'k'], ['bigt', 'k'], ['bigs', 'k']], LAST = 6, GO = [0, , 4, 5, 6];
+const N = [['one', 'k'], ['listening', 'w'], ['party', 'w'], ['club', 'w'], ['jan', 'k'], ['notes', 'w'], ['about', 'k'], ['bigt', 'k'], ['bigs', 'k']], LAST = 6, GO = [0, , 4, 5, 6];
 const st = $('#st'), sp = $$('.sp'), E = $$('#st .sc'), D = E.map(e => e.querySelector('.d')), M = $$('.map a'); let cur = -1, tm = [];
 const draw = () => { const w = st.clientWidth, h = st.clientHeight; D.forEach((d, i) => { d.innerHTML = SCENE.draw(N[i][0], w, h, {flat: 1}); }); };
 const H = () => sp[0].offsetHeight, at = () => Math.max(0, Math.min(LAST, Math.round(scrollY / H()))), go = i => scrollTo({top: i * H(), behavior: 'instant'});
@@ -32,7 +32,7 @@ for (const x of [st, $('.logo')]) x.addEventListener('focusin', () => { if (!dec
 M.forEach((a, k) => { if (k != 1) a.onclick = e => { e.preventDefault(); go(GO[k]); }; });
 $('.logo').onclick = e => { e.preventDefault(); go(0); };
 $('#ja').onclick = e => { e.preventDefault(); const p = $('#follow form').elements.plugin; if (p) p.checked = true; $('#follow').scrollIntoView({behavior: 'instant'}); };
-SCENE.run(draw, () => { if (cur < 4 && !tm.busy) { SCENE.flip(E[cur]); if (E[cur].classList.contains('o')) show(cur); } });
+SCENE.run(draw, () => { if (cur < 4 && cur != 2 && !tm.busy) { SCENE.flip(E[cur]); if (E[cur].classList.contains('o')) show(cur); } });
 let r; addEventListener('resize', () => { clearTimeout(r); r = setTimeout(() => { draw(); set(at()); }, 150); });
 addEventListener('scroll', () => set(at()), {passive: true});
 draw(); const h = {'#january': 4, '#notes': 5, '#alex': 6, '#film': 1}[location.hash]; if (h) { go(h); addEventListener('load', () => go(h)); } set(at());
