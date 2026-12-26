@@ -2,27 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>/* pictures that fail on a weak connection are asked for again */
-addEventListener('error',function(e){var i=e.target;if(!i||i.tagName!=='IMG'||!i.isConnected||i.closest('.dst'))return;var n=+(i.dataset.r||0),u=i.dataset.u||i.getAttribute('src');if(n>5||!u||u.indexOf('data:')===0)return;i.dataset.r=n+1;i.dataset.u=u;
-setTimeout(function(){i.src=u+(u.indexOf('?')<0?'?':'&')+'r='+(n+1)},Math.min(8000,800*Math.pow(2,n)))},true);
-addEventListener('online',function(){document.querySelectorAll('img[data-u]').forEach(function(i){if(!i.naturalWidth){i.dataset.r=0;i.src=i.dataset.u+(i.dataset.u.indexOf('?')<0?'?':'&')+'o='+Date.now()}})});</script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The master. Where does the “vinyl sound” come from? Part 3 · MAHA Soundsystems</title>
-<meta name="description" content="Before the cut, almost every record lived on tape. Tape adds three things a straight-to-digital recording never had.">
 <link rel="canonical" href="https://mahasoundsystems.com/notes/vinyl-master/">
-
+<meta name="description" content="Before the cut, almost every record lived on tape. Tape adds three things a straight-to-digital recording never had.">
+<meta name="claude:search" content="Before the cut, almost every record lived on tape. Tape adds three things a straight-to-digital recording never had.">
 <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/plexmono-400.woff2" as="font" type="font/woff2" crossorigin>
-<style>@font-face{font-family:Archivo;src:url(/fonts/archivo.woff2) format("woff2");font-weight:300 900;font-stretch:62% 125%;font-display:swap}@font-face{font-family:"IBM Plex Mono";src:url(/fonts/plexmono-400.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"IBM Plex Mono";src:url(/fonts/plexmono-500.woff2) format("woff2");font-weight:500;font-display:swap}</style>
+<link rel="stylesheet" href="/site/site.css?v=1">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#111111">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="MAHA Soundsystems">
 <meta property="og:title" content="The master. Where does the “vinyl sound” come from? Part 3 · MAHA Soundsystems">
 <meta property="og:description" content="Before the cut, almost every record lived on tape. Tape adds three things a straight-to-digital recording never had.">
 <meta property="og:url" content="https://mahasoundsystems.com/notes/vinyl-master/">
 <meta property="og:image" content="https://mahasoundsystems.com/notes/vinyl/p3-cover.webp">
-<meta property="og:image:alt" content="Quarter-inch reels on a studio tape deck, 1978">
+<meta property="og:image:alt" content="Reels on a studio tape deck, 1978">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="en_SG">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Where does the “vinyl sound” come from? Part 3: the master", "datePublished": "2026-12-21", "author": {"@type": "Person", "name": "Alex Maha"}, "publisher": {"@type": "Organization", "name": "MAHA Soundsystems", "url": "https://mahasoundsystems.com/"}, "image": "https://mahasoundsystems.com/notes/vinyl/p3-cover.webp", "url": "https://mahasoundsystems.com/notes/vinyl-master/", "isPartOf": {"@type": "CreativeWorkSeries", "name": "Where does the “vinyl sound” come from?", "url": "https://mahasoundsystems.com/notes/"}}</script>
@@ -31,7 +27,7 @@ addEventListener('online',function(){document.querySelectorAll('img[data-u]').fo
    NOTES bench notes: the finding first, the period scan beside it, the figures in mono for the nerds */
 :root{--bg:#0c0c0d;--ink:#f1ede4;--soft:#b9b4a9;--birch:#e8e0ce;--birch-ink:#1e1d1b;--rust:#9a4a1f;--led:#cf7440;--line:#2b2b2e}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--led);outline-offset:3px}
@@ -143,17 +139,12 @@ footer>p:not(.fl){font-size:14px!important}footer .fl{font-size:16px}
 @media(max-width:860px){.n-top,.n-sec,.n-sec:nth-of-type(even),.n-next,.srcs{grid-template-columns:1fr}.n-sec:nth-of-type(even) .tx{order:0}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.n-jump{grid-template-columns:repeat(2,minmax(0,1fr))}.n-jump a{border-right:0;border-bottom:1px solid var(--line)}}
 @media(max-width:480px){.cards{grid-template-columns:1fr}.cards .pic{aspect-ratio:4/3}}
 
-</style>
-<style>/* 22 Dec review: a next step after the series */.n-go{padding-top:clamp(28px,3.5vw,52px);padding-bottom:clamp(28px,3.5vw,52px);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px clamp(28px,5vw,88px)}.n-go p{margin:0}.n-go a{display:inline-block;padding:11px 0;font-weight:600;font-size:18px;color:inherit;text-underline-offset:5px}.n-go a:hover{color:var(--led)}</style>
-<style>/* even menu gaps, no line under DERU (Alex 24 Dec) */nav .links a:last-child{margin-left:0!important}@media(max-width:600px){nav .links{gap:18px!important}}</style>
+/* 22 Dec review: a next step after the series */.n-go{padding-top:clamp(28px,3.5vw,52px);padding-bottom:clamp(28px,3.5vw,52px);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px clamp(28px,5vw,88px)}.n-go p{margin:0}.n-go a{display:inline-block;padding:11px 0;font-weight:600;font-size:18px;color:inherit;text-underline-offset:5px}.n-go a:hover{color:var(--led)}/* even menu gaps, no line under DERU (Alex 24 Dec) */nav .links a:last-child{margin-left:0!important}@media(max-width:600px){nav .links{gap:18px!important}}.g{padding:0}:root{--bg:#0c0c0c;--ink:#fff;--soft:#c9c9c9;--birch:#f0eeea;--birch-ink:#0c0c0c;--rust:#0c0c0c;--led:#f0eeea;--line:#3a3a3a}body{background:#0c0c0c;color:#fff}main{padding-top:70px;background:#0c0c0c}.map a{color:#0c0c0c}.n-sec figure{background:#fff}.n-quote .no{color:#555}.n-quote figure{box-shadow:none}nav.map a{margin:0;padding:12px 0}.mono,.n-sec .no,.parts i,.parts small{font-family:Archivo,sans-serif}</style>
 </head>
 <body>
-<nav class="gut" aria-label="Main">
- <a href="/"><img src="/maha.png" alt="MAHA soundsystems, home" width="720" height="227"></a>
- <div class="links"><a href="/deru/"><span class="nn">DERU</span></a><a href="/notes/"><span class="nn">NOTES</span></a><a href="/about/"><span class="nn">ABOUT</span></a></div>
-</nav>
-
+<a class="logo" href="/"><img src="/maha.png" alt="MAHA soundsystems, home" width="720" height="227"></a>
 <main>
+
 <header class="n-top gut">
  <div><p class="kick"><a href="/notes/">Where does the “vinyl sound” come from?</a> · Part 3</p>
  <p class="ssub"><em>The sonic flaws that can make a vinyl set sound more alive.</em></p>
@@ -191,12 +182,10 @@ footer>p:not(.fl){font-size:14px!important}footer .fl{font-size:16px}
  <h2>Sources</h2>
  <div><ol><li>“Audio from the Magnetic Recorder’s Point of View” (after McClurg and Cook), <i>Recording Engineer/Producer</i> magazine, Oct 1976, pp. 64, 66, 68, 70, 72, 74.</li><li>Reader letter, <i>Recording Engineer/Producer</i> magazine, Oct 1983, p. 120.</li><li>David Brody, <i>Recording Engineer/Producer</i> magazine, Apr 1986, p. 65.</li><li><i>Recording Engineer/Producer</i> magazine, Aug 1978, p. 59 (cover photo).</li></ol><p class="mono">Scans via worldradiohistory.com. Figures as printed; the readings in plain words are ours.</p></div>
 </section>
-</main>
 
-<footer class="gut">
- <img src="/maha.png" alt="MAHA soundsystems" width="720" height="227">
- <p>An independent, non-commercial sound project for music in Singapore. Nothing here is for sale.<br>Designed and built in Singapore.</p>
- <p class="fl"><a href="/deru/">DERU</a><a href="/about/">About</a><a href="/notes/">Notes</a><a href="/press/">Press</a><a href="https://instagram.com/mahasoundsystems">Instagram</a></p>
-</footer>
+</main>
+<footer class="ft"><p><a href="https://instagram.com/mahasoundsystems">Instagram</a><a href="/about/">About</a><a href="/press/">Press</a><br>Independent and non-commercial. Designed and built in Singapore.</p><small>Music: <a href="https://freemusicarchive.org/music/voide/soft-retaliation/pvc/">pvc by voide</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, edited</small></footer>
+<div class="bar"><button class="pp" id="pp" type="button" aria-label="Play music" data-src="/site/pvc-voide.mp3?v=1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><nav class="map" aria-label="Site"><a href="/deru/">DERU</a><a href="/#january">12 Jan</a><a href="/notes/" class=o aria-current=page>Notes</a><a href="/about/">About</a></nav></div>
+<script src="/site/site.js?v=1"></script>
 </body>
 </html>

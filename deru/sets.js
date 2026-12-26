@@ -2,7 +2,7 @@
 (function () {
   var box = document.querySelector('.loop'); if (!box) return;
   var P = box.querySelectorAll('picture'), cap = box.querySelector('.cap'), i = 0, t;
-  var L = ['<b>Listening</b>Sit down, hear every detail.', '<b>Party</b>Friends over, everyone dances.', '<b>Club</b>Full dance floor, the most bass.'];
+  var L = ['<b>Listening</b>Sit down, hear every detail.', '<b>Party</b>Tables back, everyone dances.', '<b>Club</b>Full dance floor, big bass.'];
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   function next() {
     var n = (i + 1) % 3, im = P[n].querySelector('img'); im.loading = 'eager';

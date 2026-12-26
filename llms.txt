@@ -1,6 +1,6 @@
 # MAHA Soundsystems
 
-> An independent, non-commercial sound project for music in Singapore, started by Alex Maha, a DJ based in Singapore. MAHA designs and hand-builds gear for DJs and the rooms they play in, and shows it at free listening sessions. Nothing is for sale.
+> An independent, non-commercial sound project for music in Singapore, started by Alex Maha, a DJ based in Singapore. MAHA designs and hand-builds gear for DJs and the rooms they play in, and shows it at free listening sessions.
 
 ## Pages
 
@@ -8,11 +8,11 @@
 - [DERU Soundsystem](https://mahasoundsystems.com/deru/): four boxes, two 10 inch coaxial tops and two 12 inch subs, DSP amps, three set-ups for intimate rooms; figures and specs
 - [About](https://mahasoundsystems.com/about/): who Alex Maha is and why MAHA builds for intimate rooms
 - [Notes](https://mahasoundsystems.com/notes/): bench notes. Series "Where does the vinyl sound come from?": part 1 the needle (Shure SC35C, Studio Sound 1979 lab traces), part 2 the record groove (cutting, inner groove, limiting, surface noise), part 3 the master (tape head bump, saturation, tape speed), part 4 the valve (Hamm 1973: overtones, lopsided clipping, headroom)
-- [Press](https://mahasoundsystems.com/press/): short and long descriptions, key facts, logo, photo and renders, free to use
+- [Press](https://mahasoundsystems.com/press/): descriptions, logo and photos, free to use
 
 ## Facts
 
 - Name: MAHA Soundsystems. DERU is Malay for roar.
 - DERU: 2 x 10 inch coaxial tops, 2 x 12 inch subs, 1,560 W in four DSP amps, 30 Hz to 18 kHz (theoretical), birch and black. The first pair is built and playing in Singapore.
-- Designed and built in Singapore. Non-commercial, nothing is for sale. Listening sessions are free.
+- Designed and built in Singapore. Non-commercial. Listening sessions are free.
 - Contact: Instagram @mahasoundsystems (https://instagram.com/mahasoundsystems)
