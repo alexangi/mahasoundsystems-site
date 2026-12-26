@@ -28,6 +28,6 @@ Static site, GitHub Pages from `main` (CNAME mahasoundsystems.com). No build ste
 - Say "VST plugin" and "standalone app", never just "plugin" or "app" (Alex, 15 Dec). Lamp: "Plain digital" for DECK off; "Faulty valve" for the blinking rim.
 
 ## DULU is hidden (Alex, 15 Dec 2026)
-- Only the teaser shows, on home. /dulu-plugin-app/ (VST plugin + standalone app page), /dulu-booth/ (box tour) stay reachable by address but carry robots noindex and are not linked from any public page, sitemap or llms.txt.
+- On home only the DULU logo shows, on the 12 Jan screen (Alex, 26 Dec; replaces the teaser video). From 12 Jan 2027: logo + whole VST plugin window, no date, menu word DULU. /dulu-plugin-app/ (VST plugin + standalone app page), /dulu-booth/ (box tour) stay reachable by address but carry robots noindex and are not linked from any public page, sitemap or llms.txt.
 - Do not re-add links until Alex says DULU is public again.
 - Old pages deleted 16 Dec (Alex: "fine with 404"): /quick-start/, /beta/, /dulu-dulu-dulu/, /dulu/ (page only), /deru/3d/ (test page only). DULU assets (audio, 3D, images, player.js) stay in /dulu/. The 12 Jan release changes are a patch: /mnt/project-files/site/tools-dec16/plugin-page/release-12jan.patch.
