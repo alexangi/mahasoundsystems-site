@@ -17,7 +17,10 @@ function kit(cx,gy,s,g){const f=`url(#${g})`,X=(x,m)=>cx+(x+m)*s,Y=m=>gy-m*s,tub
  return{box,sub,top:(x,z,c='')=>`<g class="tp ${c}">${pic('f10',x,z+1.9,11.9)}${box('t',x,z)}</g>`,
  stack:(x,c)=>sub(x)+`<g class="tp">${pic('gap',x,616,7)}${box('t',x,615)}</g>`,
  pole:x=>tube(x,0,1262,30,240)+tube(x,0,1064,36,460)+tube(x,-32,1066,26,24)+tube(x,0,1078,50,52)+tube(x,0,630,54,22),
- stand:x=>[-1,1].map(k=>ln(x,20*k,600,355*k,20,25)+ln(x,20*k,185,215*k,262,13)+ln(x,338*k,50,362*k,8,36)).join('')+tube(x,0,1732,30,740)+tube(x,0,1000,38,860)+tube(x,-44,985,30,24)+tube(x,0,1012,54,70)+tube(x,0,640,72,95)+tube(x,0,215,60,60)}}
+ // tripod: three legs seen straight on, turned a little so none hides another; o = -1 left, 1 right
+ stand:(x,o=Math.sign(x)||1)=>{const bar=(a,b,c,d,w,r=0)=>{const x1=X(x,a*o),y1=Y(b),x2=X(x,c*o),y2=Y(d),l=Math.hypot(x2-x1,y2-y1),t=Math.atan2(y2-y1,x2-x1)*180/Math.PI-90;return`<rect x="${-w*s/2}" width="${w*s}" height="${l}" rx="${r*s}" fill="${f}" transform="translate(${x1} ${y1}) rotate(${t})"/>`},
+  leg=(e,z)=>bar(e*.09,646,e,z,22)+bar(e*.9,z+(646-z)*.11,e*1.012,z-6,33,7),br=e=>bar(e*.06,236,e*.55,300,11);
+  return br(326)+br(-262)+leg(326,14)+leg(-262,14)+tube(x,0,1732,30,740)+tube(x,0,1000,36,830)+tube(x,-40*o,981,34,15)+tube(x,-60*o,990,14,33)+tube(x,0,1012,50,64)+tube(x,0,232,52,44)+tube(x,0,684,60,72)+bar(6,640,52,2,24)+bar(47,72,52,-3,35,7)+tube(x,0,1750,60,16)}}}
 const LINE={listening:'Sit down, hear every detail.',party:'Tables back, everyone dances.',club:'Full dance floor, big bass.'};
 // one scene for any shape of screen; q = pixels per unit, B = room kept at the bottom, small = a sleeve on the wall
 function scene(n,pw,ph,{B,small,flat}={}){
@@ -37,7 +40,7 @@ function scene(n,pw,ph,{B,small,flat}={}){
   if(p){const r=word('PARTY',M,0,{w}),gy=H-B-r.h-8,k=Math.min((gy-T+(small?0:20))/1573,(W-2*M-60)/736),x=(W/2-M)/k-184,K=kit(C,gy,k,g.i);s+=word('PARTY',M,gy+8,{w}).s+[-x,x].map(v=>K.pole(v)+K.sub(v)+K.top(v,1254)).join('')}
   else{const gy=H-B-10,k=(gy-40/q)/1573,x=(W/2-SM)/k-184,K=kit(C,gy,k,g.i),w=(x-184)*2*k-110,r=word('PARTY',C-w/2,gy-w*688/4400,{w});s+=r.s+[-x,x].map(v=>K.pole(v)+K.sub(v)+K.top(v,1254)).join('')+tx(LINE[n],C,gy-r.h-t*1.1,'text-anchor="middle"',fit(LINE[n],w))}}
  if(n=='club'){
-  if(p){const w=W-2*M,r=word('CLUB',M,0,{w}),gy=H-B-r.h-8,k=Math.min((gy-T)/2044,(W-2*M)/1900),x=(W/2-M)/k-364,K=kit(C,gy,k,g.i);s+=word('CLUB',M,gy+8,{w}).s+[-x,x].map(v=>K.stand(v)+K.top(v,1725)).join('')+K.sub(-187)+K.sub(187)}
+  if(p){const w=W-2*M,r=word('CLUB',M,0,{w}),gy=H-B-r.h-22,k=Math.min((gy-T)/2044,(W-2*M)/2010),x=Math.min((W/2-M)/k-332,760),K=kit(C,gy,k,g.i);s+=word('CLUB',M,gy+22,{w}).s+[-x,x].map(v=>K.stand(v)+K.top(v,1725)).join('')+K.sub(-187)+K.sub(187)}
   else{const gy=H-B-10,k=(gy-40/q)/2044,K=kit(W*.5,gy,k,g.i),x=(W/2-SM)/k-184,w=(x-364)*2*k,lw=(x-184)*2*k-160,r=word('CLUB',C-lw/2,gy-592*k-60-lw*712/3558,{w:lw}),fit=r.h<gy-592*k-T*.6;const L2=fit?lw:(gy-592*k-60-T*.6)*3558/712,r2=word('CLUB',C-L2/2,gy-592*k-60-L2*712/3558,{w:L2});s+=r2.s+[-x,x].map(v=>K.stand(v)+K.top(v,1725)).join('')+K.sub(-187)+K.sub(187)+tx(LINE[n],C,gy-592*k-60-r2.h-t*1.1,'text-anchor="middle"')}}
  if(n=='bigt'||n=='bigs'){const k=Math.max(W/330,H/(n=='bigt'?300:500));s+=n=='bigt'?kit(C,H/2+160*k,k,g.i).box('t',0,0):kit(C,H/2+342*k,k,g.i).box('s',0,0)}
  if(n=='jan'){
