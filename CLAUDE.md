@@ -23,7 +23,7 @@ Static site, GitHub Pages from `main` (CNAME mahasoundsystems.com). No build ste
 - No driver or amp model numbers on the DERU pages. Page name "DERU Soundsystem".
 - Never name the building type of the example room (Alex, 24 Dec): say "intimate" or "compact venue".
 - Say "intimate rooms", not "small rooms", in new copy. "For the rooms we play in" (never "actually").
-- DERU headline is "One room, three set-ups." (Alex, 25 Dec; replaces "Four boxes, one system, three configurations.").
+- HOME opening is "DERU / 1 ROOM / 3 SET-UPS" (Alex, 26 Dec 18:12). DERU page headline is "One room, three set-ups." (Alex, 25 Dec; replaces "Four boxes, one system, three configurations.").
 - Set-up lines, same everywhere (Alex, 26 Dec): Listening "Sit down, hear every detail." Party "Tables back, everyone dances." Club "Full dance floor, big bass."
 - Say "VST plugin" and "standalone app", never just "plugin" or "app" (Alex, 15 Dec). Lamp: "Plain digital" for DECK off; "Faulty valve" for the blinking rim.
 
