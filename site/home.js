@@ -1,11 +1,11 @@
 // MAHA home, cut like the reel: the picture stays, every scroll is a cut
 {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const N = [['one', 'k'], ['listening', 'w'], ['party', 'w'], ['club', 'w'], ['jan', 'k'], ['notes', 'w'], ['about', 'k'], ['bigt', 'k'], ['bigs', 'k']], LAST = 6, GO = [0, , 4, 5, 6];
+const N = [['one', 'k'], ['listening', 'w'], ['party', 'w'], ['club', 'w'], ['jan', 'or'], ['notes', 'w'], ['about', 'k'], ['bigt', 'k'], ['bigs', 'k']], LAST = 6, GO = [0, , 4, 5, 6];
 const st = $('#st'), sp = $$('.sp'), E = $$('#st .sc'), D = E.map(e => e.querySelector('.d')), M = $$('.map a'); let cur = -1, tm = [];
 const draw = () => { const w = st.clientWidth, h = st.clientHeight; D.forEach((d, i) => { d.innerHTML = SCENE.draw(N[i][0], w, h, {flat: 1}); }); };
 const H = () => sp[0].offsetHeight, at = () => Math.max(0, Math.min(LAST, Math.round(scrollY / H()))), go = i => scrollTo({top: i * H(), behavior: 'instant'});
-const show = x => { E.forEach((e, i) => e.classList.toggle('o', i == x)); $('.logo').classList.toggle('dk', E[x].classList.contains('w')); };
+const show = x => { E.forEach((e, i) => e.classList.toggle('o', i == x)); $('.logo').classList.toggle('dk', E[x].matches('.w,.or')); $('.logo').classList.toggle('ink', E[x].matches('.or')); };
 // set-ups arrive like in the reel: a cone, then the boxes, then the tops one by one, on half beats
 const set = i => {
   if (i == cur) return; cur = i; tm.forEach(clearTimeout); const e = E[i];
