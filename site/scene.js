@@ -43,7 +43,7 @@ function scene(n,pw,ph,{B,small,flat}={}){
   if(p){const r=word('PARTY',M,0,{w}),gy=H-B-r.h-8,k=Math.min((gy-T)/1592,(W-2*M-60)/736),x=(W/2-M)/k-184,K=kit(C,gy,k,g.i);s+=word('PARTY',M,gy+8,{w}).s+[-x,x].map(v=>K.pole(v)+K.sub(v)+K.tilt(v,1254)).join('')}
   else{const gy=H-B-10,k=(gy-40/q)/1586,x=(W/2-SM)/k-184,K=kit(C,gy,k,g.i),w=(x-184)*2*k-110,r=word('PARTY',C-w/2,gy-w*688/4400,{w});s+=r.s+[-x,x].map(v=>K.pole(v)+K.sub(v)+K.tilt(v,1254)).join('')+tx(LINE[n],C,gy-r.h-t*1.1,'text-anchor="middle"',fit(LINE[n],w))}}
  if(n=='club'){
-  if(p){const w=W-2*M,r=word('CLUB',M,0,{w}),gy=H-B-r.h-22,k=Math.min((gy-T)/2062,(W-2*M)/2190),x=Math.min((W/2-M)/k-424,760),K=kit(C,gy,k,g.i);s+=word('CLUB',M,gy+22,{w}).s+[-x,x].map(v=>K.stand(v)+K.tilt(v,1725)).join('')+K.sub(-187)+K.sub(187)}
+  if(p){const w=W-2*M,r=word('CLUB',M,0,{w}),gy=H-B-r.h-22,k=Math.min((gy-T)/2062,(W-2*M)/1680),x=Math.min((W/2-M)/k-184,760),K=kit(C,gy,k,g.i);s+=word('CLUB',M,gy+22,{w}).s+[-x,x].map(v=>K.stand(v)+K.tilt(v,1725)).join('')+K.sub(-187)+K.sub(187)}
   else{const gy=H-B-10,k=(gy-40/q)/2058,K=kit(W*.5,gy,k,g.i),x=(W/2-SM)/k-184,w=(x-364)*2*k,lw=(x-184)*2*k-160,r=word('CLUB',C-lw/2,gy-592*k-60-lw*712/3558,{w:lw}),fit=r.h<gy-592*k-T*.6;const L2=fit?lw:(gy-592*k-60-T*.6)*3558/712,r2=word('CLUB',C-L2/2,gy-592*k-60-L2*712/3558,{w:L2});s+=r2.s+[-x,x].map(v=>K.stand(v)+K.tilt(v,1725)).join('')+K.sub(-187)+K.sub(187)+tx(LINE[n],C,gy-592*k-60-r2.h-t*1.1,'text-anchor="middle"')}}
  if(n=='bigt'||n=='bigs'){const k=Math.max(W/330,H/(n=='bigt'?300:500));s+=n=='bigt'?kit(C,H/2+160*k,k,g.i).box('t',0,0):kit(C,H/2+342*k,k,g.i).box('s',0,0)}
  if(n=='jan'){const lg=(x,y,w)=>`<image href="/dulu-word.png" x="${x}" y="${y}" width="${w}" height="${w*1042/1200}"/>`;
