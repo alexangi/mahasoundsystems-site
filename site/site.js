@@ -3,7 +3,7 @@
 const $ = s => document.querySelector(s);
 const M = window.MAHA = {play: false, stop: () => go(false), onplay: null, bt: 31.42148 / 64, beat: () => t0 == null ? null : Math.max(0, (ac.currentTime - (ac.outputLatency || 0) - t0) / M.bt)};
 // player: 16 bars, decoded so the loop has no gap (the file has half a second extra on each side)
-const pp = $('#pp'); let ac, ready, t0;
+const pp = $('#pp'); let ac, ready, t0, from = 0;
 const icon = () => {
   pp.innerHTML = M.play ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
   pp.setAttribute('aria-label', M.play ? 'Pause music' : 'Play music');
@@ -12,7 +12,7 @@ const load = async () => {
   const r = await fetch(pp.dataset.src); if (!r.ok) throw r.status;
   const s = ac.createBufferSource(), g = ac.createGain();
   s.buffer = await ac.decodeAudioData(await r.arrayBuffer()); s.loop = true; s.loopStart = .5; s.loopEnd = .5 + 31.42148; g.gain.value = .8;
-  s.connect(g).connect(ac.destination); t0 = ac.currentTime + .03; s.start(t0, .5);
+  s.connect(g).connect(ac.destination); const n = ac.currentTime + .03; s.start(n, .5 + from); t0 = n - from;
 };
 async function go(p) {
   M.play = p; icon();
@@ -25,6 +25,18 @@ async function go(p) {
   } catch { ready = null; M.play = false; icon(); }
 }
 pp.onclick = () => go(!M.play);
+// music goes on from the same spot on the next page, where the browser allows it
+addEventListener('click', e => {
+  const a = e.target.closest?.('a[href]'); if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || a.target || a.origin != location.origin || !M.play || t0 == null) return;
+  try { sessionStorage.maha = JSON.stringify([Date.now(), (ac.currentTime - t0) % 31.42148]); } catch {}
+});
+addEventListener('load', async () => {
+  let m; try { m = JSON.parse(sessionStorage.maha || 0); delete sessionStorage.maha; } catch {}
+  if (!m || Date.now() - m[0] > 9000 || M.play || document.hidden) return;
+  ac = new (window.AudioContext || webkitAudioContext)();
+  await Promise.race([ac.resume(), new Promise(r => setTimeout(r, 500))]);
+  if (M.play) return; if (ac.state == 'running') { from = m[1]; go(true); } else ac.suspend();
+});
 document.addEventListener('visibilitychange', () => { if (document.hidden && M.play) go(false); });
 // sign-up: same form service as before; without JavaScript the form still posts
 document.querySelectorAll('.su form').forEach(f => {
