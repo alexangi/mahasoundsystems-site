@@ -8,7 +8,7 @@ function word(w,x,y,o){const[a,b,d]=WD[w],k=o.w?o.w/a:o.h/b;return{h:b*k,w:a*k,s
 function vword(w,cx,y1,len){const[a,b,d]=WD[w],k=len/a;return`<path class="wd" transform="translate(${cx-b*k/2} ${y1}) rotate(-90) scale(${k})" d="${d}"/>`}
 const G=()=>{const i='g'+uid++;return{i,d:`<defs><linearGradient id="${i}"><stop class="g0" offset="0"/><stop class="g0" offset=".08"/><stop class="g1" offset=".27"/><stop class="g0" offset=".5"/><stop class="g0" offset="1"/></linearGradient></defs>`}};
 // the cone positions 1 to 3 are only fetched once the music plays
-const im=(k,x,y,w,h)=>(S.levels?[0,1,2,3]:[0]).map(n=>`<image class="l${n}" href="/img/reel/${k}${n}.webp?v=1" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"/>`).join('');
+const im=(k,x,y,w,h)=>(S.levels?[0,1,2,3]:[0]).map(n=>`<image class="l${n}" href="/img/reel/${k}${n}.webp?v=2" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"/>`).join('');
 const R=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
 function kit(cx,gy,s,g){const f=`url(#${g})`,X=(x,m)=>cx+(x+m)*s,Y=m=>gy-m*s,tube=(x,m,z,w,h)=>R(X(x,m)-w*s/2,Y(z),w*s,h*s,f);
  const box=(k,x,z)=>{const h=k=='t'?317:592;return im(k,X(x,-184-PD),Y(z+h+PD),(368+2*PD)*s,(h+2*PD)*s)};
@@ -63,7 +63,7 @@ S.run = (redraw, flip) => {
   if (still) return;
   const was = MAHA.onplay; let on = false;
   const f = () => { const b = MAHA.beat(); if (!MAHA.play) { on = false; root.dataset.l = 0; return; } requestAnimationFrame(f); if (b == null) return; const n = Math.floor(b); if (S.push) root.dataset.l = Math.round(3 * Math.exp(-(b - n) * MAHA.bt / .07)); if (n != last) { last = n; n % 4 == 0 && flip(); } };
-  MAHA.onplay = () => { was?.(); if (S.push && !S.levels) { let k = 0; for (const n of ['s1', 's2', 's3', 't1', 't2', 't3']) { const i = new Image(); i.onload = () => { if (++k == 6) { S.levels = true; redraw(); } }; i.src = `/img/reel/${n}.webp?v=1`; } } if (!on) { on = true; requestAnimationFrame(f); } };
+  MAHA.onplay = () => { was?.(); if (S.push && !S.levels) { let k = 0; for (const n of ['s1', 's2', 's3', 't1', 't2', 't3']) { const i = new Image(); i.onload = () => { if (++k == 6) { S.levels = true; redraw(); } }; i.src = `/img/reel/${n}.webp?v=2`; } } if (!on) { on = true; requestAnimationFrame(f); } };
 };
 S.flip = e => { e.classList.toggle('k'); e.classList.toggle('w'); };
 })();
