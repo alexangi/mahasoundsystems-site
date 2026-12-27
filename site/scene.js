@@ -19,7 +19,7 @@ function kit(cx,gy,s,g){const f=`url(#${g})`,X=(x,m)=>cx+(x+m)*s,Y=m=>gy-m*s,tub
  tilt:(x,z)=>{const y=z-11,t=y+317,q=(a,b,c,d)=>`M${X(x,-a)} ${Y(b)}L${X(x,a)} ${Y(b)}L${X(x,c)} ${Y(d)}L${X(x,-c)} ${Y(d)}Z`;return`<g class="tp"><path d="${q(183,t-3,176,t+22.7)}" fill="#2a2a2a"/><path d="${q(176.6,t+20.6,176,t+22.7)}" fill="#4a4a4a"/><path d="${q(183.6,t-3,183,t+2)}" fill="#e0c497"/>${pic('f10',x,y+1.9,11.9)}${box('t',x,y)}</g>`},
  // 5 mm open between the boxes, the M10 feet show in it and stand in the sub's top
  stack:(x,c)=>pic('f10',x,616.9,11.9)+sub(x)+`<g class="tp">${box('t',x,615)}</g>`,
- pole:x=>tube(x,0,1262,30,240)+tube(x,0,1064,36,460)+tube(x,-32,1066,26,24)+tube(x,0,1078,50,52)+tube(x,0,630,54,22),
+ pole:x=>tube(x,0,1262,34,240)+tube(x,0,1030,36,426)+tube(x,-32,1042,26,24)+tube(x,0,1052,40,45),
  // tripod after Alex's stand photo: low hub, wide legs 120 degrees apart, seen from a little above so the feet sit at different depths; o = -1 left, 1 right
  stand:(x,o=Math.sign(x)||1)=>{const F0=35,R=420,bar=(a,b,c,d,w,r=0)=>{const x1=X(x,a*o),y1=Y(b),x2=X(x,c*o),y2=Y(d),l=Math.hypot(x2-x1,y2-y1),t=Math.atan2(y2-y1,x2-x1)*180/Math.PI-90;return`<rect x="${-w*s/2}" width="${w*s}" height="${l}" rx="${r*s}" fill="${f}" transform="translate(${x1} ${y1}) rotate(${t})"/>`},
   hub=F0+300,P=[[.97,.21],[-.65,.75],[-.36,-.93]].map(([a,d])=>[a*R,F0+d*R*.09+15]),at=(p,t)=>[p[0]*t+Math.sign(p[0])*14*(1-t),hub+(p[1]-hub)*t],
