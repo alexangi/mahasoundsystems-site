@@ -37,15 +37,15 @@ function scene(n,pw,ph,{B,small,flat}={}){
  if(n=='deru'){if(p){const r=word('DERU',M,T,{w:W-2*M}),gy=H-40/q,k=Math.min((W-2*M-36)/736,(gy-T-r.h-36)/935),x=(W/2-M)/k-184,K=kit(C,gy,k,g.i);s+=r.s+K.stack(-x)+K.stack(x)}
   else{const gy=H-40/q,k=(gy-40/q)/935,w=W-M*3-736*k-40,K=kit(W-M-736*k/2-20,gy,k,g.i),r=word('DERU',M,gy-w*700/3577,{w});s+=r.s+K.stack(-184-20/k)+K.stack(184+20/k)}}
  if(n=='listening'){
-  if(p){if(flat){const w=W-2*M,rh=w*712/7079,gy=H-B-rh-gp,k=Math.min((w-36)/736,(gy-T)/935),x=(W/2-M)/k-184,K=kit(C,gy,k,g.i);s+=word('LISTENING',M,gy+gp,{w}).s+K.stack(-x)+K.stack(x)}else{const gy=H-B,k=Math.min((W-2*M-190)/736,(gy-T)/935),x=(W/2-M)/k-184,K=kit(C,gy,k,g.i),gap=W-2*M-736*k,len=Math.min((gy-T)*.98,gap*.62*7079/712);s+=vword('LISTENING',C,gy,len)+K.stack(-x)+K.stack(x)}}
+  if(p){if(flat){const w=W-2*M,rh=w*712/7079,g0=H-B-rh-gp,k=Math.min((w-36)/736,(g0-T)/935),gy=g0-Math.max(0,(g0-T2-935*k)/2),x=(W/2-M)/k-184,K=kit(C,gy,k,g.i);s+=word('LISTENING',M,gy+gp,{w}).s+K.stack(-x)+K.stack(x)}else{const gy=H-B,k=Math.min((W-2*M-190)/736,(gy-T)/935),x=(W/2-M)/k-184,K=kit(C,gy,k,g.i),gap=W-2*M-736*k,len=Math.min((gy-T)*.98,gap*.62*7079/712);s+=vword('LISTENING',C,gy,len)+K.stack(-x)+K.stack(x)}}
   else{const gy=H-B-10,k=(gy-(small?50:40/q))/935,x=(W/2-SM)/k-184,K=kit(C,gy,k,g.i);const w=W-2*SM-736*k-120,r=word('LISTENING',C-w/2,gy-w*712/7079,{w});s+=r.s+K.stack(-x)+K.stack(x)+tx(LINE[n],C,gy-r.h-t*1.1,'text-anchor="middle"',fit(LINE[n],w))}
  }
  if(n=='party'){const w=p?W-2*M:0;
   if(p){const r=word('PARTY',M,0,{w}),gy=H-B-r.h-gp,k=Math.min((gy-T2)/1592,(W-2*M-60)/736),x=(W/2-M)/k-184,K=kit(C,gy,k,g.i);s+=word('PARTY',M,gy+gp,{w}).s+[-x,x].map(v=>K.pole(v)+K.sub(v)+K.top(v,1254)).join('')}
   else{const gy=H-B-10,k=(gy-40/q)/1586,x=(W/2-SM)/k-184,K=kit(C,gy,k,g.i),w=(x-184)*2*k-110,r=word('PARTY',C-w/2,gy-w*688/4400,{w});s+=r.s+[-x,x].map(v=>K.pole(v)+K.sub(v)+K.top(v,1254)).join('')+tx(LINE[n],C,gy-r.h-t*1.1,'text-anchor="middle"',fit(LINE[n],w))}}
  if(n=='club'){
-  // phone: set-up as big as the screen allows, the word between the stands, outer legs run off the sides; .57 keeps the inner feet off the subs
-  if(p){const gy=H-B-10,k=Math.min((gy-T2)/2062,(W/2-M)/874),K=kit(C,gy,k,g.i),x=(W/2-M)/k-184,w=2*(x-184)*k-(small?60:90),r=word('CLUB',0,0,{w}),y=gy-592*k-r.h-46;s+=word('CLUB',C-w/2,y,{w}).s+[-x,x].map(v=>K.stand(v)+K.tilt(v,1725)).join('')+K.sub(-187)+K.sub(187)}
+  // phone: stands close behind the subs so everything is as big as the screen allows, group centred between logo and line
+  if(p){const g0=H-B-10,k=Math.min((g0-T2)/2062,(W/2-M)/628),gy=g0-(g0-T2-2062*k)/2,K=kit(C,gy,k,g.i),x=(W/2-M)/k-184,w=748*k,r=word('CLUB',0,0,{w}),y=gy-592*k-r.h-46;s+=word('CLUB',C-w/2,y,{w}).s+[-x,x].map(v=>K.stand(v)+K.tilt(v,1725)).join('')+K.sub(-187)+K.sub(187)}
   else{const gy=H-B-10,k=(gy-40/q)/2058,K=kit(W*.5,gy,k,g.i),x=(W/2-SM)/k-184,w=(x-364)*2*k,lw=(x-184)*2*k-160,r=word('CLUB',C-lw/2,gy-592*k-60-lw*712/3558,{w:lw}),fit=r.h<gy-592*k-T*.6;const L2=fit?lw:(gy-592*k-60-T*.6)*3558/712,r2=word('CLUB',C-L2/2,gy-592*k-60-L2*712/3558,{w:L2});s+=r2.s+[-x,x].map(v=>K.stand(v)+K.tilt(v,1725)).join('')+K.sub(-187)+K.sub(187)+tx(LINE[n],C,gy-592*k-60-r2.h-t*1.1,'text-anchor="middle"')}}
  if(n=='bigt'||n=='bigs'){const k=Math.max(W/330,H/(n=='bigt'?300:500));s+=n=='bigt'?kit(C,H/2+160*k,k,g.i).box('t',0,0):kit(C,H/2+342*k,k,g.i).box('s',0,0)}
  if(n=='jan'){const lg=(x,y,w)=>`<image href="/dulu-word-ink.png?v=2" x="${x}" y="${y}" width="${w}" height="${w*1042/1200}"/>`;
