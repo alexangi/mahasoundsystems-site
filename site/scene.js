@@ -8,7 +8,7 @@ function word(w,x,y,o){const[a,b,d]=WD[w],k=o.w?o.w/a:o.h/b;return{h:b*k,w:a*k,s
 function vword(w,cx,y1,len){const[a,b,d]=WD[w],k=len/a;return`<path class="wd" transform="translate(${cx-b*k/2} ${y1}) rotate(-90) scale(${k})" d="${d}"/>`}
 const G=()=>{const i='g'+uid++;return{i,d:`<defs><linearGradient id="${i}"><stop class="g0" offset="0"/><stop class="g0" offset=".08"/><stop class="g1" offset=".27"/><stop class="g0" offset=".5"/><stop class="g0" offset="1"/></linearGradient></defs>`}};
 // the cone positions 1 to 3 are only fetched once the music plays
-const im=(k,x,y,w,h)=>(S.levels?[0,1,2,3]:[0]).map(n=>`<image class="l${n}" href="/img/reel/${k}${n}.webp?v=2" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"/>`).join('');
+const im=(k,x,y,w,h)=>(S.levels?[0,1,2,3]:[0]).map(n=>`<image class="l${n}" href="/img/reel/${k}${n}.webp?v=3" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"/>`).join('');
 const R=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
 function kit(cx,gy,s,g){const f=`url(#${g})`,X=(x,m)=>cx+(x+m)*s,Y=m=>gy-m*s,tube=(x,m,z,w,h)=>R(X(x,m)-w*s/2,Y(z),w*s,h*s,f);
  const box=(k,x,z)=>{const h=k=='t'?317:592;return im(k,X(x,-184-PD),Y(z+h+PD),(368+2*PD)*s,(h+2*PD)*s)};
@@ -17,7 +17,8 @@ function kit(cx,gy,s,g){const f=`url(#${g})`,X=(x,m)=>cx+(x+m)*s,Y=m=>gy-m*s,tub
  return{box,sub,top:(x,z,c='')=>`<g class="tp ${c}">${pic('f10',x,z+1.9,11.9)}${box('t',x,z)}</g>`,
  // M10 leaning 5 degrees down to the floor, turning on the pole 130 mm behind the front: front edge 11 mm lower, 23 mm of its 260 mm deep top in view (18 mm birch edge, then black)
  tilt:(x,z)=>{const y=z-11,t=y+317,q=(a,b,c,d)=>`M${X(x,-a)} ${Y(b)}L${X(x,a)} ${Y(b)}L${X(x,c)} ${Y(d)}L${X(x,-c)} ${Y(d)}Z`;return`<g class="tp"><path d="${q(183,t-3,176,t+22.7)}" fill="#2a2a2a"/><path d="${q(176.6,t+20.6,176,t+22.7)}" fill="#4a4a4a"/><path d="${q(183.6,t-3,183,t+2)}" fill="#e0c497"/>${pic('f10',x,y+1.9,11.9)}${box('t',x,y)}</g>`},
- stack:(x,c)=>sub(x)+`<g class="tp">${pic('gap',x,616,7)}${box('t',x,615)}</g>`,
+ // 5 mm open between the boxes, the M10 feet show in it and stand in the sub's top
+ stack:(x,c)=>pic('f10',x,616.9,11.9)+sub(x)+`<g class="tp">${box('t',x,615)}</g>`,
  pole:x=>tube(x,0,1262,30,240)+tube(x,0,1064,36,460)+tube(x,-32,1066,26,24)+tube(x,0,1078,50,52)+tube(x,0,630,54,22),
  // tripod after Alex's stand photo: low hub, wide legs 120 degrees apart, seen from a little above so the feet sit at different depths; o = -1 left, 1 right
  stand:(x,o=Math.sign(x)||1)=>{const F0=35,R=420,bar=(a,b,c,d,w,r=0)=>{const x1=X(x,a*o),y1=Y(b),x2=X(x,c*o),y2=Y(d),l=Math.hypot(x2-x1,y2-y1),t=Math.atan2(y2-y1,x2-x1)*180/Math.PI-90;return`<rect x="${-w*s/2}" width="${w*s}" height="${l}" rx="${r*s}" fill="${f}" transform="translate(${x1} ${y1}) rotate(${t})"/>`},
