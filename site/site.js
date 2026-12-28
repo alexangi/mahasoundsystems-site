@@ -5,9 +5,11 @@ const M = window.MAHA = {play: false, stop: () => go(false), onplay: null, bt: 3
 // player: 16 bars, decoded so the loop has no gap (the file has half a second extra on each side)
 const pp = $('#pp'); let ac, ready, t0, from = 0;
 const icon = () => {
-  pp.innerHTML = M.play ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
-  pp.setAttribute('aria-label', M.play ? 'Pause music' : 'Play music');
+  pp.innerHTML = (M.play ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>') + `<b>Sound ${M.play ? 'off' : 'on'}</b>`;
 };
+// phones: the words sit on a tab above the bar until the first press
+const heard = () => { document.documentElement.classList.add('hs'); try { sessionStorage.mahaHeard = 1; } catch {} };
+try { if (sessionStorage.mahaHeard) heard(); } catch {}
 const load = async () => {
   const r = await fetch(pp.dataset.src); if (!r.ok) throw r.status;
   const s = ac.createBufferSource(), g = ac.createGain();
@@ -24,7 +26,7 @@ async function go(p) {
     if (!M.play) ac.suspend();
   } catch { ready = null; M.play = false; icon(); }
 }
-pp.onclick = () => go(!M.play);
+pp.onclick = () => { heard(); go(!M.play); };
 // music goes on from the same spot on the next page, where the browser allows it
 addEventListener('click', e => {
   const a = e.target.closest?.('a[href]'); if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || a.target || a.origin != location.origin || !M.play || t0 == null) return;

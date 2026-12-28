@@ -19,13 +19,10 @@ function kit(cx,gy,s,g){const f=`url(#${g})`,X=(x,m)=>cx+(x+m)*s,Y=m=>gy-m*s,tub
  tilt:(x,z)=>{const y=z-11,t=y+317,q=(a,b,c,d)=>`M${X(x,-a)} ${Y(b)}L${X(x,a)} ${Y(b)}L${X(x,c)} ${Y(d)}L${X(x,-c)} ${Y(d)}Z`;return`<g class="tp"><path d="${q(183,t-3,176,t+22.7)}" fill="#2a2a2a"/><path d="${q(176.6,t+20.6,176,t+22.7)}" fill="#4a4a4a"/><path d="${q(183.6,t-3,183,t+2)}" fill="#e0c497"/>${pic('f10',x,y+1.9,11.9)}${box('t',x,y)}</g>`},
  // 5 mm open between the boxes, the M10 feet show in it and stand in the sub's top
  stack:(x,c)=>pic('f10',x,616.9,11.9)+sub(x)+`<g class="tp">${box('t',x,615)}</g>`,
- pole:x=>tube(x,0,1262,34,240)+tube(x,0,1030,36,426)+tube(x,-32,1042,26,24)+tube(x,0,1052,40,45),
- // Club stands stand low (Alex, 28 Dec): M10 base at 1294 mm, the inner tube slid down 431 mm
- // tripod after Alex's stand photo: low hub, wide legs 120 degrees apart, seen from a little above so the feet sit at different depths; o = -1 left, 1 right
- stand:(x,o=Math.sign(x)||1)=>{const F0=35,R=420,bar=(a,b,c,d,w,r=0)=>{const x1=X(x,a*o),y1=Y(b),x2=X(x,c*o),y2=Y(d),l=Math.hypot(x2-x1,y2-y1),t=Math.atan2(y2-y1,x2-x1)*180/Math.PI-90;return`<rect x="${-w*s/2}" width="${w*s}" height="${l}" rx="${r*s}" fill="${f}" transform="translate(${x1} ${y1}) rotate(${t})"/>`},
-  hub=F0+300,P=[[.97,.21],[-.65,.75],[-.36,-.93]].map(([a,d])=>[a*R,F0+d*R*.09+15]),at=(p,t)=>[p[0]*t+Math.sign(p[0])*14*(1-t),hub+(p[1]-hub)*t],
-  leg=p=>bar(...at(p,0),...p,29)+bar(...at(p,.93),...at(p,1.035),38,12),br=p=>bar(0,F0+138,...at(p,.5),11);
-  return br(P[1])+leg(P[1])+br(P[0])+leg(P[0])+tube(x,0,1311,33,369)+tube(x,0,985,40,985-F0-118)+tube(x,0,1002,50,58)+tube(x,-34*o,985,22,13)+tube(x,-52*o,996,20,36)+tube(x,0,hub+42,58,66)+tube(x,-38*o,hub+30,22,13)+tube(x,-56*o,hub+41,20,36)+tube(x,0,F0+154,48,30)+br(P[2])+leg(P[2])}}}
+// the real stand and pole, rendered from Alex's own photos of them (28 Dec): black, and edge-lit for the black ground. Party is always on white
+ pole:x=>`<image href="/img/reel/pole-w.webp?v=1" x="${X(x,-90)}" y="${Y(1270)}" width="${180*s}" height="${670*s}"/>`,
+ // Club stands stand low (Alex, 28 Dec): M10 base at 1294 mm; the long leg points in, behind the subs; the left one is the right one mirrored
+ stand:x=>['w','k'].map(c=>`<image class="i${c}" href="/img/reel/stand-${c}.webp?v=1" ${x<0?`transform="translate(${X(x,0)} ${Y(1330)}) scale(-1 1)" x="${-550*s}" y="0"`:`x="${X(x,-550)}" y="${Y(1330)}"`} width="${970*s}" height="${1350*s}"/>`).join('')}}
 const LINE={listening:'Sit down, hear every detail.',party:'Tables back, everyone dances.',club:'Full dance floor, big bass.'};
 // one scene for any shape of screen; q = pixels per unit, B = room kept at the bottom, small = a sleeve on the wall
 function scene(n,pw,ph,{B,small,flat}={}){

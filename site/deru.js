@@ -12,5 +12,7 @@ s.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - x,
 if (!still) t = setInterval(() => { const r = s.getBoundingClientRect(); if (!document.hidden && r.top < innerHeight * .7 && r.bottom > innerHeight * .3) go(i + 1); }, 2500);
 SCENE.run(draw, () => { SCENE.flip(top); $('.logo').classList.toggle('dk', top.classList.contains('w')); P.forEach((p, n) => n == 1 || SCENE.flip(p)); go(i); });
 let r; addEventListener('resize', () => { clearTimeout(r); r = setTimeout(draw, 150); });
+// phones: the sound tab stays off the three set-up buttons
+new IntersectionObserver(e => document.documentElement.classList.toggle('nt', e.at(-1).isIntersecting), {rootMargin: `-${innerHeight - 110}px 0px -60px`}).observe(s.querySelector('.bt'));
 draw(); go(0);
 }
