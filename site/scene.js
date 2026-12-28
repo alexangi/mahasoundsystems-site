@@ -20,11 +20,12 @@ function kit(cx,gy,s,g){const f=`url(#${g})`,X=(x,m)=>cx+(x+m)*s,Y=m=>gy-m*s,tub
  // 5 mm open between the boxes, the M10 feet show in it and stand in the sub's top
  stack:(x,c)=>pic('f10',x,616.9,11.9)+sub(x)+`<g class="tp">${box('t',x,615)}</g>`,
  pole:x=>tube(x,0,1262,34,240)+tube(x,0,1030,36,426)+tube(x,-32,1042,26,24)+tube(x,0,1052,40,45),
+ // Club stands stand low (Alex, 28 Dec): M10 base at 1294 mm, the inner tube slid down 431 mm
  // tripod after Alex's stand photo: low hub, wide legs 120 degrees apart, seen from a little above so the feet sit at different depths; o = -1 left, 1 right
  stand:(x,o=Math.sign(x)||1)=>{const F0=35,R=420,bar=(a,b,c,d,w,r=0)=>{const x1=X(x,a*o),y1=Y(b),x2=X(x,c*o),y2=Y(d),l=Math.hypot(x2-x1,y2-y1),t=Math.atan2(y2-y1,x2-x1)*180/Math.PI-90;return`<rect x="${-w*s/2}" width="${w*s}" height="${l}" rx="${r*s}" fill="${f}" transform="translate(${x1} ${y1}) rotate(${t})"/>`},
   hub=F0+300,P=[[.97,.21],[-.65,.75],[-.36,-.93]].map(([a,d])=>[a*R,F0+d*R*.09+15]),at=(p,t)=>[p[0]*t+Math.sign(p[0])*14*(1-t),hub+(p[1]-hub)*t],
   leg=p=>bar(...at(p,0),...p,29)+bar(...at(p,.93),...at(p,1.035),38,12),br=p=>bar(0,F0+138,...at(p,.5),11);
-  return br(P[1])+leg(P[1])+br(P[0])+leg(P[0])+tube(x,0,1742,33,800)+tube(x,0,985,40,985-F0-118)+tube(x,0,1002,50,58)+tube(x,-34*o,985,22,13)+tube(x,-52*o,996,20,36)+tube(x,0,hub+42,58,66)+tube(x,-38*o,hub+30,22,13)+tube(x,-56*o,hub+41,20,36)+tube(x,0,F0+154,48,30)+br(P[2])+leg(P[2])}}}
+  return br(P[1])+leg(P[1])+br(P[0])+leg(P[0])+tube(x,0,1311,33,369)+tube(x,0,985,40,985-F0-118)+tube(x,0,1002,50,58)+tube(x,-34*o,985,22,13)+tube(x,-52*o,996,20,36)+tube(x,0,hub+42,58,66)+tube(x,-38*o,hub+30,22,13)+tube(x,-56*o,hub+41,20,36)+tube(x,0,F0+154,48,30)+br(P[2])+leg(P[2])}}}
 const LINE={listening:'Sit down, hear every detail.',party:'Tables back, everyone dances.',club:'Full dance floor, big bass.'};
 // one scene for any shape of screen; q = pixels per unit, B = room kept at the bottom, small = a sleeve on the wall
 function scene(n,pw,ph,{B,small,flat}={}){
@@ -45,8 +46,8 @@ function scene(n,pw,ph,{B,small,flat}={}){
   else{const gy=H-B-10,k=(gy-40/q)/1586,x=(W/2-SM)/k-184,K=kit(C,gy,k,g.i),w=(x-184)*2*k-110,r=word('PARTY',C-w/2,gy-w*688/4400,{w});s+=r.s+[-x,x].map(v=>K.pole(v)+K.sub(v)+K.top(v,1254)).join('')+tx(LINE[n],C,gy-r.h-t*1.1,'text-anchor="middle"',fit(LINE[n],w))}}
  if(n=='club'){
   // phone: stands close behind the subs so everything is as big as the screen allows, group centred between logo and line
-  if(p){const g0=H-B-10,k=Math.min((g0-T2)/2062,(W/2-M)/628),gy=g0-(g0-T2-2062*k)/2,K=kit(C,gy,k,g.i),x=(W/2-M)/k-184,w=748*k,r=word('CLUB',0,0,{w}),y=gy-592*k-r.h-46;s+=word('CLUB',C-w/2,y,{w}).s+[-x,x].map(v=>K.stand(v)+K.tilt(v,1725)).join('')+K.sub(-187)+K.sub(187)}
-  else{const gy=H-B-10,k=(gy-40/q)/2058,K=kit(W*.5,gy,k,g.i),x=(W/2-SM)/k-184,w=(x-364)*2*k,lw=(x-184)*2*k-160,r=word('CLUB',C-lw/2,gy-592*k-60-lw*712/3558,{w:lw}),fit=r.h<gy-592*k-T*.6;const L2=fit?lw:(gy-592*k-60-T*.6)*3558/712,r2=word('CLUB',C-L2/2,gy-592*k-60-L2*712/3558,{w:L2});s+=r2.s+[-x,x].map(v=>K.stand(v)+K.tilt(v,1725)).join('')+K.sub(-187)+K.sub(187)+tx(LINE[n],C,gy-592*k-60-r2.h-t*1.1,'text-anchor="middle"')}}
+  if(p){const g0=H-B-10,k=Math.min((g0-T2)/1631,(W/2-M)/628),gy=g0-(g0-T2-1631*k)/2,K=kit(C,gy,k,g.i),x=(W/2-M)/k-184,w=748*k,r=word('CLUB',0,0,{w}),y=gy-592*k-r.h-46;s+=word('CLUB',C-w/2,y,{w}).s+[-x,x].map(v=>K.stand(v)+K.tilt(v,1294)).join('')+K.sub(-187)+K.sub(187)}
+  else{const gy=H-B-10,k=(gy-40/q)/1627,K=kit(W*.5,gy,k,g.i),x=(W/2-SM)/k-184,w=(x-364)*2*k,lw=(x-184)*2*k-160,r=word('CLUB',C-lw/2,gy-592*k-60-lw*712/3558,{w:lw}),fit=r.h<gy-592*k-T*.6;const L2=fit?lw:(gy-592*k-60-T*.6)*3558/712,r2=word('CLUB',C-L2/2,gy-592*k-60-L2*712/3558,{w:L2});s+=r2.s+[-x,x].map(v=>K.stand(v)+K.tilt(v,1294)).join('')+K.sub(-187)+K.sub(187)+tx(LINE[n],C,gy-592*k-60-r2.h-t*1.1,'text-anchor="middle"')}}
  if(n=='bigt'||n=='bigs'){const k=Math.max(W/330,H/(n=='bigt'?300:500));s+=n=='bigt'?kit(C,H/2+160*k,k,g.i).box('t',0,0):kit(C,H/2+342*k,k,g.i).box('s',0,0)}
  if(n=='jan'){const lg=(x,y,w)=>`<image href="/dulu-word-ink.png?v=2" x="${x}" y="${y}" width="${w}" height="${w*1042/1200}"/>`;
   const LN='VST plugin + standalone app',R=1042/1200;
