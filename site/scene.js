@@ -47,7 +47,7 @@ function scene(n,pw,ph,{B,small,flat}={}){
  if(n=='club'){
   // phone: stands close behind the subs so everything is as big as the screen allows, group centred between logo and line
   if(p){const g0=H-B-10,k=Math.min((g0-T2)/1631,(W/2-M)/628),gy=g0-(g0-T2-1631*k)/2,K=kit(C,gy,k,g.i),x=(W/2-M)/k-184,w=748*k,r=word('CLUB',0,0,{w}),y=gy-592*k-r.h-46;s+=word('CLUB',C-w/2,y,{w}).s+[-x,x].map(v=>K.stand(v)+K.tilt(v,1294)).join('')+K.sub(-187)+K.sub(187)}
-  else{const gy=H-B-10,k=(gy-40/q)/1627,K=kit(W*.5,gy,k,g.i),x=(W/2-SM)/k-184,w=(x-364)*2*k,lw=(x-184)*2*k-160,r=word('CLUB',C-lw/2,gy-592*k-60-lw*712/3558,{w:lw}),fit=r.h<gy-592*k-T*.6;const L2=fit?lw:(gy-592*k-60-T*.6)*3558/712,r2=word('CLUB',C-L2/2,gy-592*k-60-L2*712/3558,{w:L2});s+=r2.s+[-x,x].map(v=>K.stand(v)+K.tilt(v,1294)).join('')+K.sub(-187)+K.sub(187)+tx(LINE[n],C,gy-592*k-60-r2.h-t*1.1,'text-anchor="middle"')}}
+  else{const gy=H-B-10,k=(gy-40/q)/1627,K=kit(W*.5,gy,k,g.i),x=(W/2-SM)/k-184,w=(x-364)*2*k,lw=(x-184)*2*k-160,r=word('CLUB',C-lw/2,gy-592*k-60-lw*712/3558,{w:lw}),tp=small?T*.6:Math.max(T*.6,t*2.4),fit=r.h<gy-592*k-60-tp;const L2=fit?lw:(gy-592*k-60-tp)*3558/712,r2=word('CLUB',C-L2/2,gy-592*k-60-L2*712/3558,{w:L2});s+=r2.s+[-x,x].map(v=>K.stand(v)+K.tilt(v,1294)).join('')+K.sub(-187)+K.sub(187)+tx(LINE[n],C,gy-592*k-60-r2.h-t*1.1,'text-anchor="middle"')}}
  if(n=='bigt'||n=='bigs'){const k=Math.max(W/330,H/(n=='bigt'?300:500));s+=n=='bigt'?kit(C,H/2+160*k,k,g.i).box('t',0,0):kit(C,H/2+342*k,k,g.i).box('s',0,0)}
  if(n=='jan'){const lg=(x,y,w)=>`<image href="/dulu-word-ink.png?v=2" x="${x}" y="${y}" width="${w}" height="${w*1042/1200}"/>`;
   const LN='VST plugin + standalone app',R=1042/1200;
