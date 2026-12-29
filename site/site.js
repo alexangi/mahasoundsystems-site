@@ -1,6 +1,12 @@
 // MAHA: the bar along the bottom (player + menu) and the sign-up, on every page
 {
 const $ = s => document.querySelector(s);
+// visitor counter: GoatCounter, no cookies, live address only. Skip your own visits: open /#toggle-goatcounter once per browser
+const hit = name => window.goatcounter?.count?.({path: name, title: name, event: true});
+if (location.hostname == 'mahasoundsystems.com') {
+  const c = document.createElement('script'); c.async = true; c.src = 'https://gc.zgo.at/count.js'; c.dataset.goatcounter = 'https://mahasoundsystems.goatcounter.com/count'; document.head.append(c);
+  addEventListener('click', e => { const a = e.target.closest?.('a[href]'); if (a) a.download ? hit('press-' + a.download) : a.hostname == 'instagram.com' && hit('instagram'); });
+}
 const M = window.MAHA = {play: false, stop: () => go(false), onplay: null, bt: 31.42148 / 64, beat: () => t0 == null ? null : Math.max(0, (ac.currentTime - (ac.outputLatency || 0) - t0) / M.bt)};
 // player: 16 bars, decoded so the loop has no gap (the file has half a second extra on each side)
 const pp = $('#pp'); let ac, ready, t0, from = 0;
@@ -26,7 +32,7 @@ async function go(p) {
     if (!M.play) ac.suspend();
   } catch { ready = null; M.play = false; icon(); }
 }
-pp.onclick = () => { heard(); go(!M.play); };
+pp.onclick = () => { heard(); go(!M.play); if (M.play) hit('sound-on'); };
 // music goes on from the same spot on the next page, where the browser allows it
 addEventListener('click', e => {
   const a = e.target.closest?.('a[href]'); if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || a.target || a.origin != location.origin || !M.play || t0 == null) return;
@@ -55,7 +61,7 @@ document.querySelectorAll('.su form').forEach(f => {
     try {
       const r = await fetch(f.action, {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify({email, os: '', plugin, hardware, sessions, waitlist: hardware || sessions, consent: true, source: f.dataset.src + '-page'})});
       if (!r.ok) throw r.status;
-      f.reset(); out.textContent = 'You are in.';
+      f.reset(); out.textContent = 'You are in.'; hit('sign-up');
     } catch { out.innerHTML = 'That did not go through. Message <a href="https://instagram.com/mahasoundsystems">@mahasoundsystems</a>.'; }
     b.disabled = false;
   });
